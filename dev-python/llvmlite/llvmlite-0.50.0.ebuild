@@ -22,7 +22,14 @@ LLVM_COMPAT=(
 	"${LIBCXX_COMPAT_STDCXX17[@]/llvm_slot_}" # 22
 )
 
-inherit check-compiler-switch cmake distutils-r1 flag-o-matic libcxx-slot libstdcxx-slot pypi toolchain-funcs
+CHKL_TIMESTAMPS=(
+	"dev-libs/icu-80.0.9999"
+	"dev-libs/libffi-9999"
+	"dev-libs/libxml2-9999"
+	"app-arch/zstd-9999"
+)
+
+inherit check-compiler-switch chkl cmake distutils-r1 flag-o-matic libcxx-slot libstdcxx-slot pypi secure-version toolchain-funcs
 
 if [[ "${PV}" =~ "9999" ]] ; then
 	EGIT_BRANCH="main"
@@ -42,7 +49,7 @@ LICENSE="
 "
 SLOT="0"
 IUSE+="
-ebuild_revision_6
+ebuild_revision_7
 "
 REQUIRED_USE+="
 	^^ (
@@ -55,10 +62,8 @@ gen_llvm_rdepend() {
 	for x in "${LLVM_COMPAT[@]}" ; do
 		echo "
 			llvm_slot_${x}? (
-				llvm-core/clang:${x}
-				llvm-core/clang:=
-				llvm-core/llvm:${x}
-				llvm-core/llvm:=
+				llvm-core/clang:${x}=
+				llvm-core/llvm:${x}=
 			)
 		"
 	done
@@ -66,13 +71,12 @@ gen_llvm_rdepend() {
 
 RDEPEND="
 	$(gen_llvm_rdepend)
-	dev-libs/icu:=
-	dev-libs/libffi:=
-	dev-libs/libxml2:2
-	virtual/zlib:=
-	sys-libs/ncurses[tinfo]
-	sys-libs/ncurses:=
-	app-arch/zstd
+	>=app-arch/zstd-${ZSTD_PV}:=
+	>=dev-libs/icu-${ICU_PV}:=
+	>=dev-libs/libffi-${LIBFFI_PV}:=
+	>=dev-libs/libxml2-${LIBXML2_PV}:2
+	>=sys-libs/ncurses-${NCURSES_PV}:=[tinfo]
+	>=virtual/zlib-${ZLIB_PV}:=
 "
 DEPEND+="
 	${RDEPEND}
@@ -95,7 +99,9 @@ pkg_setup() {
 
 src_unpack() {
 	if [[ "${PV}" =~ "9999" ]] ; then
-		use fallback-commit && EGIT_COMMIT="${FALLBACK_COMMIT}"
+		if in_iuse fallback-commit && use fallback-commit ; then
+			EGIT_COMMIT="${FALLBACK_COMMIT}"
+		fi
 		git-r3_fetch
 		git-r3_checkout
 	else
@@ -115,6 +121,7 @@ python_prepare_all() {
 }
 
 python_configure() {
+	chkl_check_many_timestamps
 	if use llvm_slot_15 ; then
 		export CC="${CHOST}-clang-15"
 		export CXX="${CHOST}-clang++-15"
