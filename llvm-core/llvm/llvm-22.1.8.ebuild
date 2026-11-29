@@ -6,7 +6,7 @@ EAPI=8
 
 CFLAGS_HARDENED_USE_CASES="security-critical sensitive-data untrusted-data"
 CXX_STANDARD=17
-PYTHON_COMPAT=( "python3_"{11..14} )
+PYTHON_COMPAT=( "python3_"{13..14} ) # D13 (3.13), U26 (3.14)
 
 if [[ "${PV}" =~ "9999" ]] ; then
 	IUSE+="
@@ -70,12 +70,7 @@ libedit +libffi tcmalloc test xml z3 zstd
 ebuild_revision_6
 "
 REQUIRED_USE+="
-	!python_single_target_python3_11
-	!python_single_target_python3_12
-	^^ (
-		python_single_target_python3_13
-		python_single_target_python3_14
-	)
+	${PYTHON_REQUIRED_USE}
 	!amd64? (
 		!arm64? (
 			!bolt
@@ -209,8 +204,10 @@ llvm.org_set_globals
 
 [[ -n ${LLVM_MANPAGE_DIST} ]] && BDEPEND+=" doc? ( "
 BDEPEND+="
-	dev-python/myst-parser
-	dev-python/sphinx
+	$(python_gen_cond_dep '
+		dev-python/myst-parser[${PYTHON_USEDEP}]
+		dev-python/sphinx[${PYTHON_USEDEP}]
+	')
 "
 [[ -n ${LLVM_MANPAGE_DIST} ]] && BDEPEND+=" ) "
 
@@ -271,8 +268,8 @@ einfo
 python_check_deps() {
 	llvm_are_manpages_built || return 0
 
-	python_has_version -b "dev-python/myst-parser" &&
-	python_has_version -b "dev-python/sphinx"
+	python_has_version -b "dev-python/myst-parser[${PYTHON_USEDEP}]" &&
+	python_has_version -b "dev-python/sphinx[${PYTHON_USEDEP}]"
 }
 
 check_live_ebuild() {

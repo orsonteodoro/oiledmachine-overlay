@@ -6,7 +6,7 @@ EAPI=8
 
 CFLAGS_HARDENED_USE_CASES="security-critical sensitive-data untrusted-data"
 CXX_STANDARD=17
-PYTHON_COMPAT=( "python3_"{11..14} )
+PYTHON_COMPAT=( "python3_"{13..14} ) # D13 (3.13), U26 (3.14)
 
 if [[ "${PV}" =~ "9999" ]] ; then
 	IUSE+="
@@ -60,12 +60,7 @@ test xml
 ebuild_revision_15
 "
 REQUIRED_USE="
-	!python_single_target_python3_11
-	!python_single_target_python3_12
-	^^ (
-		python_single_target_python3_13
-		python_single_target_python3_14
-	)
+	${PYTHON_REQUIRED_USE}
 
 	amd64? (
 		llvm_targets_X86
@@ -182,8 +177,10 @@ LLVM_USE_TARGETS="llvm+eq"
 llvm.org_set_globals
 [[ -n ${LLVM_MANPAGE_DIST} ]] && BDEPEND+=" doc? ( "
 BDEPEND+="
-	dev-python/myst-parser
-	dev-python/sphinx
+	$(python_gen_cond_dep '
+		dev-python/myst-parser[${PYTHON_USEDEP}]
+		dev-python/sphinx[${PYTHON_USEDEP}]
+	')
 "
 [[ -n ${LLVM_MANPAGE_DIST} ]] && BDEPEND+=" ) "
 
