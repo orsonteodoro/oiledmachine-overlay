@@ -94,6 +94,8 @@ einfo "JAVA_HOME:  ${JAVA_HOME}"
 	filter-flags -DPROTOBUF_MUSTTAIL=*
 	EXTRA_BAZEL_ARGS="
 		$(bazel_get_build_flags)
+		--action_env=PATH="$PATH"
+		--host_action_env=PATH="$PATH"
 		--jobs=$(makeopts_jobs)
 		--java_runtime_version=local_jdk
 		--tool_java_runtime_version=local_jdk

@@ -48,7 +48,8 @@ BDEPEND="
 	${CDEPEND}
 "
 PATCHES=(
-	"${FILESDIR}/${PN}-8.9.0-gcc-15-protobuf.patch"
+	"${FILESDIR}/${PN}-9.3.3-gcc-15-protobuf.patch"
+#	"${FILESDIR}/${PN}-8.9.0-disable-tempdir-cleanup.patch" # Enable for generating patch, disable for production
 )
 
 pkg_setup() {
@@ -92,6 +93,8 @@ einfo "JAVA_HOME:  ${JAVA_HOME}"
 	filter-flags -DPROTOBUF_MUSTTAIL=*
 	EXTRA_BAZEL_ARGS="
 		$(bazel_get_build_flags)
+		--action_env=PATH="$PATH"
+		--host_action_env=PATH="$PATH"
 		--jobs=$(makeopts_jobs)
 		--java_runtime_version=local_jdk
 		--tool_java_runtime_version=local_jdk

@@ -1,0 +1,38 @@
+--- a/MODULE.bazel.orig	1980-01-01 00:00:00.000000000 -0800
++++ b/MODULE.bazel	2026-11-28 16:39:09.508150088 -0800
+@@ -113,7 +113,10 @@ single_version_override(
+ single_version_override(
+     module_name = "protobuf",
+     patch_strip = 1,
+-    patches = ["//third_party:protobuf.patch"],
++    patches = [
++        "//third_party:protobuf.patch",
++        "//third_party:protobuf_gcc15.patch",
++    ],
+     version = "33.4",
+ )
+ 
+--- /dev/null	2026-11-27 02:10:38.284488420 -0800
++++ b/third_party/protobuf_gcc15.patch	2026-11-28 13:28:35.609312811 -0800
+@@ -0,0 +1,21 @@
++--- a/src/google/protobuf/port_def.inc.orig	2026-01-12 08:32:06.000000000 -0800
+++++ b/src/google/protobuf/port_def.inc	2026-11-28 17:21:37.196110183 -0800
++@@ -258,18 +258,8 @@ static_assert(PROTOBUF_ABSL_MIN(20230125
++ #ifdef PROTOBUF_TAILCALL
++ #error PROTOBUF_TAILCALL was previously defined
++ #endif
++-#if ABSL_HAVE_CPP_ATTRIBUTE(clang::musttail) && (defined(__aarch64__) || \
++-    defined(__x86_64__) || defined(_M_X64))
++-// Compilation fails on ARM32: b/195943306
++-// Compilation fails on powerpc64le: b/187985113
++-// Compilation fails on X86 Windows:
++-// https://github.com/llvm/llvm-project/issues/53271
++-#define PROTOBUF_MUSTTAIL [[clang::musttail]]
++-#define PROTOBUF_TAILCALL true
++-#else
++ #define PROTOBUF_MUSTTAIL
++ #define PROTOBUF_TAILCALL false
++-#endif
++ 
++ #ifdef PROTOBUF_CC
++ #error PROTOBUF_CC was previously defined
