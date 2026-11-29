@@ -186,6 +186,7 @@ RESTRICT="
 "
 PATCHES=(
 	"${FILESDIR}/llvm-14.0.0.9999-stop-triple-spam.patch"
+	"${FILESDIR}/llvm-24.0.0.9999-9a0f815-disable-assert-for-fpic-with-fno-delete-null-pointer-checks-gcc-15_3.patch"
 )
 LLVM_COMPONENTS=(
 	"llvm"

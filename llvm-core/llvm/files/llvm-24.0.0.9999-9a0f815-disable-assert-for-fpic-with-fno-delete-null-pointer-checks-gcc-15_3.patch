@@ -1,0 +1,16 @@
+# This was an AI suggested patch.  The AI suggested that the build failure is
+# caused by -fPIC with -fno-delete-null-pointer-checks-gcc hardening flag.
+--- a/llvm/include/llvm/ADT/STLForwardCompat.h.orig	2026-11-28 18:26:44.184363798 -0800
++++ b/llvm/include/llvm/ADT/STLForwardCompat.h	2026-11-28 19:30:25.267333578 -0800
+@@ -329,9 +329,11 @@ constexpr auto bind_back(FnT &&Fn, // NO
+ template <auto ConstFn, typename... BindArgsT>
+ constexpr auto
+ bind_back(BindArgsT &&...BindArgs) { // NOLINT(readability-identifier-naming)
++#if !defined(__GNUC__) || defined(__clang__)
+   if constexpr (std::is_pointer_v<decltype(ConstFn)> ||
+                 std::is_member_pointer_v<decltype(ConstFn)>)
+     static_assert(ConstFn != nullptr);
++#endif
+ 
+   return detail::BindStorage<
+       /*BindFront=*/false, std::tuple<std::decay_t<BindArgsT>...>,
