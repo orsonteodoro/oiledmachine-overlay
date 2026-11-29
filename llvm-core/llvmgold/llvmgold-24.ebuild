@@ -11,8 +11,8 @@ LICENSE="public-domain"
 SLOT="0"
 
 RDEPEND="
-	llvm-core/llvm:${PV}[binutils-plugin]
 	!llvm-core/llvm:0
+	llvm-core/llvm:${PV}=[binutils-plugin]
 "
 
 src_install() {

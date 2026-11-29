@@ -12,8 +12,8 @@ SLOT="0"
 KEYWORDS="amd64 arm arm64 ~loong ~mips ~ppc ppc64 ~riscv ~sparc x86"
 
 RDEPEND="
-	llvm-core/llvm:${PV}[binutils-plugin]
 	!llvm-core/llvm:0
+	llvm-core/llvm:${PV}=[binutils-plugin]
 "
 
 src_install() {
