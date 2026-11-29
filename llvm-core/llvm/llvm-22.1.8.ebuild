@@ -211,6 +211,8 @@ _BDEPEND+="
 [[ -n ${LLVM_MANPAGE_DIST} ]] && _BDEPEND+=" ) "
 
 pkg_setup() {
+ewarn "dev-python/sphinx must be manually emerged"
+ewarn "dev-python/myst-parser must be manually emerged"
 	llvm-ebuilds_message
 	dhms_start
 	check-compiler-switch_start
