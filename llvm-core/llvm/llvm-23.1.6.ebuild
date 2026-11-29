@@ -41,7 +41,7 @@ CHKL_TIMESTAMPS=(
 	"sys-libs/binutils-libs-9999"
 )
 
-inherit cflags-hardened check-compiler-switch chkl cmake dhms libstdcxx-slot llvm.org multilib-minimal pax-utils python-any-r1 secure-version toolchain-funcs
+inherit cflags-hardened check-compiler-switch chkl cmake dhms libstdcxx-slot llvm.org multilib-minimal pax-utils python-r1 secure-version toolchain-funcs
 inherit flag-o-matic git-r3 ninja-utils
 
 KEYWORDS="
@@ -70,6 +70,7 @@ libedit +libffi tcmalloc test xml z3 zstd
 ebuild_revision_6
 "
 REQUIRED_USE+="
+	${PYTHON_REQUIRED_USE}
 	!amd64? (
 		!arm64? (
 			!bolt
@@ -204,23 +205,19 @@ LLVM_MANPAGES=1
 LLVM_USE_TARGETS="provide"
 llvm.org_set_globals
 
-[[ -n ${LLVM_MANPAGE_DIST} ]] && _BDEPEND+=" doc? ( "
-_BDEPEND+="
-	$(python_gen_any_dep '
-		dev-python/myst-parser[${PYTHON_USEDEP}]
-		dev-python/sphinx[${PYTHON_USEDEP}]
-	')
+[[ -n ${LLVM_MANPAGE_DIST} ]] && BDEPEND+=" doc? ( "
+BDEPEND+="
+	dev-python/myst-parser[python_targets_python3_12(+),python_targets_python3_13(+)?,python_targets_python3_14(+)?]
+	dev-python/sphinx[python_targets_python3_12(+),python_targets_python3_13(+)?,python_targets_python3_14(+)?]
 "
-[[ -n ${LLVM_MANPAGE_DIST} ]] && _BDEPEND+=" ) "
+[[ -n ${LLVM_MANPAGE_DIST} ]] && BDEPEND+=" ) "
 
 pkg_setup() {
-ewarn "dev-python/sphinx must be manually emerged"
-ewarn "dev-python/myst-parser must be manually emerged"
 	llvm-ebuilds_message
 einfo "Called pkg_setup()"
 	dhms_start
 	check-compiler-switch_start
-	python-any-r1_pkg_setup
+	python-single-r1_pkg_setup
 ewarn
 ewarn "To avoid long linking delays, close programs that produce unexpectedly"
 ewarn "high disk activity (web browsers) and possibly switch to -j1."
@@ -273,8 +270,8 @@ einfo
 python_check_deps() {
 	llvm_are_manpages_built || return 0
 
-#	python_has_version -b "dev-python/myst-parser[${PYTHON_USEDEP}]" &&
-#	python_has_version -b "dev-python/sphinx[${PYTHON_USEDEP}]"
+	python_has_version -b "dev-python/myst-parser[python_targets_python3_12(+),python_targets_python3_13(+)?,python_targets_python3_14(+)?]" &&
+	python_has_version -b "dev-python/sphinx[python_targets_python3_12(+),python_targets_python3_13(+)?,python_targets_python3_14(+)?]"
 }
 
 check_uptodate() {
