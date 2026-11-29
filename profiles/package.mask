@@ -84,21 +84,19 @@ dev-util/bear
 dev-util/ycm-generator
 www-misc/rainbowstream
 
-# End Of Life (EOL) on the distro.  Last update was Jan 20, 2021 on the upstream
-# repo.  13 will be removed from this overlay when Python 3.10 EOLs or when
-# Blender 3.3 EOLs.  Use at your own risk.
-=llvm-core/clang-13*
-=llvm-core/clang-toolchain-symlinks-13*
-=llvm-core/lld-13*
-=llvm-core/lld-toolchain-symlinks-13*
-=llvm-core/llvm-13*
-=llvm-core/llvm-toolchain-symlinks-13*
-=llvm-core/llvmgold-13*
-=llvm-runtimes/compiler-rt-13*
-=llvm-runtimes/compiler-rt-sanitizers-13*
-=llvm-runtimes/libcxx-13*
-=llvm-runtimes/libcxxabi-13*
-=llvm-runtimes/openmp-13*
+# End Of Life (EOL) on this repo.
+<llvm-core/clang-22
+<llvm-core/clang-toolchain-symlinks-22
+<llvm-core/lld-22
+<llvm-core/lld-toolchain-symlinks-22
+<llvm-core/llvm-22
+<llvm-core/llvm-toolchain-symlinks-22
+<llvm-core/llvmgold-22
+<llvm-runtimes/compiler-rt-22
+<llvm-runtimes/compiler-rt-sanitizers-22
+<llvm-runtimes/libcxx-22
+<llvm-runtimes/libcxxabi-22
+<llvm-runtimes/openmp-22
 
 # Too early.  Avoid:
 # !!! Multiple package instances within a single package slot have been pulled
