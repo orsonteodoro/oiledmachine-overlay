@@ -64,7 +64,7 @@ RDEPEND="
 "
 # The second group in test is for doc tests.
 BDEPEND="
-	>=dev-python/flit-core-3.11
+	>=dev-python/flit-core-3.11[${PYTHON_USEDEP}]
 	doc? (
 		dev-python/sphinxcontrib-websupport[${PYTHON_USEDEP}]
 		media-gfx/graphviz
