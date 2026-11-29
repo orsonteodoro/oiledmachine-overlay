@@ -12,7 +12,7 @@ JAVA_SLOT=21 # https://github.com/bazelbuild/bazel/blob/7.7.3/scripts/bootstrap/
 inherit bash-completion-r1 bazel cflags-hardened flag-o-matic java-pkg-2 multiprocessing sandbox-changes secure-version
 
 KEYWORDS="~amd64"
-S="${WORKDIR}"
+S="${WORKDIR}/${P}"
 SRC_URI="https://github.com/bazelbuild/bazel/releases/download/${PV}/${P}-dist.zip"
 
 DESCRIPTION="Fast and correct automated build system"
@@ -29,8 +29,12 @@ IUSE="
 bash-completion examples tools zsh-completion
 ebuild_revision_8
 "
-RDEPEND="
+CDEPEND="
 	!dev-build/bazel:0
+	!dev-build/bazel:${PV%.*}
+"
+RDEPEND="
+	${CDEPEND}
 	>=virtual/jre-${JAVA_SLOT}:${JAVA_SLOT}
 	sys-devel/gcc:=[cxx]
 	>=sys-libs/glibc-${GLIBC_PV}:=
@@ -41,7 +45,7 @@ DEPEND="
 	virtual/jdk:${JAVA_SLOT}
 "
 BDEPEND="
-	!dev-build/bazel:0
+	${CDEPEND}
 "
 PATCHES=(
 	"${FILESDIR}/${PN}-7.7.3-pin-bazel_features.patch"
@@ -58,7 +62,9 @@ ewarn "${PN} usually fails to compile with ccache, you have been warned"
 
 src_unpack() {
 	# Only unpack the main distfile
-	unpack ${P}-dist.zip
+	mkdir -p "${S}"
+	cd "${S}" || die
+	unpack "${P}-dist.zip"
 }
 
 src_prepare() {

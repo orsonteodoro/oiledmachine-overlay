@@ -1,0 +1,13 @@
+--- a/scripts/bootstrap/buildenv.sh.orig	1980-01-01 00:00:00.000000000 -0800
++++ b/scripts/bootstrap/buildenv.sh	2026-11-28 13:55:39.665476811 -0800
+@@ -176,8 +176,8 @@ function tempdir() {
+   local DIR="$(mktemp -d "${tmp%%/}/bazel_XXXXXXXX")"
+   mkdir -p "${DIR}"
+   local DIRBASE=$(basename "${DIR}")
+-  eval "cleanup_tempdir_${DIRBASE}() { rm -rf '${DIR}' >&/dev/null || true ; }"
+-  atexit cleanup_tempdir_${DIRBASE}
++#  eval "cleanup_tempdir_${DIRBASE}() { rm -rf '${DIR}' >&/dev/null || true ; }"
++#  atexit cleanup_tempdir_${DIRBASE}
+   NEW_TMPDIR="${DIR}"
+ }
+ tempdir

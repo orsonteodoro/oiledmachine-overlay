@@ -1,0 +1,43 @@
+--- a/MODULE.bazel.orig	1980-01-01 00:00:00.000000000 -0800
++++ b/MODULE.bazel	2026-11-28 12:37:52.498514518 -0800
+@@ -44,6 +44,15 @@ bazel_dep(name = "rules_cc", version = "
+ # repo_name needs to be used, until WORKSPACE mode is to be supported in bazel_tools
+ bazel_dep(name = "protobuf", version = "29.0", repo_name = "com_google_protobuf")
+ 
++single_version_override(
++    module_name = "protobuf",
++    version = "29.0",
++    patches = [
++        "//third_party:protobuf_gcc15.patch",
++    ],
++    patch_strip = 1,
++)
++
+ # TODO: wyv@ - add remoteapis to the BCR
+ bazel_dep(name = "remoteapis", version = "")
+ 
+--- /dev/null	2026-11-27 02:10:38.284488420 -0800
++++ b/third_party/protobuf_gcc15.patch	2026-11-28 13:28:35.609312811 -0800
+@@ -0,0 +1,22 @@
++--- /dev/null	2024-11-27 16:50:40.000000000 -0800
+++++ b/src/google/protobuf/port_def.inc	2026-11-28 14:48:22.190549938 -0800
++@@ -226,19 +226,8 @@ static_assert(PROTOBUF_ABSL_MIN(20230125
++ #ifdef PROTOBUF_TAILCALL
++ #error PROTOBUF_TAILCALL was previously defined
++ #endif
++-#if ABSL_HAVE_CPP_ATTRIBUTE(clang::musttail) && !defined(__arm__) &&  \
++-    !defined(_ARCH_PPC) && !defined(__wasm__) &&                      \
++-    !(defined(_MSC_VER) && defined(_M_IX86)) && !defined(__i386__)
++-// Compilation fails on ARM32: b/195943306
++-// Compilation fails on powerpc64le: b/187985113
++-// Compilation fails on X86 Windows:
++-// https://github.com/llvm/llvm-project/issues/53271
++-#define PROTOBUF_MUSTTAIL [[clang::musttail]]
++-#define PROTOBUF_TAILCALL true
++-#else
++ #define PROTOBUF_MUSTTAIL
++ #define PROTOBUF_TAILCALL false
++-#endif
++ 
++ #ifdef PROTOBUF_CC
++ #error PROTOBUF_CC was previously defined
