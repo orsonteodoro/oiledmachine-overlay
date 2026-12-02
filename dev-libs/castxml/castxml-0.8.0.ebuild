@@ -42,8 +42,7 @@ ebuild_revision_10
 "
 DEPEND="
 	$(llvm_gen_dep "
-		llvm-core/clang:\${LLVM_SLOT}[${LIBSTDCXX_USEDEP}]
-		llvm-core/clang:=
+		llvm-core/clang:\${LLVM_SLOT}=[${LIBSTDCXX_USEDEP}]
 	")
 "
 RDEPEND="
