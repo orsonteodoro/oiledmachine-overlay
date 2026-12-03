@@ -9,7 +9,7 @@ EAPI=8
 EBUILD_REV="ebuild_revision_12"
 GENPATCHES_VER="211"
 PATCH_PROJC_VER="6.1-r5"
-PATCH_RT_VER="6.1.192-rt72"
+PATCH_RT_VER="6.1.193-rt73"
 
 inherit ot-kernel-v6.1
 

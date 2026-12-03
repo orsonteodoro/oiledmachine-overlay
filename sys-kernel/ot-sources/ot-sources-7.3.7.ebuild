@@ -17,8 +17,8 @@ RC_PV="" # See https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.gi
 # https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
 
 EBUILD_REV="ebuild_revision_61"
-GENPATCHES_VER="8" # can be live only when 9999
-PATCH_PROJC_VER="7.3-r0"
+GENPATCHES_VER="9" # can be live only when 9999
+PATCH_PROJC_VER="7.3-r1"
 PATCH_RT_VER="7.3-rt2"
 
 inherit ot-kernel-v7.3
