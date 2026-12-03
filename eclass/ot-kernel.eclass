@@ -4181,7 +4181,7 @@ einfo "Applying the Nest scheduler patch"
 # @DESCRIPTION:
 # Add patch to avoid panic_on_warn for sanitizers
 ot-kernel_apply_kcmdline_for_sanitizers() {
-	if n_iuse "debug" && ot-kernel_use "debug" ; then
+	if in_iuse "debug" && ot-kernel_use "debug" ; then
 ewarn "Detected debug USE flag.  Skipping sanitizers-kcmdline-panic patch."
 		return
 	fi
