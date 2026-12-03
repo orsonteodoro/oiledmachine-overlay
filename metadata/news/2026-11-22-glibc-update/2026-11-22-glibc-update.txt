@@ -2,7 +2,7 @@ Title: glibc update
 Author: Orson Teodoro <orsonteodoro@hotmail.com>
 Content-Type: text/plain
 Posted: 2026-11-22
-Revision: 8
+Revision: 9
 News-Item-Format: 2.0
 Display-If-Installed: sys-libs/glibc
 
@@ -47,6 +47,7 @@ emerge -ave @system
 emerge -pve @world # Fix all package manager issues first
 emerge -ave @world
 emerge @preserved-rebuild
+emerge -p --depclean
 # add packages you want keep in /var/lib/portage/world
 emerge -a --depclean
 emerge @preserved-rebuild
