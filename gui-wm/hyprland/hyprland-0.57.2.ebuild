@@ -307,12 +307,25 @@ ewarn
 	optfeature "a screen locker" "gui-apps/hyprlock"
 	optfeature "a themable status bar with clock and plugins" "gui-apps/noctalia"
 	optfeature "a utility to change or set the wallpaper" "gui-apps/swaybg"
+einfo
+einfo "You can't see the mouse cursor?"
+einfo
+einfo "Update the hl.config section in hyprland.lua to include a cursor section:"
+einfo
+einfo "hl.config({"
+einfo "    cursor = {"
+einfo "	       no_hardware_cursors = true,"
+einfo "        invisible = false,"
+einfo "    },"
+einfo "})"
+einfo
 }
 
 # OILEDMACHINE-OVERLAY-TEST:  INTERACTIVE 0.51.1 PASSED (20250815)
 # OILEDMACHINE-OVERLAY-TEST:  INTERACTIVE 0.51.1 PASSED (20251010)
 # OILEDMACHINE-OVERLAY-TEST:  INTERACTIVE 0.55.2 PASSED (20260519)
 # OILEDMACHINE-OVERLAY-TEST:  INTERACTIVE live (7d2ea27) PASSED (20260723)
+# OILEDMACHINE-OVERLAY-TEST:  INTERACTIVE 0.57.2 PASSED (20261204)
 
 # Tested use flags:
 # USE="-X -clang -legacy-renderer -qtutils -systemd"
