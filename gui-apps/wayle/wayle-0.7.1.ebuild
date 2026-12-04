@@ -661,6 +661,7 @@ RDEPEND+="
 	>=gui-libs/gtksourceview-5:=
 	>=media-libs/libpulse-${LIBPULSE_PV}:=
 	>=sci-libs/fftw-3:=
+
 	x11-themes/hicolor-icon-theme:=
 	virtual/libudev:=
 	bluez? (
@@ -688,6 +689,7 @@ DEPEND+="
 BDEPEND+="
 	>=dev-vcs/git-${GIT_PV}
 	dev-build/cmake
+	dev-util/bindgen
 	dev-util/desktop-file-utils
 	llvm-core/clang
 	virtual/pkgconfig
@@ -741,7 +743,7 @@ src_prepare() {
 	default
 	pushd "${WORKDIR}" || die
 		eapply "${FILESDIR}/wayle-cava-0.1.2-path-max.patch"
-		eapply "${FILESDIR}/aws-lc-sys-0.47.0-append-O0.patch"
+#		eapply "${FILESDIR}/aws-lc-sys-0.47.0-append-O0.patch"
 	popd || die
 	if ! grep -e "aws-lc-rs.*1.19.0.*bindgen" "${S}/Cargo.toml" ; then
 einfo "QA:  Add the following to Cargo.toml"
