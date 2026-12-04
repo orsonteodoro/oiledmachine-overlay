@@ -47,7 +47,7 @@ else
 fi
 
 LICENSE="BSD"
-SOVER="12"
+SOVER="15"
 SLOT="0/${SOVER}"
 
 # Upstream states that the simpleWindow test is broken, see bug 936653
