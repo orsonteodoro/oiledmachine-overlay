@@ -21,7 +21,6 @@ LIBCXX_USEDEP_LTS="llvm_slot_skip(+)"
 CHKL_TIMESTAMPS=(
 	"dev-libs/glib-2.91.9999"
 	"dev-libs/hyprlang-9999"
-	"dev-libs/wayland-9999"
 	"gui-libs/hyprutils-9999"
 	"x11-libs/libdrm-9999"
 	"x11-libs/libxkbcommon-9999"
@@ -33,7 +32,7 @@ DESCRIPTION="A modern C++ Wayland-native GUI toolkit"
 HOMEPAGE="https://github.com/hyprwm/hyprtoolkit"
 
 if [[ "${PV}" =~ "9999" ]]; then
-	FALLBACK_COMMIT="f8cbaf42e1f7fdc9c7565d7be3e935f6d56c7a39"
+	FALLBACK_COMMIT="d603fd13d0540e64a3d8833fde499aed5e12f912"
 	EGIT_BRANCH="main"
 	EGIT_REPO_URI="https://github.com/hyprwm/hyprtoolkit.git"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -52,11 +51,11 @@ RESTRICT="
 		test
 	)
 "
-SOVER="6"
+SOVER="7"
 SLOT="0/${SOVER}"
 IUSE="
 test
-ebuild_revision_6
+ebuild_revision_7
 "
 
 BDEPEND="
@@ -67,9 +66,9 @@ BDEPEND="
 RDEPEND="
 	>=dev-cpp/abseil-cpp-20260107.1:${ABSEIL_CPP_SLOT}=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=dev-libs/glib-${GLIB_PV}:=
+	>=dev-libs/hyprgraphics-0.3.0:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=dev-libs/hyprlang-${HYPRLANG_PV}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=dev-libs/iniparser-${INIPARSER_PV}:=
-	>=dev-libs/wayland-${WAYLAND_PV}:=
 	>=dev-libs/wayland-protocols-1.47:=
 	>=gui-libs/aquamarine-0.10.0:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=gui-libs/hyprutils-${HYPRUTILS_PV}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
