@@ -31,6 +31,7 @@ KEYWORDS="
 IUSE="
 ${_CXX_STANDARD[@]}
 ${GCC_COMPAT[@]}
+ebuild_revision_1
 "
 #
 # Design note review:
@@ -126,7 +127,7 @@ RDEPEND="
 		>=sys-devel/gcc-15.3:15
 	)
 	gcc_slot_16_2? (
-		>=sys-devel/gcc-16.0.9999:16
+		>=sys-devel/gcc-16.2:16
 	)
 "
 SLOT="0"
