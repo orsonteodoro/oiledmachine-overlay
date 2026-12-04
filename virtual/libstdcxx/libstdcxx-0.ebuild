@@ -10,7 +10,7 @@ GCC_COMPAT=(
 	"gcc_slot_13_4"
 	"gcc_slot_14_3"
 	"gcc_slot_15_3"
-	"gcc_slot_16_1"
+	"gcc_slot_16_2"
 )
 
 _CXX_STANDARD=(
@@ -93,19 +93,19 @@ REQUIRED_USE="
 			gcc_slot_13_4
 			gcc_slot_14_3
 			gcc_slot_15_3
-			gcc_slot_16_1
+			gcc_slot_16_2
 		)
 	)
 	cxx_standard_cxx23? (
 		|| (
 			gcc_slot_15_3
-			gcc_slot_16_1
+			gcc_slot_16_2
 		)
 	)
 	cxx_standard_cxx26? (
 		|| (
 			gcc_slot_15_3
-			gcc_slot_16_1
+			gcc_slot_16_2
 		)
 	)
 "
@@ -125,7 +125,7 @@ RDEPEND="
 	gcc_slot_15_3? (
 		>=sys-devel/gcc-15.3:15
 	)
-	gcc_slot_16_1? (
+	gcc_slot_16_2? (
 		>=sys-devel/gcc-16.0.9999:16
 	)
 "
