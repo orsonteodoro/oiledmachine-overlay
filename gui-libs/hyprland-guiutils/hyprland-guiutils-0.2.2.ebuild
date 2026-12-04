@@ -4,7 +4,7 @@
 EAPI=8
 
 CXX_STANDARD=23
-ABSEIL_CPP_SLOT="20260107"
+ABSEIL_CPP_SLOT="20260817" # Same as gui-wm/hyprland
 
 inherit libstdcxx-compat
 GCC_COMPAT=(
@@ -48,10 +48,10 @@ DESCRIPTION="Hyprland GUI utilities, successor to hyprland-qtutils"
 HOMEPAGE="https://github.com/hyprwm/hyprland-guiutils"
 LICENSE="BSD"
 SLOT="0/${SUBSLOT}"
-IUSE+=" ebuild_revision_4"
+IUSE+=" ebuild_revision_5"
 RDEPEND="
 	!gui-libs/hyprland-qtutils
-	>=dev-cpp/abseil-cpp-20260107.1:${ABSEIL_CPP_SLOT}=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
+	>=dev-cpp/abseil-cpp-20260817.0:${ABSEIL_CPP_SLOT}=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=gui-libs/hyprtoolkit-${HYPRTOOLKIT_PV}:=
 	>=gui-libs/hyprutils-0.2.4:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=dev-libs/glib-${GLIB_PV}:=
