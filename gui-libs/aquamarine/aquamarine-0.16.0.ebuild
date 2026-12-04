@@ -7,12 +7,12 @@ CXX_STANDARD=23
 
 inherit libstdcxx-compat
 GCC_COMPAT=(
-	${LIBSTDCXX_COMPAT_STDCXX23[@]}
+	"${LIBSTDCXX_COMPAT_STDCXX23[@]}"
 )
 
 inherit libcxx-compat
 LLVM_COMPAT=(
-	${LIBCXX_COMPAT_STDCXX23[@]/llvm_slot_}
+	"${LIBCXX_COMPAT_STDCXX23[@]/llvm_slot_}"
 )
 
 CHKL_TIMESTAMPS=(
@@ -34,7 +34,7 @@ DESCRIPTION="Aquamarine is a very light linux rendering backend library"
 HOMEPAGE="https://github.com/hyprwm/aquamarine"
 
 if [[ "${PV}" == *"9999"* ]]; then
-	FALLBACK_COMMIT="c847837ad6234a180daacf019150965084bad9ae"
+	FALLBACK_COMMIT="b77d67648336223a6c8fb88844ae316e7b72b574"
 	EGIT_BRANCH="main"
 	EGIT_REPO_URI="https://github.com/hyprwm/aquamarine.git"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
