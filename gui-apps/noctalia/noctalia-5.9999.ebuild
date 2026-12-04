@@ -98,6 +98,7 @@ RDEPEND="
 	>=x11-libs/pango-${PANGO_PV}:=
 	dev-cpp/sdbus-c++:=
 	dev-cpp/tomlplusplus:=
+	dev-libs/libical:=
 	dev-libs/md4c:=
 	dev-libs/stb:=
 	media-video/wireplumber:=
