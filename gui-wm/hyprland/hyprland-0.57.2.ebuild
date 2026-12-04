@@ -18,14 +18,18 @@ RE2_SLOT="20250512"
 inherit libstdcxx-compat
 GCC_COMPAT=(
 	# For older GPU libs users, use hyprland 0.39.1 instead
-	"${LIBSTDCXX_COMPAT_STDCXX26[@]}"
+	#"${LIBSTDCXX_COMPAT_STDCXX26[@]}" # 15, 16, 17
+	"gcc_slot_16_2" # CI/CD compiler (used)
+	"gcc_slot_17_0"
 )
 LIBSTDCXX_USEDEP_LTS="gcc_slot_skip(+)" # Skip placeholder
 
 inherit libcxx-compat
 LLVM_COMPAT=(
 	# For older GPU libs users, use hyprland 0.39.1 instead
-	"${LIBCXX_COMPAT_STDCXX26[@]/llvm_slot_}"
+	#"${LIBCXX_COMPAT_STDCXX26[@]/llvm_slot_}" # 22, 23, 24
+	23 # CI/CD compiler
+	24
 )
 LIBCXX_USEDEP_LTS="llvm_slot_skip(+)" # Skip placeholder
 
@@ -154,10 +158,10 @@ BDEPEND="
 	>=dev-util/wayland-scanner-1.24.0
 	virtual/pkgconfig
 	clang? (
-		>=llvm-core/clang-22:=
+		>=llvm-core/clang-23:=
 	)
 	gcc? (
-		>=sys-devel/gcc-15:=
+		>=sys-devel/gcc-16:=
 	)
 	test? (
 		>=app-misc/jq-${JQ_PV}
