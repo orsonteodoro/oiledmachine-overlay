@@ -4,7 +4,7 @@
 EAPI=8
 
 CXX_STANDARD=23
-ABSEIL_CPP_SLOT="20260107"
+ABSEIL_CPP_SLOT="20260817" # Same as hyprland
 
 inherit libstdcxx-compat
 GCC_COMPAT=(
@@ -55,7 +55,7 @@ SOVER="7"
 SLOT="0/${SOVER}"
 IUSE="
 test
-ebuild_revision_7
+ebuild_revision_9
 "
 
 BDEPEND="
@@ -64,13 +64,13 @@ BDEPEND="
 	)
 "
 RDEPEND="
-	>=dev-cpp/abseil-cpp-20260107.1:${ABSEIL_CPP_SLOT}=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
+	>=dev-cpp/abseil-cpp-20260817.0:${ABSEIL_CPP_SLOT}=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=dev-libs/glib-${GLIB_PV}:=
 	>=dev-libs/hyprgraphics-0.3.0:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=dev-libs/hyprlang-${HYPRLANG_PV}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=dev-libs/iniparser-${INIPARSER_PV}:=
 	>=dev-libs/wayland-protocols-1.47:=
-	>=gui-libs/aquamarine-0.10.0:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
+	>=gui-libs/aquamarine-${AQUAMARINE_PV}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=gui-libs/hyprutils-${HYPRUTILS_PV}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=media-libs/libglvnd-${LIBGLVND_PV}:=
 	>=x11-libs/libdrm-${LIBDRM_PV}:=
