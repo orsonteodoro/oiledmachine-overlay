@@ -5,7 +5,13 @@ EAPI=8
 
 # U24
 
-inherit cmake
+CHKL_TIMESTAMPS=(
+	"dev-libs/openssl-4.0.9999"
+	"dev-libs/openssl-3.6.9999"
+	"dev-libs/openssl-3.5.9999"
+)
+
+inherit chkl cmake secure-version
 
 S="${WORKDIR}/glaze-${PV}"
 SRC_URI="
@@ -28,19 +34,18 @@ RDEPEND="
 		>=dev-lang/erlang-25.3.2
 	)
 	ssl? (
-		dev-libs/openssl:=
+		$(secure-version_gen_openssl_depends '' '')
 	)
 "
 DEPEND="
 	${RDEPEND}
 	test? (
 		>=dev-cpp/eigen-3.4.0
-		>=dev-cpp/asio-1.28.1
-		dev-cpp/ut2-glaze
+		>=dev-cpp/asio-1.36.0
 	)
 "
 BDEPEND="
-	>=dev-build/cmake-3.21
+	>=dev-build/cmake-3.31
 "
 PATCHES=(
 # Unbundle test dependencies otherwise they are fetched from github at build time
@@ -48,6 +53,7 @@ PATCHES=(
 )
 
 src_configure() {
+	chkl_check_many_timestamps
 	local mycmakeargs=(
 		-DCMAKE_SKIP_INSTALL_RULES=OFF
 		-Dglaze_DEVELOPER_MODE=ON
