@@ -7,7 +7,7 @@ EAPI=8
 
 # This ebuild contains a patch with AI generated code.
 
-PYTHON_COMPAT=( "python3_14" )
+PYTHON_COMPAT=( "python3_14" ) # Same as CI/CD logs
 
 ABSEIL_CPP_SLOT="20260817"
 CXX_STANDARD=26
@@ -28,7 +28,7 @@ inherit libcxx-compat
 LLVM_COMPAT=(
 	# For older GPU libs users, use hyprland 0.39.1 instead
 	#"${LIBCXX_COMPAT_STDCXX26[@]/llvm_slot_}" # 22, 23, 24
-	23 # CI/CD compiler
+	23 # CI/CD unused compiler or used for libs
 	24
 )
 LIBCXX_USEDEP_LTS="llvm_slot_skip(+)" # Skip placeholder
