@@ -4,7 +4,7 @@
 EAPI=8
 
 CXX_STANDARD=23
-ABSEIL_CPP_SLOT="20260817" # Same as hyprland
+ABSEIL_CPP_SLOT="20260817" # Same as gui-wm/hyprland
 
 inherit libstdcxx-compat
 GCC_COMPAT=(
