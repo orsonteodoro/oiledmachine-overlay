@@ -59,7 +59,7 @@ DESCRIPTION="A dynamic tiling Wayland compositor that doesn't sacrifice on its l
 HOMEPAGE="https://github.com/hyprwm/Hyprland"
 
 if [[ "${PV}" == *"9999" ]] ; then
-	FALLBACK_COMMIT="7d2ea270704c265dd100a7898e6186e49c6741a7"
+	FALLBACK_COMMIT="11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947"
 	EGIT_BRANCH="main"
 	EGIT_REPO_URI="https://github.com/hyprwm/${PN^}.git"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
