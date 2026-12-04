@@ -11,14 +11,18 @@ UOPTS_SUPPORT_EPGO=0
 UOPTS_SUPPORT_TBOLT=0
 UOPTS_SUPPORT_TPGO=1
 
-inherit autotools cflags-hardened check-compiler-switch flag-o-matic portability toolchain-funcs uopts
+CHKL_TIMESTAMPS=(
+	"sys-libs/readline-9999"
+)
+
+inherit autotools cflags-hardened check-compiler-switch chkl flag-o-matic portability secure-version toolchain-funcs uopts
 
 KEYWORDS="~amd64 ~arm ~arm64 ~s390 ~x86"
 S_TESTS="${WORKDIR}/lua-${PV}-tests"
 SRC_URI="
 	https://www.lua.org/ftp/lua-${PV}.tar.gz -> ${P}.original.tar.gz
 	test? (
-		https://www.lua.org/tests/lua-${PV}-tests.tar.gz
+		https://lua.org/tests/lua-${PV}-tests.tar.gz
 	)
 "
 
@@ -40,7 +44,7 @@ COMMON_DEPEND="
 	!dev-lang/lua:0
 	>=app-eselect/eselect-lua-3
 	readline? (
-		sys-libs/readline:=
+		>=sys-libs/readline-${READLINE_PV}:=
 	)
 "
 # Cross-compiling note:

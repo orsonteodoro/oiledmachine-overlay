@@ -14,7 +14,7 @@
 # immediately accept the live alternative without reading the ebuild contents.
 
 case ${EAPI:-0} in
-	[89]) ;;
+	[789]) ;;
 	*) die "${ECLASS}: EAPI ${EAPI:-0} not supported" ;;
 esac
 
