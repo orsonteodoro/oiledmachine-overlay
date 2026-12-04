@@ -62,8 +62,7 @@ inherit ot-kernel-v7.3
 # OILEDMACHINE-OVERLAY-TEST:  PASS (interactive) 7.3.9999 fe2ec83 (20260922) with builder profile with -O2 and -march=native, KFENCE off, KCFI off, UBSAN off, -D_FORTIFY_SOURCE on, apparmor LSM on, capability LSM on, landlock LSM off, yama LSM on, usb autosuspend -1 (off)
 # OILEDMACHINE-OVERLAY-TEST:  PASS (interactive) 7.3.9999 47324d3 (20261008) with builder profile with -O2 and -march=native, KFENCE off, KCFI off, UBSAN off, -D_FORTIFY_SOURCE on, apparmor LSM on, capability LSM on, landlock LSM off, yama LSM on, usb autosuspend -1 (off)
 # OILEDMACHINE-OVERLAY-TEST:  PASS (interactive) 7.3.9999 0fcb05b (20261014) with builder profile with -O2 and -march=native, KFENCE off, KCFI off, UBSAN off, -D_FORTIFY_SOURCE on, apparmor LSM on, capability LSM on, landlock LSM off, yama LSM on, usb autosuspend -1 (off)
-
-# OILEDMACHINE-OVERLAY-TEST:  N/A
+# OILEDMACHINE-OVERLAY-TEST:  PASS (interactive) 7.3.7 (20261204) with builder profile with -O2 and -march=native, KFENCE off, KCFI off, UBSAN off, -D_FORTIFY_SOURCE on, apparmor LSM on, capability LSM on, landlock LSM off, yama LSM on, usb autosuspend -1 (off)
 
 #
 # Some USE or OT_KERNEL_USE may be ignored in eclasses.
