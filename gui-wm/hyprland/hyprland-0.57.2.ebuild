@@ -80,7 +80,7 @@ SLOT="0"
 IUSE+="
 ${GCC_COMPAT[@]}
 clang gcc legacy-renderer -guiutils systemd test X
-ebuild_revision_37
+ebuild_revision_38
 "
 REQUIRED_USE="
 	^^ (
@@ -145,7 +145,7 @@ RDEPEND="
 DEPEND="
 	${RDEPEND}
 	>=dev-cpp/glaze-9.1.0:=
-	>=dev-libs/hyprland-protocols-0.6.4:=
+	>=dev-libs/hyprland-protocols-0.8.0:=
 	>=dev-libs/wayland-protocols-1.49:=
 "
 BDEPEND="
