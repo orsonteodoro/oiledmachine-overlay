@@ -124,7 +124,8 @@ Compilers and interpreters used in this overlay
 | Rust <= 1.98.0                    | Not supported                         |                                                                                        | 3m ago                      |
 | Rust 1.98.1 [LTS]                 | Fully supported                       | G (1.98.1)                                                                             | 3m ago                      |
 | Rust 1.99.1                       | Available                             | F43 (1.99.1), F44 (1.99.1), G~ (1.99.1), Nunstable (1.99.1)                            | 1m ago                      |
-| Rust 1.100.0 [RSC]                | Fully supported                       | F45 (1.100.1), G~ (1.100.0)                                                            | 1w ago                      |
+| Rust 1.100.0                      | Deprecated                            | F45 (1.100.1), G~ (1.100.0)                                                            | 1w ago                      |
+| Rust 1.100.1 [RSC]                | Fully supported                       | F45 (1.100.1), G~ (1.100.0)                                                            | 1w ago                      |
 | Rust-9999 (1.102.0-nightly) [LSC] | Limited support                       | G**                                                                                    | Now or 2w ago               |
 
 [D] Current default slots on this overlay.
@@ -231,11 +232,11 @@ vulnerabilities on both sides.
 
 For C/C++ the Rust slot rules for version pinning are as follows:
 
-| LLVM slot          | Rust slot  | Allowed in network facing? [1] | Allowed to be used in security-critical? [1] | Last update since Nov 2026?   |
+| LLVM slot          | Rust slot  | Allowed in network facing? [1] | Allowed to be used in security-critical? [1] | Last update since Dec 2026?   |
 | ---                | ---        | ---                            | ---                                          | ---                           |
-| 23 (Live)          | 9999 [2]   | Y                              | Y                                            | 2 weeks ago to now            |
-| 23 (Rolling)       | 1.100.0    | Y                              | Y                                            | 2 weeks ago                   |
-| 22 (LTS)           | 1.98.1     | N                              | N                                            | 3 months ago                  |
+| 23 (Live)          | 9999 [2]   | Y                              | Y                                            | 1 month to now                |
+| 23 (Rolling)       | 1.100.1    | Y                              | Y                                            | 1 week ago                    |
+| 22 (LTS)           | 1.98.1     | N                              | N                                            | 4 months ago                  |
 
 * [1] - Only allowed in these contexts if within 1 month of tagged release.
 * [2] - With timestamp verification associated with latest [version](https://github.com/rust-lang/rust/blob/main/src/version)
