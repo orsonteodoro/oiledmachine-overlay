@@ -9,7 +9,7 @@ DESCRIPTION="Wayland protocol extensions for Hyprland"
 HOMEPAGE="https://github.com/hyprwm/hyprland-protocols"
 
 if [[ ${PV} == *9999* ]]; then
-	FALLBACK_COMMIT="1cb6db5fd6bb8aee419f4457402fa18293ace917"
+	FALLBACK_COMMIT="044a434ec371f985655389bcef09286b1af3d77c"
 	EGIT_BRANCH="main"
 	EGIT_REPO_URI="https://github.com/hyprwm/${PN}.git"
 	SUBSLOT="0.7"
@@ -27,7 +27,7 @@ LICENSE="BSD"
 SLOT="0/${SUBSLOT}"
 
 BDEPEND="
-	>=dev-build/meson-0.60.3
+	>=dev-build/cmake-3.20.0
 	app-alternatives/ninja
 	dev-util/wayland-scanner
 	virtual/pkgconfig
