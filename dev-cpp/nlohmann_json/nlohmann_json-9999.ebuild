@@ -47,7 +47,7 @@ ebuild_revision_1
 "
 RESTRICT="!test? ( test )"
 
-DOCS=( ChangeLog.md README.md )
+DOCS=( "README.md" )
 
 PATCHES=(
 )
