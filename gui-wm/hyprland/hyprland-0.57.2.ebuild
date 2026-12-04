@@ -91,6 +91,16 @@ REQUIRED_USE="
 		clang
 		gcc
 	)
+	clang? (
+		^^ (
+			${LLVM_COMPAT[@]/#/llvm_slot_}
+		)
+	)
+	gcc? (
+		^^ (
+			${GCC_COMPAT[@]}
+		)
+	)
 "
 # hyprpm (hyprland plugin manager) requires the dependencies at runtime
 # so that it can clone, compile and install plugins.
@@ -103,7 +113,7 @@ HYPRPM_RDEPEND="
 # glib version is relaxed
 RDEPEND="
 	${HYPRPM_RDEPEND}
-	>=dev-cpp/abseil-cpp-20260817.0:${ABSEIL_CPP_SLOT}=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
+	>=dev-cpp/abseil-cpp-20260817.0:${ABSEIL_CPP_SLOT}=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
 	>=dev-cpp/muParser-${MUPARSER_PV}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=dev-cpp/tomlplusplus-${TOMLPLUSPLUS_PV}:=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
 	>=dev-lang/lua-${LUA_5_5_PV}:5.5=
