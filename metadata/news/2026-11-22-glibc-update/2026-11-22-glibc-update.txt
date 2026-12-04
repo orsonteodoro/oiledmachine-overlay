@@ -2,7 +2,7 @@ Title: glibc update
 Author: Orson Teodoro <orsonteodoro@hotmail.com>
 Content-Type: text/plain
 Posted: 2026-11-22
-Revision: 9
+Revision: 10
 News-Item-Format: 2.0
 Display-If-Installed: sys-libs/glibc
 
@@ -50,6 +50,7 @@ emerge @preserved-rebuild
 emerge -p --depclean
 # add packages you want keep in /var/lib/portage/world
 emerge -a --depclean
+# re-emerge over-pruned packages by --depclean and add to /var/lib/portage/world
 emerge @preserved-rebuild
 # update kernel
 # update initramfs
