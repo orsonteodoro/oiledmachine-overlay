@@ -80,7 +80,7 @@ SLOT="0"
 IUSE+="
 ${GCC_COMPAT[@]}
 clang gcc legacy-renderer -guiutils systemd test X
-ebuild_revision_36
+ebuild_revision_37
 "
 REQUIRED_USE="
 	^^ (
@@ -102,6 +102,7 @@ RDEPEND="
 	>=dev-cpp/abseil-cpp-20260817.0:${ABSEIL_CPP_SLOT}=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=dev-cpp/muParser-${MUPARSER_PV}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=dev-cpp/tomlplusplus-${TOMLPLUSPLUS_PV}:=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
+	>=dev-lang/lua-5.5.1:5.5=
 	>=dev-libs/glib-${GLIB_PV}:=
 	>=dev-libs/hyprlang-${HYPRLANG_PV}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=dev-libs/hyprgraphics-0.5.1:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
@@ -114,6 +115,7 @@ RDEPEND="
 	>=gui-libs/hyprcursor-0.1.13:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=gui-libs/hyprutils-${HYPRUTILS_PV}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=gui-libs/hyprwire-0.3.1:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
+	>=media-libs/libcanberra-0.30:=
 	>=media-libs/lcms-${LCMS_PV}:=
 	>=media-libs/libglvnd-${LIBGLVND_PV}:=
 	>=media-libs/mesa-${MESA_PV}:=[opengl]
@@ -127,9 +129,7 @@ RDEPEND="
 	>=x11-libs/pango-${PANGO_PV}:=
 	>=x11-libs/pixman-${PIXMAN_PV}:=
 	dev-cpp/sdbus-c++:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
-	dev-lang/lua:5.5=
 	dev-libs/re2:${RE2_SLOT}=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
-	media-libs/libcanberra:=
 	guiutils? (
 		gui-libs/hyprland-guiutils:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	)
@@ -144,7 +144,7 @@ RDEPEND="
 "
 DEPEND="
 	${RDEPEND}
-	>=dev-cpp/glaze-7.6.0:=
+	>=dev-cpp/glaze-9.1.0:=
 	>=dev-libs/hyprland-protocols-0.6.4:=
 	>=dev-libs/wayland-protocols-1.49:=
 "
@@ -154,10 +154,10 @@ BDEPEND="
 	>=dev-util/wayland-scanner-1.24.0
 	virtual/pkgconfig
 	clang? (
-		>=llvm-core/clang-17:=
+		>=llvm-core/clang-22:=
 	)
 	gcc? (
-		>=sys-devel/gcc-14:=
+		>=sys-devel/gcc-15:=
 	)
 	test? (
 		>=app-misc/jq-${JQ_PV}
