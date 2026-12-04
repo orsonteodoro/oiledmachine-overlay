@@ -80,7 +80,7 @@ by zero, 2 undefined behavior, segfault, race condition, deadlock.
 
 Compilers and interpreters used in this overlay
 
-| Compiler [3a]                     | Ebuild level of support [3b]          | Distro or CI/CD image correspondence                                                   | Last update since Nov 2026  |
+| Compiler [3a]                     | Ebuild level of support [3b]          | Distro or CI/CD image correspondence                                                   | Last update since Nov/Dec 2026  |
 | ---                               | ---                                   | ---                                                                                    | ---                         |
 | Clang <= 21                       | Not supported                         | D13 (21.1.8), F43 (21.1.8), G (21.1.8), Nunstable (21.1.8), U26 (21.1.8)               | 11m ago                     |
 | Clang 22 [D]                      | Fully supported                       | D12 (22.1.8), D13 (22.1.8), F44 (22.1.8), G (22.1.8), U26 (22.1.2)                     | 5m ago                      |
@@ -99,6 +99,9 @@ Compilers and interpreters used in this overlay
 | GCC 15 [D]                        | Fully supported                       | F43 (15.3.1), G (15.3.0), U26 (15.2.0)                                                 | 5m ago                      |
 | GCC 16			    | Available                             | F45 (16.2.1), G (16.2.1_p20260926), Nunstable (16.2.0)                                 | 3m ago                      |
 | GCC 17                            | Available but not supported           | G**                                                                                    | Now                         |
+| Lua <= 5.3                        | Not supported                         |                                                                                        | 6y ago                      |
+| Lua 5.4                           | Fully supported                       | Nunstable (5.4.9)                                                                      | 4m ago                      |
+| Lua 5.5                           | Fully supported                       | Nunstable (5.5.1)                                                                      | 5m ago                      |
 | Node.js <= 20                     | Not supported                         | D13 (20.19.2)                                                                          | 8m ago                      |
 | Node.js 22                        | Available                             | F43 (22.22.1), F45 (22.23.1), Nunstable (22.23.5), U26 (22.22.1)                       | 1w ago                      |
 | Node.js 24 [D]                    | Fully supported                       | F43 (24.14.1), F44 (24.18.0), F45 (24.18.0), Nunstable (24.22.2)                       | 1w ago                      |
