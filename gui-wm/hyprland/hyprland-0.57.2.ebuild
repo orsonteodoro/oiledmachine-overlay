@@ -109,7 +109,7 @@ RDEPEND="
 	>=dev-libs/udis86-1.7.2:=
 	>=dev-libs/wayland-${WAYLAND_PV}:=
 	>=dev-util/glslang-${GLSLANG_PV}:=
-	>=gui-libs/aquamarine-0.15.0:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
+	>=gui-libs/aquamarine-${AQUAMARINE_PV}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=gui-libs/hyprcursor-0.1.13:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=gui-libs/hyprutils-${HYPRUTILS_PV}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=gui-libs/hyprwire-0.3.1:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
