@@ -5,7 +5,7 @@
 EAPI=8
 
 CXX_STANDARD=23
-ABSEIL_CPP_SLOT="20260107"
+ABSEIL_CPP_SLOT="20260817" # Same as hyprland
 
 inherit libstdcxx-compat
 GCC_COMPAT=(
@@ -24,16 +24,13 @@ CHKL_TIMESTAMPS=(
 	"dev-libs/wayland-9999"
 	"gui-libs/hyprtoolkit-9999"
 	"gui-libs/hyprutils-9999"
-	"x11-libs/cairo-9999"
-	"x11-libs/libdrm-9999"
 	"x11-libs/libxkbcommon-9999"
-	"x11-libs/pixman-9999"
 )
 
 inherit abseil-cpp chkl cmake libcxx-slot libstdcxx-slot secure-version
 
 if [[ "${PV}" =~ "9999" ]] ; then
-	FALLBACK_COMMIT="b6daa91510d3f6cfa02edc28fd4966414224a485"
+	FALLBACK_COMMIT="d08efd580c782fbf52ec299f77cd6c0fef7ee3d5"
 	EGIT_BRANCH="main"
 	EGIT_CHECKOUT_DIR="${WORKDIR}/${P}"
 	EGIT_REPO_URI="https://github.com/hyprwm/hyprlauncher.git"
@@ -64,19 +61,16 @@ IUSE+="
 ebuild_revision_1
 "
 RDEPEND+="
-	>=dev-cpp/abseil-cpp-20260107.1:${ABSEIL_CPP_SLOT}=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
+	>=dev-cpp/abseil-cpp-20260817.0:${ABSEIL_CPP_SLOT}=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=dev-libs/hyprlang-${HYPRLANG_PV}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=dev-libs/wayland-${WAYLAND_PV}:=
+	>=gui-libs/aquamarine-${AQUAMARINE_PV}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=gui-libs/hyprtoolkit-${HYPRTOOLKIT_PV}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=gui-libs/hyprutils-${HYPRUTILS_PV}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=sci-libs/libqalculate-${LIBQALCULATE_PV}:=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
-	>=x11-libs/cairo-${CAIRO_PV}:=
-	>=x11-libs/libdrm-${LIBDRM_PV}:=
 	>=x11-libs/libxkbcommon-${LIBXKBCOMMON_PV}:=
-	>=x11-libs/pixman-${PIXMAN_PV}:=
 	gui-libs/aquamarine:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	gui-libs/hyprwire:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
-	dev-libs/hyprgraphics:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 "
 DEPEND+="
 	${RDEPEND}
