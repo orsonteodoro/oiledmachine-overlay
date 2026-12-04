@@ -3,13 +3,13 @@
 
 EAPI=8
 
-# U24
+# U26
 
 # This ebuild contains a patch with AI generated code.
 
-PYTHON_COMPAT=( "python3_"{12,13} )
+PYTHON_COMPAT=( "python3_14" )
 
-ABSEIL_CPP_SLOT="20240116"
+ABSEIL_CPP_SLOT="20260817"
 CXX_STANDARD=26
 CFLAGS_HARDENED_USE_CASES="copy-paste-password security-critical sensitive-data untrusted-data"
 CFLAGS_HARDENED_VULNERABILITY_HISTORY="RC"
@@ -80,7 +80,7 @@ SLOT="0"
 IUSE+="
 ${GCC_COMPAT[@]}
 clang gcc legacy-renderer -guiutils systemd test X
-ebuild_revision_35
+ebuild_revision_36
 "
 REQUIRED_USE="
 	^^ (
@@ -99,6 +99,7 @@ HYPRPM_RDEPEND="
 # glib version is relaxed
 RDEPEND="
 	${HYPRPM_RDEPEND}
+	>=dev-cpp/abseil-cpp-20260817.0:${ABSEIL_CPP_SLOT}=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=dev-cpp/muParser-${MUPARSER_PV}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=dev-cpp/tomlplusplus-${TOMLPLUSPLUS_PV}:=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
 	>=dev-libs/glib-${GLIB_PV}:=
