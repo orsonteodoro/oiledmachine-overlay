@@ -55,7 +55,7 @@ SOVER="7"
 SLOT="0/${SOVER}"
 IUSE="
 test
-ebuild_revision_9
+ebuild_revision_10
 "
 
 BDEPEND="
@@ -64,7 +64,7 @@ BDEPEND="
 	)
 "
 RDEPEND="
-	>=dev-cpp/abseil-cpp-20260817.0:${ABSEIL_CPP_SLOT}=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
+	>=dev-cpp/abseil-cpp-20260817.0:${ABSEIL_CPP_SLOT}=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
 	>=dev-libs/glib-${GLIB_PV}:=
 	>=dev-libs/hyprgraphics-0.3.0:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	>=dev-libs/hyprlang-${HYPRLANG_PV}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
