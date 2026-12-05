@@ -235,6 +235,7 @@
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.0",
     "cmdk": "^1.0.0",
+    "cross-spawn": "^7.1.2",
     "dompurify": "^3.5.1",
     "dotenv": "^16.3.1",
     "electron-is-dev": "^2.0.0",
@@ -244,7 +245,7 @@
     "electron-updater": "^6.3.0",
     "eslint-config-next": "^14.2.7",
     "firebase": "^10.11.0",
-    "glob": "^10.5.0",
+    "glob": "^15.0.0",
     "gray-matter": "^4.0.3",
     "jotai": "^2.2.2",
     "lucide-react": "^0.366.0",
@@ -259,7 +260,8 @@
     "tailwind-scrollbar": "^3.0.4",
     "tailwindcss-animate": "^1.0.7",
     "theme-change": "^2.5.0",
-    "undici": "^6.29.2"
+    "undici": "^6.29.2",
+    "websocket-driver": "^0.8.3"
   },
   "volta": {
     "node": "18.20.5"

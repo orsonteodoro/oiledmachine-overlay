@@ -28,7 +28,7 @@ ELECTRON_APP_MODE="npm"
 ELECTRON_APP_REACT_PV="ignore"
 NODE_ENV="development"
 NODE_SLOT="24" # Same as Electron 42.4.1
-SECURE_VERSION_NODE_EBUILD_UPDATE=1793204443
+SECURE_VERSION_NODE_EBUILD_UPDATE=1796502341
 
 AT_TYPES_NODE_24_PV="24.19.0"
 ELECTRON_BUILDER_PV="26.16.1"
@@ -150,7 +150,7 @@ RESTRICT="mirror"
 SLOT="0"
 IUSE+="
 	custom-models firejail
-	ebuild_revision_37
+	ebuild_revision_38
 "
 RDEPEND+="
 	>=media-libs/vulkan-loader-${VULKAN_PV}:=
@@ -198,11 +198,17 @@ npm_update_lock_audit_post() {
 		sed -i -e "s|\"@grpc/grpc-js\": \"~1.9.0\"|\"@grpc/grpc-js\": \"^${NODE_AT_GRPC_GRPC_JS_1_13_PV}\"|g" "package-lock.json" || die
 		sed -i -e "s|\"@types/node\": \"^24.9.0\"|\"@types/node\": \"^${AT_TYPES_NODE_24_PV}\"|g" "package-lock.json" || die
 		sed -i -e "s|\"@types/node\": \"^18.15.12\"|\"@types/node\": \"^${AT_TYPES_NODE_24_PV}\"|g" "package-lock.json" || die
+		sed -i -e "s|\"cross-spawn\": \"^7.0.1\"|\"cross-spawn\": \"^${NODE_CROSS_SPAWN_7_PV}\"|g" "package-lock.json" || die
+		sed -i -e "s|\"cross-spawn\": \"^7.0.6\"|\"cross-spawn\": \"^${NODE_CROSS_SPAWN_7_PV}\"|g" "package-lock.json" || die
 		sed -i -e "s|\"dompurify\": \"^3.3.2\"|\"dompurify\": \"^${NODE_DOMPURIFY_PV}\"|g" "package-lock.json" || die
 		sed -i -e "s|\"electron\": \"^39.8.10\"|\"electron\": \"^${ELECTRON_APP_ELECTRON_PV}\"|g" "package-lock.json" || die
 		sed -i -e "s|\"fast-uri\": \"^3.0.1\"|\"fast-uri\": \"^${NODE_FAST_URI_3_PV}\"|g" "package-lock.json" || die
 		sed -i -e "s|\"glob\": \"^7.1.6\"|\"glob\": \"^${NODE_GLOB_PV}\"|g" "package-lock.json" || die
 		sed -i -e "s|\"glob\": \"10.3.10\"|\"glob\": \"^${NODE_GLOB_PV}\"|g" "package-lock.json" || die
+		sed -i -e "s|\"glob\": \"10.5.0\"|\"glob\": \"^${NODE_GLOB_PV}\"|g" "package-lock.json" || die
+		sed -i -e "s|\"minimatch\": \"^9.0.3\"|\"minimatch\": \"^${NODE_MINIMATCH_11_PV}\"|g" "package-lock.json" || die
+		sed -i -e "s|\"minimatch\": \"^9.0.4\"|\"minimatch\": \"^${NODE_MINIMATCH_11_PV}\"|g" "package-lock.json" || die
+		sed -i -e "s|\"minimatch\": \"^10.2.5\"|\"minimatch\": \"^${NODE_MINIMATCH_11_PV}\"|g" "package-lock.json" || die
 		sed -i -e "s|\"postcss\": \"^8.0.0\"|\"postcss\": \"^${NODE_POSTCSS_PV}\"|g" "package-lock.json" || die
 		sed -i -e "s|\"postcss\": \"^8.1.0\"|\"postcss\": \"^${NODE_POSTCSS_PV}\"|g" "package-lock.json" || die
 		sed -i -e "s|\"postcss\": \"^8.2.14\"|\"postcss\": \"^${NODE_POSTCSS_PV}\"|g" "package-lock.json" || die
@@ -214,8 +220,12 @@ npm_update_lock_audit_post() {
 		sed -i -e "s|\"postcss-selector-parser\": \"^6.1.1\"|\"postcss-selector-parser\": \"${NODE_POSTCSS_SELECTOR_PARSER_7_PV}\"|g" "package-lock.json" || die
 		sed -i -e "s|\"postcss-selector-parser\": \"^6.1.2\"|\"postcss-selector-parser\": \"${NODE_POSTCSS_SELECTOR_PARSER_7_PV}\"|g" "package-lock.json" || die
 		sed -i -e "s|\"source-map-js\": \"^1.2.1\"|\"source-map-js\": \"^${NODE_SOURCE_MAP_JS_PV}\"|g" "package-lock.json" || die
+		sed -i -e "s|\"tar\": \"^8.1.3\"|\"tar\": \"^${NODE_TAR_PV}\"|g" "package-lock.json" || die
+		sed -i -e "s|\"tar\": \"^7.5.7\"|\"tar\": \"^${NODE_TAR_PV}\"|g" "package-lock.json" || die
+		sed -i -e "s|\"tar\": \"^7.5.4\"|\"tar\": \"^${NODE_TAR_PV}\"|g" "package-lock.json" || die
 		sed -i -e "s|\"undici\": \"6.19.7\"|\"undici\": \"^${NODE_UNDICI_6_PV}\"|g" "package-lock.json" || die
 		sed -i -e "s|\"undici\": \"^6.25.0\"|\"undici\": \"^${NODE_UNDICI_6_PV}\"|g" "package-lock.json" || die
+		sed -i -e "s|\"websocket-driver\": \">=0.5.1\"|\"websocket-driver\": \"^${NODE_WEBSOCKET_DRIVER_PV}\"|g" "package-lock.json" || die
 	}
 	patch_lockfile
 
@@ -242,6 +252,8 @@ einfo "QA:  Manually remove node_modules/next/node_modules/postcss from package-
 		"glob@^${NODE_GLOB_PV}"
 		"undici@^${NODE_UNDICI_6_PV}"
 		"@grpc/grpc-js@^${NODE_AT_GRPC_GRPC_JS_1_13_PV}"
+		"cross-spawn@^${NODE_CROSS_SPAWN_7_PV}"
+		"websocket-driver@^${NODE_WEBSOCKET_DRIVER_PV}"
 	)
 	enpm install -P "${pkgs[@]}" "${NPM_INSTALL_ARGS[@]}"
 
