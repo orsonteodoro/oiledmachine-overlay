@@ -24,9 +24,10 @@ NPM_AUDIT_FATAL=0
 SECURE_VERSION_NODE_EBUILD_UPDATE=1796490437
 
 ELECTRON_APP_AT_TYPES_NODE_PV="22.14.0"
-ELECTRON_BUILDER_PV="26.15.7"
 
 inherit secure-version secure-version-node
+
+ELECTRON_BUILDER_PV="${NODE_ELECTRON_BUILDER_PV}"
 
 if [[ "${_ELECTRON_DEP_ROUTE}" == "secure" ]] ; then
 	# Ebuild maintainer preference
@@ -218,11 +219,16 @@ einfo "QA:  Change \"postcss\": \"^6.0.1\" and others to \"postcss\": \"^8.5.28\
 			sed -i -e "s|\"electron\": \">= 13.0.0\"|\"electron\": \"^${NODE_24_ELECTRON_PV}\"|g" "package-lock.json" || die
 			sed -i -e "s|\"electron\": \">=1.8.1\"|\"electron\": \"^${NODE_24_ELECTRON_PV}\"|g" "package-lock.json" || die
 			sed -i -e "s|\"fast-uri\": \"^3.0.1\"|\"fast-uri\": \"^${NODE_FAST_URI_3_PV}\"|g" "package-lock.json" || die
+			sed -i -e "s|\"glob\": \"^7.1.6\"|\"glob\": \"^${NODE_GLOB_PV}\"|g" "package-lock.json" || die
+			sed -i -e "s|\"glob\": \"^11.0.1\"|\"glob\": \"^${NODE_GLOB_PV}\"|g" "package-lock.json" || die
 			sed -i -e "s|\"json5\": \"^0.5.0\"|\"json5\": \"^${NODE_JSON5_PV}\"|g" "package-lock.json" || die
 			sed -i -e "s|\"json5\": \"^1.0.1\"|\"json5\": \"^${NODE_JSON5_PV}\"|g" "package-lock.json" || die
 			sed -i -e "s|\"json5\": \"^2.2.3\"|\"json5\": \"^${NODE_JSON5_PV}\"|g" "package-lock.json" || die
 			sed -i -e "s|\"loader-utils\": \"^0.2.16\"|\"loader-utils\": \"^${NODE_LOADER_UTILS_1_PV}\"|g" "package-lock.json" || die
 			sed -i -e "s|\"markdown-it\": \"^14.3.0\"|\"markdown-it\": \"^${NODE_MARKDOWN_IT_14_PV}\"|g" "package-lock.json" || die
+			sed -i -e "s|\"minimatch\": \"^9.0.3\"|\"minimatch\": \"^${NODE_MINIMATCH_11_PV}\"|g" "package-lock.json" || die
+			sed -i -e "s|\"minimatch\": \"^10.1.1\"|\"minimatch\": \"^${NODE_MINIMATCH_11_PV}\"|g" "package-lock.json" || die
+			sed -i -e "s|\"minimatch\": \"^10.2.5\"|\"minimatch\": \"^${NODE_MINIMATCH_11_PV}\"|g" "package-lock.json" || die
 			sed -i -e "s|\"postcss\": \"^5.2.5\"|\"postcss\": \"^${NODE_POSTCSS_PV}\"|g" "package-lock.json" || die
 			sed -i -e "s|\"postcss\": \"^6.0.1\"|\"postcss\": \"^${NODE_POSTCSS_PV}\"|g" "package-lock.json" || die
 			sed -i -e "s|\"postcss\": \"^7.0.36\"|\"postcss\": \"^${NODE_POSTCSS_PV}\"|g" "package-lock.json" || die
@@ -236,6 +242,8 @@ einfo "QA:  Change \"postcss\": \"^6.0.1\" and others to \"postcss\": \"^8.5.28\
 			sed -i -e "s|\"serialize-javascript\": \"^7.1.2\"|\"serialize-javascript\": \"^${NODE_SERIALIZE_JAVASCRIPT_PV}\"|g" "package-lock.json" || die
 			sed -i -e "s|\"source-map-js\": \"^1.2.1\"|\"source-map-js\": \"^${NODE_SOURCE_MAP_JS_PV}\"|g" "package-lock.json" || die
 			sed -i -e "s|\"source-map-js\": \">=0.6.2 <2.0.0\"|\"source-map-js\": \"^${NODE_SOURCE_MAP_JS_PV}\"|g" "package-lock.json" || die
+			sed -i -e "s|\"tar\": \"^7.5.7\"|\"tar\": \"^${NODE_TAR_PV}\"|g" "package-lock.json" || die
+			sed -i -e "s|\"tar\": \"^7.5.4\"|\"tar\": \"^${NODE_TAR_PV}\"|g" "package-lock.json" || die
 			sed -i -e "s|\"undici\": \"^7.24.4\"|\"undici\": \"^${NODE_UNDICI_7_PV}\"|g" "package-lock.json" || die
 			sed -i -e "s|\"undici\": \"^6.25.0\"|\"undici\": \"^${NODE_UNDICI_6_PV}\"|g" "package-lock.json" || die
 		}
@@ -269,6 +277,8 @@ einfo "QA:  Change \"postcss\": \"^6.0.1\" and others to \"postcss\": \"^8.5.28\
 			"serialize-javascript@^${NODE_SERIALIZE_JAVASCRIPT_PV}"
 			"source-map-js@^${NODE_SOURCE_MAP_JS_PV}"
 			"undici@^${NODE_UNDICI_7_PV}"
+			"tar@^${NODE_TAR_PV}"
+			"glob@^${NODE_GLOB_PV}"
 		)
 		enpm install "${L[@]}" -D "${NPM_INSTALL_ARGS[@]}"
 
