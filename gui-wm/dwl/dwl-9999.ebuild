@@ -11,6 +11,7 @@ CHKL_TIMESTAMPS=(
 	"dev-libs/libinput-9999"
 	"dev-libs/wayland-9999"
 	"gui-libs/wlroots-9999"
+	"x11-base/xwayland-9999"
 	"x11-libs/libxcb-9999"
 	"x11-libs/libxkbcommon-9999"
 )
@@ -18,7 +19,7 @@ CHKL_TIMESTAMPS=(
 inherit cflags-hardened chkl optfeature savedconfig secure-version toolchain-funcs
 
 if [[ ${PV} == 9999 ]]; then
-	FALLBACK_COMMIT="d41ecb745cc94fbb48e93af01f5fd5d0b2488945"
+	FALLBACK_COMMIT="ab62e274ab01416f32a12e4ad1de80751ef00852"
 	EGIT_BRANCH="wlroots-next"
 	EGIT_REPO_URI="https://codeberg.org/dwl/dwl.git"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -38,7 +39,10 @@ HOMEPAGE="https://codeberg.org/dwl/dwl"
 
 LICENSE="CC0-1.0 GPL-3+ MIT"
 SLOT="0"
-IUSE+=" X"
+IUSE+="
+X
+ebuild_revision_1
+"
 
 COMMON_DEPEND+="
 	>=dev-libs/libinput-${LIBINPUT_PV}:=
@@ -53,7 +57,7 @@ COMMON_DEPEND+="
 RDEPEND="
 	${COMMON_DEPEND}
 	X? (
-		x11-base/xwayland:=
+		>=x11-base/xwayland-${XWAYLAND_PV}:=
 	)
 "
 # uses <linux/input-event-codes.h>
