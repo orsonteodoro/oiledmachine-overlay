@@ -71,8 +71,6 @@ BDEPEND="
 	virtual/pkgconfig
 "
 PATCHES=(
-	"${FILESDIR}/dwl-d41ecb7-use-wlroots-live.patch"
-	"${FILESDIR}/dwl-d41ecb7-dwl.c-use-wlroots-live.patch"
 )
 
 src_unpack() {
@@ -134,3 +132,4 @@ pkg_postinst() {
 }
 
 # OILEDMACHINE-OVERLAY-TEST:  passed (interactive) d41ecb7 (20260704)
+# OILEDMACHINE-OVERLAY-TEST:  passed (interactive) ab62e27 (20261205)
