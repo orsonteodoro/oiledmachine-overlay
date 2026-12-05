@@ -9,7 +9,7 @@ EAPI=8
 
 # To update lockfile:
 # PATH=$(realpath ../../scripts)":${PATH}"
-# NPM_UPDATER_VERSIONS="5.2.2" npm_updater_update_locks.sh
+# NPM_UPDATER_VERSIONS="5.2.4" npm_updater_update_locks.sh
 
 MY_PN="${PN^}"
 
@@ -21,7 +21,7 @@ ELECTRON_APP_MODE="npm"
 NODE_ENV="development"
 NODE_SLOT="24" # Same as Electron
 NPM_AUDIT_FATAL=0
-SECURE_VERSION_NODE_EBUILD_UPDATE=1792956356
+SECURE_VERSION_NODE_EBUILD_UPDATE=1796490437
 
 ELECTRON_APP_AT_TYPES_NODE_PV="22.14.0"
 ELECTRON_BUILDER_PV="26.15.7"
@@ -33,7 +33,7 @@ if [[ "${_ELECTRON_DEP_ROUTE}" == "secure" ]] ; then
 	ELECTRON_APP_ELECTRON_PV="${NODE_24_ELECTRON_PV}"
 else
 	# Upstream preference
-	ELECTRON_APP_ELECTRON_PV="40.10.6" # Cr 144.0.7559.236, node 24.15.0
+	ELECTRON_APP_ELECTRON_PV="43.4.0" # Cr 150.0.7871.224, node 24.18.1
 fi
 
 NPM_AUDIT_FIX_ARGS=(
@@ -84,7 +84,7 @@ LICENSE="
 	(
 		${ELECTRON_APP_LICENSES}
 		Artistic-2
-		electron-45.1.0-chromium.html
+		electron-45.6.1-chromium.html
 	)
 	GPL-3+
 "
