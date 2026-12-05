@@ -539,8 +539,16 @@ LICENSE="
 RESTRICT="mirror"
 SLOT="0/"$(ver_cut "1-2" "${PV}")
 IUSE+="
-systemd
++dbus dinit -screencast +systemd
 ebuild_revision_3
+"
+REQUIRED_USE+="
+	screencast? (
+		dbus
+	)
+	systemd? (
+		dbus
+	)
 "
 RDEPEND+="
 	>=dev-libs/libinput-${LIBINPUT_PV}:=
@@ -549,11 +557,16 @@ RDEPEND+="
 	>=media-libs/libglvnd-${LIBGLVND_PV}:=
 	>=media-libs/mesa-${MESA_PV}:=
 	>=media-video/pipewire-${PIPEWIRE_PV}:=
-	>=sys-apps/dbus-${DBUS_PV}:=
 	>=sys-auth/seatd-${SEATD_PV}:=
 	>=x11-libs/cairo-${CAIRO_PV}:=
 	>=x11-libs/libxkbcommon-${LIBXKBCOMMON_PV}:=
 	>=x11-libs/pango-${PANGO_PV}:=
+	dbus? (
+		>=sys-apps/dbus-${DBUS_PV}:=
+	)
+	screencast? (
+		sys-apps/xdg-desktop-portal-gnome:=
+	)
 	systemd? (
 		>=sys-apps/systemd-${SYSTEMD_PV}:=
 	)
@@ -565,6 +578,9 @@ BDEPEND+="
 	virtual/pkgconfig
 "
 DOCS=( "README.md" )
+_PATCHES=(
+	"${FILESDIR}/${PN}-26.04-relax-libdisplay-info-sys-version.patch"
+)
 
 pkg_setup() {
 	rust_pkg_setup
@@ -580,6 +596,12 @@ src_unpack() {
 		|| die
 }
 
+src_prepare() {
+	default
+	cd "${WORKDIR}" || die
+	eapply "${_PATCHES[@]}"
+}
+
 src_configure() {
 	chkl_check_many_timestamps
 	cflags-hardened_append			# For *-sys crates
@@ -588,7 +610,32 @@ src_configure() {
 }
 
 src_compile() {
-	cargo_src_compile
+	local list=""
+
+	if use dbus ; then
+		list+=",dbus"
+	fi
+	if use dinit ; then
+		list+=",dinit"
+	fi
+	if use screencast ; then
+		list+=",xdp-gnome-screencast"
+	fi
+	if use systemd ; then
+		list+=",systemd"
+	fi
+
+	local args=(
+		--no-default-features
+	)
+
+	if [[ -n "${list}" ]] ; then
+		args+=(
+			--features ${list:1}
+		)
+	fi
+
+	cargo_src_compile "${args[@]}"
 }
 
 src_install() {

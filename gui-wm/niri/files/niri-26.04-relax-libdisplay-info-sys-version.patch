@@ -1,0 +1,11 @@
+--- a/cargo_home/gentoo/libdisplay-info-sys-0.3.0/Cargo.toml.orig	1969-12-31 16:00:01.000000000 -0800
++++ b/cargo_home/gentoo/libdisplay-info-sys-0.3.0/Cargo.toml	2026-12-05 01:34:55.306288112 -0800
+@@ -42,7 +42,7 @@ rustdoc-args = [
+ 
+ [package.metadata.system-deps.libdisplay-info]
+ name = "libdisplay-info"
+-version = ">= 0.1.0, < 0.4.0"
++version = ">= 0.1.0, < 0.5.0"
+ 
+ [package.metadata.system-deps.libdisplay-info.v0_2]
+ version = "0.2.0"
