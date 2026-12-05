@@ -28,12 +28,13 @@ ELECTRON_APP_MODE="npm"
 ELECTRON_APP_REACT_PV="ignore"
 NODE_ENV="development"
 NODE_SLOT="24" # Same as Electron 42.4.1
-SECURE_VERSION_NODE_EBUILD_UPDATE=1796502341
+SECURE_VERSION_NODE_EBUILD_UPDATE=1796509571
 
 AT_TYPES_NODE_24_PV="24.19.0"
-ELECTRON_BUILDER_PV="26.16.1"
 
 inherit secure-version secure-version-node
+
+ELECTRON_BUILDER_PV="${NODE_ELECTRON_BUILDER_PV}"
 
 if [[ "${_ELECTRON_DEP_ROUTE}" == "secure" ]] ; then
 	# Ebuild maintainer preference
@@ -150,7 +151,7 @@ RESTRICT="mirror"
 SLOT="0"
 IUSE+="
 	custom-models firejail
-	ebuild_revision_38
+	ebuild_revision_39
 "
 RDEPEND+="
 	>=media-libs/vulkan-loader-${VULKAN_PV}:=
@@ -209,6 +210,8 @@ npm_update_lock_audit_post() {
 		sed -i -e "s|\"minimatch\": \"^9.0.3\"|\"minimatch\": \"^${NODE_MINIMATCH_11_PV}\"|g" "package-lock.json" || die
 		sed -i -e "s|\"minimatch\": \"^9.0.4\"|\"minimatch\": \"^${NODE_MINIMATCH_11_PV}\"|g" "package-lock.json" || die
 		sed -i -e "s|\"minimatch\": \"^10.2.5\"|\"minimatch\": \"^${NODE_MINIMATCH_11_PV}\"|g" "package-lock.json" || die
+		sed -i -e "s|\"minimatch\": \"^11.0.5\"|\"minimatch\": \"^${NODE_MINIMATCH_11_PV}\"|g" "package-lock.json" || die
+		sed -i -e "s|\"minimatch\": \"^11.0.10\"|\"minimatch\": \"^${NODE_MINIMATCH_11_PV}\"|g" "package-lock.json" || die
 		sed -i -e "s|\"postcss\": \"^8.0.0\"|\"postcss\": \"^${NODE_POSTCSS_PV}\"|g" "package-lock.json" || die
 		sed -i -e "s|\"postcss\": \"^8.1.0\"|\"postcss\": \"^${NODE_POSTCSS_PV}\"|g" "package-lock.json" || die
 		sed -i -e "s|\"postcss\": \"^8.2.14\"|\"postcss\": \"^${NODE_POSTCSS_PV}\"|g" "package-lock.json" || die
@@ -265,8 +268,8 @@ einfo "QA:  Manually remove node_modules/next/node_modules/postcss from package-
 		"fast-uri@^${NODE_FAST_URI_3_PV}"
 		"postcss@^${NODE_POSTCSS_PV}"
 		"postcss-selector-parser@^${NODE_POSTCSS_SELECTOR_PARSER_7_PV}"
-		"tar@^${NODE_TAR_PV}"
 		"source-map-js@^${NODE_SOURCE_MAP_JS_PV}"
+		"tar@^${NODE_TAR_PV}"
 	)
 	enpm install -D "${pkgs[@]}" "${NPM_INSTALL_ARGS[@]}"
 
