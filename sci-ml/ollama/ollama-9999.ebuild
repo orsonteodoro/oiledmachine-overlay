@@ -578,8 +578,6 @@ inherit cflags-hardened check-compiler-switch chkl cmake dep-prepare edo flag-o-
 inherit go-module lcnr libcxx-slot libstdcxx-slot multiprocessing optfeature
 inherit rocm-r1 secure-version
 
-# protobuf-go 1.34.1 tests with protobuf 5.27.0-rc1
-
 if [[ "${PV}" =~ "9999" ]] ; then
 	EGIT_REPO_URI="https://github.com/ollama/ollama.git"
 	EGIT_BRANCH="main"
@@ -2488,45 +2486,6 @@ src_prepare() {
 	fi
 }
 
-check_toolchain() {
-	# The project doesn't check it so it creates strange error messages and
-	# an undocumented list of required tools.
-einfo "Checking toolchain"
-	# Still check if *DEPEND is bypassed via `emerge -O` or `ebuild`
-	clang --version || die
-	#protoc --version || die
-	#pigz --version || die
-	git --version || die
-	#pkg-config --version || die
-	if has_version ">=dev-util/ragel-7.0.1" ; then
-		ragel-go --version || die
-	else
-		ragel --version || die
-		ragel_pv=$(ragel --version | head -n 1 | cut -f 6 -d " ")
-		if ver_test "${ragel_pv}" -lt "7.0.0.10" ; then
-			:
-		else
-eerror
-eerror "Detected an old version of ragel."
-eerror
-eerror "Actual:  ${ragel_pv}"
-eerror "Required:"
-eerror
-eerror "One of the following"
-eerror
-eerror "  <dev-util/ragel-7.0.0.10"
-eerror "  >=dev-util/ragel-7.0.1"
-eerror
-eerror "Do the following:"
-eerror
-eerror "emaint sync -A"
-eerror "emerge dev-util/ragel"
-eerror
-			die
-		fi
-	fi
-}
-
 get_cuda_flags() {
 	local arches=""
 	local x
@@ -2549,7 +2508,7 @@ eerror "Re-emerge sys-apps/firejail::oiledmachine-overlay for the ollama profile
 
 	# Speed up build by building only the GPU kernels we need.
 
-	PATH="/usr/lib/protobuf/3/bin:${PATH}"
+	export PATH="/usr/lib/protobuf/3/bin:${PATH}"
 	if use cuda ; then
 		if has_version "=dev-util/nvidia-cuda-toolkit-13*" ; then
 			export CUDA_SLOT=13
@@ -3155,8 +3114,6 @@ ewarn "ollama_llms_${n} is a community provided LLM.  Use at your own risk."
 	else
 		export GPU_RUNNER_CPU_FLAGS="no-avx"
 	fi
-
-	#check_toolchain
 
 	if use blis ; then
 		local cflags="-I/usr/include/blis"
