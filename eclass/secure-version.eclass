@@ -159,10 +159,10 @@ CDPARANOIA_PV=${CDPARANOIA_PV:-"9999"}
 # CEF uses the frequent backport technique for Chromium updates and does whole
 # syncs on every major release.  Do not rely solely on major version bumps.
 #
-CEF_PV=${CEF_PV:-"156.0.24"}
-CEF_BIN_PV=${CEF_BIN_PV:-"156.0.24"}
-CEF_BIN_PV_CHROMIUM=${CEF_BIN_PV_CHROMIUM:-"156.0.8078.88"} # Keep in sync with CEF version bump
-CEF_BIN_PV_REV=${CEF_BIN_PV_REV:-"a10dae3"} # Keep in sync with CEF version bump; without g prefix
+CEF_PV=${CEF_PV:-"158.0.7"}
+CEF_BIN_PV=${CEF_BIN_PV:-"158.0.7"}
+CEF_BIN_PV_CHROMIUM=${CEF_BIN_PV_CHROMIUM:-"158.0.8127.108"} # Keep in sync with CEF version bump
+CEF_BIN_PV_REV=${CEF_BIN_PV_REV:-"8900448"} # Keep in sync with CEF version bump; without g prefix
 
 CHROMAPRINT_PV=${CHROMAPRINT_PV:-"9999"}
 CHROMIUM_PV=${CHROMIUM_PV:-"157.0.8103.78"} # Stable
