@@ -237,6 +237,9 @@ npm_update_lock_audit_post() {
 
 	# Audit already performed
 einfo "QA:  Manually remove node_modules/next/node_modules/postcss from package-lock.json"
+einfo "QA:  Remove node_modules/app-builder-lib/node_modules/tar from package-lock.json"
+einfo "QA:  Remove node_modules/@electron/universal/node_modules/minimatch from package-lock.json"
+einfo "QA:  Remove node_modules/app-builder-lib/node_modules/minimatch from package-lock.json"
 
 	# Required pinned versions
 	local pkgs
