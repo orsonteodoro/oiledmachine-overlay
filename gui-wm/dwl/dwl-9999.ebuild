@@ -41,7 +41,7 @@ LICENSE="CC0-1.0 GPL-3+ MIT"
 SLOT="0"
 IUSE+="
 X
-ebuild_revision_1
+ebuild_revision_2
 "
 
 COMMON_DEPEND+="
