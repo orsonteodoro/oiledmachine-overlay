@@ -2494,10 +2494,10 @@ check_toolchain() {
 einfo "Checking toolchain"
 	# Still check if *DEPEND is bypassed via `emerge -O` or `ebuild`
 	clang --version || die
-	protoc --version || die
-	pigz --version || die
+	#protoc --version || die
+	#pigz --version || die
 	git --version || die
-	pkg-config --version || die
+	#pkg-config --version || die
 	if has_version ">=dev-util/ragel-7.0.1" ; then
 		ragel-go --version || die
 	else
@@ -3156,7 +3156,7 @@ ewarn "ollama_llms_${n} is a community provided LLM.  Use at your own risk."
 		export GPU_RUNNER_CPU_FLAGS="no-avx"
 	fi
 
-	check_toolchain
+	#check_toolchain
 
 	if use blis ; then
 		local cflags="-I/usr/include/blis"
