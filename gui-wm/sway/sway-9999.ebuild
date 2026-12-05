@@ -27,7 +27,7 @@ DESCRIPTION="i3-compatible Wayland window manager"
 HOMEPAGE="https://swaywm.org"
 
 if [[ "${PV}" == "9999" ]]; then
-	FALLBACK_COMMIT="1652c54b73f67df17b7b4ab0b0f7048204aa8104"
+	FALLBACK_COMMIT="2dbdca1085c3334c05c970b89b99a22f07dca4da"
 	EGIT_BRANCH="master"
 	EGIT_REPO_URI="https://github.com/swaywm/${PN}.git"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -45,7 +45,7 @@ LICENSE="MIT"
 SLOT="0"
 IUSE+="
 basu elogind +man +swaybar +swaynag systemd tray wallpapers X
-ebuild_revision_22
+ebuild_revision_23
 "
 REQUIRED_USE="
 	|| (
