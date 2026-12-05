@@ -55,7 +55,7 @@ SLOT="0"
 # oiledmachine-overlay: added split-usr
 IUSE+="
 audit build caps +cramfs cryptsetup fdformat +hardlink kill +logger magic ncurses nls pam python +readline rtas selinux slang split-usr static-libs +su +suid systemd test tty-helpers udev unicode uuidd
-ebuild_revision_12
+ebuild_revision_13
 "
 
 # Most lib deps here are related to programs rather than our libs,
@@ -269,7 +269,7 @@ python_configure() {
 
 multilib_src_configure() {
 	chkl_check_many_timestamps
-#	cflags-hardened_append
+	cflags-hardened_append
 
 	if tc-is-gcc && ver_test $(gcc-major-version) "-le" "11" ; then
 eerror "Unsupported compiler"
