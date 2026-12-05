@@ -578,8 +578,11 @@ BDEPEND+="
 	virtual/pkgconfig
 "
 DOCS=( "README.md" )
-_PATCHES=(
+_WORKDIR_PATCHES=(
 	"${FILESDIR}/${PN}-26.04-relax-libdisplay-info-sys-version.patch"
+)
+_S_PATCHES=(
+	"${FILESDIR}/${PN}-26.04-symbolize-default-features.patch"
 )
 
 pkg_setup() {
@@ -596,10 +599,33 @@ src_unpack() {
 		|| die
 }
 
+get_default_features() {
+	local list=""
+
+	if use dbus ; then
+		list+=",\"dbus\""
+	fi
+	if use dinit ; then
+		list+=",\"dinit\""
+	fi
+	if use screencast ; then
+		list+=",\"xdp-gnome-screencast\""
+	fi
+	if use systemd ; then
+		list+=",\"systemd\""
+	fi
+
+	echo "${list:1}"
+}
+
 src_prepare() {
 	default
 	cd "${WORKDIR}" || die
-	eapply "${_PATCHES[@]}"
+	eapply "${_WORKDIR_PATCHES[@]}"
+	cd "${S}" || die
+	eapply "${_S_PATCHES[@]}"
+	local default_features=$(get_default_features)
+	sed -i -e "s|@CARGO_DEFAULT_FEATURES@|${default_features}|g" "${S}/Cargo.toml" || die
 }
 
 src_configure() {
@@ -610,32 +636,7 @@ src_configure() {
 }
 
 src_compile() {
-	local list=""
-
-	if use dbus ; then
-		list+=",dbus"
-	fi
-	if use dinit ; then
-		list+=",dinit"
-	fi
-	if use screencast ; then
-		list+=",xdp-gnome-screencast"
-	fi
-	if use systemd ; then
-		list+=",systemd"
-	fi
-
-	local args=(
-		--no-default-features
-	)
-
-	if [[ -n "${list}" ]] ; then
-		args+=(
-			--features ${list:1}
-		)
-	fi
-
-	cargo_src_compile "${args[@]}"
+	cargo_src_compile
 }
 
 src_install() {

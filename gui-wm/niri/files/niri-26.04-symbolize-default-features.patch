@@ -1,0 +1,11 @@
+--- a/Cargo.toml.orig	2026-04-25 04:19:21.000000000 -0700
++++ b/Cargo.toml	2026-12-05 03:23:35.533481331 -0800
+@@ -131,7 +131,7 @@ xshell = "0.2.7"
+ pkg-config = "0.3.33"
+ 
+ [features]
+-default = ["dbus", "systemd", "xdp-gnome-screencast"]
++default = [@CARGO_DEFAULT_FEATURES@]
+ # Enables D-Bus support (serve various freedesktop and GNOME interfaces, accessibility tree, power button handling).
+ dbus = ["dep:zbus", "dep:async-io", "dep:accesskit", "dep:accesskit_unix"]
+ # Enables systemd integration (global environment, apps in transient scopes).
