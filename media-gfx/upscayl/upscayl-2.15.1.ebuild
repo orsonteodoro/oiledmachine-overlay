@@ -151,7 +151,7 @@ RESTRICT="mirror"
 SLOT="0"
 IUSE+="
 	custom-models firejail
-	ebuild_revision_39
+	ebuild_revision_40
 "
 RDEPEND+="
 	>=media-libs/vulkan-loader-${VULKAN_PV}:=

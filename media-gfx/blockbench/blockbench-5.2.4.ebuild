@@ -173,7 +173,7 @@ LICENSE="
 
 RESTRICT="mirror"
 SLOT="0"
-IUSE+=" ebuild_revision_32"
+IUSE+=" ebuild_revision_33"
 # Upstream uses:
 # node:  24.21.0
 # npm:  11.19.0
