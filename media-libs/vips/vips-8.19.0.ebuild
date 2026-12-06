@@ -100,7 +100,7 @@ IUSE+="
 ${CPU_FLAGS_X86[@]}
 ${LLVM_COMPAT[@]/#/llvm_slot_}
 ${PATENT_STATUS_IUSE[@]}
-+analyze +avif +cairo +cgif +cxx debug +deprecated -doxygen
++analyze +avif +cairo +cgif +cxx debug -deprecated -doxygen
 +dzi +examples +exif +fftw +fits fuzz-testing +gif -graphicsmagick -gtk-doc -heic
 +heif +fontconfig +hdr -highway +imagemagick +imagequant -introspection +jpeg
 +jpeg2k +jpegxl +lcms +matio -nifti +openexr +openslide +orc
