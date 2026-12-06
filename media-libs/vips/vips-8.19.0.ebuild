@@ -657,9 +657,6 @@ einfo "Detected compiler switch.  Disabling LTO."
 	cflags-hardened_append
 
 	local emesonargs=(
-		-Dmodules=enabled
-		-Dpdfium=disabled
-		-Dquantizr=disabled
 		$(meson_feature dzi archive)
 		$(meson_feature exif)
 		$(meson_feature fftw)
@@ -702,6 +699,10 @@ einfo "Detected compiler switch.  Disabling LTO."
 		$(meson_use ppm)
 		$(meson_use hdr radiance)
 		$(usex nifti '-Dnifti-prefix-dir=/usr' '')
+		-Dmodules=enabled
+		-Dpdfium=disabled
+		-Dquantizr=disabled
+		-Dqoi=false
 	)
 #		$(meson_use debug)
 
