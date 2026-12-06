@@ -702,6 +702,7 @@ BUILD_DEPEND+="
 	>=app-shells/bash-${BASH_PV}:=
 	>=dev-build/make-4.0:=
 	>=dev-lang/perl-${PERL_PV}:=
+	>=dev-util/pahole-1.26:=
 	>=sys-apps/grep-${GREP_PV}:=[pcre]
 	>=sys-apps/util-linux-${UTIL_LINUX_PV}:=
 	>=sys-devel/bison-2.0:=
