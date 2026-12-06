@@ -1,0 +1,22 @@
+Title: uutils is ready
+Author: Orson Teodoro <orsonteodoro@hotmail.com>
+Content-Type: text/plain
+Posted: 2026-11-23
+Revision: 0
+News-Item-Format: 2.0
+Display-If-Installed: sys-apps/coreutils
+
+The uutils-coreutils muxer has been tested.  The muxer allows you
+to switch between GNU coreutils or uutils coreutils as the systemwide default.
+
+To switch to uutils as the systemwide default you need either one of the following
+SystemRescue, Gentoo LiveUSB, or rescue partition containing either SystemRescue
+or LiveUSB.
+
+1. emerge virtual/coreutils[backup,gnu,uutils], app-admin/coreutils-muxer, sys-apps/uutils-coreutils-alt, sys-apps/gnu-coreutils
+2. To use the muxer, boot into SystemRescue.
+3. mkdir -p /mnt/gentoo
+4. Mount encrypted / if using dmcrypt
+5. Mount / to /mnt/gentoo
+6. To use uutils coreutils, /mnt/gentoo/switch-coreutils uutils /mnt/gentoo
+7. To switch back to GNU coreutils, /mnt/gentoo/switch-coreutils gnu /mnt/gentoo
