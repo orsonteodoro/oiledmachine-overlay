@@ -237,8 +237,8 @@ einfo "Called patch_lockfile"
 			sed -i -e "s|sharp: \"npm:^0.34.5\"|sharp: \"npm:${NODE_SHARP_PV}\"|g" "yarn.lock" || die
 
 	# Breaks node-sharp_yarn_rebuild_sharp
-#			sed -i -e "s|tar: \"npm:^7.5.4\"|tar: \"npm:${NODE_TAR_PV}\"|g" "yarn.lock" || die
-#			sed -i -e "s|tar: \"npm:^7.5.7\"|tar: \"npm:${NODE_TAR_PV}\"|g" "yarn.lock" || die
+			#sed -i -e "s|tar: \"npm:^7.5.4\"|tar: \"npm:${NODE_TAR_PV}\"|g" "yarn.lock" || die
+			#sed -i -e "s|tar: \"npm:^7.5.7\"|tar: \"npm:${NODE_TAR_PV}\"|g" "yarn.lock" || die
 
 			sed -i -e "s|undici: \"npm:^6.23.0\"|undici: \"npm:^${NODE_UNDICI_6_PV}\"|g" "yarn.lock" || die
 			sed -i -e "s|undici: \"npm:^6.25.0\"|undici: \"npm:^${NODE_UNDICI_6_PV}\"|g" "yarn.lock" || die
@@ -278,7 +278,7 @@ einfo "Fixing vulnerabilities"
 			"sharp@${NODE_SHARP_PV}"
 			"vite@^${NODE_VITE_7_PV}"
 			"@vitest/mocker@^${NODE_AT_VITEST_MOCKER_4_PV}"
-#			"tar@^${NODE_TAR_PV}"
+			#"tar@^${NODE_TAR_PV}"
 			"glob@^${NODE_GLOB_PV}"
 			"fast-xml-parser@^${NODE_FAST_XML_PARSER_5_PV}"
 		)
