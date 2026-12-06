@@ -3,7 +3,7 @@
 
 EAPI=8
 
-# U24
+# U26
 # For deps, see
 # https://github.com/libvips/libvips/blob/v8.16.0/.github/workflows/ci.yml
 
@@ -21,11 +21,10 @@ CFLAGS_HARDENED_USE_CASES="security-critical sensitive-data untrusted-data"
 CFLAGS_HARDENED_VULNERABILITY_HISTORY="NPD UAF"
 CXX_STANDARD=14
 LIBSTDCXX_USEDEP_DEV="gcc_slot_skip(+)"
-LIBJPEG_TURBO_PV="2.1.2"
-PYTHON_COMPAT=( "python3_"{8..12} )
-SO_C=62
+PYTHON_COMPAT=( "python3_"{11..14} )
+SO_C=63
 SO_R=1
-SO_A=20
+SO_A=21
 SOVER=$((${SO_C} - ${SO_A})) # Currently 42
 
 inherit libstdcxx-compat
@@ -407,14 +406,6 @@ eerror
 	export CXX=$(tc-getCXX)
 	export CPP=$(tc-getCPP)
 	strip-unsupported-flags
-
-	if use jpeg \
-	&& has_version "<media-libs/libjpeg-turbo-${LIBJPEG_TURBO_PV}" ; then
-eerror
-eerror "Update to >=media-libs/libjpeg-turbo-${LIBJPEG_TURBO_PV}"
-eerror
-		die
-	fi
 
 	setup_abi() {
 		# `emerge -1 vips` is not good enough to make
