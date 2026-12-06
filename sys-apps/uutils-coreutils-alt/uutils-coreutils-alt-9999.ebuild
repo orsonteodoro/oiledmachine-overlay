@@ -177,6 +177,11 @@ HOMEPAGE="https://uutils.github.io/coreutils/ https://github.com/uutils/coreutil
 
 if [[ ${PV} == 9999 ]] ; then
 	EGIT_REPO_URI="https://github.com/uutils/coreutils"
+	EGIT_BRANCH="main"
+	FALLBACK_COMMIT="91776f6fb8855876830a88cf4ca04c03253c5493"
+	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
+		IUSE+=" fallback-commit"
+	fi
 	inherit git-r3
 elif [[ ${PV} == *_p* ]] ; then
 	COREUTILS_COMMIT=""
@@ -201,9 +206,9 @@ LICENSE+="
 	Apache-2.0 BSD-2 BSD Boost-1.0 CC0-1.0 ISC MIT Unicode-3.0 ZLIB
 "
 SLOT="0"
-IUSE="
+IUSE+="
 debug kill hostname selinux test
-ebuild_revision_5
+ebuild_revision_6
 "
 RESTRICT="!test? ( test )"
 
@@ -346,3 +351,5 @@ einfo
 einfo "/mnt/gentoo/switch-coreutils uutils /mnt/gentoo"
 einfo
 }
+
+# OILEDMACHINE-OVERLAY-TEST:  PASSED 91776f6 (20261206)

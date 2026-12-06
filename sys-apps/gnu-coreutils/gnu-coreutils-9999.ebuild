@@ -186,7 +186,7 @@ DESCRIPTION="Standard GNU utilities (chmod, cp, dd, ls, sort, tr, head, wc, who,
 HOMEPAGE="https://www.gnu.org/software/coreutils/"
 
 if [[ ${PV} == 9999 ]] ; then
-	FALLBACK_COMMIT="7da6f665217ec8238fa231c93806f3ea967df167"
+	FALLBACK_COMMIT="bf69b398be709ff2a419e20bd5f64abb7469f089"
 	EGIT_BRANCH="master"
 	EGIT_REPO_URI="https://git.savannah.gnu.org/git/coreutils.git"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -215,7 +215,7 @@ LICENSE="GPL-3+"
 SLOT="0"
 IUSE+="
 acl caps gmp hostname kill multicall nls +openssl selinux static test test-full vanilla xattr
-ebuild_revision_8
+ebuild_revision_9
 "
 RESTRICT="!test? ( test )"
 
@@ -539,3 +539,5 @@ einfo
 einfo "/mnt/gentoo/switch-coreutils gnu /mnt/gentoo"
 einfo
 }
+
+# OILEDMACHINE-OVERLAY-TEST:  PASSED bf69b39 (20261206, INTERACTIVE)

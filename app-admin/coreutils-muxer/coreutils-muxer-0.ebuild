@@ -44,3 +44,5 @@ einfo "mkdir -p /etc/portage/profile"
 einfo "echo \"sys-apps/coreutils-9.5\" >> /etc/portage/profile/package.provided"
 einfo
 }
+
+# OILEDMACHINE-OVERLAY-TEST:  PASSED (20261206, INTERACTIVE)
