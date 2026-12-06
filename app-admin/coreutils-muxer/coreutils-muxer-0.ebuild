@@ -10,7 +10,7 @@ DESCRIPTION="Virtual for coreutils implementations"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 IUSE="
-ebuild_revision_5
+ebuild_revision_6
 "
 
 src_install() {
