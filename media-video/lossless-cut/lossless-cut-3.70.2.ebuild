@@ -93,7 +93,7 @@ LICENSE="
 "
 if [[ "${_ELECTRON_DEP_ROUTE}" == "secure" ]] ; then
 	LICENSE+="
-		electron-45.0.0-chromium.html
+		electron-45.6.1-chromium.html
 	"
 else
 	LICENSE+="
@@ -105,7 +105,7 @@ SLOT="0/"$(ver_cut "1-2" "${PV}")
 IUSE+="
 ${PATENT_STATUS[@]}
 lame opus svt-av1 theora vorbis vpx x264
-ebuild_revision_54
+ebuild_revision_55
 "
 REQUIRED_USE="
 	!patent_status_nonfree? (
@@ -559,6 +559,7 @@ pkg_postinst() {
 # OILEDMACHINE-OVERLAY-TEST:  PASSED (3.69.0, 20260921 with Electron 44.5.1)
 # OILEDMACHINE-OVERLAY-TEST:  PASSED (3.70.1, 20261024 with Electron 45.0.0)
 # OILEDMACHINE-OVERLAY-TEST:  PASSED (3.70.1, 20261028 with Electron 45.1.0)
+# OILEDMACHINE-OVERLAY-TEST:  PASSED (3.70.1, 20261028 with Electron 45.6.1)
 # UI load:  pass
 # Load video:  pass
 # Export by segment:  pass
