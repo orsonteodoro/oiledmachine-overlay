@@ -48,6 +48,8 @@ inherit chkl edo flag-o-matic secure-version secure-version-node
 # and doesn't work on my machine.
 #
 # See also:
+# https://github.com/lovell/sharp for node module
+# https://github.com/lovell/sharp-libvips/ for prebuilt vips
 # https://github.com/lovell/sharp-libvips/blob/main/build/posix.sh
 # https://github.com/lovell/sharp-libvips/blob/v1.3.2/versions.properties
 #
