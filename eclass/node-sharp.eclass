@@ -341,21 +341,22 @@ einfo "DEBUG:  Called node-sharp_npm_rebuild_sharp()"
 
 	edo rm -vrf "node_modules/sharp/build"
 	edo rm -vrf "node_modules/@img/sharp"*
-	pushd "${S}/node_modules/sharp/src" >/dev/null 2>&1 || die
+	pushd "${S}/node_modules/sharp" >/dev/null 2>&1 || die
 einfo "DEBUG:  PATH:  ${PATH}"
 einfo "DEBUG:  PWD:  ${PWD}"
 		which node >/dev/null || die "DEBUG:  Missing node (1)"
 		local sharp_pv=$(ver_cut 1-2 "${NODE_SHARP_PV}")
 		local sharp_full_pv=$(ver_cut 1-3 "${NODE_SHARP_PV}")
-# Keep in sync with build script from https://github.com/lovell/sharp/blob/v0.35.3/package.json#L97
-		if ! ls ../install/build.js >/dev/null ; then
-ewarn "DEBUG:  Missing ../install/build.js for sharp (1)"
+# Keep in sync with build script from https://github.com/lovell/sharp/blob/v0.35.6/package.json#L97
+		if ! ls "install/build.js" >/dev/null ; then
+eerror "DEBUG:  Missing install/build.js for sharp (1)"
+			die
 		elif [[ "${NODE_SHARP_DEBUG}" == "1" ]] ; then
 einfo "Building Sharp from source (Debug)"
-			node ../install/build.js --debug || die
+			node "install/build.js" --debug || die
 		else
 einfo "Building Sharp from source (Release)"
-			node ../install/build.js || die
+			node "install/build.js" || die
 		fi
 	popd >/dev/null 2>&1 || die
 
@@ -423,21 +424,22 @@ node-sharp_pnpm_rebuild_sharp() {
 
 	edo rm -vrf "node_modules/sharp/build"
 	edo rm -vrf "node_modules/@img/sharp"*
-	pushd "${S}/node_modules/sharp/src" >/dev/null 2>&1 || die
+	pushd "${S}/node_modules/sharp" >/dev/null 2>&1 || die
 einfo "DEBUG:  PATH:  ${PATH}"
 einfo "DEBUG:  PWD:  ${PWD}"
 		which node >/dev/null || die "DEBUG:  Missing node (2)"
 		local sharp_pv=$(ver_cut 1-2 "${NODE_SHARP_PV}")
 		local sharp_full_pv=$(ver_cut 1-3 "${NODE_SHARP_PV}")
-# Keep in sync with build script from https://github.com/lovell/sharp/blob/v0.35.3/package.json#L97
-		if ! ls ../install/build.js >/dev/null ; then
-ewarn "DEBUG:  Missing ../install/build.js for sharp (2)"
+# Keep in sync with build script from https://github.com/lovell/sharp/blob/v0.35.6/package.json#L97
+		if ! ls "install/build.js" >/dev/null ; then
+eerror "DEBUG:  Missing install/build.js for sharp (2)"
+			die
 		elif [[ "${NODE_SHARP_DEBUG}" == "1" ]] ; then
 einfo "Building Sharp from source (Debug)"
-			node ../install/build.js --debug || die
+			node "install/build.js" --debug || die
 		else
 einfo "Building Sharp from source (Release)"
-			node ../install/build.js || die
+			node "install/build.js" || die
 		fi
 	popd >/dev/null 2>&1 || die
 
@@ -568,21 +570,22 @@ node-sharp_yarn_rebuild_sharp() {
 
 	edo rm -vrf "node_modules/sharp/build"
 	edo rm -vrf "node_modules/@img/sharp"*
-	pushd "${S}/node_modules/sharp/src" >/dev/null 2>&1 || die
+	pushd "${S}/node_modules/sharp" >/dev/null 2>&1 || die
 einfo "DEBUG:  PATH:  ${PATH}"
 einfo "DEBUG:  PWD:  ${PWD}"
 		which node >/dev/null || die "DEBUG:  Missing node (3)"
 		local sharp_pv=$(ver_cut 1-2 "${NODE_SHARP_PV}")
 		local sharp_full_pv=$(ver_cut 1-3 "${NODE_SHARP_PV}")
-# Keep in sync with build script from https://github.com/lovell/sharp/blob/v0.35.3/package.json#L97
-		if ! ls ../install/build.js >/dev/null ; then
-ewarn "DEBUG:  Missing ../install/build.js for sharp (3)"
+# Keep in sync with build script from https://github.com/lovell/sharp/blob/v0.35.6/package.json#L97
+		if ! ls "install/build.js" >/dev/null ; then
+eerror "DEBUG:  Missing install/build.js for sharp (3)"
+			die
 		elif [[ "${NODE_SHARP_DEBUG}" == "1" ]] ; then
 einfo "Building Sharp from source (Debug)"
-			node ../install/build.js --debug || die
+			node "install/build.js" --debug || die
 		else
 einfo "Building Sharp from source (Release)"
-			node ../install/build.js || die
+			node "install/build.js" || die
 		fi
 	popd >/dev/null 2>&1 || die
 
