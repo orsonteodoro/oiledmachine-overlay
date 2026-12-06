@@ -290,7 +290,7 @@ RDEPEND+="
 	)
 "
 PATCHES=(
-	"${FILESDIR}/${PN}-8.17.2-simd-options.patch"
+	"${FILESDIR}/${PN}-8.19.0-simd-options.patch"
 )
 
 get_configurations() {
