@@ -22,14 +22,15 @@ NPM_AUDIT_FIX=0 # Breaks build
 #export NODE_SHARP_DEBUG=1
 NODE_SHARP_USE="png svg"
 NODE_SLOT="24"
-SECURE_VERSION_NODE_EBUILD_UPDATE=1793204443
+SECURE_VERSION_NODE_EBUILD_UPDATE=1796509571
 YARN_AUDIT_FIX=0
 YARN_INSTALL_PATH="/opt/${MY_PN}"
 YARN_LOCKFILE_SOURCE="ebuild"
-YARN_SLOT=8
-ELECTRON_BUILDER_PV="26.17.0" # 26.15.7 works, 26.16.1 works
+YARN_SLOT=10
 
 inherit secure-version secure-version-node
+
+ELECTRON_BUILDER_PV="${NODE_ELECTRON_BUILDER_PV}" # 26.15.7 works, 26.16.1 works, 26.17.0 works
 
 NODE_GYP_PV="12.3.0"
 
@@ -104,7 +105,7 @@ SLOT="0/"$(ver_cut "1-2" "${PV}")
 IUSE+="
 ${PATENT_STATUS[@]}
 lame opus svt-av1 theora vorbis vpx x264
-ebuild_revision_53
+ebuild_revision_54
 "
 REQUIRED_USE="
 	!patent_status_nonfree? (
@@ -199,6 +200,10 @@ einfo "Called patch_lockfile"
 			sed -i -e "s|body-parser: \"npm:^2.2.1\"|body-parser: \"npm:^${NODE_BODY_PARSER_2_PV}\"|g" "yarn.lock" || die
 			sed -i -e "s|body-parser: \"npm:^2.3.0\"|body-parser: \"npm:^${NODE_BODY_PARSER_2_PV}\"|g" "yarn.lock" || die
 
+			sed -i -e "s|cross-spawn: \"npm:^7.0.1\"|cross-spawn: \"npm:^${NODE_CROSS_SPAWN_7_PV}\"|g" "yarn.lock" || die
+			sed -i -e "s|cross-spawn: \"npm:^7.0.2\"|cross-spawn: \"npm:^${NODE_CROSS_SPAWN_7_PV}\"|g" "yarn.lock" || die
+			sed -i -e "s|cross-spawn: \"npm:^7.0.6\"|cross-spawn: \"npm:^${NODE_CROSS_SPAWN_7_PV}\"|g" "yarn.lock" || die
+
 			sed -i -e "s|csv-parse: \"npm:^6.2.1\"|csv-parse: \"npm:^${NODE_CSV_PARSE_PV}\"|g" "yarn.lock" || die
 
 			sed -i -e "s#esbuild: ^0.27.0 || ^0.28.0#esbuild: ^${NODE_ESBUILD_PV}#g" "yarn.lock" || die
@@ -210,11 +215,30 @@ einfo "Called patch_lockfile"
 
 			sed -i -e "s|fast-uri: \"npm:^3.0.1\"|fast-uri: \"npm:^${NODE_FAST_URI_3_PV}\"|g" "yarn.lock" || die
 
+			sed -i -e "s|fast-xml-parser: \"npm:^5.5.9\"|fast-xml-parser: \"npm:^${NODE_FAST_XML_PARSER_5_PV}\"|g" "yarn.lock" || die
+			sed -i -e "s|fast-xml-parser: \"npm:^5.8.0\"|fast-xml-parser: \"npm:^${NODE_FAST_XML_PARSER_5_PV}\"|g" "yarn.lock" || die
+
+			sed -i -e "s|glob: \"npm:^7.1.3\"|glob: \"npm:^${NODE_GLOB_PV}\"|g" "yarn.lock" || die
+			sed -i -e "s|glob: \"npm:^7.1.6\"|glob: \"npm:^${NODE_GLOB_PV}\"|g" "yarn.lock" || die
+			sed -i -e "s|glob: \"npm:^10.0.0\"|glob: \"npm:^${NODE_GLOB_PV}\"|g" "yarn.lock" || die
+			sed -i -e "s|glob: \"npm:^13.0.6\"|glob: \"npm:^${NODE_GLOB_PV}\"|g" "yarn.lock" || die
+
 			sed -i -e "s|\"icon-gen/sharp\": \"^0.34.5\"|\"icon-gen/sharp\": \"${NODE_SHARP_PV}\"|g" "package.json" || die
+
+			sed -i -e "s|minimatch: \"npm:^9.0.3\"|minimatch: \"npm:${NODE_MINIMATCH_11_PV}\"|g" "yarn.lock" || die
+			sed -i -e "s|minimatch: \"npm:^9.0.4\"|minimatch: \"npm:${NODE_MINIMATCH_11_PV}\"|g" "yarn.lock" || die
+			sed -i -e "s|minimatch: \"npm:^10.0.1\"|minimatch: \"npm:${NODE_MINIMATCH_11_PV}\"|g" "yarn.lock" || die
+			sed -i -e "s|minimatch: \"npm:^10.2.2\"|minimatch: \"npm:${NODE_MINIMATCH_11_PV}\"|g" "yarn.lock" || die
+			sed -i -e "s|minimatch: \"npm:^10.2.5\"|minimatch: \"npm:${NODE_MINIMATCH_11_PV}\"|g" "yarn.lock" || die
+			sed -i -e "s|minimatch: \"npm:^10.2.6\"|minimatch: \"npm:${NODE_MINIMATCH_11_PV}\"|g" "yarn.lock" || die
 
 			sed -i -e "s|sharp: \"npm:^0.33.4\"|sharp: \"npm:${NODE_SHARP_PV}\"|g" "yarn.lock" || die
 			sed -i -e "s|sharp: \"npm:0.35.4\"|sharp: \"npm:${NODE_SHARP_PV}\"|g" "yarn.lock" || die
 			sed -i -e "s|sharp: \"npm:^0.34.5\"|sharp: \"npm:${NODE_SHARP_PV}\"|g" "yarn.lock" || die
+
+	# Breaks node-sharp_yarn_rebuild_sharp
+#			sed -i -e "s|tar: \"npm:^7.5.4\"|tar: \"npm:${NODE_TAR_PV}\"|g" "yarn.lock" || die
+#			sed -i -e "s|tar: \"npm:^7.5.7\"|tar: \"npm:${NODE_TAR_PV}\"|g" "yarn.lock" || die
 
 			sed -i -e "s|undici: \"npm:^6.23.0\"|undici: \"npm:^${NODE_UNDICI_6_PV}\"|g" "yarn.lock" || die
 			sed -i -e "s|undici: \"npm:^6.25.0\"|undici: \"npm:^${NODE_UNDICI_6_PV}\"|g" "yarn.lock" || die
@@ -242,6 +266,7 @@ einfo "Fixing vulnerabilities"
 
 		L=(
 			"body-parser@^${NODE_BODY_PARSER_2_PV}"
+			"cross-spawn@^${NODE_CROSS_SPAWN_7_PV}"
 		)
 		eyarn add "${L[@]}"
 
@@ -253,6 +278,9 @@ einfo "Fixing vulnerabilities"
 			"sharp@${NODE_SHARP_PV}"
 			"vite@^${NODE_VITE_7_PV}"
 			"@vitest/mocker@^${NODE_AT_VITEST_MOCKER_4_PV}"
+#			"tar@^${NODE_TAR_PV}"
+			"glob@^${NODE_GLOB_PV}"
+			"fast-xml-parser@^${NODE_FAST_XML_PARSER_5_PV}"
 		)
 		eyarn add "${L[@]}" -D
 
