@@ -2,7 +2,7 @@ Title: uutils coreutils is ready
 Author: Orson Teodoro <orsonteodoro@hotmail.com>
 Content-Type: text/plain
 Posted: 2026-12-06
-Revision: 2
+Revision: 3
 News-Item-Format: 2.0
 Display-If-Installed: sys-apps/coreutils
 
@@ -14,12 +14,14 @@ SystemRescue, Gentoo LiveUSB, or rescue partition containing either SystemRescue
 or LiveUSB.
 
 1. Before booting, emerge virtual/coreutils[backup,gnu,uutils], app-admin/coreutils-muxer, sys-apps/uutils-coreutils-alt, sys-apps/gnu-coreutils
-2. Reboot into SystemRescue.
-3. mkdir -p /mnt/gentoo
-4. Mount encrypted / if using dmcrypt
-5. Mount / to /mnt/gentoo
-6. To use uutils coreutils, /mnt/gentoo/switch-coreutils uutils /mnt/gentoo
-7. To switch back to GNU coreutils, /mnt/gentoo/switch-coreutils gnu /mnt/gentoo
+2. mkdir -p /etc/portage/profile
+3. echo "sys-apps/coreutils-9.5" >> /etc/portage/profile/package.provided
+4. Reboot into SystemRescue.
+5. mkdir -p /mnt/gentoo
+6. Mount encrypted / if using dmcrypt
+7. Mount / to /mnt/gentoo
+8. To use uutils coreutils, /mnt/gentoo/switch-coreutils uutils /mnt/gentoo
+9. To switch back to GNU coreutils, /mnt/gentoo/switch-coreutils gnu /mnt/gentoo
 
 uutils coreutils allows to use the memory safe implementation of GNU coreutils.
 uutils coreutils is considered production ready in U26 and has fewer
