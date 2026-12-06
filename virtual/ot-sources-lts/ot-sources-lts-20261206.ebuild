@@ -8,8 +8,6 @@
 EAPI=8
 
 KERNEL_SLOTS=(
-	"kernel_slot_5_10"
-	"kernel_slot_5_15"
 	"kernel_slot_6_1"
 	"kernel_slot_6_6"
 	"kernel_slot_6_12"
@@ -32,12 +30,6 @@ REQUIRED_USE="
 	)
 "
 RDEPEND="
-	kernel_slot_5_10? (
-		~sys-kernel/ot-sources-${LINUX_KERNEL_5_10_PV}
-	)
-	kernel_slot_5_15? (
-		~sys-kernel/ot-sources-${LINUX_KERNEL_5_15_PV}
-	)
 	kernel_slot_6_1? (
 		~sys-kernel/ot-sources-${LINUX_KERNEL_6_1_PV}
 	)

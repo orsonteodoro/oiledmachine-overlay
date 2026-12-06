@@ -1087,7 +1087,7 @@ ewarn "Upstream security update delay from live:  3"
 ewarn "Release quality:  Production ready"
 	else
 ewarn "Upstream security update delay from live:  0"
-ewarn "Release quality:  Entering development quality (adding 7.4 commits, development quality for WIP code, production quality for mature code)"
+ewarn "Release quality:  >= 7.4-rc5 < 7.4-rc6 tag (development quality for WIP code, production quality for mature code)"
 	fi
 ewarn "Merge window:  Closed"
 ewarn
