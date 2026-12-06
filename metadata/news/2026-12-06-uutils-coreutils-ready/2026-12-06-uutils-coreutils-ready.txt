@@ -1,8 +1,8 @@
 Title: uutils coreutils is ready
 Author: Orson Teodoro <orsonteodoro@hotmail.com>
 Content-Type: text/plain
-Posted: 2026-11-23
-Revision: 1
+Posted: 2026-12-06
+Revision: 2
 News-Item-Format: 2.0
 Display-If-Installed: sys-apps/coreutils
 
@@ -25,3 +25,6 @@ uutils coreutils allows to use the memory safe implementation of GNU coreutils.
 uutils coreutils is considered production ready in U26 and has fewer
 vulnerabilities in recent months.  This overlay will be testing uutils coreutils
 as the systemwide default.
+
+To test if see if you are using uutils coreutils, you can use ls --help or
+id --help and there should no be no reference to GNU.
