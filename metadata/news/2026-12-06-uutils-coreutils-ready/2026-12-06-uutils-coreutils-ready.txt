@@ -20,3 +20,8 @@ or LiveUSB.
 5. Mount / to /mnt/gentoo
 6. To use uutils coreutils, /mnt/gentoo/switch-coreutils uutils /mnt/gentoo
 7. To switch back to GNU coreutils, /mnt/gentoo/switch-coreutils gnu /mnt/gentoo
+
+uutils coreutils allows to use the memory safe implementation of GNU coreutils.
+uutils coreutils is considered production ready in U26 and has fewer
+vulnerabilities in recent months.  This overlay will be testing uutils coreutils
+as the systemwide default.
