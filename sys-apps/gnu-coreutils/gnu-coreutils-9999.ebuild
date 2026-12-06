@@ -341,7 +341,7 @@ src_prepare() {
 }
 
 get_prefix() {
-	echo "/usr/lib/${PN}"
+	echo "/lib/${PN}"
 }
 
 src_configure() {

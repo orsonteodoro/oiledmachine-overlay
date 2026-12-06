@@ -203,7 +203,7 @@ LICENSE+="
 SLOT="0"
 IUSE="
 debug kill hostname selinux test
-ebuild_revision_4
+ebuild_revision_5
 "
 RESTRICT="!test? ( test )"
 
@@ -259,7 +259,7 @@ src_configure() {
 }
 
 get_prefix() {
-	echo "/usr/lib/${MY_PN}"
+	echo "/lib/${MY_PN}"
 }
 
 src_compile() {
