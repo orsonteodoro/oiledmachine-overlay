@@ -1,4 +1,4 @@
-Title: uutils is ready
+Title: uutils coreutils is ready
 Author: Orson Teodoro <orsonteodoro@hotmail.com>
 Content-Type: text/plain
 Posted: 2026-11-23

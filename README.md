@@ -46,7 +46,7 @@ to the .txt file at:
 
 The selected first news items:
 
-* 2026-12-06 - [uutils ready](https://github.com/orsonteodoro/oiledmachine-overlay/blob/master/metadata/news/2026-12-06-uutils-ready/2026-12-06-uutils-ready.txt)
+* 2026-12-06 - [uutils coreutils is ready](https://github.com/orsonteodoro/oiledmachine-overlay/blob/master/metadata/news/2026-12-06-uutils-coreutils-ready/2026-12-06-uutils-coreutils-ready.txt)
 * 2026-11-22 - [PHP advisory](https://github.com/orsonteodoro/oiledmachine-overlay/blob/master/metadata/news/2026-11-23-php-advisory/2026-11-23-php-advisory.txt)
 * 2026-11-22 - [Java4Shell advisory](https://github.com/orsonteodoro/oiledmachine-overlay/blob/master/metadata/news/2026-11-23-java4shell-advisory/2026-11-23-java4shell-advisory.txt)
 * 2026-11-22 - [KVM hypervisor escape advisory](https://github.com/orsonteodoro/oiledmachine-overlay/blob/master/metadata/news/2026-11-22-kvm-hypervisor-escape-advisory/2026-11-22-kvm-hypervisor-escape-advisory.txt)
