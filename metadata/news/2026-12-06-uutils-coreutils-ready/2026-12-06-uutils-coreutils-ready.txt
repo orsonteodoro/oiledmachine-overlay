@@ -2,7 +2,7 @@ Title: uutils coreutils is ready
 Author: Orson Teodoro <orsonteodoro@hotmail.com>
 Content-Type: text/plain
 Posted: 2026-12-06
-Revision: 5
+Revision: 6
 News-Item-Format: 2.0
 Display-If-Installed: sys-apps/coreutils
 
@@ -13,7 +13,7 @@ To switch to uutils as the systemwide default, you need either one of the follow
 SystemRescue, Minimal Installation CD; or rescue partition (based on either
 SystemRescue, Minimal Installation CD, or stage3).
 
-1. Before booting, emerge virtual/coreutils[backup,gnu,uutils], app-admin/coreutils-muxer, sys-apps/uutils-coreutils-alt, sys-apps/gnu-coreutils [1]
+1. Before rebooting, emerge virtual/coreutils[backup,gnu,uutils], app-admin/coreutils-muxer, sys-apps/uutils-coreutils-alt, sys-apps/gnu-coreutils [1]
 2. mkdir -p /etc/portage/profile
 3. echo "sys-apps/coreutils-9.5" >> /etc/portage/profile/package.provided
 4. Reboot into SystemRescue.
