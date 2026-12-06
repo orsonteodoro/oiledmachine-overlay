@@ -2,7 +2,7 @@ Title: uutils coreutils is ready
 Author: Orson Teodoro <orsonteodoro@hotmail.com>
 Content-Type: text/plain
 Posted: 2026-12-06
-Revision: 3
+Revision: 4
 News-Item-Format: 2.0
 Display-If-Installed: sys-apps/coreutils
 
@@ -10,8 +10,8 @@ The uutils-coreutils muxer has been tested.  The muxer allows you
 to switch between GNU coreutils or uutils coreutils as the systemwide default.
 
 To switch to uutils as the systemwide default, you need either one of the following
-SystemRescue, Gentoo LiveUSB, or rescue partition containing either SystemRescue
-or LiveUSB.
+SystemRescue, Minimal Installation CD; or rescue partition (based on either
+SystemRescue, Minimal Installation CD, or stage3).
 
 1. Before booting, emerge virtual/coreutils[backup,gnu,uutils], app-admin/coreutils-muxer, sys-apps/uutils-coreutils-alt, sys-apps/gnu-coreutils
 2. mkdir -p /etc/portage/profile
