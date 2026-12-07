@@ -543,7 +543,7 @@ EOF
 
 einfo "Building gn"
 		eninja -C out gn
-		export PATH="${WORKDIR}/gn-${GN_COMMIT}/out:${PATH}"
+		export PATH="${WORKDIR}/gn/out:${PATH}"
 		gn --version || die
 		filter-flags -D_LARGEFILE64_SOURCE
 	popd >/dev/null 2>&1 || die
