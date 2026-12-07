@@ -7,7 +7,7 @@ EAPI=8
 # This ebuild contains AI generated code and AI synthetic data.
 
 # D11, D12, D13, D14, F36, F37, F38, F39, F40, F41, F42, F43, U22, U24, U25
-# See /var/tmp/portage/www-client/firefox-153.7.0e/work/firefox-153.7.0/taskcluster/kinds/bootstrap/kind.yml
+# See /var/tmp/portage/www-client/firefox-153.8.0e/work/firefox-153.8.0/taskcluster/kinds/bootstrap/kind.yml
 
 # 127.0.1 -> 129.0.2
 # 129.0.2 -> 130.0.0
@@ -48,6 +48,7 @@ EAPI=8
 # 153.4.0 -> 153.5.0
 # 153.5.1 -> 153.6.0
 # 153.6.0 -> 153.7.0
+# 153.7.0 -> 153.8.0
 
 # Originally based on the firefox-89.0.ebuild from the gentoo-overlay,
 # with update sync updated to this version of the ebuild.
@@ -63,28 +64,28 @@ EAPI=8
 #
 # For dependency versioning, see also
 # https://firefox-source-docs.mozilla.org/setup/linux_build.html
-# https://www.mozilla.org/en-US/firefox/153.7.0/system-requirements/
-# /var/tmp/portage/www-client/firefox-153.7.0e/work/firefox-153.7.0/moz.configure
-# /var/tmp/portage/www-client/firefox-153.7.0e/work/firefox-153.7.0/dom/media/platforms/ffmpeg//FFmpegRuntimeLinker.cpp L41 [y component in x.y.z subslot in ebuild.  >= n0.8 for 53]
-# /var/tmp/portage/www-client/firefox-153.7.0e/work/firefox-153.7.0/security/nss/lib/nss/nss.h
-# /var/tmp/portage/www-client/firefox-153.7.0e/work/firefox-153.7.0/gfx/graphite2/include/graphite2/Font.h L31
-# /var/tmp/portage/www-client/firefox-153.7.0e/work/firefox-153.7.0/gfx/harfbuzz/moz.yaml
-# /var/tmp/portage/www-client/firefox-153.7.0e/work/firefox-153.7.0/intl/icu/source/common/unicode/uvernum.h L63
-# /var/tmp/portage/www-client/firefox-153.7.0e/work/firefox-153.7.0/ipc/chromium/src/third_party/libevent/configure.ac L8
-# /var/tmp/portage/www-client/firefox-153.7.0e/work/firefox-153.7.0/media/libjpeg/jconfig.h L7
-# /var/tmp/portage/www-client/firefox-153.7.0e/work/firefox-153.7.0/media/libpng/png.h L281
-# /var/tmp/portage/www-client/firefox-153.7.0e/work/firefox-153.7.0/media/libvpx/config/vpx_version.h L8
-# /var/tmp/portage/www-client/firefox-153.7.0e/work/firefox-153.7.0/media/libwebp/moz.yaml L16, live
-# /var/tmp/portage/www-client/firefox-153.7.0e/work/firefox-153.7.0/modules/freetype2/include/freetype/freetype.h L5175
-# /var/tmp/portage/www-client/firefox-153.7.0e/work/firefox-153.7.0/nsprpub/pr/include/prinit.h L35
-# /var/tmp/portage/www-client/firefox-153.7.0e/work/firefox-153.7.0/third_party/aom/CHANGELOG
-# /var/tmp/portage/www-client/firefox-153.7.0e/work/firefox-153.7.0/third_party/dav1d/meson.build L26
-# /var/tmp/portage/www-client/firefox-153.7.0e/work/firefox-153.7.0/third_party/pipewire/pipewire/version.h L49
-# /var/tmp/portage/www-client/firefox-153.7.0e/work/firefox-153.7.0/taskcluster/kinds/toolchain/node.yml
-# /var/tmp/portage/www-client/firefox-153.7.0e/work/firefox-153.7.0/taskcluster/kinds/toolchain/rust.yml
-# /var/tmp/portage/www-client/firefox-153.7.0e/work/firefox-153.7.0/taskcluster/kinds/fetch/toolchains.yml
+# https://www.mozilla.org/en-US/firefox/153.8.0/system-requirements/
+# /var/tmp/portage/www-client/firefox-153.8.0e/work/firefox-153.8.0/moz.configure
+# /var/tmp/portage/www-client/firefox-153.8.0e/work/firefox-153.8.0/dom/media/platforms/ffmpeg//FFmpegRuntimeLinker.cpp L41 [y component in x.y.z subslot in ebuild.  >= n0.8 for 53]
+# /var/tmp/portage/www-client/firefox-153.8.0e/work/firefox-153.8.0/security/nss/lib/nss/nss.h
+# /var/tmp/portage/www-client/firefox-153.8.0e/work/firefox-153.8.0/gfx/graphite2/include/graphite2/Font.h L31
+# /var/tmp/portage/www-client/firefox-153.8.0e/work/firefox-153.8.0/gfx/harfbuzz/moz.yaml
+# /var/tmp/portage/www-client/firefox-153.8.0e/work/firefox-153.8.0/intl/icu/source/common/unicode/uvernum.h L63
+# /var/tmp/portage/www-client/firefox-153.8.0e/work/firefox-153.8.0/ipc/chromium/src/third_party/libevent/configure.ac L8
+# /var/tmp/portage/www-client/firefox-153.8.0e/work/firefox-153.8.0/media/libjpeg/jconfig.h L7
+# /var/tmp/portage/www-client/firefox-153.8.0e/work/firefox-153.8.0/media/libpng/png.h L281
+# /var/tmp/portage/www-client/firefox-153.8.0e/work/firefox-153.8.0/media/libvpx/config/vpx_version.h L8
+# /var/tmp/portage/www-client/firefox-153.8.0e/work/firefox-153.8.0/media/libwebp/moz.yaml L16, live
+# /var/tmp/portage/www-client/firefox-153.8.0e/work/firefox-153.8.0/modules/freetype2/include/freetype/freetype.h L5175
+# /var/tmp/portage/www-client/firefox-153.8.0e/work/firefox-153.8.0/nsprpub/pr/include/prinit.h L35
+# /var/tmp/portage/www-client/firefox-153.8.0e/work/firefox-153.8.0/third_party/aom/CHANGELOG
+# /var/tmp/portage/www-client/firefox-153.8.0e/work/firefox-153.8.0/third_party/dav1d/meson.build L26
+# /var/tmp/portage/www-client/firefox-153.8.0e/work/firefox-153.8.0/third_party/pipewire/pipewire/version.h L49
+# /var/tmp/portage/www-client/firefox-153.8.0e/work/firefox-153.8.0/taskcluster/kinds/toolchain/node.yml
+# /var/tmp/portage/www-client/firefox-153.8.0e/work/firefox-153.8.0/taskcluster/kinds/toolchain/rust.yml
+# /var/tmp/portage/www-client/firefox-153.8.0e/work/firefox-153.8.0/taskcluster/kinds/fetch/toolchains.yml
 #   Keyword searches:  cbindgen-, llvm-, nasm, pkgconf-, zlib
-# /var/tmp/portage/www-client/firefox-153.7.0e/work/firefox-153.7.0/taskcluster
+# /var/tmp/portage/www-client/firefox-153.8.0e/work/firefox-153.8.0/taskcluster
 #   Keyword search:  gtk
 
 # Track http://ftp.mozilla.org/pub/firefox/releases/ for version updates.
@@ -106,7 +107,7 @@ unset __
 
 # To check every minor version or update MOZ_LANGS use the code below:
 __='
-PV="153.7.0"
+PV="153.8.0"
 wget -q -O - "http://ftp.mozilla.org/pub/firefox/releases/${PV}/linux-x86_64/xpi/" \
 	| grep "href.*linux-x86_64"  \
 	| cut -f 3 -d ">" \
@@ -123,7 +124,7 @@ unset __
 
 __='
 # For dependency versions, scan also with:
-SRC="/var/tmp/portage/www-client/firefox-153.7.0e/work/firefox-153.7.0"
+SRC="/var/tmp/portage/www-client/firefox-153.8.0e/work/firefox-153.8.0"
 grep -E \
 	-e "[0-9]+\.[0-9]+(\.[0-9]+)?" \
 	-e "dependency" \
@@ -190,7 +191,7 @@ RUSTFLAGS_HARDENED_USE_CASES="network sensitive-data untrusted-data web-browser"
 RUSTFLAGS_HARDENED_VULNERABILITY_HISTORY="BO CE DOS HO IBC ID IO JITM MC NPD OOBA OOBR OOBW PE SA SB SBE SO SOPB UAF UM TC"
 DBUS_PV="0.60"
 EBUILD_MAINTAINER_MODE=0
-FIREFOX_PATCHSET="firefox-${PV%%.*}esr-patches-05.tar.xz"
+FIREFOX_PATCHSET="firefox-${PV%%.*}esr-patches-06.tar.xz"
 GAPI_KEY_MD5="709560c02f94b41f9ad2c49207be6c54"
 GLOCATIONAPI_KEY_MD5="ffb7895e35dedf832eb1c5d420ac7420"
 LICENSE_FINGERPRINT="\
@@ -203,7 +204,7 @@ MOZILLA_FIVE_HOME="" # Global variable
 NABIS=0 # Global variable
 NASM_PV="2.14.02"
 NODE_SLOT=22
-PYTHON_COMPAT=( "python3_"{10..13} )
+PYTHON_COMPAT=( "python3_"{11..14} )
 PYTHON_REQ_USE="ncurses,sqlite,ssl"
 RUST_MAX_VER="${RUST_LLVM_LIVE_PV}"
 RUST_MIN_VER="${RUST_LLVM_LIVE_PV}"
@@ -302,92 +303,96 @@ declare -A CFLAGS_RDEPEND=(
 	["media-libs/libvpx"]=">=;-O1" # -O0 causes FPS to lag below 25 FPS.
 )
 
-MITIGATION_DATE="Nov 10, 2026" # Official annoucement (advisories)
-MITIGATION_LAST_UPDATE=1794287280 # From `date +%s -d "09-Nov-2026 21:08"` From ftp source code
-MITIGATION_URI="https://www.mozilla.org/en-US/security/advisories/mfsa2026-127/"
+MITIGATION_DATE="Nov 24, 2026" # Official annoucement (advisories)
+MITIGATION_LAST_UPDATE=1795469040 # From `date +%s -d "23-Nov-2026 13:24"` From https://ftp.mozilla.org/pub/firefox/releases/153.8.0esr/source/
+MITIGATION_URI="https://www.mozilla.org/en-US/security/advisories/mfsa2026-133/"
 VULNERABILITIES_FIXED=(
-	# 153.7.0
-	"CVE-2026-124853;IBC, SBE;"
-	"CVE-2026-124854;PE;"
-	"CVE-2026-124855;SBE;"
-	"CVE-2026-124856;IBC;"
-	"CVE-2026-124857;UAF;"
-	"CVE-2026-124858;UAF;"
-	"CVE-2026-124859;IBC, SBE;"
-	"CVE-2026-124860;UAF;"
-	"CVE-2026-124861;UAF, SBE;"
-	"CVE-2026-124862;UAF;"
-	"CVE-2026-118007;UAF;"
-	"CVE-2026-124863;UAF;"
-	"CVE-2026-124864;UAF, SBE;"
-	"CVE-2026-124865;UAF;"
-	"CVE-2026-124866;UAF;"
-	"CVE-2026-124868;IBC;"
-	"CVE-2026-124869;UAF;"
-	"CVE-2026-124870;IBC;"
-	"CVE-2026-124872;UAF;"
-	"CVE-2026-124873;;"
-	"CVE-2026-124874;SOPB, WBSPB;"
-	"CVE-2026-124875;IBC;"
-	"CVE-2026-124876;UAF;"
-	"CVE-2026-124877;UAF;"
-	"CVE-2026-124879;;"
-	"CVE-2026-124880;UAF;"
-	"CVE-2026-124881;UAF;"
-	"CVE-2026-124882;UAF;"
-	"CVE-2026-124883;UAF;"
-	"CVE-2026-124884;UAF;"
-	"CVE-2026-124885;UAF;"
-	"CVE-2026-124886;;"
-	"CVE-2026-124887;IBC;"
-	"CVE-2026-124888;IBC;"
-	"CVE-2026-124889;UAF;"
-	"CVE-2026-124890;UAF;"
-	"CVE-2026-124891;IBC;"
-	"CVE-2026-124892;UAF;"
-	"CVE-2026-124893;UAF;"
-	"CVE-2026-124894;UAF;"
-	"CVE-2026-124895;UAF;"
-	"CVE-2026-124896;;"
-	"CVE-2026-124897;UAF;"
-	"CVE-2026-124898;UAF;"
-	"CVE-2026-124899;UAF;"
-	"CVE-2026-124901;;"
-	"CVE-2026-124902;RC, SOPB, WBSPB;"
-	"CVE-2026-124903;UAF, SBE;"
-	"CVE-2026-124905;SBE;"
-	"CVE-2026-124906;UAF;"
-	"CVE-2026-124907;UAF, PE, SBE;"
-	"CVE-2026-124909;ID;"
-	"CVE-2026-124910;SB;"
-	"CVE-2026-124912;;"
-	"CVE-2026-118019;RC, UAF;"
-	"CVE-2026-124913;IOV;"
-	"CVE-2026-124914;IOV;"
-	"CVE-2026-124915;IBC;"
-	"CVE-2026-124917;UAF, SBE;"
-	"CVE-2026-124918;IBC, PE;"
-	"CVE-2026-124919;UAF, PE;"
-	"CVE-2026-124922;UAF;"
-	"CVE-2026-118021;UAF, SBE;"
-	"CVE-2026-124924;IBC;"
-	"CVE-2026-124926;IBC;"
-	"CVE-2026-124927;IOV;"
-	"CVE-2026-124929;ID;"
-	"CVE-2026-118024;UAF;"
-	"CVE-2026-124930;ID;"
-	"CVE-2026-124931;SOPB, WBSPB;"
-	"CVE-2026-124932;UAF;"
-	"CVE-2026-124933;SBE;"
-	"CVE-2026-124934;;"
-	"CVE-2026-124935;UB;"
-	"CVE-2026-124938;SB;"
-	"CVE-2026-124939;JITM;"
-	"CVE-2026-124940;SB;"
-	"CVE-2026-124941;ID;"
-	"CVE-2026-124942;;"
-	"CVE-2026-124948;UAF, IBC;"
-	"CVE-2026-124951;PE;"
+	# 153.8.0
+	"CVE-2026-135500;IO, PE;"
+	"CVE-2026-135503;;"
+	"CVE-2026-135504;UAF, PE;"
+	"CVE-2026-135505;IBC, PE;"
+	"CVE-2026-135506;SBE;"
+	"CVE-2026-135507;UAF;"
+	"CVE-2026-135508;UAF, SBE;"
+	"CVE-2026-135509;UAF, SBE;"
+	"CVE-2026-135511;UAF;"
+	"CVE-2026-135512;UAF;"
+	"CVE-2026-135514;UAF;"
+	"CVE-2026-135515;IBC;"
+	"CVE-2026-135516;;"
+	"CVE-2026-135517;UAF;"
+	"CVE-2026-135518;UAF;"
+	"CVE-2026-135519;UAF, SBE;"
+	"CVE-2026-135610;;"
+	"CVE-2026-135520;SBE;"
+	"CVE-2026-135521;SBE;"
+	"CVE-2026-135524;UAF;"
+	"CVE-2026-135525;UAF, SBE;"
+	"CVE-2026-135526;UAF;"
+	"CVE-2026-135527;UAF;"
+	"CVE-2026-135528;RC;"
+	"CVE-2026-135529;SBE;"
+	"CVE-2026-135530;IBC, SBE;"
+	"CVE-2026-135531;UAF, PE;"
+	"CVE-2026-135532;UAF;"
+	"CVE-2026-135533;IBC;"
+	"CVE-2026-135534;UAF;"
+	"CVE-2026-135535;IBC;"
+	"CVE-2026-135536;UM, ID;"
+	"CVE-2026-135537;IBC;"
+	"CVE-2026-135538;UAF;"
+	"CVE-2026-135539;UAF;"
+	"CVE-2026-135540;IBC;"
+	"CVE-2026-135541;UAF;"
+	"CVE-2026-135542;IBC;"
+	"CVE-2026-135543;;"
+	"CVE-2026-135544;;"
+	"CVE-2026-135545;;"
+	"CVE-2026-135546;IBC, PE;"
+	"CVE-2026-135547;IBC, SBE;"
+	"CVE-2026-135548;UAF;"
+	"CVE-2026-135549;UAF;"
+	"CVE-2026-135550;;"
+	"CVE-2026-135551;UAF;"
+	"CVE-2026-135552;UAF;"
+	"CVE-2026-135553;UAF;"
+	"CVE-2026-135554;UAF;"
+	"CVE-2026-135555;UAF;"
+	"CVE-2026-135556;;"
+	"CVE-2026-135557;UAF;"
+	"CVE-2026-135558;UM, ID;"
+	"CVE-2026-135611;PE;"
+	"CVE-2026-135560;UAF;"
+	"CVE-2026-135562;IOV;"
+	"CVE-2026-135612;PE;"
+	"CVE-2026-135563;IOV;"
+	"CVE-2026-135613;SB;"
+	"CVE-2026-135565;UAF;"
+	"CVE-2026-135567;IBC;"
+	"CVE-2026-135568;UAF;"
+	"CVE-2026-135570;UAF;"
+	"CVE-2026-135571;UAF, SBE;"
+	"CVE-2026-135572;ID;"
+	"CVE-2026-135573;SB;"
+	"CVE-2026-135579;IBC, PE;"
+	"CVE-2026-135581;UAF;"
+	"CVE-2026-135584;RC;"
+	"CVE-2026-135585;UAF, OF;"
+	"CVE-2026-135587;ID;"
+	"CVE-2026-135588;UAF;"
+	"CVE-2026-135590;UAF;"
+	"CVE-2026-135592;;"
+	"CVE-2026-135595;UM, ID;"
+	"CVE-2026-135596;IBC, SBE;"
+	"CVE-2026-135597;UAF, SBE;"
+	"CVE-2026-135601;;"
+	"CVE-2026-135603;;"
+	"CVE-2026-135604;;"
+	"CVE-2026-135605;SB;"
+	"CVE-2026-135606;;"
+	"CVE-2026-135608;;"
+	"CVE-2026-135609;;"
 )
 
 inherit cflags-depends cflags-hardened check-compiler-switch check-linker
@@ -412,12 +417,12 @@ SRC_URI="
 	${PATCH_URIS[@]}
 	wasm-sandbox? (
 		amd64? (
-			llvm_slot_23? (
+			llvm_slot_${RUST_LLVM_LIVE_SLOT}? (
 				https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-${WASI_SLOTS[23]%.*}/wasi-sdk-${WASI_SLOTS[23]}-x86_64-linux.tar.gz
 			)
 		)
 		arm64? (
-			llvm_slot_23? (
+			llvm_slot_${RUST_LLVM_LIVE_SLOT}? (
 				https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-${WASI_SLOTS[23]%.*}/wasi-sdk-${WASI_SLOTS[23]}-arm64-linux.tar.gz
 			)
 		)
@@ -1479,7 +1484,7 @@ eerror "Failed to read used LLVM version from rustc!"
 			fi
 		fi
 
-		if use llvm_slot_22 ; then
+		if use llvm_slot_${RUST_LLVM_LIVE_SLOT} ; then
 			verify_rust_nightly
 		fi
 
