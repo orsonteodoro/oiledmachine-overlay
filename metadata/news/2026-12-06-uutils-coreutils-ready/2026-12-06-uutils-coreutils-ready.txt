@@ -2,7 +2,7 @@ Title: uutils coreutils is ready
 Author: Orson Teodoro <orsonteodoro@hotmail.com>
 Content-Type: text/plain
 Posted: 2026-12-06
-Revision: 6
+Revision: 7
 News-Item-Format: 2.0
 Display-If-Installed: sys-apps/coreutils
 
