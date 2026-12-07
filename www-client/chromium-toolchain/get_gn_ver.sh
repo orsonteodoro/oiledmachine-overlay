@@ -2,7 +2,7 @@
 
 main() {
 	# Commit from https://gn.googlesource.com/gn/+log
-	# See also https://github.com/chromium/chromium/blob/158.0.8127.36/DEPS#L571
+	# See also https://github.com/chromium/chromium/blob/158.0.8127.107/DEPS#L571
 	GN_COMMIT=${GN_COMMIT:-"938087829fcbcc8fd87835ee301dd522c7637685"}
 	echo "GN_COMMIT: ${GN_COMMIT}"
 
