@@ -142,7 +142,6 @@ EAPI=8
 # https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/jsoncpp								# Stable used instead.  Both the submodule and version are old, but the submodule is newer.
 # https://github.com/chromium/chromium/blob/158.0.8127.107/third_party/libaom/source/config/config/aom_version.h#L19			# Stable
 # https://github.com/chromium/chromium/blob/158.0.8127.107/third_party/libpng/png.h#L288						# Stable
-# https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/libsecret							# Stable used instead.  The revision is newer than the suggested version.
 # https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/libusb								# Stable
 # https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/libvpx								# Live
 # https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/libwebp								# Live, used the version suggested in cpe prefix not the commit
@@ -1145,7 +1144,6 @@ HAS_NO_GLIBCXX=(
 	"-system-libjpeg-turbo"			# S0					security-critical
 	"-system-libopenjpeg"			# S0					security-critical
 	"-system-libpng"			# S0					security-critical
-	"-system-libsecret"			# S2					sensitive-data
 	"-system-libtiff"			# S0					security-critical
 	"-system-libusb"			# S0					security-critical
 	"-system-libvpx"			# S0					security-critical
@@ -1185,7 +1183,6 @@ SYSTEM_USE=(
 	"-system-libaom"			# S0					security-critical
 	"-system-libjpeg-turbo"			# S0					security-critical
 	"-system-libpng"			# S0					security-critical
-	"-system-libsecret"			# S2					sensitive-data
 	"-system-libusb"			# S0					security-critical
 	"-system-libvpx"			# S0					security-critical
 	"-system-libwebp"			# S0					security-critical
@@ -2141,9 +2138,6 @@ COMMON_SNAPSHOT_DEPEND="
 	system-libpng? (
 		>=media-libs/libpng-${LIBPNG_PV}:=[${MULTILIB_USEDEP}]
 	)
-	system-libsecret? (
-		>=app-crypt/libsecret-${LIBSECRET_PV}:=[${MULTILIB_USEDEP}]
-	)
 	system-libtiff? (
 		>=media-libs/tiff-${TIFF_PV}:=[${MULTILIB_USEDEP}]
 	)
@@ -2444,7 +2438,6 @@ For native file dialogs in KDE, install kde-apps/kdialog.
 To make password storage work with your desktop environment you may have install
 one of the supported credentials management applications:
 
-  - app-crypt/libsecret    (GNOME)
   - kde-frameworks/kwallet (KDE)
 
 If you have one of above packages installed, but don't want to use them in
@@ -3046,7 +3039,7 @@ verify_compiler_flags_hardening() {
 
 		"unconditional:app-arch/bzip2:untrusted-data"
 		"unconditional:dev-libs/expat:attack-surface-risk,untrusted-data"				# SVG, extensions
-		"unconditional:dev-libs/glib:attack-surface-risk,sensitive-data"				# GNOME keyring, or libsecret storage
+		"unconditional:dev-libs/glib:attack-surface-risk,sensitive-data"				# GNOME keyring
 		"unconditional:dev-libs/nspr:sensitive-data"
 		"unconditional:dev-libs/nss:sensitive-data,untrusted-data"
 		#"unconditional:dev-util/spirv-tools:untrusted-data"						# RDEPEND of mesa, deferred to USE=system-spirv-tools
@@ -3078,7 +3071,6 @@ verify_compiler_flags_hardening() {
 		"system-libjpeg-turbo:media-libs/libjpeg-turbo:sensitive-data,untrusted-data"			# PII
 		"system-libopenjpeg:media-libs/openjpeg:untrusted-data"
 		"system-libpng:media-libs/libpng:sensitive-data,untrusted-data"					# PII
-		"system-libsecret:app-crypt/libsecret:sensitive-data"
 		"system-libusb:dev-libs/libusb:attack-surface-risk"
 		"system-libvpx:media-libs/libvpx:sensitive-data,untrusted-data"					# PII
 		"system-libwebp:media-libs/libwebp:sensitive-data,untrusted-data"				# PII
@@ -4333,7 +4325,6 @@ einfo "V8 version:  ${v8_pv_c1}.${v8_pv_c2}.${v8_pv_c3}.${v8_pv_c4}"
 #	fi
 
 	PATCHES+=(
-#		"${FILESDIR}/extra-patches/${PN}-143.0.7499.192-system-libsecret-includes-path.patch"
 		"${FILESDIR}/extra-patches/${PN}-143.0.7499.192-custom-march.patch"
 		"${FILESDIR}/extra-patches/${PN}-153.0.8010.36-optionalize-sanitize-array-bounds.patch"
 		"${FILESDIR}/extra-patches/${PN}-158.0.8127.107-xnnpack-scalar-fallback.patch"
@@ -5108,7 +5099,6 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/ipcz"
 		"third_party/jinja2"
 		$(_keeplibs_usex system-jsoncpp '' 'third_party/jsoncpp')
-		"third_party/khronos"
 		"third_party/lens_server_proto"
 		"third_party/leveldatabase"
 		"third_party/libaddressinput"
@@ -5124,7 +5114,6 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/libpfm4"
 		"third_party/libphonenumber"
 		$(_keeplibs_usex system-libpng '' 'third_party/libpng')
-		$(_keeplibs_usex system-libsecret '' 'third_party/libsecret')
 		"third_party/libsrtp"
 		"third_party/libsync"
 		"third_party/libtess2/libtess2"
@@ -5162,6 +5151,7 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/node"
 		"third_party/oak/chromium/proto"
 		"third_party/oak/chromium/proto/attestation"
+		"third_party/oak/src/oak_session/tls"
 		"third_party/omnibox_proto"
 		"third_party/one_euro_filter"
 		"third_party/openscreen"
@@ -5349,7 +5339,7 @@ eerror "The following \`keeplibs\` directories were not found in the source tree
 		for lib in "${not_found_libs[@]}"; do
 			eerror "  ${lib}"
 		done
-eerror "Please update the ebuild."
+eerror "Please update the ebuild to remove or disable those keeplibs rows."
 		die
 	fi
 
@@ -8190,9 +8180,6 @@ _configure_features() {
 		$(use system-libpng && echo "
 			libpng
 		")
-		$(use system-libsecret && echo "
-			libsecret
-		")
 		$(use system-libvpx && echo "
 			libvpx
 		")
@@ -8600,7 +8587,6 @@ ewarn "The system-re2 USE flag is experimental with multislot re2.  Consider dis
 		"use_system_libjpeg=$(usex system-libjpeg-turbo true false)"		# For angle, libjpeg, pdfium, unbundle
 		"use_system_libopenjpeg2=$(usex system-libopenjpeg true false)"		# For pdfium
 		"use_system_libpng=$(usex system-libpng true false)"			# For pdfium, skia, unbundle
-#		"use_system_libsecret=$(usex system-libsecret true false)"		# For unbundle, missing gn* reference
 		"use_system_libtiff=$(usex system-libtiff true false)"			# For pdfium
 #		"use_system_minigbm=$(usex system-minigbm true false)"			# For minigbm, false is production setting on linux which default in build scripts, third_party/minigbm/BUILD.gn
 		"use_system_opus=$(usex system-opus true false)"			# For opus
