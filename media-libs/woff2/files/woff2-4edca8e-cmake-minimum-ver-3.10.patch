@@ -1,0 +1,12 @@
+diff '--color=auto' -urp woff2-9999.orig/CMakeLists.txt woff2-9999/CMakeLists.txt
+--- woff2-9999.orig/CMakeLists.txt	2026-12-06 21:07:28.474221820 -0800
++++ woff2-9999/CMakeLists.txt	2026-12-06 21:08:29.058246381 -0800
+@@ -3,7 +3,7 @@
+ # Distributed under MIT license.
+ # See file LICENSE for detail or copy at https://opensource.org/licenses/MIT
+ 
+-cmake_minimum_required(VERSION 3.5.0)
++cmake_minimum_required(VERSION 3.10)
+ 
+ project(woff2)
+ 

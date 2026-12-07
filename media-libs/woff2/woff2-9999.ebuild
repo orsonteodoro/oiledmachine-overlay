@@ -18,7 +18,7 @@ if [[ "${PV}" =~ "9999" ]] ; then
 	EGIT_SUBMODULES=(
 		'-brotli'
 	)
-	FALLBACK_COMMIT="fb9c3379f2605b10f3e8f1d9636664ab5576775c"
+	FALLBACK_COMMIT="4edca8e204ce91eb79a0d4064a3801c075bb971e"
 	EGIT_BRANCH="master"
 	EGIT_REPO_URI="https://github.com/google/woff2.git"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -36,7 +36,7 @@ LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~alpha amd64 arm arm64 hppa ~loong ~m68k ~mips ppc ppc64 ~riscv ~s390 sparc x86 ~amd64-linux ~x86-linux ~x64-macos ~x64-solaris"
 IUSE+="
-ebuild_revision_12
+ebuild_revision_13
 "
 
 RDEPEND=">=app-arch/brotli-9999:="
@@ -45,7 +45,7 @@ BDEPEND="virtual/pkgconfig"
 
 PATCHES=(
 	"${FILESDIR}"/${PN}-1.0.2-gcc15.patch
-	"${FILESDIR}"/${PN}-cmake-minimum-ver-3.10.patch #951837
+	"${FILESDIR}"/${PN}-4edca8e-cmake-minimum-ver-3.10.patch #951837
 )
 
 src_unpack() {
