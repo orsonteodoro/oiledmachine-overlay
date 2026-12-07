@@ -1,1 +1,6 @@
-/opt/typescript/7.0.2/.bin/tsc
+#!/bin/bash
+PATH="/opt/typescript/@PV@/bin:${PATH}"
+PATH="/usr/lib/node/@NODE_SLOT@/bin:${PATH}"
+export PATH
+cd "/opt/typescript/@PV@"
+"/opt/typescript/@PV@/bin/tsc" "${@}"
