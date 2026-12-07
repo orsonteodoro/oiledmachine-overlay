@@ -22,10 +22,28 @@ EAPI=8
 #
 
 #
-# Patchsets
-# https://github.com/ungoogled-software/ungoogled-chromium
-# https://github.com/uazo/cromite
+# The G23 distro patchset is banned for failing to meet weekly update.
 #
+# Patchsets:
+#
+# | Provider name          | URI                                                                                       | Notes                                                                                 |
+# | -----------------------|-------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
+# | Arch Linux (rolling)   | https://gitlab.archlinux.org/archlinux/packaging/packages/chromium                        | Used for configure time or build time fixes                                           |
+# | Alpine (rolling, Edge) | https://github.com/alpinelinux/aports/tree/master/community/chromium                      | Used for musl support                                                                 |
+# | copium                 | https://codeberg.org/selfisekai/copium                                                    | Used for build time fixes in C/C++ sources and musl fixes                             |
+# | Cromite                | https://github.com/uazo/cromite                                                           | Used for improving privacy                                                            |
+# | Debian (rolling, Sid)  | https://salsa.debian.org/chromium-team/chromium                                           | Used for system-libs support, LoongArch support                                       |
+# | Fedora (rolling, F45)  | https://src.fedoraproject.org/rpms/chromium/tree/f45                                      | Used for security fixes                                                               |
+# | Gentoo                 | https://gitlab.com/Matt.Jolly/chromium-patches                                            | (DEPRECATED) Used for unbundle, system toolchain compatibility                        |
+# | Raptor Engineering     | https://gitlab.raptorengineering.com/raptor-engineering-public/chromium/openpower-patches | Used for ppc64le support                                                              |
+# | ungoogled-chromium     | https://github.com/ungoogled-software/ungoogled-chromium                                  | Originally added to decrapify for performance/minimalism, but also to improve privacy |
+#
+
+# For the oiledmachine-overlay patchset, it is for mold, compiler flags,
+# CPU flags, x86-64 ISA Level 1 support
+
+# For the Fedora patchset, it may used for fixes for Rust, LLVM/Clang, ppc64,
+# security
 
 #
 # Ebuild diff or sync update notes:
@@ -123,12 +141,12 @@ EAPI=8
 # https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/highway								# Stable
 # https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/jsoncpp								# Stable used instead.  Both the submodule and version are old, but the submodule is newer.
 # https://github.com/chromium/chromium/blob/158.0.8127.107/third_party/libaom/source/config/config/aom_version.h#L19			# Stable
-# https://github.com/chromium/chromium/blob/158.0.8127.107/third_party/libpng/png.h#L288							# Stable
-# https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/libsecret								# Stable used instead.  The revision is newer than the suggested version.
+# https://github.com/chromium/chromium/blob/158.0.8127.107/third_party/libpng/png.h#L288						# Stable
+# https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/libsecret							# Stable used instead.  The revision is newer than the suggested version.
 # https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/libusb								# Stable
 # https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/libvpx								# Live
 # https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/libwebp								# Live, used the version suggested in cpe prefix not the commit
-# https://github.com/chromium/chromium/blob/158.0.8127.107/third_party/libxml/linux/config.h#L86						# Live
+# https://github.com/chromium/chromium/blob/158.0.8127.107/third_party/libxml/linux/config.h#L86					# Live
 # https://github.com/chromium/chromium/blob/158.0.8127.107/third_party/libxslt/linux/config.h#L116					# Stable
 # https://github.com/chromium/chromium/blob/158.0.8127.107/third_party/node/update_node_binaries#L18					# Stable, marked no for security-critical by upstream
 # https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/re2								# Live.  Submodule is newer commit than readme.
@@ -139,10 +157,10 @@ EAPI=8
 # https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/spirv-headers							# Live.  Relaxed stable version used.
 # https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/spirv-tools							# Live.  Relaxed stable version used.
 # https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/wayland								# Stable
-# https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/wayland-protocols							# Stable used instead.  The submodule is old.
+# https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/wayland-protocols						# Stable used instead.  The submodule is old.
 # https://github.com/chromium/chromium/blob/158.0.8127.107/third_party/woff2/README.chromium						# Live
 # https://github.com/chromium/chromium/blob/158.0.8127.107/third_party/zlib/zlib.h#L40							# Stable
-# https://github.com/chromium/chromium/blob/158.0.8127.107/tools/rust/update_rust.py#L35							#
+# https://github.com/chromium/chromium/blob/158.0.8127.107/tools/rust/update_rust.py#L35						#
 
 
 #   https://github.com/rust-lang/rust/blob/4c4205163abcbd08948b3efab796c543ba1ea687/src/version						# Live
@@ -207,7 +225,7 @@ EAPI=8
 TC_COUNT_EXPECTED_CLANG=422
 TC_COUNT_EXPECTED_GN=1336
 TC_COUNT_EXPECTED_RUST=7372
-SOURCES_COUNT_EXPECTED=548629 # Update with DOWNLOAD_FLAVOR change
+SOURCES_COUNT_EXPECTED=548679 # Update with DOWNLOAD_FLAVOR change
 MAINTENANCE_MODE=1 # Also set GEN_LICENSE_FILE
 GEN_LICENSE_FILE=1
 
@@ -316,7 +334,7 @@ QT6_PV="${QTBASE6_PV}"
 # disable the V8 sandbox, or pointer compression and DrumBrake.  Before it was \
 # possible to use all 3.  The 13.7 series fixes contains the 5c595ad commit \
 # to fix a compile error when DrumBrake is enabled. \
-V8_PV="15.7.112.43" # Nov 10, 2026.  From v8/include/v8-version.h.  The V8
+V8_PV="15.8.62.84" # Nov 10, 2026.  From v8/include/v8-version.h.  The V8
 # current version for 157.  tools/builtins-pgo/profiles/ folder contains the PGO
 # profile for V8.  The AI said no version guarantees for V8 compatibility.
 
@@ -1258,30 +1276,6 @@ fi
 
 S_CROMITE="${WORKDIR}/cromite-${CROMITE_PV}-${CROMITE_ID}"
 S_UNGOOGLED_CHROMIUM="${WORKDIR}/ungoogled-chromium-${UNGOOGLED_CHROMIUM_PV}"
-
-#
-# The G23 distro patchset is banned for failing to meet weekly update.
-#
-# Patchsets:
-#
-# | Provider name          | URI                                                                                       | Notes                                                                                 |
-# | -----------------------|-------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
-# | Arch Linux (rolling)   | https://gitlab.archlinux.org/archlinux/packaging/packages/chromium                        | Used for configure time or build time fixes                                           |
-# | Alpine (rolling, Edge) | https://github.com/alpinelinux/aports/tree/master/community/chromium                      | Used for musl support                                                                 |
-# | copium                 | https://codeberg.org/selfisekai/copium                                                    | Used for build time fixes in C/C++ sources and musl fixes                             |
-# | Cromite                | https://github.com/uazo/cromite                                                           | Used for improving privacy                                                            |
-# | Debian (rolling, Sid)  | https://salsa.debian.org/chromium-team/chromium                                           | Used for system-libs support, LoongArch support                                       |
-# | Fedora (rolling, F45)  | https://src.fedoraproject.org/rpms/chromium/tree/f45                                      | Used for security fixes                                                               |
-# | Gentoo                 | https://gitlab.com/Matt.Jolly/chromium-patches                                            | (DEPRECATED) Used for unbundle, system toolchain compatibility                        |
-# | Raptor Engineering     | https://gitlab.raptorengineering.com/raptor-engineering-public/chromium/openpower-patches | Used for ppc64le support                                                              |
-# | ungoogled-chromium     | https://github.com/ungoogled-software/ungoogled-chromium                                  | Originally added to decrapify for performance/minimalism, but also to improve privacy |
-#
-
-# For the oiledmachine-overlay patchset, it is for mold, compiler flags,
-# CPU flags, x86-64 ISA Level 1 support
-
-# For the Fedora patchset, it may used for fixes for Rust, LLVM/Clang, ppc64,
-# security
 
 # For build files fixes
 if [[ "${ARCH_PATCHSET}" == "1" ]] ; then
@@ -4244,15 +4238,15 @@ einfo "Applying the oiledmachine-overlay patchset ..."
 	if in_iuse "ungoogled-chromium" && use ungoogled-chromium ; then
 	# Same as USE="ungoogled-chromium cromite" or USE=ungoogled-chromium
 		PATCHES+=(
-			"${FILESDIR}/extra-patches/${PN}-155.0.8059.84-mold-ungoogled-chromium.patch"
+			"A${FILESDIR}/extra-patches/${PN}-155.0.8059.84-mold-ungoogled-chromium.patch"
 		)
 	elif in_iuse "cromite" && use cromite ; then
 		PATCHES+=(
-			"${FILESDIR}/extra-patches/${PN}-155.0.8059.39-mold.patch"
+			"${FILESDIR}/extra-patches/${PN}-158.0.8127.107-mold.patch"
 		)
 	else
 		PATCHES+=(
-			"${FILESDIR}/extra-patches/${PN}-155.0.8059.39-mold.patch"
+			"${FILESDIR}/extra-patches/${PN}-158.0.8127.107-mold.patch"
 		)
 	fi
 
@@ -4298,7 +4292,7 @@ einfo "Applying the oiledmachine-overlay patchset ..."
 einfo "V8 version:  ${v8_pv_c1}.${v8_pv_c2}.${v8_pv_c3}.${v8_pv_c4}"
 
 	PATCHES+=(
-		"${FILESDIR}/extra-patches/${PN}-149.0.7827.114-custom-optimization-level.patch"
+		"${FILESDIR}/extra-patches/${PN}-158.0.8127.107-custom-optimization-level.patch"
 		$((in_iuse "cromite" && use cromite) || echo "${FILESDIR}/extra-patches/${PN}-149.0.7827.114-hardening.patch")
 		$((in_iuse "cromite" && use cromite) && echo "${FILESDIR}/extra-patches/${PN}-146.0.7680.71-hardening-cromite.patch")
 		"${FILESDIR}/extra-patches/v8-15.2.124.21-custom-optimization-level.patch"			# Patch for the original version in the Chromium tarball.  Different v8 versions needs forward port.
