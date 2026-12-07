@@ -8,9 +8,9 @@ EAPI="8"
 # For downloads, see 154 ESRs in https://ftp.mozilla.org/pub/firefox/releases/
 
 # See also
-# /var/tmp/portage/dev-lang/spidermonkey-153.7.0/work/firefox-153.7.0/taskcluster/kinds/fetch/toolchains.yml
-# /var/tmp/portage/dev-lang/spidermonkey-153.7.0/work/firefox-153.7.0/taskcluster/kinds/toolchain/node.yml
-# /var/tmp/portage/dev-lang/spidermonkey-153.7.0/work/firefox-153.7.0/taskcluster/kinds/toolchain/rust.yml
+# /var/tmp/portage/dev-lang/spidermonkey-153.8.0/work/firefox-153.8.0/taskcluster/kinds/fetch/toolchains.yml
+# /var/tmp/portage/dev-lang/spidermonkey-153.8.0/work/firefox-153.8.0/taskcluster/kinds/toolchain/node.yml
+# /var/tmp/portage/dev-lang/spidermonkey-153.8.0/work/firefox-153.8.0/taskcluster/kinds/toolchain/rust.yml
 
 CXX_STANDARD=20 # See check_compiler in build/moz.configure/toolchain.configure and https://firefox-source-docs.mozilla.org/code-quality/coding-style/using_cxx_in_firefox_code.html#c-language-features
 CFLAGS_HARDENED_USE_CASES="jit language-runtime scripting security-critical sensitive-data untrusted-data"
@@ -18,20 +18,20 @@ CFLAGS_HARDENED_VULNERABILITY_HISTORY="IO TC"
 RUSTFLAGS_HARDENED_USE_CASES="jit language-runtime scripting sensitive-data untrusted-data"
 RUSTFLAGS_HARDENED_VULNERABILITY_HISTORY="IO TC"
 
-MITIGATION_DATE="Nov 10, 2026" # Official annoucement (advisories)
-MITIGATION_LAST_UPDATE=1794287280 # From `date +%s -d "09-Nov-2026 21:08"` From ftp source code
-MITIGATION_URI="https://www.mozilla.org/en-US/security/advisories/mfsa2026-127/"
+MITIGATION_DATE="Nov 24, 2026" # Official annoucement (advisories)
+MITIGATION_LAST_UPDATE=1795469040 # From `date +%s -d "23-Nov-2026 13:24"` From https://ftp.mozilla.org/pub/firefox/releases/153.8.0esr/source/
+MITIGATION_URI="https://www.mozilla.org/en-US/security/advisories/mfsa2026-133/"
 VULNERABILITIES_FIXED=(
 )
 
-FIREFOX_PATCHSET="firefox-${PV%%.*}esr-patches-05.tar.xz"
+FIREFOX_PATCHSET="firefox-${PV%%.*}esr-patches-06.tar.xz"
 SPIDERMONKEY_PATCHSET="spidermonkey-153-patches-01.tar.xz"
 
 RUST_MAX_VER="${RUST_LLVM_LIVE_PV}"
 RUST_MIN_VER="${RUST_LLVM_LIVE_PV}"
 RUST_NEEDS_LLVM=1 # Prune rustc for unused LLVM slots
 
-PYTHON_COMPAT=( "python3_"{10..14} )
+PYTHON_COMPAT=( "python3_"{11..14} )
 PYTHON_REQ_USE="ncurses,ssl,xml(+)"
 
 WANT_AUTOCONF="2.1"
