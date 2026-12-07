@@ -75,7 +75,6 @@ CHKL_TIMESTAMPS=(
 	"sys-apps/coreutils-9999"
 	"sys-apps/gnu-coreutils-9999"
 	"sys-apps/uutils-coreutils-alt-9999"
-	"sys-apps/uutils-coreutils-bin-9999"
 )
 
 inherit chkl secure-version
@@ -85,20 +84,18 @@ S="${WORKDIR}"
 DESCRIPTION="Virtual for coreutils implementations"
 SLOT="0"
 IUSE+="
-+backup gnu hostname kill +legacy uutils uutils-bin
++backup gnu hostname kill +legacy uutils
 ebuild_revision_1
 " # Bump the ebuild revision when live timestamp check (chkl, secure-timestamp) is bumped.
 REQUIRED_USE="
 	legacy? (
 		!gnu
 		!uutils
-		!uutils-bin
 	)
 	|| (
 		gnu
 		legacy
 		uutils
-		uutils-bin
 	)
 "
 KEYWORDS="~amd64 ~arm64"
@@ -113,9 +110,6 @@ RDEPEND="
 	)
 	uutils? (
 		>=sys-apps/uutils-coreutils-alt-${UUTILS_COREUTILS_PV}[hostname?,kill?]
-	)
-	uutils-bin? (
-		>=sys-apps/uutils-coreutils-bin-${UUTILS_COREUTILS_PV}[hostname?,kill?]
 	)
 "
 
