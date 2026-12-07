@@ -1,6 +1,6 @@
 #!/bin/bash
-# /switch-coreutils - Offline-safe coreutils symlink muxer
-# Usage: /mnt/gentoo/switch-coreutils <gnu|uutils|uutils-bin> [target_root]
+# /switch-coreutils - Offline & Portage-safe coreutils symlink muxer
+# Usage: /switch-coreutils <gnu|uutils|uutils-bin|restore> [target_root]
 
 # This file is mostly AI generated.
 
@@ -11,28 +11,47 @@
 
 set -euo pipefail
 
-echo "WARNING:  DRAFT.  This script is not tested yet."
+ACTION="${1:-}"
+# Default to '/' if running on a booted system without /mnt/gentoo, else /mnt/gentoo
+if [[ -n "${2+x}" ]]; then
+    ROOT_DIR="${2%/}"
+elif [[ -d "/mnt/gentoo/etc/portage" ]]; then
+    ROOT_DIR="/mnt/gentoo"
+else
+    ROOT_DIR=""
+fi
 
+STATE_FILE="${ROOT_DIR}/etc/coreutils-muxer.state"
 
-# Usage: /mnt/gentoo/switch-coreutils <gnu|uutils|uutils-bin> [target_root]
-PROVIDER="${1:-}"
-ROOT_DIR="${2:-/mnt/gentoo}"
+# Bootstrap PATH using the staging directories first so rm/ln/cp/mkdir never break
+# if /bin or /usr/bin are mid-update or clobbered by Portage.
+export PATH="${ROOT_DIR}/lib/gnu-coreutils/bin:${ROOT_DIR}/lib/gnu-coreutils/usr/bin:${ROOT_DIR}/lib/uutils-coreutils/bin:${ROOT_DIR}/lib/uutils-coreutils/usr/bin:${ROOT_DIR}/lib/uutils-coreutils-bin/bin:${ROOT_DIR}/lib/uutils-coreutils-bin/usr/bin:/bin:/usr/bin"
 
-# Normalize ROOT_DIR (strip trailing slash, handle '/' cleanly)
-ROOT_DIR="${ROOT_DIR%/}"
+if [[ "$ACTION" == "restore" ]]; then
+    if [[ -f "$STATE_FILE" ]]; then
+        PROVIDER="$(<"$STATE_FILE")"
+        # Strip whitespace/newlines
+        PROVIDER="${PROVIDER//[[:space:]]/}"
+    else
+        echo "No state file found at ${STATE_FILE}; defaulting to 'gnu'."
+        PROVIDER="gnu"
+    fi
+else
+    PROVIDER="$ACTION"
+fi
 
 case "$PROVIDER" in
     gnu)        SRC_BASE="/lib/gnu-coreutils" ;;
     uutils)     SRC_BASE="/lib/uutils-coreutils" ;;
     uutils-bin) SRC_BASE="/lib/uutils-coreutils-bin" ;;
     *)
-        echo "Usage: $0 <gnu|uutils|uutils-bin> [target_root]"
+        echo "Usage: $0 <gnu|uutils|uutils-bin|restore> [target_root]"
         exit 1
         ;;
 esac
 
 if [[ ! -d "${ROOT_DIR}${SRC_BASE}" ]]; then
-    echo "Error: Staging directory ${ROOT_DIR}${SRC_BASE} does not exist."
+    echo "Error: Staging directory ${ROOT_DIR}${SRC_BASE} does not exist." >&2
     exit 1
 fi
 
@@ -50,7 +69,7 @@ if [[ ! -d "$BACKUP_DIR" ]]; then
     for dir in bin usr/bin; do
         for item in "${ROOT_DIR}${SRC_BASE}/${dir}"/*; do
             [[ -e "$item" ]] || continue
-            base="$(basename "$item")"
+            base="${item##*/}"
             target="${ROOT_DIR}/${dir}/${base}"
             if [[ -f "$target" && ! -L "$target" ]]; then
                 cp -a "$target" "${BACKUP_DIR}/${dir}/"
@@ -61,6 +80,27 @@ fi
 
 echo "Switching coreutils to '${PROVIDER}' on '${ROOT_DIR:-/}' (merged-usr=${IS_MERGED_USR})..."
 
+# Clean up stale symlinks pointing to any of our managed coreutils prefixes
+# before creating the new set, preventing mixed gnu/uutils leftovers.
+cleanup_stale_links() {
+    local dest_dir="${ROOT_DIR}/$1"
+    [[ -d "$dest_dir" ]] || return 0
+
+    for entry in "${dest_dir}"/*; do
+        [[ -L "$entry" ]] || continue
+        local link_target
+        link_target="$(readlink "$entry" || true)"
+        case "$link_target" in
+            */lib/gnu-coreutils/*|*/lib/uutils-coreutils/*|*/lib/uutils-coreutils-bin/*)
+                rm -f "$entry"
+                ;;
+        esac
+    done
+}
+
+cleanup_stale_links "bin"
+cleanup_stale_links "usr/bin"
+
 link_binaries() {
     local src_subdir="$1"   # e.g., bin or usr/bin
     local dest_subdir="$2"  # e.g., bin or usr/bin
@@ -70,14 +110,11 @@ link_binaries() {
 
     for item in "${ROOT_DIR}${SRC_BASE}/${src_subdir}"/*; do
         [[ -e "$item" ]] || continue
-        local name
-        name="$(basename "$item")"
+        local name="${item##*/}"
         local dest="${ROOT_DIR}/${dest_subdir}/${name}"
 
-        # Remove existing binary or symlink safely
-        rm -f "$dest"
-        # Use host's ln with relative target path
-        /bin/ln -s "${rel_prefix}${SRC_BASE}/${src_subdir}/${name}" "$dest"
+        # Use ln -sf directly (atomic rename over existing file/symlink, never leaves a missing binary gap)
+        ln -sf "${rel_prefix}${SRC_BASE}/${src_subdir}/${name}" "$dest"
     done
 }
 
@@ -98,5 +135,11 @@ for extra in usr/libexec usr/share; do
         cp -rsf "${ROOT_DIR}${SRC_BASE}/${extra}"/* "${ROOT_DIR}/${extra}/" 2>/dev/null || true
     fi
 done
+
+# Persist the active state (only if not just restoring the identical value)
+if [[ "$ACTION" != "restore" ]]; then
+    mkdir -p "${ROOT_DIR}/etc"
+    printf '%s\n' "$PROVIDER" > "$STATE_FILE"
+fi
 
 echo "Done. Active coreutils set to ${PROVIDER}."
