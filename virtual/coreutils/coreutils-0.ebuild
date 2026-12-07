@@ -9,37 +9,34 @@ EAPI=8
 #
 # Prompt:
 #
-_PROMPT="
-what would the meta package for gentoo for gnu coreutils and uutils coreutils
-look like? I need to create two separate installs for gnu-coreutils,
-uutils-coreutils, uutils-coreutils-bin (prebuilt) with modified ebuilds.
-gnu-coreutils-alt will install in
-/usr/lib/gnu-coreutils/{bin,usr/bin,usr/libexec,etc,usr/share}.
-uutils-coreutils-alt installs to
-/usr/lib/uucore-utils/{bin,usr/bin,usr/libexec,etc,usr/share}.
-uutils-coreutils-bin will install to
-/usr/lib/uutils-coreutils-bin/{bin,usr/bin,usr/libexec,etc,usr/share}. then i
-will switch using a muxer to either uutils-coreutils prebuilt or source based
-uutils core utils. i want to use a muxer installed at /switch-coreutils in the
-gentoo root partition controlled from systemrescuecd to control the symlinks
-and the system mounted in /mnt/gentoo. if a package requires gnu-coreutils will
-it be easy to just do a path change? do i need to uninstall the
-sys-apps/coreutils before using the muxer or should a separate script be used to
-save and restore sys-apps/coreutils install? for the muxer script, it will
-assume the ln command will be used from liveusb or systemrescuecd. should i
-change the path to /lib/gnu coreutils, /lib/uutils-coreutils instead? i am
-using split-usr but the script and configs need to also accomodate merge-usr
-cases. the current uutils-coreutils-alt ebuild assumes only merged-usr and
-uu- prefix. The current gnu-coreutils handles both merged-usr, split-usr. the
-muxer needs to correct the issue for uutils-coreutils-alt. should i modify the
-uutils-coreutils-alt, uutils-coreutils-bin, gnu-coreutils ebuild to assume
-merged-usr and the muxer is responsible for split-usr conversion? The coreutils
-package will save a copy of /bin and /usr/bin to /lib/coreutils-backup. the
-uutils-coreutils-alt, gnu-coreutils, uutils-coreutils-bin will assume split-usr
-but the muxer will convert the split-usr staging copies to merged-usr if
-necessary.
-"
-unset _PROMPT
+# what would the meta package for gentoo for gnu coreutils and uutils coreutils
+# look like? I need to create two separate installs for gnu-coreutils,
+# uutils-coreutils, uutils-coreutils-bin (prebuilt) with modified ebuilds.
+# gnu-coreutils-alt will install in
+# /usr/lib/gnu-coreutils/{bin,usr/bin,usr/libexec,etc,usr/share}.
+# uutils-coreutils-alt installs to
+# /usr/lib/uucore-utils/{bin,usr/bin,usr/libexec,etc,usr/share}.
+# uutils-coreutils-bin will install to
+# /usr/lib/uutils-coreutils-bin/{bin,usr/bin,usr/libexec,etc,usr/share}. then i
+# will switch using a muxer to either uutils-coreutils prebuilt or source based
+# uutils core utils. i want to use a muxer installed at /switch-coreutils in the
+# gentoo root partition controlled from systemrescuecd to control the symlinks
+# and the system mounted in /mnt/gentoo. if a package requires gnu-coreutils will
+# it be easy to just do a path change? do i need to uninstall the
+# sys-apps/coreutils before using the muxer or should a separate script be used to
+# save and restore sys-apps/coreutils install? for the muxer script, it will
+# assume the ln command will be used from liveusb or systemrescuecd. should i
+# change the path to /lib/gnu coreutils, /lib/uutils-coreutils instead? i am
+# using split-usr but the script and configs need to also accomodate merge-usr
+# cases. the current uutils-coreutils-alt ebuild assumes only merged-usr and
+# uu- prefix. The current gnu-coreutils handles both merged-usr, split-usr. the
+# muxer needs to correct the issue for uutils-coreutils-alt. should i modify the
+# uutils-coreutils-alt, uutils-coreutils-bin, gnu-coreutils ebuild to assume
+# merged-usr and the muxer is responsible for split-usr conversion? The coreutils
+# package will save a copy of /bin and /usr/bin to /lib/coreutils-backup. the
+# uutils-coreutils-alt, gnu-coreutils, uutils-coreutils-bin will assume split-usr
+# but the muxer will convert the split-usr staging copies to merged-usr if
+# necessary.
 
 #
 # sys-apps/coreutils            - Installed in /bin, /usr/bin, /etc, /usr/share
