@@ -1,0 +1,47 @@
+--- a/third_party/xnnpack/src/src/configs/gemm-config.c.orig	2026-11-30 15:13:45.000000000 -0800
++++ b/third_party/xnnpack/src/src/configs/gemm-config.c	2026-12-07 10:29:10.745237013 -0800
+@@ -3055,7 +3055,7 @@ static void init_qd8_f32_qc4w_gemm_confi
+       qd8_f32_qc4w_gemm_config.nr = 4;
+       qd8_f32_qc4w_gemm_config.planes = 2;
+     }
+-  #elif XNN_ARCH_X86 || XNN_ARCH_X86_64
++  #elif (XNN_ARCH_X86 || XNN_ARCH_X86_64) && XNN_ENABLE_SSE2
+     #if XNN_ENABLE_AVX512AMX
+       const struct xnn_hardware_config* hardware_config = xnn_init_hardware_config();
+       assert(hardware_config != NULL);
+@@ -3506,7 +3506,7 @@ static void init_qd8_f32_qb4w_gemm_confi
+       qd8_f32_qb4w_gemm_config.nr = 16;
+       qd8_f32_qb4w_gemm_config.planes = 2;
+     }
+-  #elif XNN_ARCH_X86 || XNN_ARCH_X86_64
++  #elif (XNN_ARCH_X86 || XNN_ARCH_X86_64) && XNN_ENABLE_SSE2
+     const struct xnn_hardware_config* hardware_config = xnn_init_hardware_config();
+     assert(hardware_config != NULL);
+     (void) hardware_config;  // May be unused.
+@@ -5074,7 +5074,7 @@ static void init_qd8_f32_qc8w_gemm_confi
+         }
+       #endif  // XNN_ENABLE_ASSEMBLY
+     #endif  // XNN_PLATFORM_IOS || XNN_PLATFORM_MAC || XNN_PLATFORM_WINDOWS
+-  #elif XNN_ARCH_X86 || XNN_ARCH_X86_64
++  #elif (XNN_ARCH_X86 || XNN_ARCH_X86_64) && XNN_ENABLE_SSE2
+     const struct xnn_hardware_config* hardware_config = xnn_init_hardware_config();
+     assert(hardware_config != NULL);
+     (void) hardware_config;  // May be unused.
+@@ -6241,7 +6241,7 @@ static void init_qs8_qc8w_gemm_config(vo
+       }
+       #endif  // XNN_ENABLE_ASSEMBLY && XNN_MAX_UARCH_TYPES > 1
+     #endif  // XNN_PLATFORM_IOS || XNN_PLATFORM_MAC || XNN_PLATFORM_WINDOWS
+-  #elif XNN_ARCH_X86 || XNN_ARCH_X86_64
++  #elif (XNN_ARCH_X86 || XNN_ARCH_X86_64) && XNN_ENABLE_SSE2
+     const struct xnn_hardware_config* hardware_config = xnn_init_hardware_config();
+     assert(hardware_config != NULL);
+     (void) hardware_config;  // May be unused.
+@@ -6855,7 +6855,7 @@ static void init_qu8_gemm_config(void) {
+       qu8_gemm_config.mr = 4;
+       qu8_gemm_config.nr = 16;
+     #endif  // XNN_ENABLE_ASSEMBLY
+-  #elif XNN_ARCH_X86 || XNN_ARCH_X86_64
++  #elif (XNN_ARCH_X86 || XNN_ARCH_X86_64) && XNN_ENABLE_SSE2
+     const struct xnn_hardware_config* hardware_config = xnn_init_hardware_config();
+     assert(hardware_config != NULL);
+     (void) hardware_config;  // May be unused.
