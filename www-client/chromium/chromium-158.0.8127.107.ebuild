@@ -319,7 +319,7 @@ GCC_PV="10.2.1" # Minimum
 MJ_PATCHSET_PV="151"
 MJ_PATCHSET_REV="3"
 OPENPOWER_PATCHES_COMMIT="fccedec8b13e2b874cda5746097065dac26286a2" # Same as latest for the chromium-156 branch
-UNGOOGLED_CHROMIUM_PV="157.0.8103.107-1"
+UNGOOGLED_CHROMIUM_PV="158.0.8127.107-1"
 
 CRUBIT_COMMIT="d757594f6f7ac27c0cf9c8ea63d9136f8e1f77ae" # See https://github.com/chromium/chromium/blob/158.0.8127.107/tools/rust/update_rust.py#L48
 GN_PV="0.2603"
@@ -4230,7 +4230,7 @@ einfo "Applying the oiledmachine-overlay patchset ..."
 	if in_iuse "ungoogled-chromium" && use ungoogled-chromium ; then
 	# Same as USE="ungoogled-chromium cromite" or USE=ungoogled-chromium
 		PATCHES+=(
-			"A${FILESDIR}/extra-patches/${PN}-155.0.8059.84-mold-ungoogled-chromium.patch"
+			"${FILESDIR}/extra-patches/${PN}-158.0.8127.107-mold-ungoogled-chromium.patch"
 		)
 	elif in_iuse "cromite" && use cromite ; then
 		PATCHES+=(
