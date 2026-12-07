@@ -28,10 +28,12 @@ SystemRescue, Minimal Installation CD, or stage3).
 * sys-apps/uutils-coreutils-alt @ ebuild_revision_6
 * sys-apps/gnu-coreutils @ ebuild_revision_9
 
-uutils coreutils allows to use the memory safe implementation of GNU coreutils.
-uutils coreutils is considered production ready in U26 and has fewer
-vulnerabilities in recent months.  This overlay will be testing uutils coreutils
-as the systemwide default.
+uutils coreutils allows to use the Rust based memory safe implementation of
+coreutils.  In comparison, GNU coreutils is written mostly in memory unsafe C.
+uutils coreutils is considered production ready in U26 and has fewer implied
+vulnerabilities in recent months based on manual commit audit in the same time
+window.  This overlay will be testing uutils coreutils as the systemwide
+default.
 
 To test if see if you are using uutils coreutils, you can use ls --help or
 id --help and there should no be no reference to GNU.
