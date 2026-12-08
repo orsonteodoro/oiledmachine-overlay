@@ -4081,7 +4081,7 @@ einfo "Applying the MJ patchset (Gentoo patchset)..."
 	local base_path="${WORKDIR}/chromium-patches-${MJ_PATCHSET_PV}-${MJ_PATCHSET_REV}"
 	PATCHES+=(
 $(use system-zlib && echo "${base_path}/common/cr109-system-zlib.patch")							# Unique patch
-$(use system-icu && echo "${base_path}/common/cr131-unbundle-icu-target.patch")							# Unique patch
+#$(use system-icu && echo "${base_path}/common/cr131-unbundle-icu-target.patch")						# Unique patch, avoid declaring twice
 #"${base_path}/common/cr138-nodejs-version-check.patch"										# Using Arch chromium-138-nodejs-version-check.patch instead
 #"${base_path}/common/cr144-glibc-2.43.patch"											# Using Arch chromium-145-fix-SYS_SECCOMP.patch instead
 #"${base_path}/common/cr145-oauth2-client-switches.patch"									# Using Arch use-oauth2-client-switches-as-default.patch instead
