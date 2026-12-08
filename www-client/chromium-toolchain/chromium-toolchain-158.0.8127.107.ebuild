@@ -266,8 +266,8 @@ RDEPEND+="
 	)
 	system-rust? (
 		|| (
-			=dev-lang/rust-9999
-			=dev-lang/rust-bin-9999
+			=dev-lang/rust-9999[rustc-dev]
+			=dev-lang/rust-bin-9999[rustc-dev]
 		)
 	)
 "
