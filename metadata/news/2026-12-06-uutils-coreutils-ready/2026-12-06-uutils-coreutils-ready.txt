@@ -2,7 +2,7 @@ Title: uutils coreutils is ready
 Author: Orson Teodoro <orsonteodoro@hotmail.com>
 Content-Type: text/plain
 Posted: 2026-12-06
-Revision: 8
+Revision: 9
 News-Item-Format: 2.0
 Display-If-Installed: sys-apps/coreutils
 
@@ -39,8 +39,9 @@ To test if see if you are using uutils coreutils, you can use ls --help or
 id --help and there should no be no reference to GNU.
 
 From testing, the sys-apps/coreutils will clobber on reinstall.  To fix it,
-you can run the muxer again from SystemRescue or add a portage hook to
-restore the symlinks back to uutils coreutils.
+you can run the muxer again from SystemRescue, add a portage hook to
+restore the symlinks back to uutils coreutils, or manually run the muxer
+with restore.
 
 Contents of /etc/coreutils-muxer.state:
 uutils
@@ -55,3 +56,8 @@ post_pkg_postinst() {
         fi
     fi
 }
+
+To manually run the muxer to restore the symlinks after installing
+sys-apps/coreutils without rescue disk:
+
+/switch-coreutils restore "/"
