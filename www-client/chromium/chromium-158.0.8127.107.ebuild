@@ -3517,7 +3517,8 @@ src_unpack() {
 
 	#die # For reviewing and updating patch sections.
 
-	cp -aT "${CHROMIUM_SOURCES_PREFIX}" "${S}" || die
+einfo "Copying Chromium sources to ${S}"
+	time cp -aT "${CHROMIUM_SOURCES_PREFIX}" "${S}" || die
 	export PATH="${CHROMIUM_TOOLCHAIN_PREFIX}/gn/out:${PATH}" # Adds gn to PATH.
 
 	# The tarball method doesn't work which is missing Cargo.toml.
