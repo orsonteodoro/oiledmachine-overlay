@@ -23,9 +23,13 @@ else
 	# curl -Ls static.rust-lang.org/dist/channel-rust-${PV}.toml | grep "xz_url.*rust-src"
 	SRC_URI="$(rust_all_arch_uris "rust-${PV}")
 		rust-src? ( ${RUST_TOOLCHAIN_BASEURL%/}/2026-11-27/rust-src-${PV}.tar.xz )
+		rustc-dev? ( $(rust_all_arch_uris "rustc-dev-${PV}") )
+		rust_sysroots_aarch64_unknown_none? (
+			$(rust_arch_uri aarch64-unknown-none "rust-std-${PV}")
+			$(rust_arch_uri aarch64-unknown-none-softfloat "rust-std-${PV}")
+		)
 	"
-#	KEYWORDS="~amd64 ~arm ~arm64 ~loong ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
-	KEYWORDS="~amd64 ~arm ~arm64 ~loong ~ppc ~s390 ~x86"
+	KEYWORDS="~amd64 ~arm ~arm64 ~loong ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
 fi
 
 GENTOO_BIN_BASEURI="https://github.com/projg2/rust-bootstrap/releases/download/${PVR}" # omit trailing slash
@@ -35,8 +39,8 @@ HOMEPAGE="https://www.rust-lang.org/"
 
 if [[ ${PV} != *9999* && ${PV} != *beta* ]] ; then
 	# Keep this separate to allow easy commenting out if not yet built
-	SRC_URI_DISABLED+=" sparc? ( ${GENTOO_BIN_BASEURI}/rust-${PVR}-sparc64-unknown-linux-gnu.tar.xz ) "
-	SRC_URI_DISABLED+=" mips? (
+	_SRC_URI+=" sparc? ( ${GENTOO_BIN_BASEURI}/rust-${PVR}-sparc64-unknown-linux-gnu.tar.xz ) "
+	_SRC_URI+=" mips? (
 		abi_mips_o32? (
 			big-endian?  ( ${GENTOO_BIN_BASEURI}/rust-${PVR}-mips-unknown-linux-gnu.tar.xz )
 			!big-endian? ( ${GENTOO_BIN_BASEURI}/rust-${PVR}-mipsel-unknown-linux-gnu.tar.xz )
@@ -46,17 +50,21 @@ if [[ ${PV} != *9999* && ${PV} != *beta* ]] ; then
 			!big-endian? ( ${GENTOO_BIN_BASEURI}/rust-${PVR}-mips64el-unknown-linux-gnuabi64.tar.xz )
 		)
 	)"
-	SRC_URI_DISABLED+=" riscv? (
+	_SRC_URI+=" riscv? (
 		elibc_musl? ( ${GENTOO_BIN_BASEURI}/rust-${PVR}-riscv64gc-unknown-linux-musl.tar.xz )
 	)"
-	SRC_URI_DISABLED+=" ppc64? ( elibc_musl? (
+	_SRC_URI+=" ppc64? ( elibc_musl? (
 		big-endian?  ( ${GENTOO_BIN_BASEURI}/rust-${PVR}-powerpc64-unknown-linux-musl.tar.xz )
 	) )"
 fi
 
 LICENSE="|| ( MIT Apache-2.0 ) BSD BSD-1 BSD-2 BSD-4"
 SLOT="${PV%%_*}" # Beta releases get to share the same SLOT as the eventual stable
-IUSE="big-endian +clippy cpu_flags_x86_sse2 doc prefix rust-analyzer rust-src +rustfmt"
+IUSE="
+	big-endian +clippy cpu_flags_x86_sse2
+	doc prefix rust-analyzer rust-src rustc-dev
+	rust_sysroots_aarch64_unknown_none +rustfmt
+"
 
 # net-misc/curl is needed for our own bootstrapped rustc, since cross-compiling bundled curl is not supported
 RDEPEND="
@@ -120,6 +128,44 @@ src_unpack() {
 		local v
 		for v in $(multilib_get_enabled_abi_pairs); do
 			rust_target="$(rust_abi $(get_abi_CHOST ${v##*.}))"
+
+			if use rustc-dev; then
+				local rustc_dev_url=$(
+					grep "xz_url.*rustc-dev-nightly-${rust_target}" \
+						"${WORKDIR}/channel-rust-nightly.toml" | cut -d '"' -f 2
+				)
+				einfo "Fetching nightly rustc-dev for ${rust_target} ..."
+				curl --progress-bar -L "${rustc_dev_url}" -O || \
+					die "Failed to fetch nightly rustc-dev"
+
+				if use verify-sig; then
+					curl --progress-bar -L "${rustc_dev_url}.asc" -O || \
+						die "Failed to fetch nightly rustc-dev signature"
+					verify-sig_verify_detached "${WORKDIR}/rustc-dev-nightly-${rust_target}.tar.xz" \
+						"${WORKDIR}/rustc-dev-nightly-${rust_target}.tar.xz.asc"
+				fi
+				tar -xf "${WORKDIR}/rustc-dev-nightly-${rust_target}.tar.xz" || \
+					die "Failed to unpack nightly rustc-dev"
+			fi
+			if use rust_sysroots_aarch64_unknown_none; then
+				for rust_std_target in aarch64-unknown-none aarch64-unknown-none-softfloat; do
+					local rust_std_url=$(
+						grep -m 1 "xz_url.*rust-std-nightly-${rust_std_target}\\.tar\\.xz\"" \
+							"${WORKDIR}/channel-rust-nightly.toml" | cut -d '"' -f 2
+					)
+					einfo "Using nightly Rust std for ${rust_std_target} from ${rust_std_url}"
+					curl --progress-bar -L "${rust_std_url}" -O || \
+						die "Failed to fetch nightly rust-std tarball for ${rust_std_target}"
+					if use verify-sig; then
+						curl --progress-bar -L "${rust_std_url}.asc" -O || \
+							die "Failed to fetch nightly rust-std signature for ${rust_std_target}"
+						verify-sig_verify_detached "${WORKDIR}/rust-std-nightly-${rust_std_target}.tar.xz" \
+							"${WORKDIR}/rust-std-nightly-${rust_std_target}.tar.xz.asc"
+					fi
+					tar -xf "${WORKDIR}/rust-std-nightly-${rust_std_target}.tar.xz" || \
+						die "Failed to unpack nightly rust-std tarball for ${rust_std_target}"
+				done
+			fi
 			rust_bin_url=$(grep "xz_url.*rust-nightly-${rust_target}" "${WORKDIR}/channel-rust-nightly.toml" | cut -d '"' -f 2)
 			einfo "Using nightly Rust from ${rust_bin_url} for ${rust_target}"
 
@@ -136,7 +182,8 @@ src_unpack() {
 		done
 	else
 		# sadly rust-src tarball does not have corresponding .asc file
-		# so do partial verification
+		# so do partial verification for the remaining distfiles, including
+		# rustc-dev and the aarch64-unknown-none softfloat std tarballs.
 		if use verify-sig; then
 			for f in ${A}; do
 				if [[ -f ${DISTDIR}/${f}.asc ]]; then
@@ -309,6 +356,22 @@ multilib_src_install() {
 		dodir "/opt/${P}/lib/rustlib"
 		cp -vr "${WORKDIR}/rust-${version}-${rust_target}/rust-std-${rust_target}/lib/rustlib/${rust_target}"\
 			"${ED}/opt/${P}/lib/rustlib" || die
+	fi
+
+	if use rust_sysroots_aarch64_unknown_none; then
+		local rust_std_dir rust_std_target
+		for rust_std_target in aarch64-unknown-none aarch64-unknown-none-softfloat; do
+			for rust_std_dir in \
+				"${WORKDIR}/rust-std-${PV}-${rust_std_target}" \
+				"${WORKDIR}/rust-std-nightly-${rust_std_target}"; do
+				if [[ -d "${rust_std_dir}/rust-std-${rust_std_target}/lib/rustlib/${rust_std_target}" ]]; then
+					cp -vr \
+					"${rust_std_dir}/rust-std-${rust_std_target}/lib/rustlib/${rust_std_target}" \
+					"${ED}/opt/${P}/lib/rustlib" || die
+					break
+				fi
+			done
+		done
 	fi
 
 	# BUG: installs x86_64 binary on other arches
