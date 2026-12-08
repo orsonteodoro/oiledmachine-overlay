@@ -16,7 +16,7 @@ EAPI=8
 
 # See https://github.com/openclaw/openclaw/pkgs/container/openclaw
 
-FALLBACK_COMMIT="5a94eab2146e558b3ebcd41cb174fc5adc469c2a" # Always update this to the corresponding tag
+FALLBACK_COMMIT="ba32dcf00fb71074f3e8bac94d14c1cb009430a0" # Always update this to the corresponding tag
 FALLBACK_TAG="${PV}"
 
 inherit secure-version
