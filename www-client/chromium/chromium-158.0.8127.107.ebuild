@@ -26,17 +26,17 @@ EAPI=8
 #
 # Patchsets:
 #
-# | Provider name          | URI                                                                                       | Notes                                                                                 |
-# | -----------------------|-------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
-# | Arch Linux (rolling)   | https://gitlab.archlinux.org/archlinux/packaging/packages/chromium                        | Used for configure time or build time fixes                                           |
-# | Alpine (rolling, Edge) | https://github.com/alpinelinux/aports/tree/master/community/chromium                      | Used for musl support                                                                 |
-# | copium                 | https://codeberg.org/selfisekai/copium                                                    | Used for build time fixes in C/C++ sources and musl fixes                             |
-# | Cromite                | https://github.com/uazo/cromite                                                           | Used for improving privacy                                                            |
-# | Debian (rolling, Sid)  | https://salsa.debian.org/chromium-team/chromium                                           | Used for system-libs support, LoongArch support                                       |
-# | Fedora (rolling, F45)  | https://src.fedoraproject.org/rpms/chromium/tree/f45                                      | Used for security fixes                                                               |
-# | Gentoo                 | https://gitlab.com/Matt.Jolly/chromium-patches                                            | (DEPRECATED) Used for unbundle, system toolchain compatibility                        |
-# | Raptor Engineering     | https://gitlab.raptorengineering.com/raptor-engineering-public/chromium/openpower-patches | Used for ppc64le support                                                              |
-# | ungoogled-chromium     | https://github.com/ungoogled-software/ungoogled-chromium                                  | Originally added to decrapify for performance/minimalism, but also to improve privacy |
+# | Provider name          | URI                                                                                       | Notes                                                                                       |
+# | -----------------------|-------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
+# | Arch Linux (rolling)   | https://gitlab.archlinux.org/archlinux/packaging/packages/chromium                        | Used for configure time or build time fixes                                                 |
+# | Alpine (rolling, Edge) | https://github.com/alpinelinux/aports/tree/master/community/chromium                      | Used for musl support                                                                       |
+# | copium                 | https://codeberg.org/selfisekai/copium                                                    | Used for build time fixes in C/C++ sources and musl fixes                                   |
+# | Cromite                | https://github.com/uazo/cromite                                                           | Used for improving privacy                                                                  |
+# | Debian (rolling, Sid)  | https://salsa.debian.org/chromium-team/chromium                                           | Used for system-libs support, LoongArch support                                             |
+# | Fedora (rolling, F45)  | https://src.fedoraproject.org/rpms/chromium/tree/f45                                      | Used for security fixes                                                                     |
+# | Gentoo                 | https://gitlab.com/Matt.Jolly/chromium-patches                                            | (DEPRECATED) Used for unbundle, system toolchain compatibility                              |
+# | Raptor Engineering     | https://gitlab.raptorengineering.com/raptor-engineering-public/chromium/openpower-patches | Used for ppc64le support                                                                    |
+# | ungoogled-chromium     | https://github.com/ungoogled-software/ungoogled-chromium                                  | Originally added to decrapify for performance/minimalism, but later kept to improve privacy |
 #
 
 # For the oiledmachine-overlay patchset, it is for mold, compiler flags,
