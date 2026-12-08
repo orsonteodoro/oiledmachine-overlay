@@ -1359,8 +1359,6 @@ SRC_URI+="
 	${MJ_PATCHSET_URI}
 	${OPENPOWER_PATCHSET_URI}
 	${V8_URI}
-https://github.com/google/crubit/archive/${CRUBIT_COMMIT}.tar.gz
-	-> crubit-${CRUBIT_COMMIT:0:7}.tar.gz
 	test? (
 https://chromium-fonts.storage.googleapis.com/${TEST_FONT}
         -> chromium-testfonts-${TEST_FONT:0:10}.tar.gz
@@ -3521,7 +3519,13 @@ src_unpack() {
 		unpack "ungoogled-chromium-${UNGOOGLED_CHROMIUM_PV}.tar.gz"
 	fi
 
-	unpack "crubit-${CRUBIT_COMMIT:0:7}.tar.gz"
+	# The tarball method doesn't work which is missing Cargo.toml
+	EGIT_BRANCH="main"
+	EGIT_CHECKOUT_DIR="${S}/third_party/rust-toolchain/crubit/lib/third_party/crubit"
+	EGIT_COMMIT="${CRUBIT_COMMIT}"
+	EGIT_REPO_URI="https://github.com/google/crubit.git"
+	git-r3_fetch
+	git-r3_checkout
 
 	#die # For reviewing and updating patch sections.
 
@@ -3572,7 +3576,6 @@ eerror "gn >= ${GN_MIN_VER} is required"
 		dep_prepare_cp "${CHROMIUM_TOOLCHAIN_PREFIX}/rust" "${S}/third_party/rust-toolchain" || die
 	fi
 
-	dep_prepare_mv "${WORKDIR}/crubit-${CRUBIT_COMMIT}" "${S}/third_party/rust-toolchain/crubit/lib/third_party/crubit"
 	pushd "${S}/third_party/rust-toolchain/crubit/lib/third_party/crubit" >/dev/null 2>&1 || die
 einfo "Downloading Crubit cargo packages ..."
 		edo cargo fetch --locked --target "host-tuple"
