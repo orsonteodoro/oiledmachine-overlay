@@ -1,0 +1,66 @@
+# This file is based on AI suggested changes.
+--- a/build/linux/unbundle/libpng.gn.orig	2026-11-30 15:13:45.000000000 -0800
++++ b/build/linux/unbundle/libpng.gn	2026-12-07 18:22:39.294507526 -0800
+@@ -21,3 +21,8 @@ source_set("libpng") {
+   deps = [ ":libpng_shim" ]
+   public_configs = [ ":libpng_config" ]
+ }
++
++group("libpng_for_testonly") {
++  testonly = true
++  public_deps = [ ":libpng" ]
++}
+--- a/build/linux/unbundle/libaom.gn.orig	2026-11-30 15:13:45.000000000 -0800
++++ b/build/linux/unbundle/libaom.gn	2026-12-07 18:29:56.305596147 -0800
+@@ -32,3 +32,7 @@ source_set("libaom") {
+   deps = [ ":aom_shim" ]
+   public_configs = [ ":system_aom" ]
+ }
++
++group("libaomrc") {
++  public_deps = [ ":libaom" ]
++}
+--- a/build/linux/unbundle/libvpx.gn.orig	2026-11-30 15:13:45.000000000 -0800
++++ b/build/linux/unbundle/libvpx.gn	2026-12-07 18:29:36.130132501 -0800
+@@ -4,6 +4,16 @@
+ 
+ import("//build/config/linux/pkg_config.gni")
+ import("//build/shim_headers.gni")
++import("//build/buildflag_header.gni")
++
++buildflag_header("libvpx_buildflags") {
++  header = "libvpx_buildflags.h"
++  flags = [ "ENABLE_LIBVPX=true" ]
++}
++
++group("libvpxrc") {
++  public_deps = [ ":libvpx" ]
++}
+ 
+ pkg_config("system_libvpx") {
+   packages = [ "vpx" ]
+--- a/build/linux/unbundle/icu.gn.orig	2026-11-30 15:13:45.000000000 -0800
++++ b/build/linux/unbundle/icu.gn	2026-12-07 18:34:27.657649794 -0800
+@@ -260,3 +260,5 @@ shim_headers("icuuc_shim") {
+     "unicode/uversion.h",
+   ]
+ }
++
++group("copy_icudata") {}
+--- a/build/linux/unbundle/vulkan-SPIRV-Tools.gn.orig	2026-11-30 15:13:45.000000000 -0800
++++ b/build/linux/unbundle/vulkan-SPIRV-Tools.gn	2026-12-07 18:33:41.611180669 -0800
+@@ -67,3 +67,14 @@ source_set("spvtools_val") {
+   deps = [ ":vulkan-SPIRV-Tools_shim" ]
+   public_configs = [ ":spvtools_internal_config" ]
+ }
++
++config("spvtools_link_config") {
++  libs = [
++    "SPIRV-Tools-link",
++    "SPIRV-Tools",
++  ]
++}
++
++group("spvtools_link") {
++  public_configs = [ ":spvtools_link_config" ]
++}

@@ -3760,7 +3760,7 @@ einfo "Applying the Debian patchset..."
 #"${base_path}/fixes/updater-test.patch"
 #"${base_path}/fixes/armhf-no-thumb.patch"
 #"${base_path}/fixes/armhf-icf.patch"
-"${base_path}/fixes/libpng-testonly.patch"
+#"${base_path}/fixes/libpng-testonly.patch"
 #"${base_path}/fixes/autofill-binarypb.patch"
 #"${base_path}/fixes/bindgen-paths.patch"
 #"${base_path}/fixes/swiftshader-dependencies.patch"
@@ -4330,7 +4330,7 @@ einfo "V8 version:  ${v8_pv_c1}.${v8_pv_c2}.${v8_pv_c3}.${v8_pv_c4}"
 		"${FILESDIR}/extra-patches/${PN}-158.0.8127.107-xnnpack-scalar-fallback.patch"
 		"${FILESDIR}/extra-patches/${PN}-144.0.7559.59-pdfium-system-deps.patch"
 		"${FILESDIR}/extra-patches/${PN}-152.0.7977.82-use-system-opus-alt.patch"
-#		$(use system-libpng && echo "${FILESDIR}/extra-patches/${PN}-144.0.7559.59-libpng-test-only.patch")			# Debian's libpng-testonly.patch used instead
+#		$(use system-libpng && echo "${FILESDIR}/extra-patches/${PN}-144.0.7559.59-libpng-test-only.patch")			# Most already removed upstream
 		"${FILESDIR}/extra-patches/${PN}-157.0.8103.78-optionalize-clang-flags.patch"
 		"${FILESDIR}/extra-patches/${PN}-153.0.8010.36-optionalize-omit-frame-pointer.patch"
 		"${FILESDIR}/extra-patches/${PN}-152.0.7977.82-dedupe-use-system-zlib.patch" # It appears twice in cromite build
@@ -4384,6 +4384,7 @@ einfo "Removing SupportedLaneCount"
 	PATCHES+=(
 		$(use system-clang && echo "${FILESDIR}/extra-patches/${PN}-157.0.8103.78-bindgen-libclang-paths.patch")
 		$(use system-clang && echo "${FILESDIR}/extra-patches/${PN}-157.0.8103.78-fix-rust-2-oxidize-harder.patch")
+		"${FILESDIR}/chromium-158.0.8127.107-fix-unbundle.patch"
 	)
 }
 
