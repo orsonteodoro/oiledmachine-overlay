@@ -7,12 +7,12 @@ EAPI=8
 
 # For the _p<unix-timestamp>, see the date field in the link below
 # https://github.com/searxng/searxng/commit/<FALLBACK_COMMIT>.patch
-# date --date="Tue, 27 Oct 2026 21:33:35 +0100" +%s
+# date --date="Sun, 6 Dec 2026 17:14:00 +0100" +%s
 
 # AI generated ebuild/artifacts + human edited ebuild
 
-FALLBACK_COMMIT="b5ed73fcb6c6bda5d4e8b13d1472aa3917f784dc"
-FALLBACK_TAG="2026.10.27-b5ed73fcb"
+FALLBACK_COMMIT="41017942909eb759cf3f0ed820d7b8001582ef0a"
+FALLBACK_TAG="2026.12.6-410179429"
 
 inherit secure-version
 
