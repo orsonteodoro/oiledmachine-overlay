@@ -64,6 +64,7 @@ IUSE="
 	big-endian +clippy cpu_flags_x86_sse2
 	doc prefix rust-analyzer rust-src rustc-dev
 	rust_sysroots_aarch64_unknown_none +rustfmt
+	ebuild_revision_2
 "
 
 # net-misc/curl is needed for our own bootstrapped rustc, since cross-compiling bundled curl is not supported
@@ -247,6 +248,19 @@ rust_native_abi_install() {
 		esac
 		echo rust-src >> ./components || die
 		components+=( "rust-src" )
+	fi
+	# Changes from bentoo-overlay
+	# Not in ::gentoo: its 1.100.0 fetches and unpacks the rustc-dev archive but
+	# never hands it to install.sh, so USE=rustc-dev installs nothing. Combine it
+	# the way rust-src is combined above.
+	if use rustc-dev; then
+		einfo "Combining rust and rustc-dev installers"
+		local rustc_dev_dir=( "${WORKDIR}"/rustc-dev-*/rustc-dev )
+		[[ -d ${rustc_dev_dir[0]} && ${#rustc_dev_dir[@]} -eq 1 ]] \
+			|| die "expected exactly one unpacked rustc-dev component, got: ${rustc_dev_dir[*]}"
+		mv -v "${rustc_dev_dir[0]}" "${S}" || die
+		echo rustc-dev >> ./components || die
+		components+=( "rustc-dev" )
 	fi
 	edo ./install.sh \
 		--components="$(IFS=,; echo "${components[*]}")" \
