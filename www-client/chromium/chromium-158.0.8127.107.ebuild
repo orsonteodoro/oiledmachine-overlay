@@ -3447,6 +3447,7 @@ ewarn "The default DNS servers and settings could weaken the privacy."
 	fi
 
 einfo "RUSTC:  ${RUSTC}"
+	"${RUSTC}" --version || die
 	verify_compiler_flags_hardening
 	chkl_check_many_timestamps
 
@@ -6070,10 +6071,7 @@ ewarn
 	fi
 
 einfo "RUSTC:  ${RUSTC}"
-	if ! "${RUSTC}" --version 2>&1 >/dev/null ; then
-eerror "QA:  RUSTC is not initialized or missing."
-		die
-	fi
+	"${RUSTC}" --version || die
 	"${RUSTC}" -Z help 2>/dev/null 1>/dev/null
 	local is_rust_nightly=$?
 
