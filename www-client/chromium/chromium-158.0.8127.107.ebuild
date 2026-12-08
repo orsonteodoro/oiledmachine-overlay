@@ -3519,18 +3519,19 @@ src_unpack() {
 		unpack "ungoogled-chromium-${UNGOOGLED_CHROMIUM_PV}.tar.gz"
 	fi
 
-	# The tarball method doesn't work which is missing Cargo.toml
+	#die # For reviewing and updating patch sections.
+
+	cp -aT "${CHROMIUM_SOURCES_PREFIX}" "${S}" || die
+	export PATH="${CHROMIUM_TOOLCHAIN_PREFIX}/gn/out:${PATH}" # Adds gn to PATH.
+
+	# The tarball method doesn't work which is missing Cargo.toml.
+	# This must go after Chromium sources copy into ${S}
 	EGIT_BRANCH="main"
 	EGIT_CHECKOUT_DIR="${S}/third_party/rust-toolchain/crubit/lib/third_party/crubit"
 	EGIT_COMMIT="${CRUBIT_COMMIT}"
 	EGIT_REPO_URI="https://github.com/google/crubit.git"
 	git-r3_fetch
 	git-r3_checkout
-
-	#die # For reviewing and updating patch sections.
-
-	cp -aT "${CHROMIUM_SOURCES_PREFIX}" "${S}" || die
-	export PATH="${CHROMIUM_TOOLCHAIN_PREFIX}/gn/out:${PATH}" # Adds gn to PATH.
 
 	local golang_arch
 	if use arm64 ; then
