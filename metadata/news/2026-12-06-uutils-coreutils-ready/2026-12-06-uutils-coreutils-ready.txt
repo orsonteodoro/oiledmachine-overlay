@@ -2,7 +2,7 @@ Title: uutils coreutils is ready
 Author: Orson Teodoro <orsonteodoro@hotmail.com>
 Content-Type: text/plain
 Posted: 2026-12-06
-Revision: 7
+Revision: 8
 News-Item-Format: 2.0
 Display-If-Installed: sys-apps/coreutils
 
@@ -24,7 +24,7 @@ SystemRescue, Minimal Installation CD, or stage3).
 9. To switch back to GNU coreutils, /mnt/gentoo/switch-coreutils gnu /mnt/gentoo
 
 [1] Update to at least
-* app-admin/coreutils-muxer @ ebuild_revision_6
+* app-admin/coreutils-muxer @ ebuild_revision_7
 * sys-apps/uutils-coreutils-alt @ ebuild_revision_6
 * sys-apps/gnu-coreutils @ ebuild_revision_9
 
@@ -37,3 +37,21 @@ default.
 
 To test if see if you are using uutils coreutils, you can use ls --help or
 id --help and there should no be no reference to GNU.
+
+From testing, the sys-apps/coreutils will clobber on reinstall.  To fix it,
+you can run the muxer again from SystemRescue or add a portage hook to
+restore the symlinks back to uutils coreutils.
+
+Contents of /etc/coreutils-muxer.state:
+uutils
+
+Contents of /etc/portage/bashrc:
+post_pkg_postinst() {
+    if [[ "${CATEGORY}" == "sys-apps" ]] && [[ "${PN}" == "coreutils" || "${PN}" == "gnu-coreutils" || "${PN}" == "uutils-coreutils-alt" || "${PN}" == "uutils-coreutils-bin" ]]; then
+        local target_root="${EROOT:-/}"
+        if [[ -x "${target_root%/}/switch-coreutils" ]]; then
+            einfo "Restoring coreutils muxer symlinks..."
+            "${target_root%/}/switch-coreutils" restore "${target_root}" || die "Failed to restore coreutils symlinks"
+        fi
+    fi
+}

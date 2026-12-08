@@ -43,6 +43,11 @@ einfo
 einfo "mkdir -p /etc/portage/profile"
 einfo "echo \"sys-apps/coreutils-9.5\" >> /etc/portage/profile/package.provided"
 einfo
+einfo "To fix the sys-apps/coreutils re-install clobber, see the"
+einfo "/etc/portage/bashrc postinst hook script at"
+einfo
+einfo "https://github.com/orsonteodoro/oiledmachine-overlay/blob/master/metadata/news/2026-12-06-uutils-coreutils-ready/2026-12-06-uutils-coreutils-ready.txt"
+einfo
 }
 
 # OILEDMACHINE-OVERLAY-TEST:  PASSED (20261206, INTERACTIVE)
