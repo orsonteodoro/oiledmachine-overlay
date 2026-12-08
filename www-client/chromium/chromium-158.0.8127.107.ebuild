@@ -4384,7 +4384,7 @@ einfo "Removing SupportedLaneCount"
 	PATCHES+=(
 		$(use system-clang && echo "${FILESDIR}/extra-patches/${PN}-157.0.8103.78-bindgen-libclang-paths.patch")
 		$(use system-clang && echo "${FILESDIR}/extra-patches/${PN}-157.0.8103.78-fix-rust-2-oxidize-harder.patch")
-		"${FILESDIR}/chromium-158.0.8127.107-fix-unbundle.patch"
+		"${FILESDIR}/extra-patches/${PN}-158.0.8127.107-fix-unbundle.patch"
 	)
 }
 
