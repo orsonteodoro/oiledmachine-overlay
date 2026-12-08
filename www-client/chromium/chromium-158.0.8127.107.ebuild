@@ -2855,12 +2855,14 @@ einfo "Verifying rustc-dev"
 			local n=$(find "${BROOT}/usr/lib/rust/${x}" -name "librustc_hir*" | wc -l)
 			if (( ${n} == 0 )) ; then
 eerror "Missing rustc-dev USE flag for dev-lang/rust or dev-lang/rust-bin"
+eerror "Use the rust ebuild from either oiledmachine-overlay or bentoo overlay."
 				die
 			fi
 		elif has_version "=dev-lang/rust-bin-${x}" ; then
 			local n=$(find "${BROOT}/opt/rust-bin-${x}" -name "librustc_hir*" | wc -l)
 			if (( ${n} == 0 )) ; then
 eerror "Missing rustc-dev USE flag for dev-lang/rust or dev-lang/rust-bin"
+eerror "Use the rust ebuild from either oiledmachine-overlay or bentoo overlay."
 				die
 			fi
 		fi
