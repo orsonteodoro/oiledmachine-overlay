@@ -1226,13 +1226,9 @@ SYSTEM_USE=(
 # Rust needs LLVM 22, but LLVM 23 is not allowed in rust.eclass
 # We avoid inheriting llvm and rust because the custom rust eclass mod breaks with LLVM 23 present in LLVM_COMPAT.
 inherit abseil-cpp cflags-depends cflags-hardened check-compiler-switch check-linker check-reqs chkl chromium-2 dhms
-inherit dep-prepare desktop edo flag-o-matic flag-o-matic-om lcnr libcxx-slot libstdcxx-slot linux-info
+inherit dep-prepare desktop edo flag-o-matic flag-o-matic-om git-r3 lcnr libcxx-slot libstdcxx-slot linux-info
 inherit multilib-minimal multiprocessing ninja-utils node pax-utils python-any-r1
 inherit re2 readme.gentoo-r1 sandbox-changes systemd toolchain-funcs vf web-kernel-config xdg-utils
-
-if [[ "${FEDORA_PATCHSET}" == "1" || "${ALPINE_PATCHSET}" == "1" ]] ; then
-	inherit git-r3
-fi
 
 is_cromite_compatible() {
 	local c4_min=$(ver_cut "4" "${PV}")
