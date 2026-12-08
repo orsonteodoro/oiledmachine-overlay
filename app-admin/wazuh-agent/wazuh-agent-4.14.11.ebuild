@@ -40,7 +40,7 @@ EAPI=8
 # SOC - Security Operations Center [monitoring center]
 # XDR - Extended Detection and Response [aggregates and correlates across assets beyond endpoints]
 
-# Dependency versions:  https://github.com/wazuh/wazuh/blob/v4.14.9/README.md#software-and-libraries-used
+# Dependency versions:  https://github.com/wazuh/wazuh/blob/v4.14.11/README.md#software-and-libraries-used
 # Security notes:  The agent is outbound network only.
 
 CFLAGS_HARDENED_USE_CASES="security-critical sensitive-data untrusted-data"
@@ -394,7 +394,7 @@ einfo "Installing ${b}"
 	exeinto "${ossec}/lib"
 
 	local L=(
-		# Obtained from:  find /var/tmp/portage/app-admin/wazuh-agent-4.14.9/work/wazuh-4.14.9/src/ -name "*.so*" | cut -f 10- -d "/" | sed -e "/Makefile.soname/d" -e "/fips.module.sources/d"
+		# Obtained from:  find /var/tmp/portage/app-admin/wazuh-agent-4.14.11/work/wazuh-4.14.11/src/ -name "*.so*" | cut -f 10- -d "/" | sed -e "/Makefile.soname/d" -e "/fips.module.sources/d"
 		"shared_modules/rsync/build/lib/librsync.so"
 		"shared_modules/dbsync/build/lib/libdbsync.so"
 		"libstdc++.so.6"
