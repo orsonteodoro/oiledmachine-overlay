@@ -2844,10 +2844,38 @@ eerror "Switch Rust to >= ${RUST_MIN_VER}"
 			die
 		fi
 	fi
+
+einfo "Verifying rustc-dev"
+	local VERSIONS=(
+		"9999"
+	)
+	local x
+	for x in "${VERSIONS[@]}" ; do
+		if has_version "=dev-lang/rust-${x}" ; then
+			local n=$(find "${BROOT}/usr/lib/rust/${x}" -name "librustc_hir*" | wc -l)
+			if (( ${n} == 0 )) ; then
+eerror "Missing rustc-dev USE flag for dev-lang/rust or dev-lang/rust-bin"
+				die
+			fi
+		elif has_version "=dev-lang/rust-bin-${x}" ; then
+			local n=$(find "${BROOT}/opt/rust-bin-${x}" -name "librustc_hir*" | wc -l)
+			if (( ${n} == 0 )) ; then
+eerror "Missing rustc-dev USE flag for dev-lang/rust or dev-lang/rust-bin"
+				die
+			fi
+		fi
+	done
 }
 
 verify_vendored_rust() {
 	"${RUSTC}" --version || die
+
+einfo "Verifying rustc-dev"
+	local n=$(find "${ESYSROOT}/usr/share/chromium/${PV}/toolchain/rust/" -name "librustc_hir*" | wc -l)
+	if (( ${n} == 0 )) ; then
+eerror "Missing rustc-dev for vendored rust"
+		die
+	fi
 }
 
 # This replaces rust_pkg_setup.
