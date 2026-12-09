@@ -8982,8 +8982,11 @@ einfo "Building Crubit"
 		fi
 
 		export LD_LIBRARY_PATH="${prefix}/lib:${LD_LIBRARY_PATH}"
-		export RUSTFLAGS+=" -L native=${prefix}/lib -C link-arg=-Wl,-rpath,${prefix}/lib"
-		export RUSTFLAGS+=" -Clink-args=-Wl,-z,origin -Clink-args=-Wl,-rpath,${rustc_libs}"
+		RUSTFLAGS+=" -L native=${prefix}/lib"
+		RUSTFLAGS+=" -C link-arg=-Wl,-rpath,${prefix}/lib"
+		RUSTFLAGS+=" -C link-args=-Wl,-z,origin"
+		RUSTFLAGS+=" -C link-args=-Wl,-rpath,${rustc_libs}"
+		export RUSTFLAGS
 einfo "RUSTFLAGS:  ${RUSTFLAGS}"
 		edo cargo build --release -p "cc_bindings_from_rs" --bin "cc_bindings_from_rs"
 		edo install -Dm755 -t "${S}/third_party/rust-toolchain/crubit/bin/" "target/release/cc_bindings_from_rs"
