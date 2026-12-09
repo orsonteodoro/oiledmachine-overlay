@@ -4862,7 +4862,7 @@ src_prepare() {
 
 	default
 
-	local node_pv=$(node --version)
+	local node_pv=$(node --version | sed -e "s|^v||g")
 einfo "Node version:  ${node_pv}"
 
 	# The version is messed up for the npm version.
