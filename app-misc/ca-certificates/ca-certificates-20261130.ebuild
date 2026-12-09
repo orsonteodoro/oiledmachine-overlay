@@ -30,7 +30,7 @@ PYTHON_COMPAT=( python3_{10..14} )
 # For certdata commits IDs, see https://github.com/mozilla/nss/commits/master/lib/ckfw/builtins/certdata.txt
 NSS_LIVE_COMMIT="8c60e757c30b1b239bae46532b4f6d4ebb1e1cad" # Nov 13, 2026 (NSS master), oiledmachine-overlay preference, latest commit in commit history for certdata.txt
 NSS_ESR_COMMIT="b8bd3b4c99b408d2823a6b65fd11e0df0d4bb31f" # Nov 2, 2026 (NSS 3.125.1, LTS), tag's commit
-NSS_LATEST_COMMIT="72611a02c4348e03bccc684c32990b8c93497648" # Nov 18, 2026 (NSS 3.134, Rolling), tag's commit
+NSS_LATEST_COMMIT="08b07f30e0c1263a68c4206a1d4a8480c77b6513" # Nov 18, 2026 (NSS 3.135, Rolling), tag's commit
 # Oct 20, 2026 (0a2b0c7, NSS 3.132 beta1), certdata.txt commit snapshot, same as certdata.txt found in https://wiki.mozilla.org/CA/Included_Certificates
 
 NSS_FLAVORS=(
