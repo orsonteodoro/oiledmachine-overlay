@@ -1639,6 +1639,7 @@ LIBCXX_REQUIRED_USE=(
 #	!drumbrake
 REQUIRED_USE+="
 	${PATENT_USE_FLAGS}
+	${PYTHON_REQUIRED_USE}
 	!headless (
 		extensions
 		pdf

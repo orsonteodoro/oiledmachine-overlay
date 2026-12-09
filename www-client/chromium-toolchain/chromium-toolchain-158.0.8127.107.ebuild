@@ -238,6 +238,7 @@ ${LLVM_COMPAT[@]/#/llvm_slot_}
 ebuild_revision_38
 "
 REQUIRED_USE="
+	${PYTHON_REQUIRED_USE}
 	system-clang? (
 		llvm_slot_${LLVM_SYSTEM_SLOT}
 	)
