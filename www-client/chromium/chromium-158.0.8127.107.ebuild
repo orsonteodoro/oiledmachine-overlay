@@ -3585,6 +3585,14 @@ eerror "gn >= ${GN_MIN_VER} is required"
 		mkdir -p "${S}/third_party/rust-toolchain"
 		cat "${CHROMIUM_TOOLCHAIN_PREFIX}/rust/VERSION" > "${S}/third_party/rust-toolchain/VERSION" || die
 		cat "${CHROMIUM_TOOLCHAIN_PREFIX}/rust/INSTALLED_VERSION" > "${S}/third_party/rust-toolchain/INSTALLED_VERSION" || die
+
+einfo "Fixing dev-python/clang bindings detection"
+		mkdir -p "${S}/third_party/llvm-libclang/bindings/python"
+		ln -s \
+			"/usr/lib/${EPYTHON}/site-packages/clang" \
+			"${S}/third_party/llvm-libclang/bindings/python/clang" \
+			|| die
+		ls -l "${S}/third_party/llvm-libclang/bindings/python/clang/cindex.py" || die
 	else
 		rm -rf "${S}/third_party/llvm-build/Release+Asserts" || true
 		mkdir -p "${S}/third_party/llvm-build"
@@ -8990,7 +8998,7 @@ einfo "RUSTFLAGS:  ${RUSTFLAGS}"
 	popd >/dev/null 2>&1 || die
 
 	if check_mksnapshot_benefit && use v8-snapshot ; then
-einfo "mksnapshot:  ON (Optimizing load time)"
+einfo "mksnapshot:  ON (Optimizing for load time)"
 	# Build mksnapshot and pax-mark it.
 		local x
 		for x in "mksnapshot" "v8_context_snapshot_generator" "code_cache_generator" ; do
@@ -9007,7 +9015,7 @@ einfo "mksnapshot:  ON (Optimizing load time)"
 			fi
 		done
 	else
-einfo "mksnapshot:  OFF (Optimizing build speed)"
+einfo "mksnapshot:  OFF (Optimizing for build speed)"
 	fi
 
 	# Even though ninja autodetects number of CPUs, we respect user's
