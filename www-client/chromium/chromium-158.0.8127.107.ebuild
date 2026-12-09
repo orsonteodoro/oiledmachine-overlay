@@ -3198,6 +3198,9 @@ eerror "The ebuild patch update is still incomplete"
 
 	dhms_start
 	check-compiler-switch_start
+
+	python-single-r1_pkg_setup
+
 	# The emerge package system will over prune when it should not when it
 	# uses the mv merge technique with sandbox disabled.
 
@@ -4797,9 +4800,6 @@ _keeplibs_usex() {
 }
 
 src_prepare() {
-	# Calling this here supports resumption via FEATURES=keepwork
-	python-single-r1_pkg_setup
-
 	# 974899: sometimes people try to build with a non-Unicode locale and python gets very upset
 	python_export_utf8_locale || die "Chromium builds require a UTF-8 locale."
 
@@ -8690,9 +8690,6 @@ _src_configure() {
 	s=$(_get_s)
 	cd "${s}" || die
 
-	# Calling this here supports resumption via FEATURES=keepwork
-	python-single-r1_pkg_setup
-
 	local total_ram=$(free | grep "Mem:" | sed -E -e "s|[ ]+| |g" | cut -f 2 -d " ")
 	local total_ram_gib=$(( ${total_ram} / (1024*1024) ))
 	local total_swap=$(free | grep "Swap:" | sed -E -e "s|[ ]+| |g" | cut -f 2 -d " ")
@@ -8950,19 +8947,6 @@ get_menu_name() {
 _src_compile() {
 	export s=$(_get_s)
 	cd "${s}" || die
-
-	# Calling this here supports resumption via FEATURES=keepwork
-	python-single-r1_pkg_setup
-
-	# Don't inherit PYTHONPATH from environment, bug #789021, #812689
-	local -x PYTHONPATH=
-
-	#"${EPYTHON}" tools/clang/scripts/update.py \
-	#	--force-local-build \
-	#	--gcc-toolchain /usr \
-	#	--skip-checkout \
-	#	--use-system-cmake \
-	#	--without-android || die
 
 	_update_licenses
 	__clean_build
