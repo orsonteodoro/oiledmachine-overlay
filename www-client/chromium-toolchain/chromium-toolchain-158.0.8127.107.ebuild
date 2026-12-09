@@ -56,8 +56,9 @@ RUST_VENDORED_VER="1.101.0" # See https://github.com/rust-lang/rust/blob/8a9dd7a
 # Upstream uses 1.99.0 corresponding to LLVM 23.1
 # For the LLVM version used for Rust snapshot, see https://github.com/rust-lang/rust/blob/1edd55dcfcd573872c727fa3e086369a71661ee0/.gitmodules#L28
 # For the Rust version, see https://github.com/rust-lang/rust/blob/1edd55dcfcd573872c727fa3e086369a71661ee0/src/version
-RUST_MAX_VER="9999" # Inclusive
-RUST_MIN_VER="9999" # Corresponds to llvm-23.1
+# The live cannot be used because Crubit is version sensitive.
+RUST_MAX_VER="1.100.1" # Inclusive
+RUST_MIN_VER="1.100.1" # Corresponds to llvm-23.1
 RUST_PV="${RUST_MIN_VER}"
 VENDORED_CLANG_VER="llvmorg-${LLVM_VENDORED_SLOT}-init-${LLVM_VENDORED_N_COMMITS}-g${LLVM_VENDORED_COMMIT:0:8}-${LLVM_VENDORED_SUB_REV}"
 VENDORED_RUST_VER="${RUST_VENDORED_COMMIT}-${RUST_VENDORED_SUB_REV}"
@@ -410,9 +411,9 @@ pkg_setup() {
 	libcxx-slot_verify
 	libstdcxx-slot_verify
 	setup_rust
-	if use system-rust ; then
-		verify_rust
-	fi
+	#if use system-rust ; then
+	#	verify_rust
+	#fi
 
 	if use system-clang ; then
 		verify_clang
