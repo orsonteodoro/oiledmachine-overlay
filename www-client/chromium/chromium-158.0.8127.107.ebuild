@@ -272,7 +272,7 @@ LTO_TYPE="" # Global variable
 NABIS=0 # Global variable
 NODE_SLOT="24"
 OSHIT_OPTIMIZED=0 # Global variable
-PYTHON_COMPAT=( "python3_"{9..14} )
+PYTHON_COMPAT=( "python3_"{13..14} ) # Same as llvm-core/chromium[${PYTHON_SINGLE_USEDEP}]
 PYTHON_REQ_USE="xml(+)"
 USE_LTO=0 # Global variable
 RE2_SLOT="20250512"
@@ -1228,7 +1228,7 @@ SYSTEM_USE=(
 # We avoid inheriting llvm and rust because the custom rust eclass mod breaks with LLVM 23 present in LLVM_COMPAT.
 inherit abseil-cpp cflags-depends cflags-hardened check-compiler-switch check-linker check-reqs chkl chromium-2 dhms
 inherit dep-prepare desktop edo flag-o-matic flag-o-matic-om git-r3 lcnr libcxx-slot libstdcxx-slot linux-info
-inherit multilib-minimal multiprocessing ninja-utils node pax-utils python-any-r1
+inherit multilib-minimal multiprocessing ninja-utils node pax-utils python-single-r1
 inherit re2 readme.gentoo-r1 sandbox-changes systemd toolchain-funcs vf web-kernel-config xdg-utils
 
 is_cromite_compatible() {
@@ -2340,7 +2340,7 @@ PDEPEND+="
 BDEPEND+="
 	${COMMON_SNAPSHOT_DEPEND}
 	${PYTHON_DEPS}
-	$(python_gen_any_dep '
+	$(python_gen_cond_dep '
 		dev-python/setuptools[${PYTHON_USEDEP}]
 	')
 	$(secure-version_gen_perl_depends)
@@ -2359,7 +2359,7 @@ BDEPEND+="
 	sys-apps/hwdata
 	sys-devel/flex
 	!<www-client/chromium-toolchain-${PV}
-	~www-client/chromium-toolchain-${PV}:0=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP},cfi,pgo,system-clang=,system-rust=]
+	~www-client/chromium-toolchain-${PV}:0=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP},${PYTHON_SINGLE_USEDEP},cfi,pgo,system-clang=,system-rust=]
 	x11-misc/xdg-utils
 	mold? (
 		>=sys-devel/mold-${MOLD_PV}[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
@@ -4789,7 +4789,7 @@ _keeplibs_usex() {
 
 src_prepare() {
 	# Calling this here supports resumption via FEATURES=keepwork
-	python-any-r1_pkg_setup
+	python-single-r1_pkg_setup
 
 	# 974899: sometimes people try to build with a non-Unicode locale and python gets very upset
 	python_export_utf8_locale || die "Chromium builds require a UTF-8 locale."
@@ -8682,7 +8682,7 @@ _src_configure() {
 	cd "${s}" || die
 
 	# Calling this here supports resumption via FEATURES=keepwork
-	python-any-r1_pkg_setup
+	python-single-r1_pkg_setup
 
 	local total_ram=$(free | grep "Mem:" | sed -E -e "s|[ ]+| |g" | cut -f 2 -d " ")
 	local total_ram_gib=$(( ${total_ram} / (1024*1024) ))
@@ -8943,7 +8943,7 @@ _src_compile() {
 	cd "${s}" || die
 
 	# Calling this here supports resumption via FEATURES=keepwork
-	python-any-r1_pkg_setup
+	python-single-r1_pkg_setup
 
 	# Don't inherit PYTHONPATH from environment, bug #789021, #812689
 	local -x PYTHONPATH=

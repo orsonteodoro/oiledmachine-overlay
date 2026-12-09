@@ -13,6 +13,8 @@ EAPI=8
 
 inherit dhms secure-version
 
+PYTHON_COMPAT=( "python3_"{13..14} ) # D13 (3.13), U26 (3.14)
+
 # chromium = c11, c++23
 # clang = c++17
 # compiler-rt = c++17
@@ -82,7 +84,7 @@ else
 	USE_FALLBACK_COMMIT=""
 fi
 
-inherit check-compiler-switch edo flag-o-matic flag-o-matic-om libcxx-slot libstdcxx-slot multilib-minimal ninja-utils toolchain-funcs
+inherit check-compiler-switch edo flag-o-matic flag-o-matic-om libcxx-slot libstdcxx-slot multilib-minimal ninja-utils python-single-r1 toolchain-funcs
 
 if [[ "${GN_USE_GIT}" == "1" ]] ; then
 	EGIT_CHECKOUT_DIR="${WORKDIR}/gn"
@@ -251,13 +253,16 @@ REQUIRED_USE="
 RDEPEND+="
 	!<www-client/chromium-toolchain-${PV}
 	system-clang? (
+		$(python_gen_cond_dep '
+			>=dev-python/clang-'${LLVM_SYSTEM_SLOT}'[${PYTHON_USEDEP}]
+		')
 		>=llvm-runtimes/libcxx-${LLVM_SYSTEM_SLOT}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP},libcxxabi${USE_FALLBACK_COMMIT}]
 		>=llvm-runtimes/libcxxabi-${LLVM_SYSTEM_SLOT}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}${USE_FALLBACK_COMMIT}]
 		=llvm-runtimes/compiler-rt-${LLVM_SYSTEM_SLOT}*:=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}${USE_FALLBACK_COMMIT}]
 		=llvm-runtimes/clang-runtime-${LLVM_SYSTEM_SLOT}*:=[${MULTILIB_USEDEP},compiler-rt,sanitize]
-		llvm-core/clang:${LLVM_SYSTEM_SLOT}=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP}${USE_FALLBACK_COMMIT}]
+		llvm-core/clang:${LLVM_SYSTEM_SLOT}=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP},${PYTHON_SINGLE_USEDEP}${USE_FALLBACK_COMMIT}]
 		llvm-core/lld:${LLVM_SYSTEM_SLOT}=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}${USE_FALLBACK_COMMIT}]
-		llvm-core/llvm:${LLVM_SYSTEM_SLOT}=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP}${USE_FALLBACK_COMMIT}]
+		llvm-core/llvm:${LLVM_SYSTEM_SLOT}=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP},${PYTHON_SINGLE_USEDEP}${USE_FALLBACK_COMMIT}]
 		cfi? (
 			=llvm-runtimes/compiler-rt-sanitizers-${LLVM_SYSTEM_SLOT}*:=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP},cfi${USE_FALLBACK_COMMIT}]
 		)
@@ -407,6 +412,7 @@ eerror
 
 pkg_setup() {
 	dhms_start
+	python-single-r1_pkg_setup
 	check-compiler-switch_start
 	libcxx-slot_verify
 	libstdcxx-slot_verify
