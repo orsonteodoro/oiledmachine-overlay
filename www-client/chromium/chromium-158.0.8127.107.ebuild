@@ -5856,13 +5856,6 @@ einfo "Using the system toolchain"
 		fi
 	fi
 
-# Looks wrong
-#	if tc-is-clang ; then
-#		myconf_gn+=(
-#			"clang_base_path=\"${BROOT}/usr/lib/llvm/${LLVM_SLOT}\""
-#		)
-#	fi
-
 	if tc-is-cross-compiler ; then
 		tc-export "BUILD_"{"AR","CC","CXX","NM"}
 		myconf_gn+=(
@@ -5925,7 +5918,7 @@ eerror "QA:  Update LLVM_SLOT in setup_system_clang_paths()"
 		"bindgen_clang_resource_dir=\"${EPREFIX}/usr/lib/clang/${LLVM_SLOT}/include\""
 		"bindgen_extra_clang_args=[\"-I${EPREFIX}/usr/lib/clang/${LLVM_SLOT}/include\"]"
 
-		"clang_base_path=\"${EPREFIX}/usr/lib/clang/${LLVM_SLOT}/\""
+		"clang_base_path=\"${EPREFIX}/usr/\""
 		"custom_toolchain=\"//build/toolchain/linux/unbundle:default\""
 		"rust_bindgen_root=\"${EPREFIX}/usr/\""
 		"rust_sysroot_absolute=\"$(get_rust_sysroot_absolute)\""
