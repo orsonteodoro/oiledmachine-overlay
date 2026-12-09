@@ -275,7 +275,7 @@ src_prepare() {
 
 	default
 	eapply -p2 "${FILESDIR}"/${PN}-20250419-root.patch
-	eapply -p2 "${FILESDIR}"/${PN}-20240203.3.98-update-ca-certificates-drop-pointless-dependency.patch
+	eapply -p2 "${FILESDIR}"/${PN}-20261130-update-ca-certificates-drop-pointless-dependency.patch
 
 	if ! ${PRECOMPILED} ; then
 		pushd "${S}/${PN}" >/dev/null || die

@@ -1,0 +1,14 @@
+diff '--color=auto' -urp work.orig/image/usr/sbin/update-ca-certificates work/image/usr/sbin/update-ca-certificates
+--- work.orig/image/usr/sbin/update-ca-certificates	2026-12-08 21:37:11.338386861 -0800
++++ work/image/usr/sbin/update-ca-certificates	2026-12-08 21:38:37.817915186 -0800
+@@ -224,8 +224,9 @@ then
+   # removed certificates must come after added certificates because the -d
+   # option first adds *all* certificates and afterwards removes again
+   # those explicitly disabled in ca-certificates.conf
+-  eval run-parts "$VERBOSE_ARG" --test -- "$HOOKSDIR" | while read -r hook
++  ( LC_ALL=C; printf %s\\n "$HOOKSDIR"/* ) | while read hook
+   do
++    [ -f "$hook" ] || continue
+     ( cat "$ADDED"
+       cat "$REMOVED" ) | "$hook" $FRESH_ARG || echo "E: $hook exited with code $?."
+   done
