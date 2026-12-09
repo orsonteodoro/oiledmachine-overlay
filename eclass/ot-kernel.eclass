@@ -478,6 +478,7 @@ VULNERABILITIES_FIXED=(
 
 	# Pinned vulnerabilities covered by threat intelligence or independent media:
 	"USB2Shell, CVE-2026-98232;OOBW, CE;"
+	"CVE-2026-143532;DoS, DT, ID;9 year old bug, unpriviledged TCP ports hijack"
 
 	# Less popular or under the radar:
 	"CVE-2026-145906;IV;"
@@ -755,7 +756,6 @@ VULNERABILITIES_FIXED=(
 	"CVE-2026-143552;IV;"
 	"CVE-2026-143551;;"
 	"CVE-2026-143550;;"
-	"CVE-2026-143532;;"
 	"CVE-2026-143549;RC;"
 	"CVE-2026-143548;;"
 	"CVE-2026-143547;LEAK;"
