@@ -2883,13 +2883,11 @@ setup_system_rust_paths() {
 		export RUSTC="${BROOT}/usr/lib/rust/${RUST_PV}/bin/rustc"
 		export RUST_TYPE="source"
 		export RUST_SLOT="${RUST_PV}"
-		break
 	elif has_version "=dev-lang/rust-bin-${RUST_PV}" ; then
 		export PATH="${BROOT}/opt/rust-bin-${RUST_PV}/bin:${PATH}"
 		export RUSTC="${BROOT}/opt/rust-bin-${RUST_PV}/bin/rustc"
 		export RUST_TYPE="binary"
 		export RUST_SLOT="${RUST_PV}"
-		break
 	fi
 	if use system-rust && [[ -z "${RUSTC}" ]] ; then
 eerror
