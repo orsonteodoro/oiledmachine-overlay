@@ -5169,7 +5169,7 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/lit"
 		"third_party/llvm-libc"
 		"third_party/llvm-libc/src/shared/"
-		$(_keeplibs_usex system-clang '' 'third_party/llvm-libclang')
+		$(_keeplibs_usex system-clang 'third_party/llvm-libclang' '')
 		"third_party/lottie"
 		"third_party/lss"
 		"third_party/lzma_sdk"
