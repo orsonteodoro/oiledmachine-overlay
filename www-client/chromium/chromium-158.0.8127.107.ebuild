@@ -3588,14 +3588,6 @@ eerror "gn >= ${GN_MIN_VER} is required"
 		mkdir -p "${S}/third_party/rust-toolchain"
 		cat "${CHROMIUM_TOOLCHAIN_PREFIX}/rust/VERSION" > "${S}/third_party/rust-toolchain/VERSION" || die
 		cat "${CHROMIUM_TOOLCHAIN_PREFIX}/rust/INSTALLED_VERSION" > "${S}/third_party/rust-toolchain/INSTALLED_VERSION" || die
-
-einfo "Fixing dev-python/clang bindings detection"
-		mkdir -p "${S}/third_party/llvm-libclang/bindings/python"
-		ln -s \
-			"/usr/lib/${EPYTHON}/site-packages/clang" \
-			"${S}/third_party/llvm-libclang/bindings/python/clang" \
-			|| die
-		ls -l "${S}/third_party/llvm-libclang/bindings/python/clang/cindex.py" || die
 	else
 		rm -rf "${S}/third_party/llvm-build/Release+Asserts" || true
 		mkdir -p "${S}/third_party/llvm-build"
@@ -5169,7 +5161,6 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/lit"
 		"third_party/llvm-libc"
 		"third_party/llvm-libc/src/shared/"
-		$(_keeplibs_usex system-clang 'third_party/llvm-libclang' '')
 		"third_party/lottie"
 		"third_party/lss"
 		"third_party/lzma_sdk"
@@ -5387,6 +5378,17 @@ einfo "Unbundling third party internal libraries and packages"
 			"${keeplibs[@]}" \
 			--do-remove \
 			|| die
+	fi
+
+	# This section must go after remove_bundled_libraries.py.
+	if use system-clang ; then
+einfo "Fixing dev-python/clang bindings detection"
+		mkdir -p "${S}/third_party/llvm-libclang/bindings/python"
+		ln -s \
+			"/usr/lib/${EPYTHON}/site-packages/clang" \
+			"${S}/third_party/llvm-libclang/bindings/python/clang" \
+			|| die
+		ls -l "${S}/third_party/llvm-libclang/bindings/python/clang/cindex.py" || die
 	fi
 
 	if ! is_generating_credits ; then
