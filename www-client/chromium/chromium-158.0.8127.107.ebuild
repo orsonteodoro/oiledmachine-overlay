@@ -278,11 +278,12 @@ USE_LTO=0 # Global variable
 RE2_SLOT="20250512"
 # https://github.com/chromium/chromium/blob/158.0.8127.107/tools/rust/update_rust.py#L37 \
 # grep 'RUST_REVISION = ' ${S}/tools/rust/update_rust.py -A1 | cut -c 17- # \
-RUST_MAX_VER="${RUST_LLVM_LIVE_PV}"
-RUST_MIN_VER="${RUST_LLVM_LIVE_PV}"
+RUST_MAX_VER="1.100.1" # Pinned for Crubit
+RUST_MIN_VER="1.100.1"
+RUST_PV="${RUST_MAX_VER}"
 RUST_NEEDS_LLVM="yes please"
 RUST_REQ_USE="rustfmt" # Upstream run rustfmt on bindgen output, so we need it to be available.
-RUST_SLOT_VENDORED="1.100.0" # Check every major version bump
+RUST_SLOT_VENDORED="1.101.0" # Check every major version bump
 RUST_OPTIONAL="yes" # Not actually optional, but we don't need system Rust (or LLVM) with USE=-system-clang
 SHADOW_CALL_STACK=0 # Global variable
 WEB_KERNEL_CONFIG_CHECK_LANDLOCK=1
@@ -2754,7 +2755,7 @@ einfo "PATH:  ${PATH} (Before)"
 			| sed -e "/llvm/d" \
 			| sed -e "/llvm-build/d" \
 			| tr "\n" ":" \
-			| sed -e "s|/opt/bin|/opt/bin:${ESYSROOT}/usr/lib/llvm/${LLVM_SLOT}/bin:${PWD}/install/bin|g")
+			| sed -e "s|/opt/bin|/opt/bin:${BROOT}/usr/lib/llvm/${LLVM_SLOT}/bin:${PWD}/install/bin|g")
 einfo "PATH:  ${PATH} (After)"
 }
 
@@ -2764,7 +2765,7 @@ setup_vendor_clang_paths_pre() {
 	PATH=$(echo "${PATH}" | tr ":" $'\n' | sed -e "/llvm-build/d" | tr $'\n' ":")
 
 einfo "PATH:  ${PATH} (Before)"
-	export PATH="${ESYSROOT}${CHROMIUM_TOOLCHAIN_PREFIX}/clang/bin:${PATH}"
+	export PATH="${BROOT}${CHROMIUM_TOOLCHAIN_PREFIX}/clang/bin:${PATH}"
 	export PATH=$(echo "${PATH}" | sed -E -e "s|[:]+|:|g" -e "s|[:]$||g" -e "s|^[:]||g") # Sanitize
 einfo "PATH:  ${PATH} (After)"
 }
@@ -2787,7 +2788,7 @@ setup_vendored_rust_paths_pre() {
 	PATH=$(echo "${PATH}" | tr ":" $'\n' | sed -e "/rust-bin/d" | tr $'\n' ":")
 
 einfo "PATH:  ${PATH} (Before)"
-	export PATH="${ESYSROOT}${CHROMIUM_TOOLCHAIN_PREFIX}/rust/bin:${PATH}"
+	export PATH="${BROOT}${CHROMIUM_TOOLCHAIN_PREFIX}/rust/bin:${PATH}"
 	export PATH=$(echo "${PATH}" | sed -E -e "s|[:]+|:|g" -e "s|[:]$||g" -e "s|^[:]||g") # Sanitize
 einfo "PATH:  ${PATH} (After)"
 }
@@ -2846,34 +2847,28 @@ eerror "Switch Rust to >= ${RUST_MIN_VER}"
 	fi
 
 einfo "Verifying rustc-dev"
-	local VERSIONS=(
-		"9999"
-	)
-	local x
-	for x in "${VERSIONS[@]}" ; do
-		if has_version "=dev-lang/rust-${x}" ; then
-			local n=$(find "${BROOT}/usr/lib/rust/${x}" -name "librustc_hir*" | wc -l)
-			if (( ${n} == 0 )) ; then
+	if has_version "=dev-lang/rust-${RUST_PV}" ; then
+		local n=$(find "${BROOT}/usr/lib/rust/${RUST_PV}" -name "librustc_hir*" | wc -l)
+		if (( ${n} == 0 )) ; then
 eerror "Missing rustc-dev USE flag for dev-lang/rust or dev-lang/rust-bin"
 eerror "Use the rust ebuild from either oiledmachine-overlay or bentoo overlay."
-				die
-			fi
-		elif has_version "=dev-lang/rust-bin-${x}" ; then
-			local n=$(find "${BROOT}/opt/rust-bin-${x}" -name "librustc_hir*" | wc -l)
-			if (( ${n} == 0 )) ; then
-eerror "Missing rustc-dev USE flag for dev-lang/rust or dev-lang/rust-bin"
-eerror "Use the rust ebuild from either oiledmachine-overlay or bentoo overlay."
-				die
-			fi
+			die
 		fi
-	done
+	elif has_version "=dev-lang/rust-bin-${RUST_PV}" ; then
+		local n=$(find "${BROOT}/opt/rust-bin-${RUST_PV}" -name "librustc_hir*" | wc -l)
+		if (( ${n} == 0 )) ; then
+eerror "Missing rustc-dev USE flag for dev-lang/rust or dev-lang/rust-bin"
+eerror "Use the rust ebuild from either oiledmachine-overlay or bentoo overlay."
+			die
+		fi
+	fi
 }
 
 verify_vendored_rust() {
 	"${RUSTC}" --version || die
 
 einfo "Verifying rustc-dev"
-	local n=$(find "${ESYSROOT}/usr/share/chromium/${PV}/toolchain/rust/" -name "librustc_hir*" | wc -l)
+	local n=$(find "${BROOT}/usr/share/chromium/${PV}/toolchain/rust/" -name "librustc_hir*" | wc -l)
 	if (( ${n} == 0 )) ; then
 eerror "Missing rustc-dev for vendored rust"
 		die
@@ -2883,32 +2878,26 @@ eerror "Missing rustc-dev for vendored rust"
 # This replaces rust_pkg_setup.
 # The rust eclass maximum LLVM cannot keep up with the LLVM requirement of Chromium.
 setup_system_rust_paths() {
-	local VERSIONS=(
-		"9999"
-	)
-	local x
-	for x in "${VERSIONS[@]}" ; do
-		if has_version "=dev-lang/rust-${x}" ; then
-			export PATH="${BROOT}/usr/lib/rust/${x}/bin:${PATH}"
-			export RUSTC="${BROOT}/usr/lib/rust/${x}/bin/rustc"
-			export RUST_TYPE="source"
-			export RUST_SLOT="${x}"
-			break
-		elif has_version "=dev-lang/rust-bin-${x}" ; then
-			export PATH="${BROOT}/opt/rust-bin-${x}/bin:${PATH}"
-			export RUSTC="${BROOT}/opt/rust-bin-${x}/bin/rustc"
-			export RUST_TYPE="binary"
-			export RUST_SLOT="${x}"
-			break
-		fi
-	done
+	if has_version "=dev-lang/rust-${RUST_PV}" ; then
+		export PATH="${BROOT}/usr/lib/rust/${RUST_PV}/bin:${PATH}"
+		export RUSTC="${BROOT}/usr/lib/rust/${RUST_PV}/bin/rustc"
+		export RUST_TYPE="source"
+		export RUST_SLOT="${RUST_PV}"
+		break
+	elif has_version "=dev-lang/rust-bin-${RUST_PV}" ; then
+		export PATH="${BROOT}/opt/rust-bin-${RUST_PV}/bin:${PATH}"
+		export RUSTC="${BROOT}/opt/rust-bin-${RUST_PV}/bin/rustc"
+		export RUST_TYPE="binary"
+		export RUST_SLOT="${RUST_PV}"
+		break
+	fi
 	if use system-rust && [[ -z "${RUSTC}" ]] ; then
 eerror
 eerror "RUSTC is not set."
 eerror
 eerror "The following implementations are currently only supported:"
 eerror
-eerror "USE=system-rust:  =dev-lang/rust-9999, =dev-lang/rust-bin-9999"
+eerror "USE=system-rust:  =dev-lang/rust-${RUST_PV}, =dev-lang/rust-bin-${RUST_PV}"
 eerror "USE=-system-rust:  ${CATEGORY}/${PN}"
 eerror
 		die
@@ -3126,11 +3115,11 @@ ewarn "The package ${p} must be manually security-critical hardened using per-pa
 			fi
 		elif [[ "${u}" == "unconditional" ]] ; then
 			local repo=$(cat "/var/db/pkg/${p}-"*"/repository" | sed -e "/oiledmachine-overlay/d" | head -n 1)
-			if ! grep -q -e "oiledmachine-overlay" "${ESYSROOT}/var/db/pkg/${p}-"*"/repository" ; then
+			if ! grep -q -e "oiledmachine-overlay" "${BROOT}/var/db/pkg/${p}-"*"/repository" ; then
 ewarn "The package ${p}::${repo} may not be security-critical hardened.  Use the ${p}::oiledmachine-overlay ebuild instead."
 			fi
 		elif use "${u}" ; then
-			if ! grep -q -e "oiledmachine-overlay" "${ESYSROOT}/var/db/pkg/${p}-"*"/repository" ; then
+			if ! grep -q -e "oiledmachine-overlay" "${BROOT}/var/db/pkg/${p}-"*"/repository" ; then
 				local repo=$(cat "/var/db/pkg/${p}-"*"/repository" | sed -e "/oiledmachine-overlay/d" | head -n 1)
 ewarn "The package ${p}::${repo} may not be security-critical hardened.  Use the ${p}::oiledmachine-overlay ebuild instead."
 			fi
@@ -5432,10 +5421,10 @@ show_clang_header_warning() {
 	local clang_slot="${1}"
 	grep -q -r \
 		-e "FORCE_CLANG_STDATOMIC_H" \
-		"${ESYSROOT}/usr/lib/clang/${clang_slot}/include/stdatomic.h" \
+		"${BROOT}/usr/lib/clang/${clang_slot}/include/stdatomic.h" \
 		&& return
 ewarn
-ewarn "${ESYSROOT}/usr/lib/clang/${clang_slot}/include/stdatomic.h requires header"
+ewarn "${BROOT}/usr/lib/clang/${clang_slot}/include/stdatomic.h requires header"
 ewarn "modifications.  Solutions..."
 ewarn
 ewarn "Solution 1 - Manual edit:"
@@ -5487,8 +5476,8 @@ einfo "C/C++ compiler:  Clang (system)"
 	fi
 
 	if tc-is-cross-compiler ; then
-		export CC="${CBUILD}-clang-${LLVM_SLOT} -target ${CHOST} --sysroot ${ESYSROOT} $(get_abi_CFLAGS ${ABI})"
-		export CXX="${CBUILD}-clang++-${LLVM_SLOT} -target ${CHOST} --sysroot ${ESYSROOT} $(get_abi_CFLAGS ${ABI})"
+		export CC="${CBUILD}-clang-${LLVM_SLOT} -target ${CHOST} --sysroot ${BROOT} $(get_abi_CFLAGS ${ABI})"
+		export CXX="${CBUILD}-clang++-${LLVM_SLOT} -target ${CHOST} --sysroot ${BROOT} $(get_abi_CFLAGS ${ABI})"
 		export BUILD_CC="${CBUILD}-clang-${LLVM_SLOT}"
 		export BUILD_CXX="${CBUILD}-clang++-${LLVM_SLOT}"
 		export BUILD_AR="llvm-ar"
@@ -5809,9 +5798,9 @@ get_rust_sysroot_absolute() {
 get_bindgen_libclang_path() {
 	[[ -z "${LLVM_SLOT}" ]] && die "QA:  LLVM_SLOT not initalized."
 	if use system-clang ; then
-		echo "${ESYSROOT}/usr/lib/llvm/${LLVM_SLOT}/$(get_libdir)"
+		echo "${BROOT}/usr/lib/llvm/${LLVM_SLOT}/$(get_libdir)"
 	else
-		echo "${ESYSROOT}${CHROMIUM_TOOLCHAIN_PREFIX}/clang/lib/clang/23/lib"
+		echo "${BROOT}${CHROMIUM_TOOLCHAIN_PREFIX}/clang/lib/clang/${LLVM_VENDORED_SLOT}/lib"
 	fi
 }
 
@@ -5867,7 +5856,7 @@ einfo "Using the system toolchain"
 # Looks wrong
 #	if tc-is-clang ; then
 #		myconf_gn+=(
-#			"clang_base_path=\"${ESYSROOT}/usr/lib/llvm/${LLVM_SLOT}\""
+#			"clang_base_path=\"${BROOT}/usr/lib/llvm/${LLVM_SLOT}\""
 #		)
 #	fi
 
@@ -5884,7 +5873,7 @@ einfo "Using the system toolchain"
 		if use cups ; then
 			mkdir "${T}/cups-config" || die
 			cp \
-				"${ESYSROOT}/usr/bin/${CHOST}-cups-config" \
+				"${BROOT}/usr/bin/${CHOST}-cups-config" \
 				"${T}/cups-config/cups-config" \
 				|| die
 			export PATH="${PATH}:${T}/cups-config"
@@ -5901,7 +5890,7 @@ einfo "Using the system toolchain"
 	# We don't want to depend on llvm/llvm-r1 eclasses.
 
 	# LLVM_CONFIG is empty when unset when calling llvm_fix_tool_path.  (Default)
-	# When LLVM_CONFIG="llvm-config", it is set to LLVM_CONFIG="${ESYSROOT}/usr/lib/llvm/${LLVM_SLOT}/bin/llvm-config".
+	# When LLVM_CONFIG="llvm-config", it is set to LLVM_CONFIG="${BROOT}/usr/lib/llvm/${LLVM_SLOT}/bin/llvm-config".
 	# oiledmachine-overlay:  Removed LLVM_CONFIG change
 
 	setup_system_rust_paths
@@ -6655,7 +6644,7 @@ ewarn "For proper hardening, disable the pgo USE flag."
 eerror
 eerror "CFI requires ThinLTO."
 eerror
-eerror "Contents of ${ESYSROOT}/etc/portage/env/thinlto.conf:"
+eerror "Contents of ${BROOT}/etc/portage/env/thinlto.conf:"
 eerror
 eerror "CFLAGS=\"\${CFLAGS} -flto=thin\""
 eerror "CXXFLAGS=\"\${CXXFLAGS} -flto=thin\""
@@ -6664,7 +6653,7 @@ eerror
 eerror
 eerror "You must apply one of the above linkers to the following file:"
 eerror
-eerror "Contents of ${ESYSROOT}/etc/portage/package.env"
+eerror "Contents of ${BROOT}/etc/portage/package.env"
 eerror "www-client/chromium thinlto.conf"
 eerror
 eerror "Expected LTO type:  ${expected_lto_type}"
@@ -7364,7 +7353,7 @@ einfo "CFI:  OFF"
 			"use_mold=true"
 			"use_thin_lto=false"
 			"is_cfi=false"
-			"experimental_linker_path=\"${ESYSROOT}/usr/bin/mold\""
+			"experimental_linker_path=\"${BROOT}/usr/bin/mold\""
 		)
 
 	# 4. Fallback: No LTO
@@ -8974,13 +8963,29 @@ _src_compile() {
 	__clean_build
 
 	pushd "${S}/third_party/rust-toolchain/crubit/lib/third_party/crubit" >/dev/null 2>&1 || die
+einfo "RUSTC:  ${RUSTC}"
+		"${RUSTC}" --version || die
+
 einfo "Building Crubit"
 		local host_tuple=$("${RUSTC}" --print "host-tuple")
 		local rustc_libs="/usr/lib/rustlib/${host_tuple}/lib"
 		export CARGO_TARGET_DIR=target
 		export RUSTC_BOOTSTRAP=1
+
+		local prefix=""
+		if use system-rust && has_version "=dev-lang/rust-${RUST_PV}" ; then
+			prefix="${BROOT}/usr/lib/rust/${RUST_PV}"
+		elif use system-rust && has_version "=dev-lang/rust-bin-${RUST_PV}" ; then
+			prefix="${BROOT}/opt/rust-bin-${RUST_PV}"
+		else
+			prefix="${BROOT}/usr/share/chromium/${PV}/toolchain/rust"
+		fi
+
+		export LD_LIBRARY_PATH="${prefix}/lib:${LD_LIBRARY_PATH}"
+		export RUSTFLAGS+=" -L native=${prefix}/lib -C link-arg=-Wl,-rpath,${prefix}/lib"
 		export RUSTFLAGS+=" -Clink-args=-Wl,-z,origin -Clink-args=-Wl,-rpath,${rustc_libs}"
-		edo cargo build --frozen --release -p "cc_bindings_from_rs" --bin "cc_bindings_from_rs"
+einfo "RUSTFLAGS:  ${RUSTFLAGS}"
+		edo cargo build --release -p "cc_bindings_from_rs" --bin "cc_bindings_from_rs"
 		edo install -Dm755 -t "${S}/third_party/rust-toolchain/crubit/bin/" "target/release/cc_bindings_from_rs"
 	popd >/dev/null 2>&1 || die
 
