@@ -510,11 +510,9 @@ NODEJS_22_PV=${NODEJS_22_PV:-"22.23.5"}
 NSPR_PV=${NSPR_PV:-"4.41"}
 NSS_PV=${NSS_PV:-"3.135"}
 NUMACTL_PV=${NUMACTL_PV:-"9999"}
-NVIDIA_DRIVERS_620_PV=${NVIDIA_DRIVERS_620_PV:-"620.70"} # RTM
-NVIDIA_DRIVERS_615_PV=${NVIDIA_DRIVERS_615_PV:-"615.71"}
-NVIDIA_DRIVERS_610_PV=${NVIDIA_DRIVERS_610_PV:-"610.57"}
-NVIDIA_DRIVERS_595_PV=${NVIDIA_DRIVERS_595_PV:-"595.91"}
-NVIDIA_DRIVERS_580_PV=${NVIDIA_DRIVERS_580_PV:-"580.178"}
+NVIDIA_DRIVERS_620_PV=${NVIDIA_DRIVERS_620_PV:-"620.85"} # RTM
+NVIDIA_DRIVERS_595_PV=${NVIDIA_DRIVERS_595_PV:-"595.112"}
+NVIDIA_DRIVERS_580_PV=${NVIDIA_DRIVERS_580_PV:-"580.196"}
 PAMBASE_PV=${PAMBASE_PV:-"20251104"}
 PGVECTOR_PV=${PGVECTOR_PV:-"0.8.7"}
 OFONO_PV=${OFONO_PV:-"2.17"}
@@ -1311,6 +1309,8 @@ secure-version_gen_nvidia_drivers_depends() {
 		!=x11-drivers/nvidia-drivers-470*
 		!=x11-drivers/nvidia-drivers-535*
 		!=x11-drivers/nvidia-drivers-595.44*
+		!=x11-drivers/nvidia-drivers-610*
+		!=x11-drivers/nvidia-drivers-615*
 		x11-drivers/nvidia-drivers:=
 		|| (
 	"
@@ -1340,8 +1340,6 @@ secure-version_gen_nvidia_drivers_depends() {
 	fi
 	local L=(
 		"620"
-		"615"
-		"610"
 		"595"
 		"580"
 	)
