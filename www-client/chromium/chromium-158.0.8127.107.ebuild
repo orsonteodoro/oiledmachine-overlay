@@ -280,7 +280,7 @@ RE2_SLOT="20250512"
 # grep 'RUST_REVISION = ' ${S}/tools/rust/update_rust.py -A1 | cut -c 17- # \
 RUST_MAX_VER="1.100.1" # Pinned for Crubit
 RUST_MIN_VER="1.100.1"
-RUST_PV="${RUST_MAX_VER}"
+RUST_VER="${RUST_MAX_VER}"
 RUST_NEEDS_LLVM="yes please"
 RUST_REQ_USE="rustfmt" # Upstream run rustfmt on bindgen output, so we need it to be available.
 RUST_SLOT_VENDORED="1.101.0" # Check every major version bump
@@ -2840,22 +2840,22 @@ eerror
 		fi
 	else
 		local actual_pv=$("${RUSTC}" --version | cut -f 2 -d " ")
-		if ver_test "${actual_pv}" "-lt" "${RUST_MIN_VER}" ; then
-eerror "Switch Rust to >= ${RUST_MIN_VER}"
+		if ver_test "${actual_pv}" "-ne" "${RUST_VER}" ; then
+eerror "Switch Rust to ${RUST_VER}"
 			die
 		fi
 	fi
 
 einfo "Verifying rustc-dev"
-	if has_version "=dev-lang/rust-${RUST_PV}" ; then
-		local n=$(find "${BROOT}/usr/lib/rust/${RUST_PV}" -name "librustc_hir*" | wc -l)
+	if has_version "~dev-lang/rust-${RUST_VER}" ; then
+		local n=$(find "${BROOT}/usr/lib/rust/${RUST_VER}" -name "librustc_hir*" | wc -l)
 		if (( ${n} == 0 )) ; then
 eerror "Missing rustc-dev USE flag for dev-lang/rust or dev-lang/rust-bin"
 eerror "Use the rust ebuild from either oiledmachine-overlay or bentoo overlay."
 			die
 		fi
-	elif has_version "=dev-lang/rust-bin-${RUST_PV}" ; then
-		local n=$(find "${BROOT}/opt/rust-bin-${RUST_PV}" -name "librustc_hir*" | wc -l)
+	elif has_version "~dev-lang/rust-bin-${RUST_VER}" ; then
+		local n=$(find "${BROOT}/opt/rust-bin-${RUST_VER}" -name "librustc_hir*" | wc -l)
 		if (( ${n} == 0 )) ; then
 eerror "Missing rustc-dev USE flag for dev-lang/rust or dev-lang/rust-bin"
 eerror "Use the rust ebuild from either oiledmachine-overlay or bentoo overlay."
@@ -2878,16 +2878,17 @@ eerror "Missing rustc-dev for vendored rust"
 # This replaces rust_pkg_setup.
 # The rust eclass maximum LLVM cannot keep up with the LLVM requirement of Chromium.
 setup_system_rust_paths() {
-	if has_version "=dev-lang/rust-${RUST_PV}" ; then
-		export PATH="${BROOT}/usr/lib/rust/${RUST_PV}/bin:${PATH}"
-		export RUSTC="${BROOT}/usr/lib/rust/${RUST_PV}/bin/rustc"
+einfo "RUST_VER:  ${RUST_VER}"
+	if has_version "~dev-lang/rust-${RUST_VER}" ; then
+		export PATH="${BROOT}/usr/lib/rust/${RUST_VER}/bin:${PATH}"
+		export RUSTC="${BROOT}/usr/lib/rust/${RUST_VER}/bin/rustc"
 		export RUST_TYPE="source"
-		export RUST_SLOT="${RUST_PV}"
-	elif has_version "=dev-lang/rust-bin-${RUST_PV}" ; then
-		export PATH="${BROOT}/opt/rust-bin-${RUST_PV}/bin:${PATH}"
-		export RUSTC="${BROOT}/opt/rust-bin-${RUST_PV}/bin/rustc"
+		export RUST_SLOT="${RUST_VER}"
+	elif has_version "~dev-lang/rust-bin-${RUST_VER}" ; then
+		export PATH="${BROOT}/opt/rust-bin-${RUST_VER}/bin:${PATH}"
+		export RUSTC="${BROOT}/opt/rust-bin-${RUST_VER}/bin/rustc"
 		export RUST_TYPE="binary"
-		export RUST_SLOT="${RUST_PV}"
+		export RUST_SLOT="${RUST_VER}"
 	fi
 	if use system-rust && [[ -z "${RUSTC}" ]] ; then
 eerror
@@ -2895,7 +2896,7 @@ eerror "RUSTC is not set."
 eerror
 eerror "The following implementations are currently only supported:"
 eerror
-eerror "USE=system-rust:  =dev-lang/rust-${RUST_PV}, =dev-lang/rust-bin-${RUST_PV}"
+eerror "USE=system-rust:  ~dev-lang/rust-${RUST_VER}, ~dev-lang/rust-bin-${RUST_VER}"
 eerror "USE=-system-rust:  ${CATEGORY}/${PN}"
 eerror
 		die
@@ -4852,11 +4853,15 @@ src_prepare() {
 
 	default
 
-	node --version || die
-	local typescript_pv=$("/opt/typescript/7.0."*"/bin/tsc" --version)
+	local node_pv=$(node --version)
+einfo "Node version:  ${node_pv}"
+
+	# The version is messed up for the npm version.
+	local typescript_pv=$("/opt/typescript/${TYPESCRIPT_PV}/bin/tsc" --version)
 einfo "TypeScript version:  ${typescript_pv}"
+
 	sed -i \
-		-e "s|/usr/bin/tsc|/opt/typescript/${typescript_pv}/bin/tsc|g" \
+		-e "s|/usr/bin/tsc|/opt/typescript/${TYPESCRIPT_PV}/bin/tsc|g" \
 		"${S}/third_party/devtools-frontend/src/scripts/build/typescript/typescript_vars.gni" \
 		"${S}/third_party/devtools-frontend/src/third_party/typescript/typescript.py" \
 		|| die
@@ -8971,10 +8976,10 @@ einfo "Building Crubit"
 		export RUSTC_BOOTSTRAP=1
 
 		local prefix=""
-		if use system-rust && has_version "=dev-lang/rust-${RUST_PV}" ; then
-			prefix="${BROOT}/usr/lib/rust/${RUST_PV}"
-		elif use system-rust && has_version "=dev-lang/rust-bin-${RUST_PV}" ; then
-			prefix="${BROOT}/opt/rust-bin-${RUST_PV}"
+		if use system-rust && has_version "~dev-lang/rust-${RUST_VER}" ; then
+			prefix="${BROOT}/usr/lib/rust/${RUST_VER}"
+		elif use system-rust && has_version "~dev-lang/rust-bin-${RUST_VER}" ; then
+			prefix="${BROOT}/opt/rust-bin-${RUST_VER}"
 		else
 			prefix="${BROOT}/usr/share/chromium/${PV}/toolchain/rust"
 		fi
