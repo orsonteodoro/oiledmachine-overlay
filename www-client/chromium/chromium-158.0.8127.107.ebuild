@@ -5394,7 +5394,7 @@ einfo "Fixing libclang.so detection"
 		local libdir=$(get_libdir)
 		mkdir -p "${S}/third_party/llvm-libclang/lib"
 		ln -sfn \
-			"/usr/lib/llvm/${LLVM_SYSTEM_SLOT}/${get_libdir}/libclang.so" \
+			"/usr/lib/llvm/${LLVM_SYSTEM_SLOT}/${libdir}/libclang.so" \
 			"${S}/third_party/llvm-libclang/lib/libclang.so" || die
 		ls -l "${S}/third_party/llvm-libclang/lib/libclang.so" || die
 	fi
