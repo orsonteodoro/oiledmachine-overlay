@@ -3378,9 +3378,9 @@ src_unpack() {
 
 einfo "Copying Chromium sources to ${S} ..."
 ewarn "This recursive copy will take ~35 minutes on HDD, ~10 minutes on SATA SSD, ~4 minutes on NVMe SSD."
-einfo "Start time:  "$(date "+%s")
+einfo "Start time:  "$(date)
 	time cp -aT "${CHROMIUM_SOURCES_PREFIX}" "${S}" || die
-einfo "End time:  "$(date "+%s")
+einfo "End time:  "$(date)
 	export PATH="${CHROMIUM_TOOLCHAIN_PREFIX}/gn/out:${PATH}" # Adds gn to PATH.
 
 	# The tarball method doesn't work which is missing Cargo.toml.
@@ -3544,7 +3544,7 @@ einfo "Applying the Alpine patchset ..."
 
 # TODO:  finish
 
-#"${base_path}/compiler.patch"						# TODO rework for G23, it needs the Rust targets patch hunks changed
+#"${base_path}/compiler.patch"						# TODO rework for G23, it needs the Rust targets patch hunks changed, equivalent to clang22.patch in Debian patchset
 "${base_path}/disable-dns_config_service.patch"
 "${base_path}/disable-failing-tests.patch"
 "${base_path}/fix-ffmpeg-codec-list.patch"
@@ -3655,13 +3655,15 @@ einfo "Applying the Debian patchset ..."
 	# LLVM support like G23 distro patchset.
 	PATCHES+=(
 # From `grep -r -e "^llvm-22" /var/tmp/portage/www-client/chromium-159.0.8154.58/work/chromium-debian-156.0.8078.129-1/debian/patches/series`
-"${base_path}/llvm-22/ignore-for-ubsan.patch"				# Equivalent to cr149-ubsan-feature.patch in MJ patchset
-"${base_path}/llvm-22/clang22.patch"					# Equivalent to cr147-disable-fno-lifetime-dse.patch and cr151-fdiagnostics-show-inlining-chain.patch in MJ patchset
-"${base_path}/llvm-22/clone-traits.patch"
-"${base_path}/llvm-22/const-profile.patch"
-"${base_path}/llvm-22/keyfactory.patch"
-"${base_path}/llvm-22/raw-ref-map-find.patch"
-"${base_path}/llvm-22/shut-up-clang.patch"
+# Testing all disabled since same llvm slot
+#"${base_path}/llvm-22/ignore-for-ubsan.patch"				# Equivalent to cr149-ubsan-feature.patch in MJ patchset
+#"${base_path}/llvm-22/clang22.patch"					# Equivalent to cr147-disable-fno-lifetime-dse.patch and cr151-fdiagnostics-show-inlining-chain.patch in MJ patchset, equivalent to compiler.patch.
+									# Using chromium-159.0.8154.58-clang22.patch
+#"${base_path}/llvm-22/clone-traits.patch"
+#"${base_path}/llvm-22/const-profile.patch"
+#"${base_path}/llvm-22/keyfactory.patch"
+#"${base_path}/llvm-22/raw-ref-map-find.patch"
+#"${base_path}/llvm-22/shut-up-clang.patch"
 	)
 
 	if [[ "${CHOST}" =~ "powerpc64le" && "${PPC64_PATCHSET_PROVIDER}" == "debian" ]] && use ppc64 ; then
@@ -4067,7 +4069,7 @@ einfo "Applying the oiledmachine-overlay patchset ..."
 
 	PATCHES+=(
 		"${FILESDIR}/extra-patches/${PN}-145.0.7632.45-zlib-optionalize-simd.patch"
-		"${FILESDIR}/extra-patches/${PN}-157.0.8103.78-disable-speech.patch"
+		"${FILESDIR}/extra-patches/${PN}-159.0.8154.58-disable-speech.patch"
 		"${FILESDIR}/extra-patches/${PN}-136.0.7103.59-use-memory-tagging.patch"
 		"${FILESDIR}/extra-patches/${PN}-148.0.7778.167-highway-optionalize-simd.patch"
 		"${FILESDIR}/extra-patches/${PN}-144.0.7559.59-simd-defaults.patch"

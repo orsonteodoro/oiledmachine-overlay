@@ -1,0 +1,10 @@
+--- a/chrome/test/BUILD.gn.orig	2026-12-01 16:03:02.000000000 -0800
++++ b/chrome/test/BUILD.gn	2026-12-10 14:16:41.532716706 -0800
+@@ -3191,7 +3191,6 @@ test("unit_tests") {
+       "//chrome/browser/ui/window_feature_controller:unit_tests",
+       "//chrome/browser/ui/window_sizer:unit_tests",
+       "//chrome/browser/ui/zoom:unit_tests",
+-      "//chrome/services/speech:unit_tests",
+       "//components/services/app_service/public/cpp:unit_tests",
+       "//third_party/lzma_sdk/google:unit_tests",
+       "//ui/web_dialogs:web_dialogs_unittests",
