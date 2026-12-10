@@ -4792,7 +4792,21 @@ _keeplibs_usex() {
 	fi
 }
 
-# third_party/dawn/tools/src/fileutils/paths.go contains path names
+# For path names, see third_party/typescript/typescript.py
+_get_typescript_os_arch() {
+	if use amd64 && use kernel_linux ; then
+		echo "linux-amd64"
+	elif use amd64 && use kernel_Darwin ; then
+		echo "mac-amd64"
+	elif use arm64 && use kernel_Darwin ; then
+		echo "mac-amd64"
+	else
+eerror "The OS=${KERNEL} and ARCH=${ARCH} combo is not supported."
+		die
+	fi
+}
+
+# For path names, see third_party/dawn/tools/src/fileutils/paths.go
 _get_golang_os_arch() {
 	if use amd64 && use kernel_linux ; then
 		echo "linux-amd64"
@@ -5422,6 +5436,12 @@ einfo "Symlinking go ..."
 	mkdir -p "${S}/third_party/dawn/tools/golang/${os_arch}/bin"
 	ln -sfn "/usr/bin/go" "${S}/third_party/dawn/tools/golang/${os_arch}/bin/go"
 	ln -sfn "/usr/bin/gofmt" "${S}/third_party/dawn/tools/golang/${os_arch}/bin/gofmt"
+
+#einfo "Symlinking TypeScript ..."
+	# tsc is already absolute with chromium-157-typescript.patch from Arch patchset.
+	#local os_arch=$(_get_typescript_os_arch)
+	#mkir -p "${S}/third_party/typescript/${os_arch}/src/lib"
+	#ln -sfn "/usr/bin/tsc" "${S}/third_party/typescript/${os_arch}/src/lib/tsc"
 
 	if ! is_generating_credits ; then
 	# Interferes with our bundled clang path; we don't want stripped binaries anyway.
