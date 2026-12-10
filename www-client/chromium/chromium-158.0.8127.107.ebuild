@@ -5191,7 +5191,7 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/pdfium/third_party/agg23"
 		"third_party/pdfium/third_party/bigint"
 		$(_keeplibs_usex system-freetype '' 'third_party/pdfium/third_party/freetype')
-		'third_party/pdfium/third_party/lcms'								# Vendored required
+		'third_party/pdfium/third_party/lcms'										# Vendored required
 		$(_keeplibs_usex system-libopenjpeg '' 'third_party/pdfium/third_party/libopenjpeg')
 		$(_keeplibs_usex system-libtiff '' 'third_party/pdfium/third_party/libtiff')
 		"third_party/perfetto"
@@ -5245,7 +5245,7 @@ elog "Removing bundled binaries from source tree ..."
 		$(_keeplibs_usex system-snappy '' 'third_party/snappy')
 		$(_keeplibs_usex system-spirv-headers '' 'third_party/spirv-headers')
 		$(_keeplibs_usex system-spirv-tools '' 'third_party/spirv-tools')
-		$(_keeplibs_usex system-sqlite '' 'third_party/sqlite')
+		'third_party/sqlite'												# Vendored required
 		"third_party/swiftshader"
 		"third_party/swiftshader/third_party/astc-encoder"
 		"third_party/swiftshader/third_party/llvm-subzero"
