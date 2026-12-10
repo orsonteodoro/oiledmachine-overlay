@@ -335,8 +335,8 @@ QT6_PV="${QTBASE6_PV}"
 # disable the V8 sandbox, or pointer compression and DrumBrake.  Before it was \
 # possible to use all 3.  The 13.7 series fixes contains the 5c595ad commit \
 # to fix a compile error when DrumBrake is enabled. \
-V8_PV="15.9.128.52" # Nov 10, 2026.  From v8/include/v8-version.h.  The V8
-# current version for 157.  tools/builtins-pgo/profiles/ folder contains the PGO
+V8_PV="15.9.128.52" # Nov 30, 2026.  From v8/include/v8-version.h.  The V8
+# current version for 159.  tools/builtins-pgo/profiles/ folder contains the PGO
 # profile for V8.  The AI said no version guarantees for V8 compatibility.
 
 # SHA512 about_credits.html fingerprint:
