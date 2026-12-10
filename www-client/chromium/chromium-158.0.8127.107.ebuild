@@ -4792,6 +4792,22 @@ _keeplibs_usex() {
 	fi
 }
 
+# third_party/dawn/tools/src/fileutils/paths.go contains path names
+_get_golang_os_arch() {
+	if use amd64 && use kernel_linux ; then
+		echo "linux-amd64"
+	elif use arm64 && use kernel_linux ; then
+		echo "linux-amd64"
+	elif use amd64 && use kernel_Darwin ; then
+		echo "mac-amd64"
+	elif use arm64 && use kernel_Darwin ; then
+		echo "mac-amd64"
+	else
+eerror "The OS=${KERNEL} and ARCH=${ARCH} combo is not supported."
+		die
+	fi
+}
+
 src_prepare() {
 	# 974899: sometimes people try to build with a non-Unicode locale and python gets very upset
 	python_export_utf8_locale || die "Chromium builds require a UTF-8 locale."
@@ -5374,7 +5390,7 @@ eerror "Please update the ebuild to remove or disable those keeplibs rows."
 	fi
 
 	if ! is_generating_credits ; then
-einfo "Unbundling third party internal libraries and packages"
+einfo "Unbundling third party internal libraries and packages ..."
 	# Remove most bundled libraries. Some are still needed.
 		"build/linux/unbundle/remove_bundled_libraries.py" \
 			"${keeplibs[@]}" \
@@ -5384,7 +5400,7 @@ einfo "Unbundling third party internal libraries and packages"
 
 	# This section must go after remove_bundled_libraries.py.
 	if use system-clang ; then
-einfo "Fixing dev-python/clang bindings detection"
+einfo "Fixing dev-python/clang bindings detection ..."
 		mkdir -p "${S}/third_party/llvm-libclang/bindings/python"
 		ln -s \
 			"/usr/lib/${EPYTHON}/site-packages/clang" \
@@ -5392,7 +5408,7 @@ einfo "Fixing dev-python/clang bindings detection"
 			|| die
 		ls -l "${S}/third_party/llvm-libclang/bindings/python/clang/cindex.py" || die
 
-einfo "Fixing libclang.so detection"
+einfo "Fixing libclang.so detection ..."
 		local libdir=$(get_libdir)
 		mkdir -p "${S}/third_party/llvm-libclang/lib"
 		ln -sfn \
@@ -5400,6 +5416,12 @@ einfo "Fixing libclang.so detection"
 			"${S}/third_party/llvm-libclang/lib/libclang.so" || die
 		ls -l "${S}/third_party/llvm-libclang/lib/libclang.so" || die
 	fi
+
+einfo "Symlinking go ..."
+	local os_arch=$(_get_golang_os_arch)
+	mkdir -p "${S}/third_party/dawn/tools/golang/${os_arch}/bin"
+	ln -sfn "/usr/bin/go" "${S}/third_party/dawn/tools/golang/${os_arch}/bin/go"
+	ln -sfn "/usr/bin/gofmt" "${S}/third_party/dawn/tools/golang/${os_arch}/bin/gofmt"
 
 	if ! is_generating_credits ; then
 	# Interferes with our bundled clang path; we don't want stripped binaries anyway.
