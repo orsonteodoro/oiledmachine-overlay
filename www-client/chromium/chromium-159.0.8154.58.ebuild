@@ -335,7 +335,7 @@ QT6_PV="${QTBASE6_PV}"
 # disable the V8 sandbox, or pointer compression and DrumBrake.  Before it was \
 # possible to use all 3.  The 13.7 series fixes contains the 5c595ad commit \
 # to fix a compile error when DrumBrake is enabled. \
-V8_PV="15.8.62.84" # Nov 10, 2026.  From v8/include/v8-version.h.  The V8
+V8_PV="15.9.128.52" # Nov 10, 2026.  From v8/include/v8-version.h.  The V8
 # current version for 157.  tools/builtins-pgo/profiles/ folder contains the PGO
 # profile for V8.  The AI said no version guarantees for V8 compatibility.
 
@@ -3380,6 +3380,7 @@ einfo "Copying Chromium sources to ${S} ..."
 ewarn "This recursive copy will take ~35 minutes on HDD, ~10 minutes on SATA SSD, ~4 minutes on NVMe SSD."
 einfo "Start time:  "$(date "+%s")
 	time cp -aT "${CHROMIUM_SOURCES_PREFIX}" "${S}" || die
+einfo "End time:  "$(date "+%s")
 	export PATH="${CHROMIUM_TOOLCHAIN_PREFIX}/gn/out:${PATH}" # Adds gn to PATH.
 
 	# The tarball method doesn't work which is missing Cargo.toml.
@@ -3586,14 +3587,13 @@ einfo "Applying the Arch patchset ..."
 #"${base_path}/enable-widevine-arm64.patch"
 #"${base_path}/glibc-2.42-baud-rate-fix.patch"
 #"${base_path}/chromium-150-revert-avx-flag-change.patch"
-#"${base_path}/chromium-147-simdutf-8.0-base-char.patch"
 #"${base_path}/chromium-152-unbundle-minizip-undo-unicode.patch"
 #"${base_path}/chromium-152-unbundle-opus-devtools.patch"
 #"${base_path}/chromium-153-hermetic-python.patch"
 #"${base_path}/chromium-153-iamf-tools-unbundled-opus.patch"
 #"${base_path}/chromium-155-use-system-esbuild.patch"
 "${base_path}/chromium-158-isolatedDeclarations.patch"					# For fixing build errors
-"${base_path}/chromium-157-typescript.patch"						# Unvendor
+"${base_path}/chromium-157-typescript.patch"						# Unvendor, use system's tsc
 "${base_path}/chromium-158-revert-gn-check-includes.patch"				# For pre-build step ; patching issues
 	)
 }
@@ -3761,7 +3761,6 @@ einfo "Applying the copium patchset ..."
 #"${WORKDIR}/copium/cr146-swiftshader-unfortify-memset-memcpy.patch"
 #"${WORKDIR}/copium/cr146-unfortify-blink-display_item_list.patch"
 #"${WORKDIR}/copium/cr147-is-musl-libcxx.patch"
-#"${WORKDIR}/copium/cr147-simdutf-8.0-base-char.patch"
 #"${WORKDIR}/copium/cr148-rust-1.95-bytemuck.patch"
 #"${WORKDIR}/copium/cr149-musl-alloc-shim-dispatch.patch"
 #"${WORKDIR}/copium/cr151-dawn-cgo_enabled.patch"
@@ -3773,11 +3772,14 @@ einfo "Applying the copium patchset ..."
 #"${WORKDIR}/copium/cr154-rust-1.96-no-windows-sys.patch"
 #"${WORKDIR}/copium/cr155-no-python-vendoring.patch"
 #"${WORKDIR}/copium/cr156-unbundle-icu-remoting.patch"
-#"${WORKDIR}/copium/cr156-v8-no-san-trap.patch"
 #"${WORKDIR}/copium/cr157-crubit-fix-rs_bindings_from_cc-breakages.patch"
-#"${WORKDIR}/copium/cr157-ffmpeg-no-agtm.patch"
 #"${WORKDIR}/copium/cr158-typescript-no-ninja-validations.patch"
+#"${WORKDIR}/copium/cr159-base-flatset-no-ctad.patch"
+#"${WORKDIR}/copium/cr159-ffmpeg-no-agtm.patch"
+#"${WORKDIR}/copium/cr159-gtk-icon-theme-conflicting.patch"
 #"${WORKDIR}/copium/cr159-unbundle-zstd-1.6-net-tests.patch"
+#"${WORKDIR}/copium/cr159-unbundle-zstd-caspian.patch"
+#"${WORKDIR}/copium/cr159-v8-no-san-trap.patch"
 		)
 	elif use elibc_musl ; then
 		PATCHES+=(
@@ -3791,7 +3793,6 @@ einfo "Applying the copium patchset ..."
 "${WORKDIR}/copium/cr146-swiftshader-unfortify-memset-memcpy.patch"
 "${WORKDIR}/copium/cr146-unfortify-blink-display_item_list.patch"
 "${WORKDIR}/copium/cr147-is-musl-libcxx.patch"
-"${WORKDIR}/copium/cr147-simdutf-8.0-base-char.patch"
 "${WORKDIR}/copium/cr148-rust-1.95-bytemuck.patch"
 "${WORKDIR}/copium/cr149-musl-alloc-shim-dispatch.patch"
 "${WORKDIR}/copium/cr151-dawn-cgo_enabled.patch"
@@ -3803,11 +3804,14 @@ einfo "Applying the copium patchset ..."
 #"${WORKDIR}/copium/cr154-rust-1.96-no-windows-sys.patch"
 "${WORKDIR}/copium/cr155-no-python-vendoring.patch"
 "${WORKDIR}/copium/cr156-unbundle-icu-remoting.patch"
-"${WORKDIR}/copium/cr156-v8-no-san-trap.patch"
 "${WORKDIR}/copium/cr157-crubit-fix-rs_bindings_from_cc-breakages.patch"
-"${WORKDIR}/copium/cr157-ffmpeg-no-agtm.patch"
 "${WORKDIR}/copium/cr158-typescript-no-ninja-validations.patch"
+"${WORKDIR}/copium/cr159-base-flatset-no-ctad.patch"
+"${WORKDIR}/copium/cr159-ffmpeg-no-agtm.patch"
+"${WORKDIR}/copium/cr159-gtk-icon-theme-conflicting.patch"
 "${WORKDIR}/copium/cr159-unbundle-zstd-1.6-net-tests.patch"
+"${WORKDIR}/copium/cr159-unbundle-zstd-caspian.patch"
+"${WORKDIR}/copium/cr159-v8-no-san-trap.patch"
 		)
 	fi
 }
@@ -3845,6 +3849,7 @@ einfo "Applying the Fedora patchset ..."
 #"${basepath}/glibc-2.42-baud-rate-fix.patch"
 #"${basepath}/chromium-153-ftbfs-pipewire-api.patch"
 #"${basepath}/chromium-typescript-vendor.patch"
+#"${basepath}/chromium-FTBFS-gtk4.patch"
 #"${basepath}/chromium-145-disable-enterprise_companion_integration_tests.patch"
 #"${basepath}/chromium-142-system-brotli.patch"
 #"${basepath}/chromium-121-system-libxml.patch"
@@ -3852,6 +3857,7 @@ einfo "Applying the Fedora patchset ..."
 #"${basepath}/chromium-138-checkversion-nodejs.patch"
 #"${basepath}/chromium-csss_style_sheet.patch"
 #"${basepath}/chromium-148-v8-sanitize-build-error.patch"
+#"${basepath}/chromium-zstd-header-deps.patch"
 #"${basepath}/chromium-142-crabbyavif-ftbfs-old-rust.patch"
 #"${basepath}/chromium-107-proprietary-codecs.patch"
 #"${basepath}/chromium-118-sigtrap_system_ffmpeg.patch"
@@ -3868,7 +3874,8 @@ einfo "Applying the Fedora patchset ..."
 #"${basepath}/chromium-145-swiftshader-missing-include.patch"
 #"${basepath}/chromium-139-rust-FTBFS-suppress-warnings.patch"
 #"${basepath}/chromium-123-fstack-protector-strong.patch"
-#"${basepath}/chromium-153-clang++-unknown-argument.patch"
+#"${basepath}/chromium-llvm-22-unknown-argument.patch"
+#"${basepath}/chromium-llvm-23.1-unknown-argument.patch"
 #"${basepath}/memory-allocator-dcheck-assert-fix.patch"
 #"${basepath}/chromium-143-swiftshader-llvm-16.0.patch"
 #"${basepath}/chromium-149-aarch64-log-error.patch"
@@ -3905,7 +3912,6 @@ einfo "Applying the Fedora patchset ..."
 #"${basepath}/0001-Implement-support-for-ppc64-on-Linux.patch"
 #"${basepath}/0001-Implement-support-for-PPC64-on-Linux.patch"
 #"${basepath}/0001-Force-baseline-POWER8-AltiVec-VSX-CPU-features-when-.patch"
-#"${basepath}/0002-Add-pregenerated-config-for-libaom-on-ppc64.patch"
 #"${basepath}/fix-rustc.patch"
 #"${basepath}/fix-rust-linking.patch"
 #"${basepath}/fix-breakpad-compile.patch"
