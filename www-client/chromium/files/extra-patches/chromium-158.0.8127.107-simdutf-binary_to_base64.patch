@@ -1,0 +1,11 @@
+--- a/base/simdutf_shim.cc.orig	2026-11-30 15:13:45.000000000 -0800
++++ b/base/simdutf_shim.cc	2026-12-09 22:17:06.820941783 -0800
+@@ -14,7 +14,7 @@ size_t simdutf_base64_length_from_binary
+ 
+ size_t simdutf_binary_to_base64(std::span<const uint8_t> input,
+                                 std::span<char> binary_output) {
+-  return simdutf::binary_to_base64(input, binary_output);
++  return simdutf::binary_to_base64(std::span<const char>(reinterpret_cast<const char*>(input.data()), input.size()), binary_output);
+ }
+ 
+ }  // namespace base::internal
