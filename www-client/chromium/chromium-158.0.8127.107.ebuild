@@ -5191,7 +5191,7 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/pdfium/third_party/agg23"
 		"third_party/pdfium/third_party/bigint"
 		$(_keeplibs_usex system-freetype '' 'third_party/pdfium/third_party/freetype')
-		$(_keeplibs_usex system-lcms '' 'third_party/pdfium/third_party/lcms')
+		'third_party/pdfium/third_party/lcms'								# Vendored required
 		$(_keeplibs_usex system-libopenjpeg '' 'third_party/pdfium/third_party/libopenjpeg')
 		$(_keeplibs_usex system-libtiff '' 'third_party/pdfium/third_party/libtiff')
 		"third_party/perfetto"
