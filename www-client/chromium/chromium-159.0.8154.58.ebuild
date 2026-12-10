@@ -26,17 +26,17 @@ EAPI=8
 #
 # Patchsets:
 #
-# | Provider name          | URI                                                                                       | Notes                                                                                       |
-# | -----------------------|-------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
-# | Arch Linux (rolling)   | https://gitlab.archlinux.org/archlinux/packaging/packages/chromium                        | Used for configure time or build time fixes                                                 |
-# | Alpine (rolling, Edge) | https://github.com/alpinelinux/aports/tree/master/community/chromium                      | Used for musl support                                                                       |
-# | copium                 | https://codeberg.org/selfisekai/copium                                                    | Used for build time fixes in C/C++ sources and musl fixes                                   |
-# | Cromite                | https://github.com/uazo/cromite                                                           | Used for improving privacy                                                                  |
-# | Debian (rolling, Sid)  | https://salsa.debian.org/chromium-team/chromium                                           | Used for system-libs support, LoongArch support                                             |
-# | Fedora (rolling, F45)  | https://src.fedoraproject.org/rpms/chromium/tree/f45                                      | Used for security fixes                                                                     |
-# | Gentoo                 | https://gitlab.com/Matt.Jolly/chromium-patches                                            | (DEPRECATED) Used for unbundle, system toolchain compatibility                              |
-# | Raptor Engineering     | https://gitlab.raptorengineering.com/raptor-engineering-public/chromium/openpower-patches | Used for ppc64le support                                                                    |
-# | ungoogled-chromium     | https://github.com/ungoogled-software/ungoogled-chromium                                  | Originally added to decrapify for performance/minimalism, but later kept to improve privacy |
+# | Provider name             | URI                                                                                       | Notes                                                                                       |
+# | --------------------------|-------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
+# | Arch Linux (rolling)      | https://gitlab.archlinux.org/archlinux/packaging/packages/chromium                        | Used for configure time or build time fixes                                                 |
+# | Alpine (rolling, Edge)    | https://github.com/alpinelinux/aports/tree/master/community/chromium                      | Used for musl support                                                                       |
+# | copium                    | https://codeberg.org/selfisekai/copium                                                    | Used for build time fixes in C/C++ sources and musl fixes                                   |
+# | Cromite                   | https://github.com/uazo/cromite                                                           | Used for improving privacy                                                                  |
+# | Debian (rolling, Sid)     | https://salsa.debian.org/chromium-team/chromium                                           | Used for system-libs support, LoongArch support                                             |
+# | Fedora (rolling, Rawhide) | https://src.fedoraproject.org/rpms/chromium/tree/f45                                      | Used for security fixes                                                                     |
+# | Gentoo                    | https://gitlab.com/Matt.Jolly/chromium-patches                                            | (DEPRECATED) Used for unbundle, system toolchain compatibility                              |
+# | Raptor Engineering        | https://gitlab.raptorengineering.com/raptor-engineering-public/chromium/openpower-patches | Used for ppc64le support                                                                    |
+# | ungoogled-chromium        | https://github.com/ungoogled-software/ungoogled-chromium                                  | Originally added to decrapify for performance/minimalism, but later kept to improve privacy |
 #
 
 # For the oiledmachine-overlay patchset, it is for mold, compiler flags,
@@ -111,11 +111,12 @@ EAPI=8
 # 156.0.8078.79 -> 157.0.8103.38
 # 157.0.8103.38 -> 157.0.8103.78
 # 157.0.8103.78 -> 158.0.8127.36
+# 158.0.8127.107 -> 159.0.8154.58
 
 #
 # For depends see:
 #
-# https://github.com/chromium/chromium/tree/158.0.8127.107/build/linux/sysroot_scripts/generated_package_lists				# Stable, Last update 20250523, D11
+# https://github.com/chromium/chromium/tree/159.0.8154.58/build/linux/sysroot_scripts/generated_package_lists				# Stable, Last update 20250523, D11
 #   alsa-lib, at-spi2-core, bluez (bluetooth), cairo, cups, curl, expat,
 #   flac [older], fontconfig [older], freetype [older], gcc, gdk-pixbuf, glib,
 #   glibc [missing check], gtk+3, gtk4, harfbuzz [older], libdrm [older], libffi, libglvnd,
@@ -124,7 +125,7 @@ EAPI=8
 #   libxkbcommon, libxml2 [older], libxrandr, libxrender, libxshmfence,
 #   libxslt [older], nspr, nss, opus [older], pango, pciutils, pipewire,
 #   libpulse, qt5, qt6, re2 [older], systemd, udev, wayland, zlib [older]
-# https://github.com/chromium/chromium/blob/158.0.8127.107/build/install-build-deps.py							# Stable
+# https://github.com/chromium/chromium/blob/159.0.8154.58/build/install-build-deps.py							# Stable
 #
 
 #
@@ -133,57 +134,57 @@ EAPI=8
 # All links below except for node are marked security-critical by upstream.
 # For "stable used instead", the stable is rounded up to the minimum required to the one containing the commit.
 #
-# https://github.com/chromium/chromium/blob/158.0.8127.107/third_party/abseil-cpp/README.chromium					# Live
-# https://github.com/chromium/chromium/blob/158.0.8127.107/third_party/brotli/README.chromium						# Live
-# https://github.com/chromium/chromium/blob/158.0.8127.107/third_party/crc32c/README.chromium						# Stable used instead.  The commit id is newer than the suggested version but both are old.
-# https://github.com/chromium/chromium/blob/158.0.8127.107/third_party/dav1d/version/vcs_version.h#L2					# Live
-# https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/flatbuffers							# Stable.  See also include/flatbuffers/base.h and goldens/cpp/basic_generated.h
-# https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/highway								# Stable
-# https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/jsoncpp								# Stable used instead.  Both the submodule and version are old, but the submodule is newer.
-# https://github.com/chromium/chromium/blob/158.0.8127.107/third_party/libaom/source/config/config/aom_version.h#L19			# Stable
-# https://github.com/chromium/chromium/blob/158.0.8127.107/third_party/libpng/png.h#L288						# Stable
-# https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/libusb								# Stable
-# https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/libvpx								# Live
-# https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/libwebp								# Live, used the version suggested in cpe prefix not the commit
-# https://github.com/chromium/chromium/blob/158.0.8127.107/third_party/libxml/linux/config.h#L86					# Live
-# https://github.com/chromium/chromium/blob/158.0.8127.107/third_party/libxslt/linux/config.h#L116					# Stable
-# https://github.com/chromium/chromium/blob/158.0.8127.107/third_party/node/update_node_binaries#L18					# Stable, marked no for security-critical by upstream
-# https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/re2								# Live.  Submodule is newer commit than readme.
-# https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/simdutf								# Stable used instead.  The version listed is newer than the revision, so the version is used.
-# https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/snappy								# Stable used instead.  The submodule is newer than the version.git.revision listed in readme, but
+# https://github.com/chromium/chromium/blob/159.0.8154.58/third_party/abseil-cpp/README.chromium					# Live
+# https://github.com/chromium/chromium/blob/159.0.8154.58/third_party/brotli/README.chromium						# Live
+# https://github.com/chromium/chromium/blob/159.0.8154.58/third_party/crc32c/README.chromium						# Stable used instead.  The commit id is newer than the suggested version but both are old.
+# https://github.com/chromium/chromium/blob/159.0.8154.58/third_party/dav1d/version/vcs_version.h#L2					# Live
+# https://github.com/chromium/chromium/tree/159.0.8154.58/third_party/flatbuffers							# Stable.  See also include/flatbuffers/base.h and goldens/cpp/basic_generated.h
+# https://github.com/chromium/chromium/tree/159.0.8154.58/third_party/highway								# Stable
+# https://github.com/chromium/chromium/tree/159.0.8154.58/third_party/jsoncpp								# Stable used instead.  Both the submodule and version are old, but the submodule is newer.
+# https://github.com/chromium/chromium/blob/159.0.8154.58/third_party/libaom/source/config/config/aom_version.h#L19			# Stable
+# https://github.com/chromium/chromium/blob/159.0.8154.58/third_party/libpng/png.h#L288							# Stable
+# https://github.com/chromium/chromium/tree/159.0.8154.58/third_party/libusb								# Stable
+# https://github.com/chromium/chromium/tree/159.0.8154.58/third_party/libvpx								# Live
+# https://github.com/chromium/chromium/tree/159.0.8154.58/third_party/libwebp								# Live, used the version suggested in cpe prefix not the commit
+# https://github.com/chromium/chromium/blob/159.0.8154.58/third_party/libxml/linux/config.h#L86						# Live
+# https://github.com/chromium/chromium/blob/159.0.8154.58/third_party/libxslt/linux/config.h#L116					# Stable
+# https://github.com/chromium/chromium/blob/159.0.8154.58/third_party/node/update_node_binaries#L18					# Stable, marked no for security-critical by upstream
+# https://github.com/chromium/chromium/tree/159.0.8154.58/third_party/re2								# Live.  Submodule is newer commit than readme.
+# https://github.com/chromium/chromium/tree/159.0.8154.58/third_party/simdutf								# Stable used instead.  The version listed is newer than the revision, so the version is used.
+# https://github.com/chromium/chromium/tree/159.0.8154.58/third_party/snappy								# Stable used instead.  The submodule is newer than the version.git.revision listed in readme, but
 #																	# it is older than the latest commit tag.
-# https://github.com/chromium/chromium/blob/158.0.8127.107/third_party/sqlite/README.chromium						# Stable used instead.  Upstream uses custom fork.
-# https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/spirv-headers							# Live.  Relaxed stable version used.
-# https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/spirv-tools							# Live.  Relaxed stable version used.
-# https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/wayland								# Stable
-# https://github.com/chromium/chromium/tree/158.0.8127.107/third_party/wayland-protocols						# Stable used instead.  The submodule is old.
-# https://github.com/chromium/chromium/blob/158.0.8127.107/third_party/woff2/README.chromium						# Live
-# https://github.com/chromium/chromium/blob/158.0.8127.107/third_party/zlib/zlib.h#L40							# Stable
-# https://github.com/chromium/chromium/blob/158.0.8127.107/tools/rust/update_rust.py#L35						#
+# https://github.com/chromium/chromium/blob/159.0.8154.58/third_party/sqlite/README.chromium						# Stable used instead.  Upstream uses custom fork.
+# https://github.com/chromium/chromium/tree/159.0.8154.58/third_party/spirv-headers							# Live.  Relaxed stable version used.
+# https://github.com/chromium/chromium/tree/159.0.8154.58/third_party/spirv-tools							# Live.  Relaxed stable version used.
+# https://github.com/chromium/chromium/tree/159.0.8154.58/third_party/wayland								# Stable
+# https://github.com/chromium/chromium/tree/159.0.8154.58/third_party/wayland-protocols							# Stable used instead.  The submodule is old.
+# https://github.com/chromium/chromium/blob/159.0.8154.58/third_party/woff2/README.chromium						# Live
+# https://github.com/chromium/chromium/blob/159.0.8154.58/third_party/zlib/zlib.h#L40							# Stable
+# https://github.com/chromium/chromium/blob/159.0.8154.58/tools/rust/update_rust.py#L35							#
 
 
 #   https://github.com/rust-lang/rust/blob/4c4205163abcbd08948b3efab796c543ba1ea687/src/version						# Live
-# /usr/share/chromium/158.0.8127.107/sources/third_party/expat/README.chromium								# Stable
-# /usr/share/chromium/158.0.8127.107/sources/third_party/ffmpeg/README.chromium								# Live but old
-# /usr/share/chromium/158.0.8127.107/sources/third_party/flac/BUILD.gn								L122	# Stable
-# /usr/share/chromium/158.0.8127.107/sources/third_party/fontconfig/src/fontconfig/fontconfig.h.in				L56     # Stable used instead, upstream provided old version id
-# /usr/share/chromium/158.0.8127.107/sources/third_party/freetype/src/CMakeLists.txt						L165	# Live.  The readme is confusing.  The commit is used instead.
-# /usr/share/chromium/158.0.8127.107/sources/third_party/harfbuzz/README.chromium							# Stable used instead, upstream provided old revision than tagged.
-# /usr/share/chromium/158.0.8127.107/sources/third_party/icu/source/configure							L609	# Stable
-# /usr/share/chromium/158.0.8127.107/sources/third_party/libdrm/src/meson.build							L24	# Stable
-# /usr/share/chromium/158.0.8127.107/sources/third_party/libjpeg_turbo/src/jconfig.h						L7	# Stable
-# /usr/share/chromium/158.0.8127.107/sources/third_party/libyuv/README.chromium								# Live snapshot, main branch
-# /usr/share/chromium/158.0.8127.107/sources/third_party/ninja/README.chromium								# Stable
-# /usr/share/chromium/158.0.8127.107/sources/third_party/openh264/src/meson.build						L2	# Stable
-# /usr/share/chromium/158.0.8127.107/sources/third_party/opus/README.chromium							L3	# Stable used instead of suggested old commit
+# /usr/share/chromium/159.0.8154.58/sources/third_party/expat/README.chromium								# Stable
+# /usr/share/chromium/159.0.8154.58/sources/third_party/ffmpeg/README.chromium								# Live but old
+# /usr/share/chromium/159.0.8154.58/sources/third_party/flac/BUILD.gn								L122	# Stable
+# /usr/share/chromium/159.0.8154.58/sources/third_party/fontconfig/src/fontconfig/fontconfig.h.in				L56     # Stable used instead, upstream provided old version id
+# /usr/share/chromium/159.0.8154.58/sources/third_party/freetype/src/CMakeLists.txt						L165	# Live.  The readme is confusing.  The commit is used instead.
+# /usr/share/chromium/159.0.8154.58/sources/third_party/harfbuzz/README.chromium							# Stable used instead, upstream provided old revision than tagged.
+# /usr/share/chromium/159.0.8154.58/sources/third_party/icu/source/configure							L609	# Stable
+# /usr/share/chromium/159.0.8154.58/sources/third_party/libdrm/src/meson.build							L24	# Stable
+# /usr/share/chromium/159.0.8154.58/sources/third_party/libjpeg_turbo/src/jconfig.h						L7	# Stable
+# /usr/share/chromium/159.0.8154.58/sources/third_party/libyuv/README.chromium								# Live snapshot, main branch
+# /usr/share/chromium/159.0.8154.58/sources/third_party/ninja/README.chromium								# Stable
+# /usr/share/chromium/159.0.8154.58/sources/third_party/openh264/src/meson.build						L2	# Stable
+# /usr/share/chromium/159.0.8154.58/sources/third_party/opus/README.chromium							L3	# Stable used instead of suggested old commit
 #   https://gitlab.xiph.org/xiph/opus/-/commit/55513e81d8f606bd75d0ff773d2144e5f2a732f5							# Stable
-# /usr/share/chromium/158.0.8127.107/sources/third_party/zstd/README.chromium								# Live
+# /usr/share/chromium/159.0.8154.58/sources/third_party/zstd/README.chromium								# Live
 #   https://github.com/facebook/zstd/commit/3ae099b48dfcfe02b1b3ba81ab85457f8a922e9f							# Live
 #   https://github.com/facebook/zstd/blob/3ae099b48dfcfe02b1b3ba81ab85457f8a922e9f/lib/zstd.h#L107					# Version
 #
-# https://github.com/chromium/chromium/blob/158.0.8127.107/DEPS#L542									# Live, for libcxx
+# https://github.com/chromium/chromium/blob/159.0.8154.58/DEPS#L542									# Live, for libcxx
 #
-# /usr/share/chromium/158.0.8127.107/sources/third_party/libc++/src/include/__configuration/compiler.h					# Stable, update LIBCXX_SLOT_MIN
+# /usr/share/chromium/159.0.8154.58/sources/third_party/libc++/src/include/__configuration/compiler.h					# Stable, update LIBCXX_SLOT_MIN
 
 
 #
@@ -204,7 +205,7 @@ EAPI=8
 
 #
 # The LLVM timestamp can be obtained from
-# https://github.com/chromium/chromium/blob/158.0.8127.107/tools/clang/scripts/update.py#L42
+# https://github.com/chromium/chromium/blob/159.0.8154.58/tools/clang/scripts/update.py#L42
 # https://github.com/llvm/llvm-project/commit/7b473dfe
 # Also change LLVM_VENDORED_SLOT
 #
@@ -212,21 +213,21 @@ EAPI=8
 #
 # For FFMPEG_SLOT, see also
 #
-# /usr/share/chromium/158.0.8127.107/sources/third_party/ffmpeg/libavutil/version.h
-# /usr/share/chromium/158.0.8127.107/sources/third_party/ffmpeg/libavcodec/version*.h
-# /usr/share/chromium/158.0.8127.107/sources/third_party/ffmpeg/libavformat/version*.h
+# /usr/share/chromium/159.0.8154.58/sources/third_party/ffmpeg/libavutil/version.h
+# /usr/share/chromium/159.0.8154.58/sources/third_party/ffmpeg/libavcodec/version*.h
+# /usr/share/chromium/159.0.8154.58/sources/third_party/ffmpeg/libavformat/version*.h
 #
 
 # The unbundle build files logic is in
-# /usr/share/chromium/158.0.8127.107/sources/build/linux/unbundle/replace_gn_files.py
+# /usr/share/chromium/159.0.8154.58/sources/build/linux/unbundle/replace_gn_files.py
 
-# Use `USE="-system-clang -system-rust" ebuild chromium-toolchain-158.0.8127.107.ebuild digest clean unpack prepare compile install merge` to obtain numbers.
-TC_COUNT_EXPECTED_CLANG=422
-TC_COUNT_EXPECTED_GN=1336
-TC_COUNT_EXPECTED_RUST=7372
-SOURCES_COUNT_EXPECTED=548679 # Update with DOWNLOAD_FLAVOR change
-MAINTENANCE_MODE=0 # Also set GEN_LICENSE_FILE
-GEN_LICENSE_FILE=0
+# Use `USE="-system-clang -system-rust" ebuild chromium-toolchain-159.0.8154.58.ebuild digest clean unpack prepare compile install merge` to obtain numbers.
+TC_COUNT_EXPECTED_CLANG=423
+TC_COUNT_EXPECTED_GN=1340
+TC_COUNT_EXPECTED_RUST=7442
+SOURCES_COUNT_EXPECTED=547136 # Update with DOWNLOAD_FLAVOR change
+MAINTENANCE_MODE=1 # Also set GEN_LICENSE_FILE
+GEN_LICENSE_FILE=1
 
 ALPINE_PATCHSET=${ALPINE_PATCHSET:-0}
 ARCH_PATCHSET=${ARCH_PATCHSET:-1}
@@ -276,7 +277,7 @@ PYTHON_COMPAT=( "python3_"{13..14} ) # Same as llvm-core/chromium[${PYTHON_SINGL
 PYTHON_REQ_USE="xml(+)"
 USE_LTO=0 # Global variable
 RE2_SLOT="20250512"
-# https://github.com/chromium/chromium/blob/158.0.8127.107/tools/rust/update_rust.py#L37 \
+# https://github.com/chromium/chromium/blob/159.0.8154.58/tools/rust/update_rust.py#L37 \
 # grep 'RUST_REVISION = ' ${S}/tools/rust/update_rust.py -A1 | cut -c 17- # \
 RUST_MAX_VER="1.100.1" # Pinned for Crubit
 RUST_MIN_VER="1.100.1"
@@ -305,28 +306,28 @@ inherit multilib-build
 ALPINE_PATCHSET_BRANCH="master"
 ALPINE_PATCHSET_COMMIT="c7f59199c056b697c6bbb6f7b6a9d2ad621494f5"
 ALPINE_PATCHSET_PV="158.0.8127.107"
-ARCH_PATCHSET_PV="158.0.8127.107"
+ARCH_PATCHSET_PV="159.0.8154.58"
 ARCH_PATCHSET_REV="1"
-COPIUM_PV="158.2"
+COPIUM_PV="159.2"
 CROMITE_PV="153.0.8010.37"
 CROMITE_ID="11507ac1061b5ea227806f5e84db5a57df6ccf6a" # Not the same as the tagged commit but the ID from the commit message
 DEBIAN_PATCHSET_PV="156.0.8078.129"
 DEBIAN_PATCHSET_REV="1"
 DEBIAN_PATCHSET_TAG="" # It can be "" for (sid/unstable), "_deb13u1", "_deb12u1"	# Use the version closest for latest glibc, gcc, llvm with G23.
-FEDORA_PATCHSET_BRANCH="f45"								# Use only the version with similar versions for glibc, GCC, LLVM, Rust with G23
-FEDORA_PATCHSET_PV="158.0.8127.107"
-FEDORA_PATCHSET_COMMIT="6cf832666db3241439f38e7666b58a1db9f3593d"
+FEDORA_PATCHSET_BRANCH="rawhide"							# Use only the version with similar versions for glibc, GCC, LLVM, Rust with G23
+FEDORA_PATCHSET_PV="159.0.8154.58"
+FEDORA_PATCHSET_COMMIT="2c0d0569088387b756b75e7ec8bdb5ee6188479e"
 GCC_PV="10.2.1" # Minimum
 MJ_PATCHSET_PV="151"
 MJ_PATCHSET_REV="3"
 OPENPOWER_PATCHES_COMMIT="fccedec8b13e2b874cda5746097065dac26286a2" # Same as latest for the chromium-156 branch
-UNGOOGLED_CHROMIUM_PV="158.0.8127.107-1"
+UNGOOGLED_CHROMIUM_PV="159.0.8154.58-1"
 
-CRUBIT_COMMIT="d757594f6f7ac27c0cf9c8ea63d9136f8e1f77ae" # See https://github.com/chromium/chromium/blob/158.0.8127.107/tools/rust/update_rust.py#L48
-GN_PV="0.2603"
+CRUBIT_COMMIT="6cdbd6b427cbaf539e32c84d8df42a4830981304" # See https://github.com/chromium/chromium/blob/159.0.8154.58/tools/rust/update_rust.py#L48
+GN_PV="0.2616"
 ESBUILD_PV="0.28.2" # third_party/devtools-frontend/src/node_modules/esbuild/package.json
 ROLLUP_WASM_NODE_PV="4.63.1" # third_party/chromium-bidi/node_modules/@rollup/wasm-node/package.json
-TEST_FONT="9c07d19d9c5ee1ff94f717e6fb17e0c8c354e6f9" # https://github.com/chromium/chromium/blob/158.0.8127.107/DEPS#L3151 at object_name row
+TEST_FONT="9c07d19d9c5ee1ff94f717e6fb17e0c8c354e6f9" # https://github.com/chromium/chromium/blob/159.0.8154.58/DEPS#L3151 at object_name row
 TYPESCRIPT_PV="7.0.2" # third_party/typescript/linux-amd64/src/package.json
 QT6_PV="${QTBASE6_PV}"
 # Testing this V8 version to avoid breaking security.  The 13.6 series cause the \
@@ -626,449 +627,284 @@ IUSE_CODECS=(
 	"+vpx"
 )
 
-MITIGATION_DATE="Nov 23, 2026" # Official annoucement (blog)
-MITIGATION_LAST_UPDATE=1795316624 # From `date +%s -d "Sat, 21 Nov 2026 19:03:44 -0800"` From GitHub date
-MITIGATION_URI="https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_01734282054.html"
+MITIGATION_DATE="Dec 8, 2026" # Official annoucement (blog)
+MITIGATION_LAST_UPDATE=1796169782 # From `date +%s -d "Tue, 1 Dec 2026 16:03:02 -0800"` From GitHub date
+MITIGATION_URI="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html"
 VULNERABILITIES_FIXED=(
-	# 158.0.8127.107
-	"CVE-2026-141751;UAF;"
-	"CVE-2026-141729;BO;"
-	"CVE-2026-141885;BO;"
-	"CVE-2026-141809;IV;"
-	"CVE-2026-141857;UAF;"
-	"CVE-2026-141692;OOBW;"
-	"CVE-2026-141691;UAF;"
-	"CVE-2026-141690;UAF;"
-	"CVE-2026-141887;IV;"
-	"CVE-2026-141687;UAF;"
-	"CVE-2026-141877;IO;"
-	"CVE-2026-141728;UAF;"
-	"CVE-2026-141840;UAF;"
-	"CVE-2026-141839;UAF;"
-	"CVE-2026-141683;UAF;"
-	"CVE-2026-141847;UAF;"
-	"CVE-2026-141896;UAF;"
-	"CVE-2026-141903;UAF;"
-	"CVE-2026-141764;OOBR;"
-	"CVE-2026-141711;UAF;"
-	"CVE-2026-141722;UAF;"
-	"CVE-2026-141848;UAF;"
-	"CVE-2026-141872;BO;"
-	"CVE-2026-141900;OOBR;"
-	"CVE-2026-141810;;"
-	"CVE-2026-141762;IAPC;"
-	"CVE-2026-141805;UAF;"
-	"CVE-2026-141787;OOBR;"
-	"CVE-2026-141763;URES;"
-	"CVE-2026-141831;TC;"
-	"CVE-2026-141733;BO;"
-	"CVE-2026-141686;BO;"
-	"CVE-2026-141718;UAF;"
-	"CVE-2026-141811;IAPC;"
-	"CVE-2026-141707;UAF;"
-	"CVE-2026-141725;UAF;"
-	"CVE-2026-141819;UAF;"
-	"CVE-2026-141875;UAF;"
-	"CVE-2026-141743;UAF;"
-	"CVE-2026-141856;UAF;"
-	"CVE-2026-141841;OOBW;"
-	"CVE-2026-141826;RC;"
-	"CVE-2026-141808;UAF;"
-	"CVE-2026-141698;UAF;"
-	"CVE-2026-141851;INFOLEAK, ID;"
-	"CVE-2026-141782;UAF;"
-	"CVE-2026-141859;UAF;"
-	"CVE-2026-141732;UAF;"
-	"CVE-2026-141807;URES;"
-	"CVE-2026-141871;URES;"
-	"CVE-2026-141799;URES;"
-	"CVE-2026-141835;BO;"
-	"CVE-2026-141771;OOBR;"
-	"CVE-2026-141775;BO;"
-	"CVE-2026-141760;OOBW;"
-	"CVE-2026-141849;URES;"
-	"CVE-2026-141884;UAF;"
-	"CVE-2026-141715;TC;"
-	"CVE-2026-141783;UAF;"
-	"CVE-2026-141714;UAF;"
-	"CVE-2026-141827;URES;"
-	"CVE-2026-141769;RC;"
-	"CVE-2026-141726;OOBR;"
-	"CVE-2026-141766;UAF;"
-	"CVE-2026-141836;UAF;"
-	"CVE-2026-141883;UAF;"
-	"CVE-2026-141858;UAF;"
-	"CVE-2026-141781;OOBW;"
-	"CVE-2026-141855;IO;"
-	"CVE-2026-141829;UAF;"
-	"CVE-2026-141738;UAF;"
-	"CVE-2026-141834;BO;"
-	"CVE-2026-141794;UAF;"
-	"CVE-2026-141785;UAF;"
-	"CVE-2026-141866;;"
-	"CVE-2026-141716;MC;"
-	"CVE-2026-141818;IAPC;"
-	"CVE-2026-141815;OOBR;"
-	"CVE-2026-141853;URES;"
-	"CVE-2026-141713;RE;"
-	"CVE-2026-141880;URES;"
-	"CVE-2026-141704;OOBR;"
-	"CVE-2026-141844;UAF;"
-	"CVE-2026-141754;TC;"
-	"CVE-2026-141899;BO;"
-	"CVE-2026-141720;UAF;"
-	"CVE-2026-141814;BO;"
-	"CVE-2026-141739;IAPC;"
-	"CVE-2026-141888;UAF;"
-	"CVE-2026-141740;;"
-	"CVE-2026-141893;RC;"
-	"CVE-2026-141721;UAF;"
-	"CVE-2026-141727;UAF;"
-	"CVE-2026-141879;UAF;"
-	"CVE-2026-141724;UAF;"
-	"CVE-2026-141797;UAF;"
-	"CVE-2026-141892;URES;"
-	"CVE-2026-141736;BO;"
-	"CVE-2026-141864;IV;"
-	"CVE-2026-141881;UAF;"
-	"CVE-2026-141822;OOBR;"
-	"CVE-2026-141749;TC;"
-	"CVE-2026-141796;UAF;"
-	"CVE-2026-141752;UAF;"
-	"CVE-2026-141717;UAF;"
-	"CVE-2026-141753;OOBW;"
-	"CVE-2026-141755;TC;"
-	"CVE-2026-141816;RC;"
-	"CVE-2026-141906;OOBR;"
-	"CVE-2026-141802;IAPC;"
-	"CVE-2026-141788;OOBR;"
-	"CVE-2026-141895;CI;"
-	"CVE-2026-141776;TC;"
-	"CVE-2026-141889;UAF;"
-	"CVE-2026-141801;UAF;"
-	"CVE-2026-141833;URES;"
-	"CVE-2026-141741;OOBW;"
-	"CVE-2026-141745;IAPC;"
-	"CVE-2026-141803;OOBW;"
-	"CVE-2026-141746;UAF;"
-	"CVE-2026-141747;UAF;"
-	"CVE-2026-141731;II;"
-	"CVE-2026-141734;ICU;"
-	"CVE-2026-141843;UAF;"
-	"CVE-2026-141861;UAF;"
-	"CVE-2026-141712;UAF;"
-	"CVE-2026-141882;UAF;"
-	"CVE-2026-141902;UAF;"
-	"CVE-2026-141772;UAF;"
-	"CVE-2026-141786;UAF;"
-	"CVE-2026-141904;IV;"
-	"CVE-2026-141701;UAF;"
-	"CVE-2026-141688;OOBR;"
-	"CVE-2026-141780;TC;"
-	"CVE-2026-141689;BO;"
-	"CVE-2026-141837;UAF;"
-	"CVE-2026-141823;UAF;"
-	"CVE-2026-141908;UAF;"
-	"CVE-2026-141779;URES;"
-	"CVE-2026-141681;RC;"
-	"CVE-2026-141784;IO;"
-	"CVE-2026-141684;UAF;"
-	"CVE-2026-141868;UAF;"
-	"CVE-2026-141860;UAF;"
-	"CVE-2026-141817;UAF;"
-	"CVE-2026-141845;RC;"
-	"CVE-2026-141723;IV;"
-	"CVE-2026-141756;PE;"
-	"CVE-2026-141757;UAF;"
-	"CVE-2026-141870;UAF;"
-	"CVE-2026-141774;UAF;"
-	"CVE-2026-141894;IAPC;"
-	"CVE-2026-141778;UAF;"
-	"CVE-2026-141758;UAF;"
-	"CVE-2026-141748;TC;"
-	"CVE-2026-141832;URES;"
-	"CVE-2026-141789;OOBW;"
-	"CVE-2026-141791;TC;"
-	"CVE-2026-141792;OOBR;"
-	"CVE-2026-141793;TC;"
-	"CVE-2026-141795;TC;"
-	"CVE-2026-141798;BO;"
-	"CVE-2026-141693;TC;"
-	"CVE-2026-141695;OOBR;"
-	"CVE-2026-141697;TC;"
-	"CVE-2026-141873;UAF;"
-	"CVE-2026-141700;UAF;"
-	"CVE-2026-141706;INFOLEAK, ID;"
-	"CVE-2026-141699;URES;"
-	"CVE-2026-141680;IAPC;"
-	"CVE-2026-141750;UAF;"
-	"CVE-2026-141874;UAF;"
-	"CVE-2026-141777;OOBW;"
-	"CVE-2026-141765;UAF;"
-	"CVE-2026-141710;UAF;"
-	"CVE-2026-141898;UAF;"
-	"CVE-2026-141744;OOBR;"
-	"CVE-2026-141901;IV;"
-	"CVE-2026-141890;IO;"
-	"CVE-2026-141863;RC;"
-	"CVE-2026-141804;UAF;"
-	"CVE-2026-141825;OOBW;"
-	"CVE-2026-141682;TC;"
-	"CVE-2026-141867;TC;"
-	"CVE-2026-141702;UAF;"
-	"CVE-2026-141854;IAPC;"
-	"CVE-2026-141737;OOBR;"
-	"CVE-2026-141869;UAF;"
-	"CVE-2026-141838;TC;"
-	"CVE-2026-141813;TC;"
-	"CVE-2026-141708;UAF;"
-	"CVE-2026-141709;UAF;"
-	"CVE-2026-141719;UAF;"
-	"CVE-2026-141705;UAF;"
-	"CVE-2026-141897;UAF;"
-	"CVE-2026-141790;UAF;"
-	"CVE-2026-141685;UAF;"
-	"CVE-2026-141742;UAF;"
-	"CVE-2026-141694;IAPC;"
-	"CVE-2026-141850;UAF;"
-	"CVE-2026-141830;UAF;"
-	"CVE-2026-141862;TC;"
-	"CVE-2026-141907;OOBR;"
-	"CVE-2026-141820;UAF;"
-	"CVE-2026-141759;BO;"
-	"CVE-2026-141703;UAF;"
-	"CVE-2026-141761;BO;"
-	"CVE-2026-141876;TC;"
-	"CVE-2026-141767;OOBW;"
-	"CVE-2026-141821;RC;"
-	"CVE-2026-141768;UAF;"
-	"CVE-2026-141905;RC;"
-	"CVE-2026-141730;RC;"
-	"CVE-2026-141828;OOBR;"
-	"CVE-2026-141846;UAF;"
-	"CVE-2026-141865;OOBW;"
-	"CVE-2026-141812;UAF;"
-	"CVE-2026-141886;TC;"
-	"CVE-2026-141852;IO;"
-	"CVE-2026-141735;UAF;"
-	"CVE-2026-141891;INFOLEAK, ID;"
-	"CVE-2026-141773;OOBW;"
-	"CVE-2026-141696;IAPC;"
-	"CVE-2026-141770;RC;"
-	"CVE-2026-141806;IAPC;"
-	"CVE-2026-141800;IAPC;"
-	"CVE-2026-141842;IAPC;"
-	"CVE-2026-141824;URES;"
-	"CVE-2026-141878;ICU;"
-
-	# 158.0.8127.88
-	"CVE-2026-134401;IV;"
-
-	# 158.0.8127.36
-	"CVE-2026-130963;UAF;"
-	"CVE-2026-131031;OOBW;"
-	"CVE-2026-131060;BO;"
-	"CVE-2026-131008;UAF;"
-	"CVE-2026-131054;OOBW;"
-	"CVE-2026-130975;UAF;"
-	"CVE-2026-130910;;"
-	"CVE-2026-130943;UAF;"
-	"CVE-2026-130994;UAF;"
-	"CVE-2026-130909;UAF;"
-	"CVE-2026-131065;UAF;"
-	"CVE-2026-131100;UAF;"
-	"CVE-2026-130979;UAF;"
-	"CVE-2026-131079;UAF;"
-	"CVE-2026-130940;IV;"
-	"CVE-2026-130954;;"
-	"CVE-2026-130996;OOBW;"
-	"CVE-2026-130970;URES;"
-	"CVE-2026-131057;OOBR;"
-	"CVE-2026-130945;UAF;"
-	"CVE-2026-131084;UAF;"
-	"CVE-2026-131090;UAF;"
-	"CVE-2026-130982;IAPC;"
-	"CVE-2026-131021;UAF;"
-	"CVE-2026-131022;UAF;"
-	"CVE-2026-131081;IAPC;"
-	"CVE-2026-130961;IAPC;"
-	"CVE-2026-130984;IAPC;"
-	"CVE-2026-130946;IAPC;"
-	"CVE-2026-131045;IAPC;"
-	"CVE-2026-131042;UAF;"
-	"CVE-2026-131059;UAF;"
-	"CVE-2026-130934;IAPC;"
-	"CVE-2026-130951;UAF;"
-	"CVE-2026-131013;BO;"
-	"CVE-2026-130941;IAPC;"
-	"CVE-2026-131068;UAF;"
-	"CVE-2026-130907;UAF;"
-	"CVE-2026-130914;URES;"
-	"CVE-2026-131082;UAF;"
-	"CVE-2026-130915;UAF;"
-	"CVE-2026-131044;UAF;"
-	"CVE-2026-131025;OOBR;"
-	"CVE-2026-131033;IAPC;"
-	"CVE-2026-130977;URES;"
-	"CVE-2026-130980;UAF;"
-	"CVE-2026-131039;UAF;"
-	"CVE-2026-131050;UAF;"
-	"CVE-2026-131104;OOBR;"
-	"CVE-2026-131103;URES;"
-	"CVE-2026-131093;UAF;"
-	"CVE-2026-130957;IV;"
-	"CVE-2026-131076;URES;"
-	"CVE-2026-131083;URES;"
-	"CVE-2026-131002;URES;"
-	"CVE-2026-130968;UAF;"
-	"CVE-2026-131007;URES;"
-	"CVE-2026-131092;UAF;"
-	"CVE-2026-130932;RE;"
-	"CVE-2026-130944;UAF;"
-	"CVE-2026-131023;RC;"
-	"CVE-2026-131004;UAF;"
-	"CVE-2026-130926;PE, CD;"
-	"CVE-2026-131101;OOBR;"
-	"CVE-2026-131089;BO, CRSH, DoS;"
-	"CVE-2026-130952;URES;"
-	"CVE-2026-131063;UAF;"
-	"CVE-2026-130999;UAF;"
-	"CVE-2026-131080;WPP2BWBUI, UI;"
-	"CVE-2026-131019;INFOLEAK, ID;"
-	"CVE-2026-131095;INFOLEAK, ID;"
-	"CVE-2026-130987;RC;"
-	"CVE-2026-130942;;"
-	"CVE-2026-130958;URES;"
-	"CVE-2026-131020;UAF;"
-	"CVE-2026-131048;IAPC;"
-	"CVE-2026-131062;;"
-	"CVE-2026-131006;RC;"
-	"CVE-2026-130971;OOBW;"
-	"CVE-2026-131075;IV;"
-	"CVE-2026-131069;INFOLEAK, ID;"
-	"CVE-2026-130992;IAPC;"
-	"CVE-2026-131010;UAF;"
-	"CVE-2026-130986;IAPC;"
-	"CVE-2026-130990;IAPC;"
-	"CVE-2026-130962;ICU;"
-	"CVE-2026-131000;IV;"
-	"CVE-2026-131024;IAPC;"
-	"CVE-2026-130948;UAF;"
-	"CVE-2026-130923;OOBW;"
-	"CVE-2026-131015;IAPC;"
-	"CVE-2026-130937;IAPC;"
-	"CVE-2026-131053;IAPC;"
-	"CVE-2026-130917;UAF;"
-	"CVE-2026-131087;TC;"
-	"CVE-2026-131061;BO;"
-	"CVE-2026-130960;UAF;"
-	"CVE-2026-131070;INFOLEAK, ID;"
-	"CVE-2026-130936;INFOLEAK, ID;"
-	"CVE-2026-131026;INFOLEAK, ID;"
-	"CVE-2026-131056;UAF;"
-	"CVE-2026-131043;UAF;"
-	"CVE-2026-130930;UAF;"
-	"CVE-2026-131066;URES;"
-	"CVE-2026-131028;IAPC;"
-	"CVE-2026-131064;IAPC;"
-	"CVE-2026-131047;RC;"
-	"CVE-2026-130976;UAF;"
-	"CVE-2026-131077;OOBW;"
-	"CVE-2026-130965;URES;"
-	"CVE-2026-131086;URES;"
-	"CVE-2026-130905;WPP2BWBUI, UI;"
-	"CVE-2026-130938;UAF;"
-	"CVE-2026-131036;WPP2BWBUI, UI;"
-	"CVE-2026-131014;PE, CD;"
-	"CVE-2026-131052;RC;"
-	"CVE-2026-130985;IV;"
-	"CVE-2026-130947;IO;"
-	"CVE-2026-130995;WPP2BWBUI, UI;"
-	"CVE-2026-131091;IAPC;"
-	"CVE-2026-130997;ICU;"
-	"CVE-2026-131038;IAPC;"
-	"CVE-2026-131096;IAPC;"
-	"CVE-2026-130913;;"
-	"CVE-2026-131017;INFOLEAK, ID;"
-	"CVE-2026-130959;IAPC;"
-	"CVE-2026-130933;INFOLEAK, ID;"
-	"CVE-2026-130929;UAF;"
-	"CVE-2026-130956;IV;"
-	"CVE-2026-131067;IAPC;"
-	"CVE-2026-131030;PE;"
-	"CVE-2026-130991;URES;"
-	"CVE-2026-131051;IAPC;"
-	"CVE-2026-131058;WPP2BWBUI, UI;"
-	"CVE-2026-131032;PE, CD;"
-	"CVE-2026-131094;IAPC;"
-	"CVE-2026-131071;PE, CD;"
-	"CVE-2026-131046;IV;"
-	"CVE-2026-130928;CI;"
-	"CVE-2026-131078;UAF;"
-	"CVE-2026-130924;IAPC;"
-	"CVE-2026-130969;IAPC;"
-	"CVE-2026-131003;PE, CD;"
-	"CVE-2026-131097;IAPC;"
-	"CVE-2026-131074;UAF;"
-	"CVE-2026-130989;IAPC;"
-	"CVE-2026-130974;UAF;"
-	"CVE-2026-131011;UVAR;"
-	"CVE-2026-130988;OOBR;"
-	"CVE-2026-131106;BO;"
-	"CVE-2026-130939;IAPC;"
-	"CVE-2026-130935;INFOLEAK, ID;"
-	"CVE-2026-131088;IV;"
-	"CVE-2026-131041;IV;"
-	"CVE-2026-131016;IAPC;"
-	"CVE-2026-131040;IAPC;"
-	"CVE-2026-130925;RC;"
-	"CVE-2026-130921;;"
-	"CVE-2026-130912;IV;"
-	"CVE-2026-130967;IAPC;"
-	"CVE-2026-131009;WPP2BWBUI, UI;"
-	"CVE-2026-130978;IAPC;"
-	"CVE-2026-130931;IAPC;"
-	"CVE-2026-130908;IAPC;"
-	"CVE-2026-131099;OOBR;"
-	"CVE-2026-131072;IAPC;"
-	"CVE-2026-131034;IAPC;"
-	"CVE-2026-131073;IAPC;"
-	"CVE-2026-130983;IAPC;"
-	"CVE-2026-131105;IAPC;"
-	"CVE-2026-130911;RC;"
-	"CVE-2026-131102;WPP2BWBUI, UI;"
-	"CVE-2026-121101;IAPC;"
-	"CVE-2026-130916;IAPC;"
-	"CVE-2026-131018;PE, CD;"
-	"CVE-2026-131085;CJ;"
-	"CVE-2026-130981;INFOLEAK, ID;"
-	"CVE-2026-130973;IAPC;"
-	"CVE-2026-131027;;"
-	"CVE-2026-131012;IAPC;"
-	"CVE-2026-131029;IV;"
-	"CVE-2026-131049;UAF;"
-	"CVE-2026-130955;WPP2BWBUI, UI;"
-	"CVE-2026-131035;OOBR;"
-	"CVE-2026-130927;IAPC;"
-	"CVE-2026-130949;WPP2BWBUI, UI;"
-	"CVE-2026-130906;IAPC;"
-	"CVE-2026-131005;UAF;"
-	"CVE-2026-130920;INFOLEAK, ID;"
-	"CVE-2026-130953;IAPC;"
-	"CVE-2026-130922;WPP2BWBUI, UI;"
-	"CVE-2026-130964;PE, CD;"
-	"CVE-2026-130993;UAF;"
-	"CVE-2026-130998;IV;"
-	"CVE-2026-130950;TC;"
-	"CVE-2026-131055;;"
-	"CVE-2026-130919;RC;"
-	"CVE-2026-131001;BO;"
-	"CVE-2026-130966;OOBR;"
-	"CVE-2026-131098;OOBR;"
-	"CVE-2026-131037;;"
-	"CVE-2026-130972;;"
-	"CVE-2026-130918;UAF;"
-	"CVE-2026-130904;IAPC;"
+	# 159.0.8154.58
+	"CVE-2026-147933;BO;"
+	"CVE-2026-148045;BO;"
+	"CVE-2026-147989;UVAR;"
+	"CVE-2026-147913;UAF;"
+	"CVE-2026-147937;UAF;"
+	"CVE-2026-147970;BO;"
+	"CVE-2026-147976;URES;"
+	"CVE-2026-148031;BO;"
+	"CVE-2026-147961;IAPC;"
+	"CVE-2026-147941;OOBW;"
+	"CVE-2026-148039;BO;"
+	"CVE-2026-147973;PE;"
+	"CVE-2026-147994;IAPC;"
+	"CVE-2026-148103;IAPC;"
+	"CVE-2026-148023;BO;"
+	"CVE-2026-148017;UAF;"
+	"CVE-2026-147866;IAPC;"
+	"CVE-2026-147915;URES;"
+	"CVE-2026-147894;URES;"
+	"CVE-2026-148112;URES;"
+	"CVE-2026-147864;URES;"
+	"CVE-2026-147857;UAF;"
+	"CVE-2026-148096;URES;"
+	"CVE-2026-148114;UAF;"
+	"CVE-2026-148036;UAF;"
+	"CVE-2026-148106;BO;"
+	"CVE-2026-147884;OOBR;"
+	"CVE-2026-148048;UAF;"
+	"CVE-2026-147945;;"
+	"CVE-2026-148066;BO;"
+	"CVE-2026-148077;OOBW;"
+	"CVE-2026-148116;URES;"
+	"CVE-2026-148120;URES;"
+	"CVE-2026-147874;URES;"
+	"CVE-2026-147881;BO;"
+	"CVE-2026-147922;UVAR;"
+	"CVE-2026-148012;UAF;"
+	"CVE-2026-147930;IAPC;"
+	"CVE-2026-148062;IAPC;"
+	"CVE-2026-147947;IV;"
+	"CVE-2026-148007;URES;"
+	"CVE-2026-147969;IAPC;"
+	"CVE-2026-147910;OOBW;"
+	"CVE-2026-147871;IAPC;"
+	"CVE-2026-148009;IAPC;"
+	"CVE-2026-148033;TC;"
+	"CVE-2026-147926;RC;"
+	"CVE-2026-147895;UAF;"
+	"CVE-2026-147882;URES;"
+	"CVE-2026-147907;URES;"
+	"CVE-2026-147987;MC;"
+	"CVE-2026-148037;UAF;"
+	"CVE-2026-148121;UAF;"
+	"CVE-2026-148038;OOBR;"
+	"CVE-2026-148091;UAF;"
+	"CVE-2026-148030;IAPC;"
+	"CVE-2026-148081;IAPC;"
+	"CVE-2026-147955;OOBW;"
+	"CVE-2026-148024;;"
+	"CVE-2026-147965;OOBW;"
+	"CVE-2026-147856;URES;"
+	"CVE-2026-148108;URES;"
+	"CVE-2026-147916;OOBR;"
+	"CVE-2026-147852;IV;"
+	"CVE-2026-147905;UAF;"
+	"CVE-2026-147863;;"
+	"CVE-2026-148093;OOBW;"
+	"CVE-2026-147996;OOBW;"
+	"CVE-2026-147873;URES;"
+	"CVE-2026-147998;UAF;"
+	"CVE-2026-147993;IAPC;"
+	"CVE-2026-148117;UAF;"
+	"CVE-2026-147878;URES;"
+	"CVE-2026-147980;IAPC;"
+	"CVE-2026-148052;UAF;"
+	"CVE-2026-148083;UAF;"
+	"CVE-2026-148097;RC;"
+	"CVE-2026-147862;UAF;"
+	"CVE-2026-147885;IAPC;"
+	"CVE-2026-148071;IAPC;"
+	"CVE-2026-148016;URES;"
+	"CVE-2026-148085;UAF;"
+	"CVE-2026-147960;UAF;"
+	"CVE-2026-147927;BO, CRSH, DoS;"
+	"CVE-2026-148032;INFOLEAK, ID;"
+	"CVE-2026-148105;UAF;"
+	"CVE-2026-147911;UAF;"
+	"CVE-2026-148080;UAF;"
+	"CVE-2026-148109;II;"
+	"CVE-2026-148078;OOBR;"
+	"CVE-2026-148107;UAF;"
+	"CVE-2026-148051;UAF;"
+	"CVE-2026-147890;UAF;"
+	"CVE-2026-147938;MC;"
+	"CVE-2026-147903;UoRR;"
+	"CVE-2026-148088;;"
+	"CVE-2026-148115;BO;"
+	"CVE-2026-147952;IV;"
+	"CVE-2026-148089;UAF;"
+	"CVE-2026-147982;UAF;"
+	"CVE-2026-147966;UAF;"
+	"CVE-2026-148124;UAF;"
+	"CVE-2026-148125;RC;"
+	"CVE-2026-147984;OOBR;"
+	"CVE-2026-147931;BO;"
+	"CVE-2026-148026;IAPC;"
+	"CVE-2026-147855;UAF;"
+	"CVE-2026-147972;TC;"
+	"CVE-2026-147975;TC;"
+	"CVE-2026-147967;UAF;"
+	"CVE-2026-147940;IAPC;"
+	"CVE-2026-148102;IV;"
+	"CVE-2026-147954;UAF;"
+	"CVE-2026-148056;PE, CD;"
+	"CVE-2026-147962;UAF;"
+	"CVE-2026-148076;OOBR;"
+	"CVE-2026-148044;UAF;"
+	"CVE-2026-147956;UAF;"
+	"CVE-2026-148061;;"
+	"CVE-2026-148040;IV;"
+	"CVE-2026-147897;UAF;"
+	"CVE-2026-147876;INFOLEAK, ID;"
+	"CVE-2026-147880;UAF;"
+	"CVE-2026-147858;;"
+	"CVE-2026-148011;IAPC;"
+	"CVE-2026-147896;UAF;"
+	"CVE-2026-148065;UAF;"
+	"CVE-2026-148086;UAF;"
+	"CVE-2026-147854;IV;"
+	"CVE-2026-147928;INFOLEAK, ID;"
+	"CVE-2026-148075;IAPC;"
+	"CVE-2026-148041;IAPC;"
+	"CVE-2026-147898;IAPC;"
+	"CVE-2026-147919;IV;"
+	"CVE-2026-147892;INFOLEAK, ID;"
+	"CVE-2026-147860;IAPC;"
+	"CVE-2026-147959;;"
+	"CVE-2026-148053;ICU;"
+	"CVE-2026-147988;;"
+	"CVE-2026-148003;IV;"
+	"CVE-2026-148073;IAPC;"
+	"CVE-2026-147943;;"
+	"CVE-2026-147932;IAPC;"
+	"CVE-2026-148057;INFOLEAK, ID;"
+	"CVE-2026-147942;PE;"
+	"CVE-2026-147950;UAF;"
+	"CVE-2026-147891;UAF;"
+	"CVE-2026-147951;IV;"
+	"CVE-2026-148020;IAPC;"
+	"CVE-2026-147875;UAF;"
+	"CVE-2026-147853;IAPC;"
+	"CVE-2026-148094;IAPC;"
+	"CVE-2026-147953;IAPC;"
+	"CVE-2026-148101;PE, CD;"
+	"CVE-2026-148095;;"
+	"CVE-2026-147906;IAPC;"
+	"CVE-2026-148000;;"
+	"CVE-2026-148004;IAPC;"
+	"CVE-2026-147936;URES;"
+	"CVE-2026-148008;INFOLEAK, ID;"
+	"CVE-2026-148098;PE;"
+	"CVE-2026-147964;UAF;"
+	"CVE-2026-147986;INFOLEAK, ID;"
+	"CVE-2026-147939;UAF;"
+	"CVE-2026-148068;UAF;"
+	"CVE-2026-147900;IAPC;"
+	"CVE-2026-147992;URES;"
+	"CVE-2026-147879;BO;"
+	"CVE-2026-147918;WPP2BWBUI, UI;"
+	"CVE-2026-148028;;"
+	"CVE-2026-147904;INFOLEAK, ID;"
+	"CVE-2026-148122;IAPC;"
+	"CVE-2026-148084;IO;"
+	"CVE-2026-148013;IAPC;"
+	"CVE-2026-148099;INFOLEAK, ID;"
+	"CVE-2026-148074;;"
+	"CVE-2026-148029;UAF;"
+	"CVE-2026-147999;URES;"
+	"CVE-2026-148002;UAF;"
+	"CVE-2026-148042;IAPC;"
+	"CVE-2026-148035;WPP2BWBUI, UI;"
+	"CVE-2026-147963;UAF;"
+	"CVE-2026-147865;;"
+	"CVE-2026-148069;IV;"
+	"CVE-2026-148005;UAF;"
+	"CVE-2026-147991;IV;"
+	"CVE-2026-147971;URES;"
+	"CVE-2026-147883;;"
+	"CVE-2026-148059;TC;"
+	"CVE-2026-147924;INFOLEAK, ID;"
+	"CVE-2026-148050;IAPC;"
+	"CVE-2026-147886;IAPC;"
+	"CVE-2026-147995;UAF;"
+	"CVE-2026-147983;INFOLEAK, ID;"
+	"CVE-2026-148010;WPP2BWBUI, UI;"
+	"CVE-2026-147899;IAPC;"
+	"CVE-2026-147870;UAF;"
+	"CVE-2026-147920;UAF;"
+	"CVE-2026-147877;UAF;"
+	"CVE-2026-148110;IV;"
+	"CVE-2026-147921;UAF;"
+	"CVE-2026-147979;IV;"
+	"CVE-2026-148100;BO, CRSH, DoS;"
+	"CVE-2026-147997;IV;"
+	"CVE-2026-148049;UAF;"
+	"CVE-2026-147909;UAF;"
+	"CVE-2026-147929;;"
+	"CVE-2026-148022;IV;"
+	"CVE-2026-147944;IAPC;"
+	"CVE-2026-147917;PE, CD;"
+	"CVE-2026-148092;IAPC;"
+	"CVE-2026-148072;IAPC;"
+	"CVE-2026-147861;IAPC;"
+	"CVE-2026-147935;RC;"
+	"CVE-2026-148064;PE;"
+	"CVE-2026-147934;INFOLEAK, ID;"
+	"CVE-2026-148060;TC;"
+	"CVE-2026-147977;IAPC;"
+	"CVE-2026-147887;;"
+	"CVE-2026-148006;OOBR;"
+	"CVE-2026-147990;IAPC;"
+	"CVE-2026-148025;PE, CD;"
+	"CVE-2026-148123;IV;"
+	"CVE-2026-147867;IAPC;"
+	"CVE-2026-147901;PE;"
+	"CVE-2026-147889;IAPC;"
+	"CVE-2026-147968;IAPC;"
+	"CVE-2026-148015;RC;"
+	"CVE-2026-148119;IAPC;"
+	"CVE-2026-147893;IAPC;"
+	"CVE-2026-148046;PE, CD;"
+	"CVE-2026-147946;WPP2BWBUI, UI;"
+	"CVE-2026-147872;IAPC;"
+	"CVE-2026-148043;II;"
+	"CVE-2026-147948;;"
+	"CVE-2026-148070;IAPC;"
+	"CVE-2026-147978;RC;"
+	"CVE-2026-147923;IAPC;"
+	"CVE-2026-147958;IAPC;"
+	"CVE-2026-148118;WPP2BWBUI, UI;"
+	"CVE-2026-148034;UAF;"
+	"CVE-2026-147957;IAPC;"
+	"CVE-2026-147949;IAPC;"
+	"CVE-2026-148001;IV;"
+	"CVE-2026-147868;UAF;"
+	"CVE-2026-148021;IAPC;"
+	"CVE-2026-148054;UAF;"
+	"CVE-2026-148087;IAPC;"
+	"CVE-2026-148104;IAPC;"
+	"CVE-2026-148063;;"
+	"CVE-2026-147869;IAPC;"
+	"CVE-2026-148014;IAPC;"
+	"CVE-2026-147974;WPP2BWBUI, UI;"
+	"CVE-2026-148047;UAF;"
+	"CVE-2026-148067;OOBR;"
+	"CVE-2026-147908;INFOLEAK, ID;"
+	"CVE-2026-147902;RC;"
+	"CVE-2026-147985;OOBR;"
+	"CVE-2026-148079;UAF;"
+	"CVE-2026-147888;RC;"
+	"CVE-2026-148019;IAPC;"
+	"CVE-2026-148090;IAPC;"
+	"CVE-2026-147981;IAPC;"
+	"CVE-2026-148111;WPP2BWBUI, UI;"
+	"CVE-2026-148058;UAF;"
+	"CVE-2026-148027;BO;"
+	"CVE-2026-147859;IAPC;"
+	"CVE-2026-148082;WPP2BWBUI, UI;"
+	"CVE-2026-147925;RC;"
+	"CVE-2026-148055;;"
+	"CVE-2026-147914;PE;"
+	"CVE-2026-147912;OOBR;"
+	"CVE-2026-148018;PE;"
 )
 
 PATENT_STATUS=(
@@ -1459,13 +1295,13 @@ RESTRICT="
 SLOT="0"
 #
 # vaapi is enabled by default upstream for some arches \
-# See https://github.com/chromium/chromium/blob/158.0.8127.107/media/gpu/args.gni#L24
+# See https://github.com/chromium/chromium/blob/159.0.8154.58/media/gpu/args.gni#L24
 #
 # Using the system-ffmpeg or system-icu breaks cfi-icall or cfi-cast which is
 #   incompatible as a shared lib.
 #
 # The suid is built by default upstream but not necessarily used:  \
-#   https://github.com/chromium/chromium/blob/158.0.8127.107/sandbox/linux/BUILD.gn
+#   https://github.com/chromium/chromium/blob/159.0.8154.58/sandbox/linux/BUILD.gn
 #
 
 # Upstream uses official ON
@@ -1495,24 +1331,24 @@ ebuild_revision_41
 "
 # What is considered a proprietary codec can be found at:
 #
-#   https://github.com/chromium/chromium/blob/158.0.8127.107/media/filters/BUILD.gn#L160
-#   https://github.com/chromium/chromium/blob/158.0.8127.107/media/media_options.gni#L38
-#   https://github.com/chromium/chromium/blob/158.0.8127.107/media/base/supported_types.cc#L203
-#   https://github.com/chromium/chromium/blob/158.0.8127.107/media/base/supported_types.cc#L284
+#   https://github.com/chromium/chromium/blob/159.0.8154.58/media/filters/BUILD.gn#L160
+#   https://github.com/chromium/chromium/blob/159.0.8154.58/media/media_options.gni#L38
+#   https://github.com/chromium/chromium/blob/159.0.8154.58/media/base/supported_types.cc#L203
+#   https://github.com/chromium/chromium/blob/159.0.8154.58/media/base/supported_types.cc#L284
 #
 # Codec upstream default:
-#   https://github.com/chromium/chromium/blob/158.0.8127.107/tools/mb/mb_config_expectations/chromium.linux.json#L89
+#   https://github.com/chromium/chromium/blob/159.0.8154.58/tools/mb/mb_config_expectations/chromium.linux.json#L89
 #
 
 #
 # For cfi-vcall, cfi-icall defaults status, see \
-#   https://github.com/chromium/chromium/blob/158.0.8127.107/build/config/sanitizers/sanitizers.gni
+#   https://github.com/chromium/chromium/blob/159.0.8154.58/build/config/sanitizers/sanitizers.gni
 # For cfi-cast default status, see \
-#   https://github.com/chromium/chromium/blob/158.0.8127.107/build/config/sanitizers/sanitizers.gni#L123
+#   https://github.com/chromium/chromium/blob/159.0.8154.58/build/config/sanitizers/sanitizers.gni#L123
 # For pgo default status, see \
-#   https://github.com/chromium/chromium/blob/158.0.8127.107/build/config/compiler/pgo/pgo.gni#L15
+#   https://github.com/chromium/chromium/blob/159.0.8154.58/build/config/compiler/pgo/pgo.gni#L15
 # For libcxx default, see \
-#   https://github.com/chromium/chromium/blob/158.0.8127.107/build/config/c++/c++.gni#L14
+#   https://github.com/chromium/chromium/blob/159.0.8154.58/build/config/c++/c++.gni#L14
 # For cdm availability see third_party/widevine/cdm/widevine.gni#L28
 #
 
@@ -2379,7 +2215,7 @@ BDEPEND+="
 # This is why LLVM13 was set as the minimum and did fix the problem.
 
 # For the current llvm for this project, see
-#   https://github.com/chromium/chromium/blob/158.0.8127.107/tools/clang/scripts/update.py#L42
+#   https://github.com/chromium/chromium/blob/159.0.8154.58/tools/clang/scripts/update.py#L42
 # Use the same clang for official USE flag because of older llvm bugs which
 #   could result in security weaknesses (explained in the llvm:12 note below).
 # Used llvm >= 12 for arm64 for the same reason in the Linux kernel CFI comment.
@@ -2490,7 +2326,7 @@ is_debug_flags() {
 pre_build_checks() {
 	# Check build requirements: bugs #471810, #541816, #914220
 	if use official ; then
-	# https://github.com/chromium/chromium/blob/158.0.8127.107/docs/linux/build_instructions.md#system-requirements
+	# https://github.com/chromium/chromium/blob/159.0.8154.58/docs/linux/build_instructions.md#system-requirements
 		CHECKREQS_DISK_BUILD="100G"
 		CHECKREQS_MEMORY="16G"
 	else
@@ -3540,7 +3376,9 @@ src_unpack() {
 
 	#die # For reviewing and updating patch sections.
 
-einfo "Copying Chromium sources to ${S}"
+einfo "Copying Chromium sources to ${S} ..."
+ewarn "This recursive copy will take ~35 minutes on HDD, ~10 minutes on SATA SSD, ~4 minutes on NVMe SSD."
+einfo "Start time:  "$(date "+%s")
 	time cp -aT "${CHROMIUM_SOURCES_PREFIX}" "${S}" || die
 	export PATH="${CHROMIUM_TOOLCHAIN_PREFIX}/gn/out:${PATH}" # Adds gn to PATH.
 
@@ -3754,7 +3592,7 @@ einfo "Applying the Arch patchset ..."
 #"${base_path}/chromium-153-hermetic-python.patch"
 #"${base_path}/chromium-153-iamf-tools-unbundled-opus.patch"
 #"${base_path}/chromium-155-use-system-esbuild.patch"
-#"${base_path}/chromium-158-isolatedDeclarations.patch"
+"${base_path}/chromium-158-isolatedDeclarations.patch"					# For fixing build errors
 "${base_path}/chromium-157-typescript.patch"						# Unvendor
 "${base_path}/chromium-158-revert-gn-check-includes.patch"				# For pre-build step ; patching issues
 	)
@@ -3770,7 +3608,7 @@ einfo "Applying the Debian patchset ..."
 	local base_path="${WORKDIR}/chromium-debian-${DEBIAN_PATCHSET_PV}-${DEBIAN_PATCHSET_REV}${DEBIAN_PATCHSET_TAG}/debian/patches"
 
 	PATCHES+=(
-# From `grep -r -e "^fixes/" /var/tmp/portage/www-client/chromium-158.0.8127.107/work/chromium-debian-156.0.8078.129-1/debian/patches/series`
+# From `grep -r -e "^fixes/" /var/tmp/portage/www-client/chromium-159.0.8154.58/work/chromium-debian-156.0.8078.129-1/debian/patches/series`
 #"${base_path}/fixes/ps-print.patch"
 #"${base_path}/fixes/widevine-locations.patch"
 "${base_path}/fixes/rust-clanglib.patch"				# Original used in MJ, Fedora patchsets
@@ -3799,7 +3637,7 @@ einfo "Applying the Debian patchset ..."
 # For using system-libs instead
 # Only enable if build breakage.
 	PATCHES+=(
-# From `grep "^system/" /var/tmp/portage/www-client/chromium-158.0.8127.107/work/chromium-debian-156.0.8078.129-1/debian/patches/series`
+# From `grep "^system/" /var/tmp/portage/www-client/chromium-159.0.8154.58/work/chromium-debian-156.0.8078.129-1/debian/patches/series`
 #"${base_path}/system/golang.patch"
 #"${base_path}/system/icu-shim.patch"
 #"${base_path}/system/jpeg.patch"
@@ -3816,7 +3654,7 @@ einfo "Applying the Debian patchset ..."
 
 	# LLVM support like G23 distro patchset.
 	PATCHES+=(
-# From `grep -r -e "^llvm-22" /var/tmp/portage/www-client/chromium-158.0.8127.107/work/chromium-debian-156.0.8078.129-1/debian/patches/series`
+# From `grep -r -e "^llvm-22" /var/tmp/portage/www-client/chromium-159.0.8154.58/work/chromium-debian-156.0.8078.129-1/debian/patches/series`
 "${base_path}/llvm-22/ignore-for-ubsan.patch"				# Equivalent to cr149-ubsan-feature.patch in MJ patchset
 "${base_path}/llvm-22/clang22.patch"					# Equivalent to cr147-disable-fno-lifetime-dse.patch and cr151-fdiagnostics-show-inlining-chain.patch in MJ patchset
 "${base_path}/llvm-22/clone-traits.patch"
@@ -3827,7 +3665,7 @@ einfo "Applying the Debian patchset ..."
 	)
 
 	if [[ "${CHOST}" =~ "powerpc64le" && "${PPC64_PATCHSET_PROVIDER}" == "debian" ]] && use ppc64 ; then
-#From `grep -r -e "^ppc64le" /var/tmp/portage/www-client/chromium-158.0.8127.107/work/chromium-debian-156.0.8078.129-1/debian/patches/series`
+#From `grep -r -e "^ppc64le" /var/tmp/portage/www-client/chromium-159.0.8154.58/work/chromium-debian-156.0.8078.129-1/debian/patches/series`
 		PATCHES+=(
 "${base_path}/ppc64le/sandbox/0001-sandbox-Enable-seccomp_bpf-for-ppc64.patch"
 "${base_path}/ppc64le/sandbox/0009-sandbox-ignore-byte-span-error.patch"
@@ -3874,7 +3712,7 @@ $(use cpu_flags_ppc_vsx3 && echo "${base_path}/ppc64le/core/baseline-isa-3-0.pat
 	fi
 
 	if use loong ; then
-# From `grep -r -e "^loongarch64" /var/tmp/portage/www-client/chromium-158.0.8127.107/work/chromium-debian-156.0.8078.129-1/debian/patches/series`
+# From `grep -r -e "^loongarch64" /var/tmp/portage/www-client/chromium-159.0.8154.58/work/chromium-debian-156.0.8078.129-1/debian/patches/series`
 		PATCHES+=(
 "${base_path}/loongarch64/0001-loong64-core-add-loong64-architecture-to-extensions.patch"
 "${base_path}/loongarch64/0002-loong64-sandbox-Enable-seccomp_bpf-for-loongarch64.patch"
@@ -3907,7 +3745,7 @@ apply_copium_patchset() {
 	[[ "${COPIUM_PATCHSET}" == "1" ]] || return
 einfo "Applying the copium patchset ..."
 
-# Generated from `find /var/tmp/portage/www-client/chromium-158.0.8127.107/work/copium | sort -V`
+# Generated from `find /var/tmp/portage/www-client/chromium-159.0.8154.58/work/copium | sort -V`
 # There is some overlap so only the ones needed are applied.
 
 # DO NOT ENABLE ALL PATCHES!
@@ -3994,7 +3832,7 @@ eerror "Expected version:  ${expected_version}"
 einfo "Applying the Fedora patchset ..."
 	fi
 
-# Generated from `for x in $(grep -E "^Patch[0-9]+:" /var/tmp/portage/www-client/chromium-158.0.8127.107/work//fedora-patchset/chromium.spec | cut -f 2 -d " ") ; do echo "#\"\${basepath}/${x}\"" ; done`
+# Generated from `for x in $(grep -E "^Patch[0-9]+:" /var/tmp/portage/www-client/chromium-159.0.8154.58/work//fedora-patchset/chromium.spec | cut -f 2 -d " ") ; do echo "#\"\${basepath}/${x}\"" ; done`
 	PATCHES+=(
 #"${basepath}/chromium-115-initial_prefs-etc-path.patch"
 #"${basepath}/chromium-117-widevine-other-locations.patch"
@@ -4101,7 +3939,7 @@ apply_mj_patchset() {
 	[[ "${MJ_PATCHSET}" == "1" ]] || return
 einfo "Applying the MJ patchset (Gentoo patchset) ..."
 
-	# Generated from:  find /var/tmp/portage/www-client/chromium-158.0.8127.107/work/chromium-patches-151-3/ -name "*.patch" | sort -V
+	# Generated from:  find /var/tmp/portage/www-client/chromium-159.0.8154.58/work/chromium-patches-151-3/ -name "*.patch" | sort -V
 	local base_path="${WORKDIR}/chromium-patches-${MJ_PATCHSET_PV}-${MJ_PATCHSET_REV}"
 	PATCHES+=(
 $(use system-zlib && echo "${base_path}/common/cr109-system-zlib.patch")							# Unique patch
@@ -4154,7 +3992,7 @@ apply_openpower_patchset() {
 	# ENABLE ONLY MINIMAL REQUIRED TO BUILD.
 
 	# Generated from
-	# grep -E "^ppc64le|^upstream" /var/tmp/portage/www-client/chromium-158.0.8127.107/work/openpower-patches-800388aa2deef5717f869d051eecafb52a117976/patches/series
+	# grep -E "^ppc64le|^upstream" /var/tmp/portage/www-client/chromium-159.0.8154.58/work/openpower-patches-800388aa2deef5717f869d051eecafb52a117976/patches/series
 	# DO NOT SORT
 	PATCHES+=(
 "${base_path}/ppc64le/sandbox/0001-sandbox-Enable-seccomp_bpf-for-ppc64.patch"
@@ -5828,7 +5666,7 @@ eerror
 	fi
 
 	# I noticed that the vendored clang doesn't use ccache.  Let us explicitly use ccache if requested.
-	# See https://github.com/chromium/chromium/blob/158.0.8127.107/build/toolchain/cc_wrapper.gni#L36
+	# See https://github.com/chromium/chromium/blob/159.0.8154.58/build/toolchain/cc_wrapper.gni#L36
 	if ! use system-clang ; then
 		if [[ "${FEATURES}" =~ "ccache" ]] && has_version "dev-util/ccache" ; then
 			myconf_gn+=(
@@ -6570,8 +6408,8 @@ ewarn "You have enabled PGO"
 ewarn "For proper hardening, disable the pgo USE flag."
 	fi
 
-	# See https://github.com/chromium/chromium/blob/158.0.8127.107/build/config/sanitizers/BUILD.gn#L196
-	# See https://github.com/chromium/chromium/blob/158.0.8127.107/tools/mb/mb_config.pyl#L2950
+	# See https://github.com/chromium/chromium/blob/159.0.8154.58/build/config/sanitizers/BUILD.gn#L196
+	# See https://github.com/chromium/chromium/blob/159.0.8154.58/tools/mb/mb_config.pyl#L2950
 	local is_cfi_custom=0
 	if use official ; then
 	# Forced because it is the final official settings.
@@ -6837,7 +6675,7 @@ _configure_performance_pgo(){
 	fi
 
 	# See also build/config/compiler/pgo/BUILD.gn#L71 for PGO flags.
-	# See also https://github.com/chromium/chromium/blob/158.0.8127.107/docs/pgo.md
+	# See also https://github.com/chromium/chromium/blob/159.0.8154.58/docs/pgo.md
 	# profile-instr-use is clang which that file assumes but gcc doesn't have.
 	# chrome_pgo_phase:  0=NOP, 1=PGI, 2=PGO
 	if use pgo && tc-is-clang  ; then
@@ -7610,7 +7448,7 @@ _configure_v8() {
 				"v8_enable_gdbjit=$(usex debug true false)"
 				"v8_enable_lite_mode=false"
 			)
-	# See L553 in /usr/share/chromium/158.0.8127.107/sources/v8/BUILD.gn
+	# See L553 in /usr/share/chromium/159.0.8154.58/sources/v8/BUILD.gn
 			if \
 				[[ \
 					"${ARCH}"  == "amd64" \
@@ -8187,7 +8025,7 @@ _configure_features() {
 
 	# libevent: https://bugs.gentoo.org/593458
 	# [B] all of gn_system_libraries set
-	# List obtained from /usr/share/chromium/158.0.8127.107/sources/build/linux/unbundle/
+	# List obtained from /usr/share/chromium/159.0.8154.58/sources/build/linux/unbundle/
 	local gn_system_libraries=(
 		$(use system-abseil-cpp && echo "
 			absl_algorithm
@@ -8398,12 +8236,12 @@ ewarn "Unbundling libs and lowering security"
 		"enable_libaom=$(usex libaom $(usex encode true false) false)"
 		"enable_message_center=true"						# Required for Linux, but not Fucshia and Android
 		"enable_ml_internal=false"						# components/optimization_guide/internal is empty.  It is default disabled for unbranded.
-		"enable_openxr=false"							# https://github.com/chromium/chromium/tree/158.0.8127.107/device/vr#platform-support
+		"enable_openxr=false"							# https://github.com/chromium/chromium/tree/159.0.8154.58/device/vr#platform-support
 		"enable_platform_hevc=$(usex patent_status_nonfree $(usex vaapi-hevc true false) false)"
 		"enable_plugins=$(usex plugins true false)"
 
 #		"enable_speech_service=false"						# It is enabled but missing backend either local service or remote service.
-		"enable_vr=false"							# https://github.com/chromium/chromium/blob/158.0.8127.107/device/vr/buildflags/buildflags.gni#L32
+		"enable_vr=false"							# https://github.com/chromium/chromium/blob/159.0.8154.58/device/vr/buildflags/buildflags.gni#L32
 		"enable_websockets=true"						# requires devtools/devtools_http_handler.cc which is unconditionally added.
 		"enable_widevine=$(usex widevine true false)"
 
@@ -8598,7 +8436,7 @@ ewarn "Unbundling libs and lowering security"
 		)
 	fi
 
-	# See https://github.com/chromium/chromium/blob/158.0.8127.107/media/media_options.gni#L19
+	# See https://github.com/chromium/chromium/blob/159.0.8154.58/media/media_options.gni#L19
 
 	local proprietary_codecs=$(usex patent_status_nonfree "true" "false")
 	local ffmpeg_branding=$(usex patent_status_nonfree "Chrome" "Chromium")
@@ -8655,7 +8493,7 @@ ewarn "The system-re2 USE flag is experimental with multislot re2.  Consider dis
 	fi
 
 	# System features
-	# See also /usr/share/chromium/158.0.8127.107/sources/build/linux/unbundle/replace_gn_files.py
+	# See also /usr/share/chromium/159.0.8154.58/sources/build/linux/unbundle/replace_gn_files.py
 	myconf_gn+=(
 	# Set used by distros
 		"media_use_system_opus=$(usex system-opus true false)"			# For media/audio
@@ -8830,7 +8668,17 @@ _eninja() {
 	local file_name=$(basename "${2}")
 
 einfo "Building ${file_name}"
+
+	local t0=$(date "+%s")
+einfo "Time start:  "$(date --date="@${t0}")
+
 	eninja -C "${ninja_into}" "${target_id}"
+
+	local t1=$(date "+%s")
+einfo "Time end:  "$(date --date="@${t1}")
+
+	local time_elapsed=$(dhms_get ${t0} ${t1})
+einfo "Time elapsed:  ${time_elapsed}"
 
 	if [[ -n "${pax_path}" ]] ; then
 		pax-mark m "${pax_path}"
@@ -9411,7 +9259,7 @@ pkg_postinst() {
 	if ! use headless && [[ -z "${REPLACING_VERSIONS}" ]] ; then
 		if use vaapi ; then
 	# It says 3 args:
-	# https://github.com/chromium/chromium/blob/158.0.8127.107/docs/gpu/vaapi.md#vaapi-on-linux
+	# https://github.com/chromium/chromium/blob/159.0.8154.58/docs/gpu/vaapi.md#vaapi-on-linux
 einfo
 einfo "Hardware-accelerated video decoding configuration:"
 einfo

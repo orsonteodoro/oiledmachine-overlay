@@ -14,9 +14,9 @@ CFLAGS_HARDENED_SSP_LEVEL=3 # SSP all is upstream default
 CFLAGS_HARDENED_USE_CASES="network security-critical sensitive-data untrusted-data"
 CFLAGS_HARDENED_VULNERABILITY_HISTORY="BO CE DF DOS HO IO MC NPD OOBR OOBW RC SO UAF"
 
-# Referenced in ffmpeg_revision in https://github.com/chromium/chromium/blob/158.0.8127.107/DEPS#L536
-# Referenced in ffmpeg submodule in https://github.com/chromium/chromium/tree/158.0.8127.107/third_party
-COMMIT="42a2a7a2b2ceb0b1554af1e99a8cdaae189404bb" # FFmpeg submodule commit ID.
+# Referenced in ffmpeg_revision in https://github.com/chromium/chromium/blob/159.0.8154.58/DEPS#L536
+# Referenced in ffmpeg submodule in https://github.com/chromium/chromium/tree/159.0.8154.58/third_party
+COMMIT="50888952b9399d6f95316f19916d1a8ba31765d5" # FFmpeg submodule commit ID.
 
 # Options to use as use_enable in the foo[:bar] form.
 # This will feed configure with $(use_enable foo bar)

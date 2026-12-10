@@ -9,7 +9,7 @@ EAPI=8
 # guardrail.
 
 # To obtain expected file count numbers, use
-# `USE="-system-clang -system-rust" ebuild chromium-toolchain-158.0.8127.107.ebuild digest clean unpack prepare compile install merge`
+# `USE="-system-clang -system-rust" ebuild chromium-toolchain-159.0.8154.58.ebuild digest clean unpack prepare compile install merge`
 
 inherit dhms secure-version
 
@@ -25,9 +25,9 @@ PYTHON_COMPAT=( "python3_"{13..14} ) # D13 (3.13), U26 (3.14)
 # llvm = c++17
 CXX_STANDARD=23 # Same as libcxx and chromium.
 # For commit history, see https://gn.googlesource.com/gn/+log
-# For the pinned gn version associated with a specific Chromium release, see https://github.com/chromium/chromium/blob/158.0.8127.107/DEPS#L571
-GN_COMMIT="938087829fcbcc8fd87835ee301dd522c7637685"
-GN_PV="0.2603" # See get_gn_ver.sh to obtain the version.
+# For the pinned gn version associated with a specific Chromium release, see https://github.com/chromium/chromium/blob/159.0.8154.58/DEPS#L571
+GN_COMMIT="4df39f484f1f49f5c7f6264adc88d27811cb7b00"
+GN_PV="0.2616" # See get_gn_ver.sh to obtain the version.
 GN_USE_GIT=1
 INSTALL_PREFIX="/usr/share/chromium/${PV}"
 LIBCXX_USEDEP_SKIP=1
@@ -39,25 +39,25 @@ LLVM_SYSTEM_SLOT_LIVE="1"
 # commit has passed > 100 checks, all tested sanitizers, most recent commit with
 # all sanitizers passed to mitigate multiple miscompilation bugs/vulnerabilities.
 LLVM_SYSTEM_TIMESTAMP_LIVE="Oct 18, 2026 5:09 AM PDT"
-# Vendored LLVM commit reference:  https://github.com/chromium/chromium/blob/158.0.8127.107/DEPS#L1074 \
-# Vendored LLVM commit reference (CLANG_SUB_REVISION):  https://github.com/chromium/chromium/blob/158.0.8127.107/tools/clang/scripts/update.py
+# Vendored LLVM commit reference:  https://github.com/chromium/chromium/blob/159.0.8154.58/DEPS#L1074 \
+# Vendored LLVM commit reference (CLANG_SUB_REVISION):  https://github.com/chromium/chromium/blob/159.0.8154.58/tools/clang/scripts/update.py
 # Vendored is before -rc release before -rc1 miscompile fixes.
-LLVM_VENDORED_COMMIT="e063be79" # Without the g prefix; See also https://github.com/llvm/llvm-project/blob/62397f8b/cmake/Modules/LLVMVersion.cmake
-LLVM_VENDORED_N_COMMITS="14453" # The number to the right of -init- in llvmorg-24-init-7747-g62397f8b.  The exact number of commits after llvmorg-24-init.
+LLVM_VENDORED_COMMIT="c3223914" # Without the g prefix; See also https://github.com/llvm/llvm-project/blob/62397f8b/cmake/Modules/LLVMVersion.cmake
+LLVM_VENDORED_N_COMMITS="17044" # The number to the right of -init- in llvmorg-24-init-7747-g62397f8b.  The exact number of commits after llvmorg-24-init.
 LLVM_VENDORED_SLOT="24" # Cr official slot
 LLVM_VENDORED_SUB_REV="1" # Same as CLANG_SUB_REVISION
 RUST_SYSTEM_LIVE_TIMESTAMP="${RUST_LLVM_LIVE_TIMESTAMP}"
 RUST_SYSTEM_LIVE_VER="${RUST_LLVM_LIVE_PV}"
 RUST_SYSTEM_LIVE_LLVM_SLOT="${RUST_LLVM_LIVE_SLOT}"
 RUST_SYSTEM_LIVE_LLVM_COMMIT="7bec0dd6f361d3ec5f63294253dc1fc7eae98c29" # Placeholder
-# Vendored Rust commit reference:  https://github.com/chromium/chromium/blob/158.0.8127.107/tools/rust/update_rust.py#L37 \
+# Vendored Rust commit reference:  https://github.com/chromium/chromium/blob/159.0.8154.58/tools/rust/update_rust.py#L37 \
 # grep 'RUST_REVISION = ' ${S}/tools/rust/update_rust.py -A1 | cut -c 17- # \
-RUST_VENDORED_COMMIT="8a9dd7abdf013ec10cfeaaa3685feba18ef1c90c" # Vendored commit
-RUST_VENDORED_SUB_REV="1"
-RUST_VENDORED_VER="1.101.0" # See https://github.com/rust-lang/rust/blob/8a9dd7abdf013ec10cfeaaa3685feba18ef1c90c/src/version
+RUST_VENDORED_COMMIT="96a18bf5ffa2b24f9cf3d1c731a9eb121c1acad9" # Vendored commit
+RUST_VENDORED_SUB_REV="4"
+RUST_VENDORED_VER="1.101.0" # See https://github.com/rust-lang/rust/blob/96a18bf5ffa2b24f9cf3d1c731a9eb121c1acad9/src/version
 # Upstream uses 1.99.0 corresponding to LLVM 23.1
-# For the LLVM version used for Rust snapshot, see https://github.com/rust-lang/rust/blob/1edd55dcfcd573872c727fa3e086369a71661ee0/.gitmodules#L28
-# For the Rust version, see https://github.com/rust-lang/rust/blob/1edd55dcfcd573872c727fa3e086369a71661ee0/src/version
+# For the LLVM version used for Rust snapshot, see https://github.com/rust-lang/rust/blob/96a18bf5ffa2b24f9cf3d1c731a9eb121c1acad9/.gitmodules#L28
+# For the Rust version, see https://github.com/rust-lang/rust/blob/96a18bf5ffa2b24f9cf3d1c731a9eb121c1acad9/src/version
 # The live cannot be used because Crubit is version sensitive.
 RUST_MAX_VER="1.100.1" # Inclusive
 RUST_MIN_VER="1.100.1" # Corresponds to llvm-23.1
