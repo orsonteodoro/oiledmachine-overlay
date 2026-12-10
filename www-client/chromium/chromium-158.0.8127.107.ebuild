@@ -5384,7 +5384,6 @@ einfo "Unbundling third party internal libraries and packages"
 	if use system-clang ; then
 einfo "Fixing dev-python/clang bindings detection"
 		mkdir -p "${S}/third_party/llvm-libclang/bindings/python"
-
 		ln -s \
 			"/usr/lib/${EPYTHON}/site-packages/clang" \
 			"${S}/third_party/llvm-libclang/bindings/python/clang" \
@@ -5393,9 +5392,11 @@ einfo "Fixing dev-python/clang bindings detection"
 
 einfo "Fixing libclang.so detection"
 		local libdir=$(get_libdir)
+		mkdir -p "${S}/third_party/llvm-libclang/lib"
 		ln -sfn \
 			"/usr/lib/llvm/${LLVM_SYSTEM_SLOT}/${get_libdir}/libclang.so" \
 			"${S}/third_party/llvm-libclang/lib/libclang.so" || die
+		ls -l "${S}/third_party/llvm-libclang/lib/libclang.so" || die
 	fi
 
 	if ! is_generating_credits ; then
