@@ -3565,7 +3565,7 @@ eerror "${ARCH} is not supported.  Missing Go support for Dawn used for WebGPU."
 
 	if [[ "${DOWNLOAD_FLAVOR}" =~ "depot_tools" ]] ; then
 	# See purge_directories in https://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipes/publish_tarball.py;l=416
-einfo "Removing some dirs to mimic lite tarball to reduce ebuild changes..."
+einfo "Removing some dirs to mimic lite tarball to reduce ebuild changes ..."
 		rm -rf "${S}/build/linux/debian_bullseye_amd64-sysroot"
 		rm -rf "${S}/build/linux/debian_bullseye_i386-sysroot"
 		rm -rf "${S}/third_party/dawn/tools/golang"
@@ -3682,7 +3682,7 @@ apply_gentoo_patchset_2() {
 
 apply_alpine_patchset() {
 	[[ "${ALPINE_PATCHSET}" == "1" ]] || return
-einfo "Applying the Alpine patchset..."
+einfo "Applying the Alpine patchset ..."
 	local base_path="${WORKDIR}/alpine-patchset/community/chromium/"
 
 	local actual_version=""
@@ -3694,7 +3694,7 @@ eerror "Actual version:  ${actual_version}"
 eerror "Expected version:  ${expected_version}"
 		die
 	else
-einfo "Applying the Alpine patchset..."
+einfo "Applying the Alpine patchset ..."
 	fi
 
 	PATCHES+=(
@@ -3729,7 +3729,7 @@ einfo "Applying the Alpine patchset..."
 
 apply_arch_patchset() {
 	[[ "${ARCH_PATCHSET}" == "1" ]] || return
-einfo "Applying the Arch patchset..."
+einfo "Applying the Arch patchset ..."
 
 	local base_path="${WORKDIR}/chromium-${ARCH_PATCHSET_PV}-${ARCH_PATCHSET_REV}"
 	PATCHES+=(
@@ -3762,7 +3762,7 @@ einfo "Applying the Arch patchset..."
 
 apply_debian_patchset() {
 	[[ "${DEBIAN_PATCHSET}" == "1" ]] || return
-einfo "Applying the Debian patchset..."
+einfo "Applying the Debian patchset ..."
 
 # DO NOT ENABLE ALL PATCHES!
 # ENABLE ONLY MINIMAL REQUIRED TO BUILD.
@@ -3905,7 +3905,7 @@ $(use cpu_flags_ppc_vsx3 && echo "${base_path}/ppc64le/core/baseline-isa-3-0.pat
 
 apply_copium_patchset() {
 	[[ "${COPIUM_PATCHSET}" == "1" ]] || return
-einfo "Applying the copium patchset..."
+einfo "Applying the copium patchset ..."
 
 # Generated from `find /var/tmp/portage/www-client/chromium-158.0.8127.107/work/copium | sort -V`
 # There is some overlap so only the ones needed are applied.
@@ -3991,7 +3991,7 @@ eerror "Actual version:  ${actual_version}"
 eerror "Expected version:  ${expected_version}"
 		die
 	else
-einfo "Applying the Fedora patchset..."
+einfo "Applying the Fedora patchset ..."
 	fi
 
 # Generated from `for x in $(grep -E "^Patch[0-9]+:" /var/tmp/portage/www-client/chromium-158.0.8127.107/work//fedora-patchset/chromium.spec | cut -f 2 -d " ") ; do echo "#\"\${basepath}/${x}\"" ; done`
@@ -4099,7 +4099,7 @@ einfo "Applying the Fedora patchset..."
 # The goal is to offload patching to other patchsets to reduce maintenance cost.
 apply_mj_patchset() {
 	[[ "${MJ_PATCHSET}" == "1" ]] || return
-einfo "Applying the MJ patchset (Gentoo patchset)..."
+einfo "Applying the MJ patchset (Gentoo patchset) ..."
 
 	# Generated from:  find /var/tmp/portage/www-client/chromium-158.0.8127.107/work/chromium-patches-151-3/ -name "*.patch" | sort -V
 	local base_path="${WORKDIR}/chromium-patches-${MJ_PATCHSET_PV}-${MJ_PATCHSET_REV}"
@@ -4746,9 +4746,9 @@ remove_compiler_builtins() {
 	# If the delete countdown is active, decrement it and skip to the next line.
 	d > 0 { d--; next }
 
-	# If the current line matches the pattern...
+	# If the current line matches the pattern ...
 	$0 == pat {
-		match_found = 1   # ...set our flag to true.
+		match_found = 1   # ... set our flag to true.
 		d = 2             # Set delete counter for this line and the next two.
 		prev = ""         # Clear the buffered previous line so it is not printed.
 		next
@@ -5225,6 +5225,7 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/selenium-atoms"
 		"third_party/sentencepiece"
 		"third_party/sentencepiece/src/third_party/darts_clone"
+		"third_party/sframe"
 		"third_party/shell-encryption"
 		$(_keeplibs_usex system-simdutf '' 'third_party/simdutf')
 		"third_party/simplejson"
@@ -5448,7 +5449,7 @@ show_clang_header_warning() {
 		&& return
 ewarn
 ewarn "${BROOT}/usr/lib/clang/${clang_slot}/include/stdatomic.h requires header"
-ewarn "modifications.  Solutions..."
+ewarn "modifications.  Solutions ..."
 ewarn
 ewarn "Solution 1 - Manual edit:"
 ewarn
@@ -8687,11 +8688,11 @@ _find_node_files() {
 	# building outside of x86-64 or want *everything* built from source.
 
 # Equivalent to .so files.
-einfo "Scanning for device dependent .node files..."
+einfo "Scanning for device dependent .node files ..."
 	find "${WORKDIR}" -name "*.node"
 einfo "DONE"
 
-einfo "Scanning for device independent .wasm files..."
+einfo "Scanning for device independent .wasm files ..."
 	find "${WORKDIR}" -name "*.wasm"
 einfo "DONE"
 }
@@ -8744,25 +8745,25 @@ ewarn "Actual GiB per core:  ${actual_gib_per_core} GiB"
 	_configure_features
 
 	if in_iuse "ungoogled-chromium" && use ungoogled-chromium && in_iuse "cromite" && use cromite ; then
-einfo "Configuring Cromite + ungoogled-chromium..."
+einfo "Configuring Cromite + ungoogled-chromium ..."
 		[[ "${ABI}" == "amd64" ]] || die "Cromite only supports ARCH=${ARCH}"
 		myconf_gn+=(
 			"target_os =\"linux\" "$(cat "${S_CROMITE}/build/cromite.gn_args")
 			""$(cat "${S_UNGOOGLED_CHROMIUM}/flags.gn")
 		)
 	elif in_iuse "cromite" && use cromite ; then
-einfo "Configuring Cromite..."
+einfo "Configuring Cromite ..."
 		[[ "${ABI}" == "amd64" ]] || die "Cromite only supports ARCH=${ARCH}"
 		myconf_gn+=(
 			"target_os =\"linux\" "$(cat "${S_CROMITE}/build/cromite.gn_args")
 		)
 	elif in_iuse "ungoogled-chromium" && use ungoogled-chromium ; then
-einfo "Configuring ungoogled-chromium..."
+einfo "Configuring ungoogled-chromium ..."
 		myconf_gn+=(
 			""$(cat "${S_UNGOOGLED_CHROMIUM}/flags.gn")
 		)
 	else
-einfo "Configuring Chromium..."
+einfo "Configuring Chromium ..."
 	fi
 
 	local gn_worker_threads=$(lscpu 2>&1 \
@@ -9163,7 +9164,7 @@ _src_install() {
 		rm -f "out/Release/libffmpeg.so" \
 			|| die "Failed to remove bundled libffmpeg.so"
 	# Symlink the libffmpeg.so from either ffmpeg-chromium or ffmpeg[chromium].
-		einfo "Creating symlink to libffmpeg.so from $(usex ffmpeg-chromium ffmpeg-chromium ffmpeg[chromium])..."
+		einfo "Creating symlink to libffmpeg.so from $(usex ffmpeg-chromium ffmpeg-chromium ffmpeg[chromium]) ..."
 		local ffmpeg_suffix=$(usex ffmpeg-chromium ".${PV%%\.*}" "")
 		dosym \
 			"../chromium/libffmpeg.so${ffmpeg_suffix}" \
