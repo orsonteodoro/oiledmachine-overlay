@@ -379,9 +379,9 @@ RDEPEND+="
 	mimalloc? (
 		dev-libs/mimalloc:=
 		|| (
-			~dev-libs/mimalloc-${MIMALLOC3_PV}
-			~dev-libs/mimalloc-${MIMALLOC2_PV}
-			~dev-libs/mimalloc-${MIMALLOC1_PV}
+			~dev-libs/mimalloc-${MIMALLOC_3_PV}
+			~dev-libs/mimalloc-${MIMALLOC_2_PV}
+			~dev-libs/mimalloc-${MIMALLOC_1_PV}
 		)
 	)
 	selinux? (
