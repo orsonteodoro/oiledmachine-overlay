@@ -35,7 +35,7 @@ CHKL_TIMESTAMPS=(
 inherit autotools cflags-hardened check-compiler-switch chkl flag-o-matic libcxx-slot libstdcxx-slot multilib-minimal secure-version toolchain-funcs
 
 if [[ "${PV}" =~ "9999" ]] ; then
-	FALLBACK_COMMIT="b430c3a58b64b70642ab5c72c36084dd4083d165"
+	FALLBACK_COMMIT="59fa3402cb19b6b7c85b916f138cfb03c7b27504"
 	EGIT_BRANCH="master"
 	EGIT_REPO_URI="https://github.com/xiph/flac.git"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -65,7 +65,7 @@ SLOT="0/${LIBFLACXX_SONAME}-${LIBFLAC_SONAME}" # The distro comment is wrong.  E
 IUSE+="
 ${CPU_FLAGS_X86[@]}
 +cxx debug ogg static-libs
-ebuild_revision_36
+ebuild_revision_37
 "
 # AVX configure switch is for both AVX & AVX2
 REQUIRED_USE="
