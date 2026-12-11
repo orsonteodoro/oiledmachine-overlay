@@ -1,0 +1,25 @@
+# This file is possibly a modification of debian/patches/llvm-22/keyfactory.patch with AI changes.
+--- a/components/enterprise/client_certificates/core/private_key_factory.cc.orig	2026-12-01 16:03:02.000000000 -0800
++++ b/components/enterprise/client_certificates/core/private_key_factory.cc	2026-12-10 17:32:35.792641727 -0800
+@@ -121,11 +121,16 @@ void PrivateKeyFactoryImpl::OnPrivateKey
+     PrivateKeyCallback callback,
+     scoped_refptr<PrivateKey> private_key) {
+   if (!private_key && source != PrivateKeySource::kSoftwareKey) {
+-    for (auto fallback_source =
+-             ++std::find(std::begin(kKeySourcesOrderedBySecurity),
+-                         std::end(kKeySourcesOrderedBySecurity), source);
+-         fallback_source != std::end(kKeySourcesOrderedBySecurity);
+-         fallback_source++) {
++    auto fallback_source =
++        std::find(std::begin(kKeySourcesOrderedBySecurity),
++                  std::end(kKeySourcesOrderedBySecurity), source);
++
++    if (fallback_source != std::end(kKeySourcesOrderedBySecurity)) {
++      ++fallback_source;
++    }
++
++    for (; fallback_source != std::end(kKeySourcesOrderedBySecurity);
++         ++fallback_source) {
+       auto it = sub_factories_.find(*fallback_source);
+       if (it != sub_factories_.end()) {
+         // If a more secure key failed to be created, fallback to creating a

@@ -1,3 +1,4 @@
+# This file is possibly a modification of debian/patches/llvm-22/keyfactory.patch with AI changes.
 --- a/components/enterprise/client_certificates/core/private_key_factory.cc.orig	2026-11-17 10:55:43.099414037 -0800
 +++ b/components/enterprise/client_certificates/core/private_key_factory.cc	2026-11-17 11:00:02.004280551 -0800
 @@ -121,11 +121,16 @@ void PrivateKeyFactoryImpl::OnPrivateKey

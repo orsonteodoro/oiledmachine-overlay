@@ -4228,7 +4228,7 @@ einfo "V8 version:  ${v8_pv_c1}.${v8_pv_c2}.${v8_pv_c3}.${v8_pv_c4}"
 			"${FILESDIR}/extra-patches/${PN}-146.0.7680.80-fix-cookie-util-iterator-for-system-clang.patch"
 			"${FILESDIR}/extra-patches/${PN}-146.0.7680.80-HOST_NAME_MAX-for-system-clang.patch"
 			"${FILESDIR}/extra-patches/${PN}-146.0.7680.80-mojom-bool_values-for-system-clang.patch"
-			"${FILESDIR}/extra-patches/${PN}-157.0.8103.78-private_key_factory-find-increment-change-for-system-clang.patch"
+			"${FILESDIR}/extra-patches/${PN}-159.0.8154.58-private_key_factory-find-increment-change-for-system-clang.patch"
 			"${FILESDIR}/extra-patches/${PN}-146.0.7680.164-qt_shim-avoid-toStdString-for-system-libcxx.patch"
 		)
 	fi
