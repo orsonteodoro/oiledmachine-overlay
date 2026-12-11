@@ -323,6 +323,7 @@ SECURE_TIMESTAMP["media_libs_libvorbis_9999"]="2026-08-03 T18:51:25 -07:00"
 SECURE_TIMESTAMP["media_libs_libvpx_9999"]="Fri Dec 11 05:21:12 2026"
 SECURE_TIMESTAMP["media_libs_libyuv_9999"]="Fri Nov 20 00:47:29 2026"
 SECURE_TIMESTAMP["media_libs_libwmf_9999"]="Sep 4, 2026 9:20 AM PDT"
+SECURE_TIMESTAMP["media_libs_libzen_9999"]="Dec 10, 2026 6:59 AM PST"
 SECURE_TIMESTAMP["media_libs_lv2_9999"]="Sep 28, 2025 4:27 PM PDT"
 
 # Use the commit's feed to get the monotonic timestamp because the commit log
