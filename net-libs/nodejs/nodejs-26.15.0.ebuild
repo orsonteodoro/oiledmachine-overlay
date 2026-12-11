@@ -28,13 +28,13 @@ CXX_STANDARD=20 # See https://github.com/nodejs/node/blob/v26.15.0/common.gypi#L
 LTO_TYPE="none" # Global var
 PYTHON_COMPAT=( "python3_"{10..13} ) # See configure
 PYTHON_REQ_USE="threads(+)"
-RUST_MAX_VER="${RUST_LLVM_21_PV}" # Pinned for version sensitive num-traits crate
-RUST_MIN_VER="${RUST_LLVM_21_PV}"
+RUST_MAX_VER="1.92.0" # Pinned for version sensitive num-traits crate
+RUST_MIN_VER="1.92.0"
 RUST_VER="${RUST_MAX_VER}"
 # Rust 1.102.0-nightly	- breaks
 # Rust 1.100.1		- breaks
 # Rust 1.98.1		- breaks
-# Rust 1.94.1		- testing
+# Rust 1.94.1		- breaks
 # Rust 1.92.0		- works
 TPGO_CONFIGURE_DONT_SET_FLAGS=1
 UOPTS_SUPPORT_EBOLT=0
