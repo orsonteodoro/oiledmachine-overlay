@@ -11,7 +11,7 @@ CHKL_TIMESTAMPS=(
 	"media-libs/tiff-9999"
 )
 
-inherit cflags-hardened secure-version meson-multilib
+inherit cflags-hardened chkl secure-version meson-multilib
 
 if [[ "${PV}" =~ "9999" ]] ; then
 	FALLBACK_COMMIT="5fc56f3e989041e2e6d31cc6110839aa888ada5b"
