@@ -59,7 +59,7 @@ LLVM_COMPAT=(
 inherit cflags-hardened check-compiler-switch chkl cmake dep-prepare flag-o-matic libcxx-slot libstdcxx-slot multilib-minimal python-r1 secure-version systemd toolchain-funcs
 
 if [[ "${PV}" == "9999" ]] ; then
-	FALLBACK_COMMIT="7262774042b8f2cebfa2c80784e87f9d2d66e02a"
+	FALLBACK_COMMIT="fd17d89cddeca2afb2a81b796c930d1e30dd555f"
 	EGIT_BRANCH="master"
 	EGIT_REPO_URI="https://github.com/nghttp2/nghttp2.git"
 	inherit git-r3
@@ -131,7 +131,7 @@ SLOT="0/1.$((${SO_CURRENT} - ${SO_AGE}))"
 IUSE+="
 apparmor -bpf clang debug doc gcc -hpack-tools -http3 -mruby -neverbleed -jemalloc openrc quic
 -static-libs systemd test +threads -utils +xml
-ebuild_revision_28
+ebuild_revision_29
 "
 REQUIRED_USE="
 	|| (
