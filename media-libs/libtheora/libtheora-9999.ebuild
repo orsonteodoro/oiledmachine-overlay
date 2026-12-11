@@ -9,10 +9,11 @@ CFLAGS_HARDENED_VULNERABILITY_HISTORY="CE DOS IO"
 CHKL_TIMESTAMPS=(
 	"media-libs/libogg-9999"
 	"media-libs/libpng-9999"
+	"media-libs/libsdl-9999"
 	"media-libs/libvorbis-9999"
 )
 
-inherit autotools cflags-hardened chkl multilib-minimal
+inherit autotools cflags-hardened chkl secure-version multilib-minimal
 
 if [[ "${PV}" =~ "9999" ]] ; then
 	FALLBACK_COMMIT="28fd5ec77f0ad0e07a371cef1047828116f6bd8a"
@@ -48,12 +49,12 @@ ebuild_revision_9
 REQUIRED_USE="examples? ( encode )" # bug #285895
 
 RDEPEND="
-	>=media-libs/libogg-9999:=[${MULTILIB_USEDEP}]
-	encode? ( >=media-libs/libvorbis-9999:=[${MULTILIB_USEDEP}] )
+	>=media-libs/libogg-${LIBOGG_PV}:=[${MULTILIB_USEDEP}]
+	encode? ( >=media-libs/libvorbis-${LIBVORBIS_PV}:=[${MULTILIB_USEDEP}] )
 	examples? (
-		>=media-libs/libpng-1.6.57:=
-		>=media-libs/libsdl-0.11.0:=
-		>=media-libs/libvorbis-9999:=
+		>=media-libs/libpng-${LIBPNG_PV}:=
+		>=media-libs/libsdl-${LIBSDL_PV}:=
+		>=media-libs/libvorbis-${LIBVORBIS_PV}:=
 	)
 "
 DEPEND="${RDEPEND}"
@@ -103,8 +104,8 @@ src_prepare() {
 }
 
 multilib_src_configure() {
-	cflags-hardened_append
 	chkl_check_many_timestamps
+	cflags-hardened_append
 	use doc || export ac_cv_prog_HAVE_DOXYGEN=false
 
 	local myconf=(
