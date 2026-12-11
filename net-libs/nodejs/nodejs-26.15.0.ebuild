@@ -17,6 +17,8 @@ EAPI=8
 
 # Last deps commit date:  Dec 7, 2026
 
+inherit secure-version
+
 CFLAGS_HARDENED_PIE="1"
 # Don't change the hardened use cases because it will generate a compiler error.
 CFLAGS_HARDENED_USE_CASES="security-critical jit language-runtime network sensitive-data server untrusted-data web-server"
@@ -26,6 +28,14 @@ CXX_STANDARD=20 # See https://github.com/nodejs/node/blob/v26.15.0/common.gypi#L
 LTO_TYPE="none" # Global var
 PYTHON_COMPAT=( "python3_"{10..13} ) # See configure
 PYTHON_REQ_USE="threads(+)"
+RUST_MAX_VER="${RUST_LLVM_21_PV}" # Pinned for version sensitive num-traits crate
+RUST_MIN_VER="${RUST_LLVM_21_PV}"
+RUST_VER="${RUST_MAX_VER}"
+# Rust 1.102.0-nightly	- breaks
+# Rust 1.100.1		- breaks
+# Rust 1.98.1		- breaks
+# Rust 1.94.1		- testing
+# Rust 1.92.0		- works
 TPGO_CONFIGURE_DONT_SET_FLAGS=1
 UOPTS_SUPPORT_EBOLT=0
 UOPTS_SUPPORT_EPGO=0
@@ -116,7 +126,7 @@ LIBCXX_USEDEP_LTS="llvm_slot_skip(+)"
 inherit bash-completion-r1 cflags-hardened check-compiler-switch check-linker
 inherit chkl flag-o-matic flag-o-matic-om lcnr libcxx-slot libstdcxx-slot
 inherit linux-info multiprocessing ninja-utils pax-utils python-any-r1
-inherit sandbox-changes secure-version toolchain-funcs uopts xdg-utils
+inherit rust sandbox-changes toolchain-funcs uopts xdg-utils
 
 KEYWORDS="~amd64 ~arm64"
 S="${WORKDIR}/node-v${PV}"
@@ -209,6 +219,10 @@ BDEPEND+="
 	dev-build/ninja
 	virtual/coreutils
 	virtual/pkgconfig
+	|| (
+		~dev-lang/rust-${RUST_PV}
+		~dev-lang/rust-bin-${RUST_PV}
+	)
 	mold? (
 		>=sys-devel/mold-${MOLD_PV}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	)
@@ -324,6 +338,7 @@ ewarn
 	uopts_setup
 	libcxx-slot_verify
 	libstdcxx-slot_verify
+	rust_pkg_setup
 }
 
 src_prepare() {
