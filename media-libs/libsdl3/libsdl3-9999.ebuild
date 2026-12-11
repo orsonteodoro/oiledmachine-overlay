@@ -24,7 +24,7 @@ CHKL_TIMESTAMPS=(
 inherit cflags-hardened check-compiler-switch chkl cmake-multilib dot-a secure-version
 
 if [[ "${PV}" =~ "9999" ]] ; then
-	FALLBACK_COMMIT="a8591d943b7079b17fdd018dc04ec9c71dc94ae4"
+	FALLBACK_COMMIT="4578269dbafef4b8bad41f42297d8516e5d1b223"
 	EGIT_BRANCH="main"
 	EGIT_CHECKOUT_DIR="${WORKDIR}/SDL3-${PV}"
 	EGIT_REPO_URI="https://github.com/libsdl-org/SDL.git"

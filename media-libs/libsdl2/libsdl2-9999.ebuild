@@ -30,7 +30,7 @@ CHKL_TIMESTAMPS=(
 inherit cflags-hardened check-compiler-switch chkl cmake flag-o-matic linux-info toolchain-funcs multilib-minimal secure-version
 
 if [[ "${PV}" =~ "9999" ]] ; then
-	FALLBACK_COMMIT="76847b46be9cb461b7a289cc004fe3d3d10814f2"
+	FALLBACK_COMMIT="0000a4b07a9cf42ec8327bc2a5e466253a432b49"
 	EGIT_BRANCH="SDL2"
 	EGIT_CHECKOUT_DIR="${WORKDIR}/${MY_P}"
 	EGIT_REPO_URI="https://github.com/libsdl-org/SDL.git"
@@ -158,7 +158,7 @@ ${X86_CPU_FLAGS[@]}
 +libsamplerate +nas +nls +opengl +openurl oss +pipewire +pulseaudio
 +sndio +sound +static-libs test +udev +video +vulkan +wayland +X
 +xscreensaver
-ebuild_revision_19
+ebuild_revision_20
 "
 # libdecor is not in main repo but in community repos
 REQUIRED_USE="
