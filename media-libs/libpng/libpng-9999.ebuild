@@ -13,7 +13,7 @@ CFLAGS_HARDENED_VULNERABILITY_HISTORY="BO CE DOS HO IO NPD MC OOBR SO UAF UM"
 inherit cflags-hardened check-compiler-switch dot-a libtool secure-version multilib-minimal
 
 if [[ "${PV}" =~ "9999" ]] ; then
-	FALLBACK_COMMIT="cae474558968f015124d7369556a4b1016276e3a"
+	FALLBACK_COMMIT="1de8239f30b0aeda0ae20a5c8f115007aeb6b600/"
 	EGIT_BRANCH="master"
 	EGIT_CHECKOUT_DIR="${WORKDIR}/${P}"
 	EGIT_REPO_URI="https://git.code.sf.net/p/libpng/code"
@@ -27,7 +27,7 @@ https://downloads.sourceforge.net/${PN}/${P}.tar.xz
 	"
 fi
 APNG_REPO=libpng-apng # sometimes libpng-apng is more up to date
-APNG_VERSION="1.6.58" # See https://sourceforge.net/projects/libpng-apng/files/libpng16/
+APNG_VERSION="1.6.59" # See https://sourceforge.net/projects/libpng-apng/files/libpng16/
 SRC_URI+="
 	apng? (
 https://downloads.sourceforge.net/${APNG_REPO}/${PN}$(ver_rs 1-2 '' $(ver_cut 1-2 ${APNG_VERSION}))/${PV}/${PN}-${APNG_VERSION}-apng.patch.gz -> ${PN}-${APNG_VERSION}-${APNG_REPO}-apng.patch.gz
@@ -45,7 +45,10 @@ HOMEPAGE="
 LICENSE="libpng2"
 SLOT="0/16" # 16 production, 17 devel
 KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~m68k ~mips ppc ppc64 ~riscv ~s390 ~sparc x86 ~arm64-macos ~x64-macos ~x64-solaris"
-IUSE+=" apng cpu_flags_x86_sse static-libs test"
+IUSE+="
+apng cpu_flags_x86_sse static-libs test
+ebuild_revision_1
+"
 RESTRICT="!test? ( test )"
 
 RDEPEND="
