@@ -14,7 +14,7 @@ CHKL_TIMESTAMPS=(
 inherit cflags-hardened secure-version meson-multilib
 
 if [[ "${PV}" =~ "9999" ]] ; then
-	FALLBACK_COMMIT="15c24e7ded91184c38c46c096804fa7272765737"
+	FALLBACK_COMMIT="5fc56f3e989041e2e6d31cc6110839aa888ada5b"
 	EGIT_BRANCH="master"
 	EGIT_REPO_URI="https://github.com/mm2/Little-CMS.git"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -37,7 +37,7 @@ if [[ ${PV} != *_rc* ]] ; then
 fi
 IUSE+="
 doc jpeg static-libs test tiff
-ebuild_revision_5
+ebuild_revision_6
 "
 RESTRICT="!test? ( test )"
 
