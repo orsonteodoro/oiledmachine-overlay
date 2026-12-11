@@ -241,7 +241,7 @@ src_unpack() {
 	else
 		default
 	fi
-	local pv=$(cat "VERSION")
+	local pv=$(cat "${S}/VERSION")
 	local actual_slot=$(ver_cut "1" "${pv}")
 	local expected_slot="${SLOT}"
 	if ver_test "${actual_slot}" "-ne" "${expected_slot}" ; then
