@@ -4,8 +4,8 @@
 
 EAPI=8
 
-# 24.19.0 -> 24.21.0
-# 24.21.0 -> 24.22.0
+# 26.7.0 -> 26.8.2
+# 26.10.0 -> 26.12.0
 
 # FIXME:
 # ../../deps/v8/src/heap/memory-chunk.h:361:2: error: #error The global metadata pointer table requires a single external code space.
@@ -15,14 +15,14 @@ EAPI=8
 # Keep versions in sync with deps folder
 # nodejs uses Chromium's zlib not vanilla zlib
 
-# Last deps commit date:  Nov 21, 2026
+# Last deps commit date:  Dec 7, 2026
 
 CFLAGS_HARDENED_PIE="1"
 # Don't change the hardened use cases because it will generate a compiler error.
 CFLAGS_HARDENED_USE_CASES="security-critical jit language-runtime network sensitive-data server untrusted-data web-server"
 CFLAGS_HARDENED_VTABLE_VERIFY="1"
 CFLAGS_HARDENED_VULNERABILITY_HISTORY="BO CE DOS DT ID OOBR PE PT UAF"
-CXX_STANDARD=20 # See https://github.com/nodejs/node/blob/v24.23.0/common.gypi#L589
+CXX_STANDARD=20 # See https://github.com/nodejs/node/blob/v26.15.0/common.gypi#L601
 LTO_TYPE="none" # Global var
 PYTHON_COMPAT=( "python3_"{10..13} ) # See configure
 PYTHON_REQ_USE="threads(+)"
@@ -35,7 +35,7 @@ UOPTS_SUPPORT_TPGO=1
 ACORN_PV="8.19.0"
 AUTOCANNON_PV="7.4.0" # The following are locked for deterministic builds.  Bump if vulnerability encountered.
 COREPACK_PV="0.36.0"
-NPM_PV="11.21.3" # See https://github.com/nodejs/node/blob/v24.23.0/deps/npm/package.json
+NPM_PV="11.21.3" # See https://github.com/nodejs/node/blob/v26.15.0/deps/npm/package.json
 WRK_PV="1.2.1" # The following are locked for deterministic builds.  Bump if vulnerability encountered.
 
 CHKL_TIMESTAMPS=(
@@ -233,12 +233,12 @@ PDEPEND+="
 PATCHES=(
 	"${FILESDIR}/${PN}-12.22.5-shared_c-ares_nameser_h.patch"
 	"${FILESDIR}/${PN}-22.2.0-global-npm-config.patch"
-	"${FILESDIR}/${PN}-24.23.0-lto-update.patch"
-	"${FILESDIR}/${PN}-24.23.0-support-clang-pgo.patch"
+	"${FILESDIR}/${PN}-26.14.0-lto-update.patch"
+	"${FILESDIR}/${PN}-26.12.0-support-clang-pgo.patch"
 	"${FILESDIR}/${PN}-19.3.0-v8-oflags.patch"
-	"${FILESDIR}/${PN}-24.22.0-split-pointer-compression-and-v8-sandbox-options.patch"
-	"${FILESDIR}/${PN}-24.22.0-add-v8-jit-fine-grained-options.patch"
-	"${FILESDIR}/${PN}-24.22.1-fno-delete-null-pointer-checks-fix.patch"
+	"${FILESDIR}/${PN}-26.10.0-split-pointer-compression-and-v8-sandbox-options.patch"
+	"${FILESDIR}/${PN}-26.4.0-add-v8-jit-fine-grained-options.patch"
+	"${FILESDIR}/${PN}-26.12.1-fno-delete-null-pointer-checks-fix.patch"
 )
 
 _count_useflag_slots() {
@@ -288,7 +288,7 @@ einfo "FEATURES:  ${FEATURES}"
 
 # See https://github.com/nodejs/release#release-schedule
 # See https://github.com/nodejs/release#end-of-life-releases
-einfo "The ${SLOT_MAJOR}.x series will be End Of Life (EOL) on 2028-04-30."
+einfo "The ${SLOT_MAJOR}.x series will be End Of Life (EOL) on 2029-04-30."
 
 	local u
 	for u in "${PN}_trainers_http" "${PN}_trainers_https" ; do
