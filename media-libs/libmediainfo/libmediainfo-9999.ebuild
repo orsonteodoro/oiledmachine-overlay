@@ -8,7 +8,7 @@ EAPI=8
 
 MY_PN="MediaInfo"
 
-CFLAGS_HARDENED_USE_CASES="security-critical untrusted-data sensitive-data"
+CFLAGS_HARDENED_USE_CASES="security-critical sensitive-data untrusted-data"
 
 CHKL_TIMESTAMPS=(
 	"dev-libs/glib-2.91.9999"
@@ -46,7 +46,10 @@ KEYWORDS="~amd64 ~arm64"
 # Tests try to fetch data from online sources.
 RESTRICT="test"
 SLOT="0/${SUBSLOT}"
-IUSE+=" curl doc mms static-libs"
+IUSE+="
+curl doc mms static-libs
+ebuild_revision_1
+"
 DEPEND+="
 	>=dev-libs/glib-${GLIB_PV}:=[${MULTILIB_USEDEP}]
 	>=dev-libs/libxml2-${LIBXML2_PV}:=[${MULTILIB_USEDEP}]

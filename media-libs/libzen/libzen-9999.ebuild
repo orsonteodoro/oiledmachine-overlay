@@ -5,7 +5,7 @@ EAPI=8
 
 MY_PN="ZenLib"
 
-CFLAGS_HARDENED_USE_CASES="security-critical untrusted-data"
+CFLAGS_HARDENED_USE_CASES="security-critical sensitive-data untrusted-data"
 
 inherit autotools cflags-hardened check-compiler-switch flag-o-matic multilib-minimal
 
@@ -33,7 +33,10 @@ LICENSE="all-rights-reserved ZLIB"
 # The vanilla ZLIB does not have all rights reserved but stated explictly in the
 # README.md
 SLOT="0/${SUBSLOT}"
-IUSE+=" doc static-libs"
+IUSE+="
+doc static-libs
+ebuild_revision_1
+"
 BDEPEND+="
 	>=dev-util/pkgconf-1.3.7[${MULTILIB_USEDEP},pkg-config(+)]
 	doc? (
