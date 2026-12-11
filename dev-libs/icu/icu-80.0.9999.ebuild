@@ -41,7 +41,7 @@ x86 ~x64-macos ~x64-solaris
 fi
 
 if [[ "${PV}" =~ "9999" ]] ; then
-	FALLBACK_COMMIT="9407c634af9e7f12841dd13fe09a37781baf08e9"
+	FALLBACK_COMMIT="31dbdce3f5ef23b57827f20766ad95598070cea0"
 	EGIT_BRANCH="main"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
 		IUSE+=" fallback-commit"
@@ -80,7 +80,7 @@ RESTRICT="
 SLOT="0/"$(ver_cut "1" "${PV}")
 IUSE+="
 debug doc examples static-libs test
-ebuild_revision_38
+ebuild_revision_39
 "
 BDEPEND+="
 	${PYTHON_DEPS}
