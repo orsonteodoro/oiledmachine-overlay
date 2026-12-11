@@ -81,7 +81,7 @@ inherit cflags-hardened check-compiler-switch cmake-multilib flag-o-matic flag-o
 inherit libcxx-slot libstdcxx-slot multiprocessing python-single-r1 toolchain-funcs uopts
 
 if [[ "${PV}" == *"9999"* ]]; then
-	FALLBACK_COMMIT="cbe535b0626cf14722678cbc92d3cd9d9c29eab7"
+	FALLBACK_COMMIT="891d4ea360c8f3affe358ab8597104b1af74f74c"
 	EGIT_BRANCH="main"
 	EGIT_REPO_URI="https://aomedia.googlesource.com/aom"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -129,7 +129,7 @@ ${CPU_FLAGS_PPC[@]}
 ${CPU_FLAGS_RISCV[@]}
 ${CPU_FLAGS_X86[@]}
 +asm chromium clang debug doc +examples gcc -highway lossless pgo static-libs test
-ebuild_revision_55
+ebuild_revision_56
 "
 REQUIRED_USE="
 	^^ (
