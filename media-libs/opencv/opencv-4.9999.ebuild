@@ -323,7 +323,7 @@ inherit abseil-cpp cflags-hardened chkl cuda java-pkg-opt-2 cmake-multilib flag-
 inherit libcxx-slot libstdcxx-slot protobuf python-single-r1 rocm-r1 toolchain-funcs virtualx
 
 if [[ "${PV}" == *"9999"* ]] ; then
-	FALLBACK_COMMIT="21d60a9afeeb78b6a150ae3419df378e74a4ae21"
+	FALLBACK_COMMIT="a58ec2deb99a344193c1612c4f76f69ee6bdee2c"
 	EGIT_BRANCH="4.x"
 	EGIT_REPO_URI="https://github.com/${PN}/${PN}.git"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -398,7 +398,7 @@ IUSE+="
 	${PATENT_STATUS_IUSE[@]}
 	debug -doc +eigen gflags glog -halide +java -non-free +opencvapps +protobuf +python
 	-system-flatbuffers +system-protobuf test -testprograms -vulkan -zlib-ng
-	ebuild_revision_64
+	ebuild_revision_65
 "
 # hal for acceleration
 IUSE+="
