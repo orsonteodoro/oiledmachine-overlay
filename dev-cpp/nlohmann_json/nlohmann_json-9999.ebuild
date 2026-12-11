@@ -15,7 +15,7 @@ TEST_VERSION="3.1.0"
 inherit cmake-multilib
 
 if [[ "${PV}" =~ "9999" ]] ; then
-	FALLBACK_COMMIT="734fd305a19995673c5b83b4a30c06a96ff5c9b0"
+	FALLBACK_COMMIT="f34c246038fae9e95b944246c01d9e7c0444cfe3"
 	EGIT_BRANCH="develop"
 	EGIT_REPO_URI="https://github.com/nlohmann/json.git"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -43,7 +43,7 @@ LICENSE="MIT"
 SLOT="0"
 IUSE+="
 test
-ebuild_revision_1
+ebuild_revision_2
 "
 RESTRICT="!test? ( test )"
 
