@@ -9,7 +9,7 @@ CFLAGS_HARDENED_VULNERABILITY_HISTORY="CRSH DOS OOBR"
 inherit autotools cflags-hardened
 
 if [[ "${PV}" =~ "9999" ]] ; then
-	FALLBACK_COMMIT="a83a3476cdad203f6069a77adc7adf7acacb0236"
+	FALLBACK_COMMIT="02f54e27014e8c6d908bf66d4bf15a51e32c4bd2"
 	EGIT_BRANCH="master"
 	EGIT_REPO_URI="https://github.com/akheron/jansson.git"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -27,7 +27,10 @@ LICENSE="MIT"
 SOVER="4"
 SLOT="0/${SOVER}"
 KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~m68k ~mips ppc ppc64 ~riscv ~s390 ~sparc x86 ~x64-macos"
-IUSE+=" doc static-libs"
+IUSE+="
+doc static-libs
+ebuild_revision_1
+"
 
 BDEPEND="
 	dev-build/autoconf-archive
