@@ -41,7 +41,7 @@ if [[ "${PV}" =~ "9999" ]] ; then
 		'-third_party/highway'
 		'-third_party/googletest'
 	)
-	FALLBACK_COMMIT="12e4bf4087bcfc2a936596cade001f6a1f30b9ef"
+	FALLBACK_COMMIT="00f73b0d59f82622dfe21cc8937e132bc0165cba"
 	EGIT_BRANCH="main"
 	EGIT_REPO_URI="https://github.com/libjxl/libjxl.git"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -69,7 +69,7 @@ LICENSE="BSD"
 SLOT="0/"$(ver_cut "1-2" "${PV}")
 IUSE+="
 +gdk-pixbuf gif jpeg openexr +png test
-ebuild_revision_18
+ebuild_revision_19
 "
 REQUIRED_USE="test? ( png )"
 RESTRICT="!test? ( test )"
