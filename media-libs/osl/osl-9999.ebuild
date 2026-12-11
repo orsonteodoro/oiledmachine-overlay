@@ -224,10 +224,10 @@ RDEPEND+="
 		')
 	)
 	qt6? (
-		>=dev-qt/qtbase-${QTBASE6_PV}:6=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP},gui,wayland?,widgets,X?]
+		>=dev-qt/qtbase-${QTBASE_6_PV}:6=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP},gui,wayland?,widgets,X?]
 		wayland? (
-			>=dev-qt/qtdeclarative-${QTDECLARATIVE6_PV}:6=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP},opengl]
-			>=dev-qt/qtwayland-${QTWAYLAND6_PV}:6=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
+			>=dev-qt/qtdeclarative-${QTDECLARATIVE_6_PV}:6=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP},opengl]
+			>=dev-qt/qtwayland-${QTWAYLAND_6_PV}:6=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 		)
 	)
 "

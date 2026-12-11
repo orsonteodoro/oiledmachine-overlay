@@ -379,7 +379,7 @@ RDEPEND="
 		>=gui-libs/gtk-${GTK4_PV}:4[X]
 	)
 	qt6? (
-		>=dev-qt/qtbase-${QTBASE6_PV}:6[gui,widgets]
+		>=dev-qt/qtbase-${QTBASE_6_PV}:6[gui,widgets]
 	)
 	selinux? (
 		sec-policy/selinux-chromium:*

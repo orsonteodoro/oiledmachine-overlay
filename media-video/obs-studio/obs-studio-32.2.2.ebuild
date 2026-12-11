@@ -56,7 +56,7 @@ PYTHON_COMPAT=( "python3_"{10..12} )
 inherit secure-version
 
 # For CEF version, See https://github.com/obsproject/obs-browser/blob/3f0a2cdf378939ebe3c6f9ab36d4ea100c25aac2/CMakeLists.txt#L12
-QT6_PV="${QTBASE6_PV}"
+QT6_PV="${QTBASE_6_PV}"
 QT6_SLOT=$(ver_cut "1" "${QT6_PV}")
 SWIG_PV="4.2.0"
 

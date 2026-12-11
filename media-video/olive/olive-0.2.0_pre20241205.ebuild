@@ -153,9 +153,9 @@ RDEPEND="
 		>=dev-util/glslang-${GLSLANG_PV}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	)
 	qt6? (
-		>=dev-qt/qt5compat-${QT5COMPAT6_PV}:6=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
-		>=dev-qt/qtbase-${QTBASE6_PV}:6=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP},concurrent,gui,opengl,wayland?,widgets,X?]
-		>=dev-qt/qtsvg-${QTBASE6_PV}:6=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
+		>=dev-qt/qt5compat-${QT5COMPAT_6_PV}:6=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
+		>=dev-qt/qtbase-${QTBASE_6_PV}:6=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP},concurrent,gui,opengl,wayland?,widgets,X?]
+		>=dev-qt/qtsvg-${QTBASE_6_PV}:6=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	)
 	xvid? (
 		$(secure-version_gen_ffmpeg_depends '' '[gpl,xvid]')
@@ -170,7 +170,7 @@ BDEPEND="
 		>=app-text/doxygen-1.8.17[dot]
 	)
 	qt6? (
-		>=dev-qt/qttools-${QTTOOLS6_PV}:6=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP},linguist]
+		>=dev-qt/qttools-${QTTOOLS_6_PV}:6=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP},linguist]
 	)
 "
 PATCHES=(

@@ -330,7 +330,7 @@ PPC_FLAGS=(
 	"cpu_flags_ppc_altivec"
 )
 QT5_PV="5.15"
-QT6_PV="${QTBASE6_PV}"
+QT6_PV="${QTBASE_6_PV}"
 RISCV_FLAGS=(
 	"+cpu_flags_riscv_v"
 )

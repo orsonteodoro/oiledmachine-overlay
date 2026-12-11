@@ -10,7 +10,8 @@ EAPI=8
 CMAKE_MAKEFILE_GENERATOR="emake"
 
 CHKL_TIMESTAMPS=(
-	"dev-qt/qtbase-9999"
+	"dev-qt/qtbase-6.9999"
+	"dev-qt/qtwebengine-6.9999"
 )
 
 inherit check-compiler-switch chkl cmake flag-o-matic secure-version xdg
@@ -38,9 +39,9 @@ REQUIRED_USE="
 	)
 "
 RDEPEND+="
-	>=dev-qt/qtbase-${QTBASE6_PV}:6=[dbus,network,wayland?,widgets,X?]
+	>=dev-qt/qtbase-${QTBASE_6_PV}:6=[dbus,network,wayland?,widgets,X?]
 	>=dev-qt/qtwebchannel-6:6=
-	>=dev-qt/qtwebengine-6:6=[widgets]
+	>=dev-qt/qtwebengine-${QTWEBENGINE_6_PV}:6=[widgets]
 	~sys-apps/coolercontrold-${PV}:=
 "
 DEPEND+="

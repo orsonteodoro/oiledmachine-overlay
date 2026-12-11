@@ -58,7 +58,7 @@ RDEPEND="
 		>=sys-apps/dbus-${DBUS_PV}:=
 		sys-auth/rtkit:=
 	)
-	gui? ( >=dev-qt/qtbase-${QTBASE6_PV}:6[gui,widgets] )
+	gui? ( >=dev-qt/qtbase-${QTBASE_6_PV}:6[gui,widgets] )
 	jack? ( virtual/jack:*[${MULTILIB_USEDEP}] )
 	pipewire? ( >=media-video/pipewire-${PIPEWIRE_PV}:=[${MULTILIB_USEDEP}] )
 	portaudio? ( media-libs/portaudio:=[${MULTILIB_USEDEP}] )

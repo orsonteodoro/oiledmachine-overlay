@@ -136,8 +136,8 @@ RDEPEND+="
 	>=dev-libs/icu-${ICU_PV}:=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
 	>=dev-libs/kdsingleapplication-${KDSINGLEAPPLICATION_PV}:=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
 	>=dev-libs/qcoro-${QCORO_PV}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
-	>=dev-qt/qtbase-${QTBASE6_PV}:6=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},concurrent,gui,network,sql,widgets,wayland?,X?]
-	>=dev-qt/qtsvg-${QTBASE6_PV}:6=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
+	>=dev-qt/qtbase-${QTBASE_6_PV}:6=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},concurrent,gui,network,sql,widgets,wayland?,X?]
+	>=dev-qt/qtsvg-${QTBASE_6_PV}:6=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
 	>=media-libs/taglib-${TAGLIB_PV}:=
 	>=virtual/zlib-${ZLIB_PV}:=
 	alsa? (
@@ -153,7 +153,7 @@ RDEPEND+="
 		>=media-libs/libprojectm-${LIBPROJECTM_PV}:4=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
 	)
 	nls? (
-		>=dev-qt/qtbase-${QTBASE6_PV}:6=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},linguist]
+		>=dev-qt/qtbase-${QTBASE_6_PV}:6=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},linguist]
 	)
 	openmpt? (
 		media-libs/libopenmpt:=

@@ -61,8 +61,8 @@ DEPEND="
 	)
 	!kernel_linux? ( net-libs/libpcap:= )
 	gui? (
-		>=dev-qt/qtbase-${QTBASE6_PV}:6=[gui,widgets]
-		>=dev-qt/qtsvg-${QTBASE6_PV}:6=
+		>=dev-qt/qtbase-${QTBASE_6_PV}:6=[gui,widgets]
+		>=dev-qt/qtsvg-${QTBASE_6_PV}:6=
 	)
 	readline? (
 		>=sys-libs/ncurses-${NCURSES_PV}:=

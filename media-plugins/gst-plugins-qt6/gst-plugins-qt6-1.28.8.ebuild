@@ -13,10 +13,10 @@ GST_PLUGINS_ENABLED="qt6"
 inherit secure-version
 
 CHKL_TIMESTAMPS=(
-	"dev-qt/qtbase-${QTBASE6_PV}"
-	"dev-qt/qtdeclarative-${QTDECLARATIVE6_PV}"
-	"dev-qt/qttools-${QTTOOLS6_PV}"
-	"dev-qt/qtwayland-${QTWAYLAND6_PV}"
+	"dev-qt/qtbase-${QTBASE_6_PV}"
+	"dev-qt/qtdeclarative-${QTDECLARATIVE_6_PV}"
+	"dev-qt/qttools-${QTTOOLS_6_PV}"
+	"dev-qt/qtwayland-${QTWAYLAND_6_PV}"
 )
 
 inherit cflags-hardened chkl gstreamer-meson
@@ -36,16 +36,16 @@ REQUIRED_USE="
 	)
 "
 RDEPEND="
-	>=dev-qt/qtbase-${QTBASE6_PV}:6=[gui,wayland?,X?]
-	>=dev-qt/qtdeclarative-${QTDECLARATIVE6_PV}:6=
-	>=dev-qt/qttools-${QTTOOLS6_PV}:6=[linguist,qml]
+	>=dev-qt/qtbase-${QTBASE_6_PV}:6=[gui,wayland?,X?]
+	>=dev-qt/qtdeclarative-${QTDECLARATIVE_6_PV}:6=
+	>=dev-qt/qttools-${QTTOOLS_6_PV}:6=[linguist,qml]
 	~media-libs/gst-plugins-base-${PV}:=[opengl,wayland?,X?]
 	egl? (
 		media-libs/mesa:=
 	)
 	wayland? (
 		media-libs/gst-plugins-base:=[wayland]
-		>=dev-qt/qtwayland-${QTWAYLAND6_PV}:6=
+		>=dev-qt/qtwayland-${QTWAYLAND_6_PV}:6=
 	)
 "
 DEPEND="

@@ -298,10 +298,10 @@ RDEPEND+="
 		')
 	)
 	qt6? (
-		>=dev-qt/qtbase-${QTBASE6_PV}:6=[gui,opengl?,wayland?,widgets,X?]
+		>=dev-qt/qtbase-${QTBASE_6_PV}:6=[gui,opengl?,wayland?,widgets,X?]
 		wayland? (
-			>=dev-qt/qtdeclarative-${QTDECLARATIVE6_PV}:6=[opengl]
-			>=dev-qt/qtwayland-${QTWAYLAND6_PV}:6=
+			>=dev-qt/qtdeclarative-${QTDECLARATIVE_6_PV}:6=[opengl]
+			>=dev-qt/qtwayland-${QTWAYLAND_6_PV}:6=
 		)
 	)
 	raw? (

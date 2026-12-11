@@ -93,7 +93,7 @@ COMMON_DEPEND="
 	lcms? ( >=media-libs/lcms-${LCMS_PV}:= )
 	nss? ( >=dev-libs/nss-${NSS_PV}:= )
 	png? ( >=media-libs/libpng-${LIBPNG_PV}:= )
-	qt6? ( >=dev-qt/qtbase-${QTBASE6_PV}:6=[gui,xml] )
+	qt6? ( >=dev-qt/qtbase-${QTBASE_6_PV}:6=[gui,xml] )
 	tiff? ( >=media-libs/tiff-${TIFF_PV}:= )
 "
 RDEPEND="${COMMON_DEPEND}
@@ -101,7 +101,7 @@ RDEPEND="${COMMON_DEPEND}
 "
 DEPEND="${COMMON_DEPEND}
 	boost? ( >=dev-libs/boost-1.83:= )
-	test? ( qt6? ( >=dev-qt/qtbase-${QTBASE6_PV}:6=[widgets] ) )
+	test? ( qt6? ( >=dev-qt/qtbase-${QTBASE_6_PV}:6=[widgets] ) )
 "
 BDEPEND="${PYTHON_DEPS}
 	>=dev-util/glib-utils-2.80

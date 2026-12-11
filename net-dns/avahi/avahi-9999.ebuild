@@ -70,7 +70,7 @@ DEPEND="
 			introspection? ( dev-python/pygobject:3[${PYTHON_USEDEP}] )
 		')
 	)
-	qt6? ( >=dev-qt/qtbase-${QTBASE6_PV}:6= )
+	qt6? ( >=dev-qt/qtbase-${QTBASE_6_PV}:6= )
 	systemd? ( >=sys-apps/systemd-${SYSTEMD_PV}:=[${MULTILIB_USEDEP}] )
 "
 RDEPEND="${DEPEND}

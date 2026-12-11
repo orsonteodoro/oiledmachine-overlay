@@ -29,7 +29,7 @@ inherit secure-version
 CMAKE_PV="3.15"
 KLEIDICV_PV="0.5.0"
 QT5_PV="5.12.8"
-QT6_PV="${QTBASE6_PV}"
+QT6_PV="${QTBASE_6_PV}"
 
 _CXX_STANDARD=(
 	"cxx_standard_cxx11"

@@ -329,7 +329,7 @@ ESBUILD_PV="0.28.2" # third_party/devtools-frontend/src/node_modules/esbuild/pac
 ROLLUP_WASM_NODE_PV="4.63.1" # third_party/chromium-bidi/node_modules/@rollup/wasm-node/package.json
 TEST_FONT="9c07d19d9c5ee1ff94f717e6fb17e0c8c354e6f9" # https://github.com/chromium/chromium/blob/159.0.8154.58/DEPS#L3151 at object_name row
 TYPESCRIPT_PV="7.0.2" # third_party/typescript/linux-amd64/src/package.json
-QT6_PV="${QTBASE6_PV}"
+QT6_PV="${QTBASE_6_PV}"
 # Testing this V8 version to avoid breaking security.  The 13.6 series cause the \
 # mksnapshot "Return code is -11" error.  To fix it, it required to either \
 # disable the V8 sandbox, or pointer compression and DrumBrake.  Before it was \
