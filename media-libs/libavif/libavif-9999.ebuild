@@ -21,18 +21,21 @@ CHKL_TIMESTAMPS=(
 inherit cflags-hardened chkl cmake-multilib gnome2-utils secure-version
 
 if [[ "${PV}" =~ "9999" ]] ; then
-	FALLBACK_COMMIT="72ec7023e9d1233ec3396fa17aa826c92c2726d6"
+	FALLBACK_COMMIT="d24a1b1a5d074b8a3dd89cca54e7dd40200d55c3"
 	EGIT_BRANCH="main"
 	EGIT_REPO_URI="https://github.com/AOMediaCodec/libavif.git"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
 		IUSE+=" fallback-commit"
 	fi
-	SLOT="0/${PV}"
+	# See LIBRARY_VERSION_MAJOR, LIBRARY_VERSION_MINOR in CMakeLists.txt
+	SOVER="16.4"
+	SLOT="0/${SOVER}"
 	inherit git-r3
 else
 	# See bug #822336 re subslot
 	# See LIBRARY_VERSION_MAJOR, LIBRARY_VERSION_MINOR in CMakeLists.txt
-	SLOT="0/16.4"
+	SOVER="16.4"
+	SLOT="0/${SOVER}"
 	KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~mips ~ppc ~ppc64 ~riscv ~sparc ~x86"
 	SRC_URI="
 https://github.com/AOMediaCodec/libavif/archive/v${PV}.tar.gz
@@ -48,7 +51,7 @@ LICENSE="
 
 IUSE+="
 +aom dav1d examples extras gdk-pixbuf rav1e svt-av1 libyuv test
-ebuild_revision_7
+ebuild_revision_8
 "
 RESTRICT="!test? ( test )"
 REQUIRED_USE="|| ( aom dav1d )"
@@ -88,6 +91,16 @@ src_unpack() {
 		git-r3_checkout
 	else
 		unpack ${A}
+	fi
+	local a=$(grep "LIBRARY_VERSION_MAJOR" "${S}/CMakeLists.txt" | head -n 1 | grep -E -o -e "[0-9]+")
+	local b=$(grep "LIBRARY_VERSION_MINOR" "${S}/CMakeLists.txt" | head -n 1 | grep -E -o -e "[0-9]+")
+	local actual_sover="${a}.${b}"
+	local expected_sover="${SOVER}"
+	if ver_test "${actual_sover}" "-ne" "${expected_sover}" ; then
+eerror "Update SOVER"
+eerror "Actual SOVER:  ${actual_sover}"
+eerror "Expected SOVER:  ${expected_sover}"
+		die
 	fi
 }
 
