@@ -10,7 +10,7 @@ CHKL_TIMESTAMPS=(
 	"media-libs/libogg-9999"
 )
 
-inherit autotools cflags-hardened chkl multilib-minimal
+inherit autotools cflags-hardened chkl secure-version multilib-minimal
 
 if [[ "${PV}" =~ "9999" ]] ; then
 	FALLBACK_COMMIT="1b75110b5a2754ba1931d82dd83cb822b266a21d"
@@ -38,7 +38,7 @@ RESTRICT="!test? ( test )"
 
 BDEPEND="virtual/pkgconfig"
 RDEPEND="
-	>=media-libs/libogg-9999:=[${MULTILIB_USEDEP}]
+	>=media-libs/libogg-${LIBOGG_PV}:=[${MULTILIB_USEDEP}]
 "
 DEPEND="${RDEPEND}"
 
@@ -80,8 +80,8 @@ src_prepare() {
 }
 
 multilib_src_configure() {
-	cflags-hardened_append
 	chkl_check_many_timestamps
+	cflags-hardened_append
 	local myconf=(
 		--enable-shared
 		$(use_enable static-libs static)
