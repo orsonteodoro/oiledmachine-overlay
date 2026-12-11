@@ -26,7 +26,7 @@ HOMEPAGE="https://gitlab.gnome.org/GNOME/libxml2/-/wikis/home"
 if [[ ${PV} == 9999 ]] ; then
 	PV_MAJOR="2"
 	SO_MINOR_COMPAT=14
-	FALLBACK_COMMIT="c43dc98d27ac315a48d93dbd399c6c22cf7125b1"
+	FALLBACK_COMMIT="7560679d44c2bfc98d28b51e8434aeb668e17992"
 	EGIT_BRANCH="master"
 	EGIT_REPO_URI="https://gitlab.gnome.org/GNOME/libxml2"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -47,7 +47,7 @@ SOVER=$(( ${PV_MAJOR} + ${MINOR_COMPAT} ))
 SLOT="${PV_MAJOR}/${SOVER}"
 IUSE+="
 doc icu python readline static-libs test
-ebuild_revision_9
+ebuild_revision_10
 "
 RESTRICT="!test? ( test )"
 REQUIRED_USE="python? ( ${PYTHON_REQUIRED_USE} )"
