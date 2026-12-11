@@ -33,7 +33,7 @@ inherit cflags-hardened check-compiler-switch flag-o-matic flag-o-matic-om llvm 
 inherit python-single-r1 toolchain-funcs uopts
 
 if [[ "${PV}" =~ "9999" ]] ; then
-	FALLBACK_COMMIT="caddc87f710968218f9e9aad4ff74c7f611ce619"
+	FALLBACK_COMMIT="412e65ee8101d8aef9a8b3c388c8d2e3ea467618"
 	EGIT_BRANCH="main"
 	EGIT_REPO_URI="https://chromium.googlesource.com/webm/libvpx"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -65,7 +65,7 @@ IUSE+="
 ${_TRAINERS[@]}
 ${CPU_FLAGS_PPC[@]}
 chromium doc +examples +highbitdepth pgo postproc static-libs svc test +threads
-ebuild_revision_48
+ebuild_revision_49
 "
 REQUIRED_USE="
 	pgo? (
