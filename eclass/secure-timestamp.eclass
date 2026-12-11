@@ -171,6 +171,7 @@ SECURE_TIMESTAMP["dev_libs_jemalloc_usd_9999"]="Sep 16, 2026 3:01 PM PDT" # Same
 SECURE_TIMESTAMP["dev_libs_jansson_9999"]="Nov 26, 2026 11:43 AM PST"
 SECURE_TIMESTAMP["dev_libs_json_c_9999"]="Jul 4, 2026 8:40 AM PDT"
 SECURE_TIMESTAMP["dev_libs_jsoncpp_9999"]="Jul 1, 2026 4:19 PM PDT"
+SECURE_TIMESTAMP["dev_libs_leveldb_9999"]="Nov 12, 2026 12:07 PM PST"
 SECURE_TIMESTAMP["dev_libs_libcdio_9999"]="Jun 11, 2026 6:16 AM PDT"
 SECURE_TIMESTAMP["dev_libs_libcdio_paranoia_9999"]="Dec 24, 2024 4:17 AM PST"
 SECURE_TIMESTAMP["dev_libs_libdatachannel_9999"]="Jun 8, 2026 2:32 AM PDT"

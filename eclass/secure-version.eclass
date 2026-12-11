@@ -310,6 +310,7 @@ LCMS_PV=${LCMS_PV:-"9999"}
 LENSFUN_PV=${LENSFUN_PV:-"9999"}
 LERC_PV=${LERC_PV:-"9999"}
 LEVEL_ZERO_PV=${LEVEL_ZERO_PV:-"1.31.0"}
+LEVELDB_PV=${LEVELDB_PV:-"9999"}
 LIBAOM_PV=${LIBAOM_PV:-"9999"}
 
 # Bump the libapparmor to the latest point releases, because the distro doesn't
