@@ -478,8 +478,10 @@ VULNERABILITIES_FIXED=(
 
 	# Pinned vulnerabilities covered by threat intelligence or independent media:
 	"USB2Shell, CVE-2026-98232;OOBW, CE;"
-	"CVE-2026-143532;DoS, DT, ID;High 7.8, 9 year old bug, unpriviledged TCP ports hijack"
-	"CVE-2026-139281;ZC, DT, ID;Critical 9.1, IPv6 firewall bypass"
+	"CVE-2026-143532;DoS, DT, ID;7.8 High, 9 year old bug, unpriviledged TCP ports hijack"
+	"CVE-2026-139281;ZC, DT, ID;9.1 Critical, IPv6 firewall bypass"
+	"Use-After-Rebirth, CVE-2026-143204;UAF, LPE, CB, DoS, DT, ID;7.8 High"
+	"Use-After-Rebirth, CVE-2026-143466;UAF, OOBW, LPE, CB, DoS, DT, ID;7.8 High"
 
 	# Less popular or under the radar:
 	"CVE-2026-145906;IV;"
@@ -830,7 +832,6 @@ VULNERABILITIES_FIXED=(
 	"CVE-2026-143479;;"
 	"CVE-2026-143470;SO;"
 	"CVE-2026-143468;;"
-	"CVE-2026-143466;;"
 	"CVE-2026-143467;;"
 
 	"CVE-2026-143431;WARN, DoS;"
@@ -1062,7 +1063,6 @@ VULNERABILITIES_FIXED=(
 	"CVE-2026-143250;;"
 	"CVE-2026-143241;;"
 	"CVE-2026-143195;;"
-	"CVE-2026-143204;;"
 	"CVE-2026-143203;;"
 	"CVE-2026-143202;;"
 	"CVE-2026-143201;;"
