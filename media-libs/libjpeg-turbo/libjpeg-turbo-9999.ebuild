@@ -61,7 +61,7 @@ inherit cflags-hardened check-compiler-switch cmake-multilib java-pkg-opt-2 flag
 inherit flag-o-matic-om toolchain-funcs uopts verify-sig
 
 if [[ "${PV}" =~ "9999" ]] ; then
-	FALLBACK_COMMIT="5b2e0e9269f1fff760d867be97b7ba5f79188227"
+	FALLBACK_COMMIT="4b393201fb3e576ef401a903a5cceafa1a8e65c1"
 	EGIT_REPO_URI="https://github.com/libjpeg-turbo/libjpeg-turbo.git"
 	IUSE+=" fallback-commit"
 	inherit git-r3
@@ -104,7 +104,7 @@ IUSE+="
 ${_TRAINERS[@]}
 ${LLVM_COMPAT[@]/#/llvm_slot_}
 +asm cpu_flags_arm_neon debug java test pgo static-libs
-ebuild_revision_45
+ebuild_revision_46
 "
 REQUIRED_USE="
 	?? (
