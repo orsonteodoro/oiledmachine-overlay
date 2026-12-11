@@ -22,7 +22,10 @@ DESCRIPTION="C++ HTTP/HTTPS server and client library"
 HOMEPAGE="https://github.com/yhirose/cpp-httplib/"
 
 if [[ "${PV}" == *9999* ]] ; then
-	FALLBACK_COMMIT="baf27c59933f0a96072dd124e616a1cc973b4995"
+	INTERNAL_VERSION="0.70.0" # See httplib.h
+	SUBSLOT=$(ver_cut "1-2" "${INTERNAL_VERSION}")
+	SLOT="0/${SUBSLOT}"
+	FALLBACK_COMMIT="379e0f96abf0631c00df4e1675f7ae95015cdbcf"
 	EGIT_REPO_URI="https://github.com/yhirose/${PN}.git"
 	EGIT_BRANCH="master"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -30,6 +33,8 @@ if [[ "${PV}" == *9999* ]] ; then
 	fi
 	inherit git-r3
 else
+	SUBSLOT=$(ver_cut "1-2" "${PV}")
+	SLOT="0/${SUBSLOT}"
 	SRC_URI="https://github.com/yhirose/${PN}/archive/v${PV}.tar.gz
 		-> ${P}.tar.gz"
 
@@ -37,11 +42,10 @@ else
 fi
 
 LICENSE="MIT"
-SLOT="0/"$(ver_cut "1-2" "${PV}")
 
 IUSE+="
 brotli mbedtls ssl test zlib zstd
-ebuild_revision_12
+ebuild_revision_13
 "
 REQUIRED_USE="test? ( brotli zlib zstd )"
 RESTRICT="!test? ( test )"
@@ -92,6 +96,14 @@ src_unpack() {
 	else
 		# TODO:  add verify-sig
 		unpack ${A}
+	fi
+	local actual_subslot=$(grep -e "CPPHTTPLIB_VERSION" "${S}/httplib.h" | head -n 1 | cut -f 2 -d '"' | cut -f "1-2" -d ".")
+	local expected_subslot="${SUBSLOT}"
+	if ver_test "${actual_subslot}" "-ne" "${expected_subslot}" ; then
+eerror "QA:  Update SUBSLOT, INTERNAL_VERSION"
+eerror "Actual subslot:  ${actual_subslot}"
+eerror "Expected subslot:  ${expected_subslot}"
+		die
 	fi
 }
 
