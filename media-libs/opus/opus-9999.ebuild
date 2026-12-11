@@ -20,7 +20,7 @@ OPUS_DATA_ID="a5177ec6fb7d15058e99e57029746100121f68e4890b1467d4094aa336b6013e"
 inherit cflags-hardened check-compiler-switch flag-o-matic meson-multilib python-any-r1
 
 if [[ "${PV}" =~ "9999" ]] ; then
-	FALLBACK_COMMIT="fed7c79c09458560452a625fe5b3675593ee7627"
+	FALLBACK_COMMIT="8d6e81ca73c0d9258400e13ba508a34f65f6fba6"
 	EGIT_BRANCH="main"
 	EGIT_REPO_URI="https://github.com/xiph/opus.git"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -45,7 +45,7 @@ IUSE+="
 ${CPU_FLAGS_ARM[@]}
 ${CPU_FLAGS_X86[@]}
 custom-modes deep-plc dred doc osce static-libs test
-ebuild_revision_30
+ebuild_revision_31
 "
 REQUIRED_USE="
 	dred? (
