@@ -25,7 +25,7 @@ CHKL_TIMESTAMPS=(
 inherit autotools cflags-hardened chkl libtool multilib-minimal secure-version verify-sig flag-o-matic
 
 if [[ "${PV}" =~ "9999" ]] ; then
-	FALLBACK_COMMIT="dd0ed2c6198fb8fe736ec0329d24a50cfbb2f2ae"
+	FALLBACK_COMMIT="acc5606abfee0448bafd199486472b5411bbd0ee"
 	EGIT_BRANCH="master"
 	EGIT_REPO_URI="https://gitlab.com/libtiff/libtiff.git"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -55,7 +55,7 @@ if [[ ${PV} != *_rc* ]] ; then
 fi
 IUSE+="
 +cxx jbig jpeg lerc libdeflate lzma opengl static-libs test webp zlib zstd
-ebuild_revision_6
+ebuild_revision_8
 "
 RESTRICT="!test? ( test )"
 
