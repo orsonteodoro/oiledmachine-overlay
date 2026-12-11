@@ -7,7 +7,7 @@ CFLAGS_HARDENED_USE_CASES="security-critical sensitive-data untrusted-data"
 CFLAGS_HARDENED_VULNERABILITY_HISTORY="DOS IO"
 
 if [[ "${PV}" == "9999" ]]; then
-	FALLBACK_COMMIT="918e7a67461da56f9c7b5c20842ea1d81b613945"
+	FALLBACK_COMMIT="12da134eb39c7889724a90286e8383312cc62d0e"
 	EGIT_BRANCH="master"
 	EGIT_REPO_URI="https://code.videolan.org/videolan/dav1d"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -25,10 +25,11 @@ DESCRIPTION="dav1d is an AV1 Decoder :)"
 HOMEPAGE="https://code.videolan.org/videolan/dav1d"
 LICENSE="BSD-2"
 # Check SONAME on version bumps!
-SLOT="0/7"
+SOVER="7"
+SLOT="0/${SOVER}" # See https://code.videolan.org/videolan/dav1d/-/blob/master/include/dav1d/version.h?ref_type=heads#L34
 IUSE+="
 +8bit +10bit +asm test xxhash
-ebuild_revision_12
+ebuild_revision_13
 "
 RESTRICT="!test? ( test )"
 DEPEND="
@@ -55,6 +56,14 @@ src_unpack() {
 		git-r3_checkout
 	else
 		unpack ${A}
+	fi
+	local actual_sover=$(grep "DAV1D_API_VERSION_MAJOR" "${S}/include/dav1d/version.h" | head -n 1 | cut -f 3 -d " ")
+	local expected_sover="${SOVER}"
+	if ver_test "${actual_sover}" "-ne" "${expected_sover}" ; then
+eerror "Update SOVER"
+eerror "Actual SOVER:  ${actual_sover}"
+eerror "Expected SOVER:  ${expected_sover}"
+		die
 	fi
 }
 
