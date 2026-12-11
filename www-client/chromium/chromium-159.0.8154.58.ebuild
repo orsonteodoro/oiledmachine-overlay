@@ -2702,7 +2702,11 @@ eerror "Use the rust ebuild from either oiledmachine-overlay or bentoo overlay."
 }
 
 verify_vendored_rust() {
-	"${RUSTC}" --version || die
+einfo "RUSTC:  ${RUSTC}"
+	"${RUSTC}" --version >/dev/null 2>&1 || die
+
+	local rust_pv=$("${RUSTC}" --version | cut -f 2 -d " ")
+einfo "Rust version:  ${rust_pv}"
 
 einfo "Verifying rustc-dev"
 	local n=$(find "${BROOT}/usr/share/chromium/${PV}/toolchain/rust/" -name "librustc_hir*" | wc -l)
@@ -3305,7 +3309,11 @@ ewarn "The default DNS servers and settings could weaken the privacy."
 	fi
 
 einfo "RUSTC:  ${RUSTC}"
-	"${RUSTC}" --version || die
+	"${RUSTC}" --version >/dev/null 2>&1 || die
+
+	local rust_pv=$("${RUSTC}" --version | cut -f 2 -d " ")
+einfo "Rust version:  ${rust_pv}"
+
 	verify_compiler_flags_hardening
 	chkl_check_many_timestamps
 
@@ -4201,7 +4209,7 @@ einfo "V8 version:  ${v8_pv_c1}.${v8_pv_c2}.${v8_pv_c3}.${v8_pv_c4}"
 		"${FILESDIR}/extra-patches/${PN}-144.0.7559.59-pdfium-system-deps.patch"
 		"${FILESDIR}/extra-patches/${PN}-152.0.7977.82-use-system-opus-alt.patch"
 #		$(use system-libpng && echo "${FILESDIR}/extra-patches/${PN}-144.0.7559.59-libpng-test-only.patch")			# Most already removed upstream
-		"${FILESDIR}/extra-patches/${PN}-157.0.8103.78-optionalize-clang-flags.patch"
+		"A${FILESDIR}/extra-patches/${PN}-157.0.8103.78-optionalize-clang-flags.patch"
 		"${FILESDIR}/extra-patches/${PN}-153.0.8010.36-optionalize-omit-frame-pointer.patch"
 		"${FILESDIR}/extra-patches/${PN}-152.0.7977.82-dedupe-use-system-zlib.patch" # It appears twice in cromite build
 		"${FILESDIR}/extra-patches/${PN}-145.0.7632.159-optionalize-clang-warning-suppression-mappings.patch"
@@ -4237,8 +4245,12 @@ einfo "V8 version:  ${v8_pv_c1}.${v8_pv_c2}.${v8_pv_c3}.${v8_pv_c4}"
 		)
 	fi
 
+einfo "RUSTC:  ${RUSTC}"
+	"${RUSTC}" --version >/dev/null 2>&1 || die
+
 	local rust_pv=$("${RUSTC}" --version | cut -f 2 -d " " | cut -f 1 -d "-")
 einfo "Rust version:  ${rust_pv}"
+
 	if ver_test "${rust_pv}" "-ge" "1.95.0" && grep -q -e "SupportedLaneCount" "third_party/rust/chromium_crates_io/vendor/bytemuck-v1/src/zeroable.rs" ; then
 einfo "Removing SupportedLaneCount"
 		PATCHES+=(
@@ -5996,7 +6008,11 @@ ewarn
 	fi
 
 einfo "RUSTC:  ${RUSTC}"
-	"${RUSTC}" --version || die
+	"${RUSTC}" --version >/dev/null 2>&1 || die
+
+	local rust_pv=$("${RUSTC}" --version | cut -f 2 -d " ")
+einfo "Rust version:  ${rust_pv}"
+
 	"${RUSTC}" -Z help 2>/dev/null 1>/dev/null
 	local is_rust_nightly=$?
 
