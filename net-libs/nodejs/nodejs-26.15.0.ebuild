@@ -220,8 +220,8 @@ BDEPEND+="
 	virtual/coreutils
 	virtual/pkgconfig
 	|| (
-		~dev-lang/rust-${RUST_PV}
-		~dev-lang/rust-bin-${RUST_PV}
+		~dev-lang/rust-${RUST_VER}
+		~dev-lang/rust-bin-${RUST_VER}
 	)
 	mold? (
 		>=sys-devel/mold-${MOLD_PV}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
