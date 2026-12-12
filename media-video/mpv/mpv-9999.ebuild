@@ -57,7 +57,7 @@ inherit cflags-hardened chkl flag-o-matic lua-single meson optfeature pax-utils 
 
 if [[ ${PV} == 9999 ]]; then
 	EGIT_REPO_URI="https://github.com/mpv-player/mpv.git"
-	FALLBACK_COMMIT="88eb9f2e73945d8bc9c133a2f67babaa9af34680"
+	FALLBACK_COMMIT="55de5f1627c4a1b308fb08d420a34d09798a34ec"
 	IUSE+=" fallback-commit"
 	inherit git-r3
 else
@@ -78,7 +78,7 @@ IUSE+="
 	+libmpv +lua network nvenc openal pipewire pulseaudio rubberband sdl
 	selinux sixel sndio soc subrandr test tools +uchardet vaapi vapoursynth vdpau
 	+vulkan wayland xv zimg zlib
-	ebuild_revision_12
+	ebuild_revision_13
 "
 PATENT_STATUS_REQUIRED_USE="
 	!patent_status_nonfree? (
@@ -130,60 +130,92 @@ COMMON_DEPEND="
 	>=media-libs/libass-${LIBASS_PV}:=[fontconfig]
 	>=media-libs/libplacebo-${LIBPLACEBO_PV}:=[vulkan?]
 	$(secure-version_gen_ffmpeg_depends '' '[encode(+),threads(+),vaapi?,vdpau?]')
-	X? (
-		>=x11-libs/libX11-${LIBX11_PV}:=
-		x11-libs/libXScrnSaver:=
-		>=x11-libs/libXext-${LIBXEXT_PV}:=
-		>=x11-libs/libXfixes-${LIBXFIXES_PV}:=
-		>=x11-libs/libXpresent-${LIBXPRESENT_PV}:=
-		>=x11-libs/libXrandr-${LIBXRANDR_PV}:=
-		xv? ( >=x11-libs/libXv-${LIBXV_PV}:= )
+	alsa? (
+		>=media-libs/alsa-lib-${ALSA_LIB_PV}:=
 	)
-	alsa? ( >=media-libs/alsa-lib-${ALSA_LIB_PV}:= )
-	archive? ( >=app-arch/libarchive-${LIBARCHIVE_PV}:= )
-	bluray? ( >=media-libs/libbluray-${LIBBLURAY_PV}:= )
+	archive? (
+		>=app-arch/libarchive-${LIBARCHIVE_PV}:=
+	)
+	bluray? (
+		>=media-libs/libbluray-${LIBBLURAY_PV}:=
+	)
 	cdda? (
 		>=dev-libs/libcdio-paranoia-${LIBCDIO_PARANOIA_PV}:=
 		>=dev-libs/libcdio-${LIBCDIO_PV}:=
 	)
-	curl? ( >=net-misc/curl-${CURL_PV}:= )
+	curl? (
+		>=net-misc/curl-${CURL_PV}:=
+	)
 	drm? (
 		>=media-libs/libdisplay-info-${LIBDISPLAY_INFO_PV}:=
 		>=x11-libs/libdrm-${LIBDRM_PV}:=
 		egl? ( >=media-libs/mesa-${MESA_PV}:=[gbm(+)] )
 	)
-	dvd? ( >=media-libs/libdvdnav-${LIBDVDNAV_PV}:= )
+	dvd? (
+		>=media-libs/libdvdnav-${LIBDVDNAV_PV}:=
+		media-libs/libdvdread:=
+	)
 	egl? (
 		media-libs/libglvnd:=
 		>=media-libs/libplacebo-${LIBPLACEBO_PV}:=[opengl]
 	)
-	gamepad? ( >=media-libs/libsdl2-${LIBSDL2_PV}:=[joystick] )
+	gamepad? (
+		>=media-libs/libsdl2-${LIBSDL2_PV}:=[joystick]
+	)
 	iconv? (
 		virtual/libiconv:*
 		uchardet? ( >=app-i18n/uchardet-${UCHARDET_PV}:= )
 	)
-	jack? ( virtual/jack:* )
-	javascript? ( >=dev-lang/mujs-${MUJS_PV}:= )
-	jpeg? ( >=media-libs/libjpeg-turbo-${LIBJPEG_TURBO_PV}:= )
-	lcms? ( >=media-libs/lcms-${LCMS_PV}:= )
-	libcaca? ( >=media-libs/libcaca-${LIBCACA_PV}:= )
-	lua? ( ${LUA_DEPS} )
+	jack? (
+		virtual/jack:*
+	)
+	javascript? (
+		>=dev-lang/mujs-${MUJS_PV}:=
+	)
+	jpeg? (
+		>=media-libs/libjpeg-turbo-${LIBJPEG_TURBO_PV}:=
+	)
+	lcms? (
+		>=media-libs/lcms-${LCMS_PV}:=
+	)
+	libcaca? (
+		>=media-libs/libcaca-${LIBCACA_PV}:=
+	)
+	lua? (
+		${LUA_DEPS}
+	)
 	network? (
 		elibc_glibc? (
 			>=sys-libs/glibc-${GLIBC_PV}:=[nscd]
 		)
 	)
-	openal? ( >=media-libs/openal-${OPENAL_PV}:= )
-	pipewire? ( >=media-video/pipewire-${PIPEWIRE_PV}:= )
-	pulseaudio? ( >=media-libs/libpulse-${LIBPULSE_PV}:= )
-	rubberband? ( >=media-libs/rubberband-${RUBBERBAND_PV}:= )
-	sdl? ( >=media-libs/libsdl2-${LIBSDL2_PV}:=[sound,threads(+),video] )
-	sixel? ( >=media-libs/libsixel-${LIBSIXEL_PV}:= )
-	sndio? ( >=media-sound/sndio-${SNDIO_PV}:= )
+	openal? (
+		>=media-libs/openal-${OPENAL_PV}:=
+	)
+	pipewire? (
+		>=media-video/pipewire-${PIPEWIRE_PV}:=
+	)
+	pulseaudio? (
+		>=media-libs/libpulse-${LIBPULSE_PV}:=
+	)
+	rubberband? (
+		>=media-libs/rubberband-${RUBBERBAND_PV}:=
+	)
+	sdl? (
+		>=media-libs/libsdl2-${LIBSDL2_PV}:=[sound,threads(+),video]
+	)
+	sixel? (
+		>=media-libs/libsixel-${LIBSIXEL_PV}:=
+	)
+	sndio? (
+		>=media-sound/sndio-${SNDIO_PV}:=
+	)
 	soc? (
 		$(secure-version_gen_ffmpeg_depends '8.1-' '[soc(-)]')
 	)
-	subrandr? ( >=media-libs/subrandr-${SUBRANDR_PV}:= )
+	subrandr? (
+		>=media-libs/subrandr-${SUBRANDR_PV}:=
+	)
 	vaapi? (
 		>=media-libs/libva-${LIBVA_PV}:=[X?,drm(+)?,wayland?]
 		virtual/vaapi:*[patent_status_nonfree=]
@@ -195,39 +227,72 @@ COMMON_DEPEND="
 		media-libs/libglvnd:=[X]
 		x11-libs/libvdpau:=
 	)
-	vulkan? ( >=media-libs/vulkan-loader-${VULKAN_PV}:=[X?,wayland?] )
+	vulkan? (
+		>=media-libs/vulkan-loader-${VULKAN_PV}:=[X?,wayland?]
+	)
 	wayland? (
 		>=dev-libs/wayland-${WAYLAND_PV}:=
 		>=x11-libs/libxkbcommon-${LIBXKBCOMMON_PV}:=
 	)
-	zimg? ( >=media-libs/zimg-${ZIMG_PV}:= )
-	zlib? ( >=virtual/zlib-${ZLIB_PV}:= )
+	X? (
+		>=x11-libs/libX11-${LIBX11_PV}:=
+		>=x11-libs/libXext-${LIBXEXT_PV}:=
+		>=x11-libs/libXfixes-${LIBXFIXES_PV}:=
+		>=x11-libs/libXpresent-${LIBXPRESENT_PV}:=
+		>=x11-libs/libXrandr-${LIBXRANDR_PV}:=
+		x11-libs/libXScrnSaver:=
+		xv? (
+			>=x11-libs/libXv-${LIBXV_PV}:=
+		)
+	)
+	zimg? (
+		>=media-libs/zimg-${ZIMG_PV}:=
+	)
+	zlib? (
+		>=virtual/zlib-${ZLIB_PV}:=
+	)
 "
 RDEPEND="
 	${COMMON_DEPEND}
-	selinux? ( sec-policy/selinux-mplayer:* )
+	selinux? (
+		sec-policy/selinux-mplayer:*
+	)
 	tools? ( ${PYTHON_DEPS} )
 "
 DEPEND="
 	${COMMON_DEPEND}
-	X? ( x11-base/xorg-proto:= )
-	dvb? ( sys-kernel/linux-headers:= )
-	nvenc? ( media-libs/nv-codec-headers:= )
+	X? (
+		x11-base/xorg-proto:=
+	)
+	dvb? (
+		sys-kernel/linux-headers:=
+	)
+	nvenc? (
+		media-libs/nv-codec-headers:=
+	)
 	vaapi? (
-		egl? ( >=x11-libs/libdrm-${LIBDRM_PV}:= )
+		egl? (
+			>=x11-libs/libdrm-${LIBDRM_PV}:=
+		)
 	)
 	vulkan? (
 		>=dev-util/vulkan-headers-${VULKAN_PV}:=
 		virtual/vulkan:*
 	)
-	wayland? ( >=dev-libs/wayland-protocols-1.41:= )
+	wayland? (
+		>=dev-libs/wayland-protocols-1.41:=
+	)
 "
 BDEPEND="
 	${PYTHON_DEPS}
 	>=dev-build/meson-1.3.0
 	virtual/pkgconfig
-	cli? ( dev-python/docutils )
-	wayland? ( >=dev-util/wayland-scanner-1.23 )
+	cli? (
+		dev-python/docutils
+	)
+	wayland? (
+		>=dev-util/wayland-scanner-1.23
+	)
 "
 
 PATCHES=(
