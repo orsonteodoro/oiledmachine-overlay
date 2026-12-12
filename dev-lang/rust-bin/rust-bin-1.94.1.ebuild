@@ -121,7 +121,7 @@ src_unpack() {
 		for v in $(multilib_get_enabled_abi_pairs); do
 			rust_target="$(rust_abi $(get_abi_CHOST ${v##*.}))"
 
-			# Introduced since 1.38.0
+			# rustc-dev was introduced since 1.38.0
 			if use rustc-dev; then
 				local rustc_dev_url=$(
 					grep "xz_url.*rustc-dev-nightly-${rust_target}" \
