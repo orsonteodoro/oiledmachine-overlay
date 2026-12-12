@@ -3386,16 +3386,17 @@ src_unpack() {
 	#die # For reviewing and updating patch sections.
 
 einfo "Copying Chromium sources to ${S} ..."
-ewarn "This recursive copy will take ~35 minutes on HDD, ~10 minutes on SATA SSD, ~4 minutes on NVMe SSD."
 einfo "Start time:  "$(date)
 
 	copy_sources_method_0() {
 	# Without progress indicator
+ewarn "This recursive copy will take ~35 minutes on HDD, ~10 minutes on SATA SSD, ~4 minutes on NVMe SSD."
 		time cp -aT "${CHROMIUM_SOURCES_PREFIX}" "${S}" || die
 	}
 
 	copy_sources_method_1() {
 	# With progress percent, transfer speed, ETA (Estimated Time of Arrival)
+ewarn "This recursive copy will take ~23 minutes on HDD, ~4 minutes on SATA SSD, ~2 minutes on NVMe SSD."
 		time rsync -a --info=progress2 --no-inc-recursive \
 			"${CHROMIUM_SOURCES_PREFIX}/" "${S}/" \
 			|| die
