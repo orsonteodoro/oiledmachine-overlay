@@ -29,16 +29,20 @@ PLUGINS=(
 	"+discord"
 	"+equaliser"
 	"+fileops"
+	"+flac"
 	"+globalhotkeys"
 	"+gme"
+	"jack"
 	"+libarchive"
 	"+lyrics"
 	"mediacontrol"
+	"+mpg123"
 	"+mpris"
 	"+notify"
 	"nowplaying"
 	"+oscilloscope"
 	"+openmpt"
+	"+opus"
 	"+pipewire"
 	"+pulseaudio"
 	"+quicktagger"
@@ -57,6 +61,7 @@ PLUGINS=(
 	"+soxresampler"
 	"+tageditor"
 	"thumbnailtoolbar"
+	"+vorbis"
 	"+vumeter"
 	"+wavebar"
 )
@@ -67,12 +72,18 @@ CHKL_TIMESTAMPS=(
 	"dev-libs/qcoro-9999"
 	"dev-qt/qtbase-6.9999"
 	"dev-qt/qtsvg-6.9999"
+	"media-libs/alsa-lib-9999"
+	"media-libs/flac-9999"
 	"media-libs/libprojectm-9999"
 	"media-libs/libsdl2-9999"
-	"media-libs/alsa-lib-9999"
 	"media-libs/libsndfile-9999"
+	"media-libs/libvorbis-9999"
+	"media-libs/opus-9999"
+	"media-libs/opusfile-9999"
 	"media-libs/taglib-9999"
 	"media-video/pipewire-9999"
+	"x11-libs/libX11-9999"
+	"x11-libs/libxcb-9999"
 )
 
 inherit cflags-hardened chkl cmake ffmpeg libcxx-slot libstdcxx-slot secure-version
@@ -143,14 +154,20 @@ RDEPEND+="
 	alsa? (
 		>=media-libs/alsa-lib-${ALSA_LIB_PV}:=
 	)
+	flac? (
+		>=media-libs/flac-${FLAC_PV}:=
+	)
 	gme? (
 		>=media-libs/game-music-emu-${GAME_MUSIC_EMU_PV}:=
+	)
+	jack? (
+		virtual/jack:*
 	)
 	libarchive? (
 		>=app-arch/libarchive-${LIBARCHIVE_PV}:=
 	)
-	projectm? (
-		>=media-libs/libprojectm-${LIBPROJECTM_PV}:4=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
+	mpg123? (
+		>=media-sound/mpg123-${MPG123_PV}:=
 	)
 	nls? (
 		>=dev-qt/qtbase-${QTBASE_6_PV}:6=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},linguist]
@@ -158,8 +175,15 @@ RDEPEND+="
 	openmpt? (
 		media-libs/libopenmpt:=
 	)
+	opus? (
+		>=media-libs/opus-${OPUS_PV}:=
+		>=media-libs/opusfile-${OPUSFILE_PV}:=
+	)
 	pipewire? (
 		>=media-video/pipewire-${PIPEWIRE_PV}:=
+	)
+	projectm? (
+		>=media-libs/libprojectm-${LIBPROJECTM_PV}:4=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
 	)
 	rgscanner? (
 		>=media-libs/libebur128-1.2.4:=
@@ -175,6 +199,13 @@ RDEPEND+="
 	)
 	soxresampler? (
 		media-libs/soxr:=
+	)
+	vorbis? (
+		>=media-libs/libvorbis-${LIBVORBIS_PV}:=
+	)
+	X? (
+		>=x11-libs/libX11-${LIBX11_PV}:=
+		>=x11-libs/libxcb-${LIBXCB_PV}:=
 	)
 "
 DEPEND+="
