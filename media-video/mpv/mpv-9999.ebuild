@@ -18,7 +18,7 @@ FFMPEG_COMPAT_SLOTS=(
 	"${FFMPEG_COMPAT_SLOTS_8[@]}"
 )
 
-LUA_COMPAT=( lua5-{1..2} luajit )
+LUA_COMPAT=( luajit )
 PYTHON_COMPAT=( python3_{10..14} )
 
 CHKL_TIMESTAMPS=(
