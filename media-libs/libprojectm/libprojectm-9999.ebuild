@@ -28,7 +28,7 @@ DESCRIPTION="A graphical music visualization plugin similar to milkdrop"
 HOMEPAGE="https://github.com/projectM-visualizer/projectm"
 
 if [[ ${PV} == *9999 ]] ; then
-	FALLBACK_COMMIT=""
+	FALLBACK_COMMIT="9e26f5b5bf89b015f197a16a61bcb21f4946d985"
 	EGIT_BRANCH="master"
 	EGIT_REPO_URI="https://github.com/projectM-visualizer/projectm.git"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -47,7 +47,7 @@ SOVER="4"
 SLOT="${SOVER}"
 IUSE+="
 gles2-only static-libs test
-ebuild_revision_1
+ebuild_revision_2
 "
 RESTRICT="!test? ( test )"
 
