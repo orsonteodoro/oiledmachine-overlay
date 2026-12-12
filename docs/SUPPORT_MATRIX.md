@@ -124,8 +124,7 @@ Compilers and interpreters used in this overlay
 | Ruby 3.3 [D]                      | Limited support                       | D13 (3.3), G (3.3.14), U26 (3.3)                                                       | 5d ago                      |
 | Ruby 3.4                          | Available                             | F43 (3.4.12), G~ (3.4.13), Nunstable (3.4.12)                                          | 5d ago                      |
 | Ruby 4.0                          | Available                             | F44 (4.0.9), F45 (4.0.9), G~ (4.0.10)                                                  | 5d ago                      |
-| Rust < 1.92.0                     | Not supported                         |                                                                                        | 1y ago                      |
-| Rust 1.92.0                       | Limited support                       |                                                                                        | 1y ago                      |
+| Rust < 1.98.1                     | Not supported                         |                                                                                        | 1y ago                      |
 | Rust 1.98.1 [LTS]                 | Fully supported                       | G (1.98.1)                                                                             | 3m ago                      |
 | Rust 1.99.1                       | Available                             | F43 (1.99.1), F44 (1.99.1), G~ (1.99.1), Nunstable (1.99.1)                            | 1m ago                      |
 | Rust 1.100.1 [RSC]                | Fully supported                       | F45 (1.100.1), G~ (1.100.0)                                                            | 1w ago                      |
