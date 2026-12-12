@@ -126,7 +126,6 @@ Compilers and interpreters used in this overlay
 | Ruby 4.0                          | Available                             | F44 (4.0.9), F45 (4.0.9), G~ (4.0.10)                                                  | 5d ago                      |
 | Rust < 1.92.0                     | Not supported                         |                                                                                        | 1y ago                      |
 | Rust 1.92.0                       | Limited support                       |                                                                                        | 1y ago                      |
-| Rust 1.94.1                       | Not supported                         |                                                                                        | 9m ago                      |
 | Rust 1.98.1 [LTS]                 | Fully supported                       | G (1.98.1)                                                                             | 3m ago                      |
 | Rust 1.99.1                       | Available                             | F43 (1.99.1), F44 (1.99.1), G~ (1.99.1), Nunstable (1.99.1)                            | 1m ago                      |
 | Rust 1.100.0                      | Not supported                         | F45 (1.100.1), G~ (1.100.0)                                                            | 1w ago                      |
