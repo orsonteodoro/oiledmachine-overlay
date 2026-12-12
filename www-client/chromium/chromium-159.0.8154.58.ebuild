@@ -2195,6 +2195,7 @@ BDEPEND+="
 	dev-vcs/git
 	sys-apps/hwdata
 	sys-devel/flex
+	net-misc/rsync
 	!<www-client/chromium-toolchain-${PV}
 	~www-client/chromium-toolchain-${PV}:0=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP},${PYTHON_SINGLE_USEDEP},cfi,pgo,system-clang=,system-rust=]
 	x11-misc/xdg-utils
@@ -3387,7 +3388,22 @@ src_unpack() {
 einfo "Copying Chromium sources to ${S} ..."
 ewarn "This recursive copy will take ~35 minutes on HDD, ~10 minutes on SATA SSD, ~4 minutes on NVMe SSD."
 einfo "Start time:  "$(date)
-	time cp -aT "${CHROMIUM_SOURCES_PREFIX}" "${S}" || die
+
+	copy_sources_method_0() {
+	# Without progress indicator
+		time cp -aT "${CHROMIUM_SOURCES_PREFIX}" "${S}" || die
+	}
+
+	copy_sources_method_1() {
+	# With progress percent, transfer speed, ETA (Estimated Time of Arrival)
+		time rsync -a --info=progress2 --no-inc-recursive \
+			"${CHROMIUM_SOURCES_PREFIX}/" "${S}/" \
+			|| die
+	}
+
+	copy_sources_method_1
+
+
 einfo "End time:  "$(date)
 	export PATH="${CHROMIUM_TOOLCHAIN_PREFIX}/gn/out:${PATH}" # Adds gn to PATH.
 
@@ -4269,6 +4285,7 @@ einfo "Removing SupportedLaneCount"
 		"${FILESDIR}/extra-patches/${PN}-158.0.8127.107-fix-unbundle.patch"
 		#"${FILESDIR}/extra-patches/${PN}-158.0.8127.107-simdutf-binary_to_base64.patch" # File removed
 		"${FILESDIR}/extra-patches/${PN}-159.0.8154.58-zstd-missing-headers.patch"
+		$(use system-opus && echo "${FILESDIR}/extra-patches/${PN}-159.0.8154.58-include-system-opus.patch")
 	)
 }
 

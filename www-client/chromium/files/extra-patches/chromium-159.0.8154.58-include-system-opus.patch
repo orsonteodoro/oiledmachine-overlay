@@ -1,0 +1,11 @@
+--- a/third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.h.orig	2026-12-01 16:03:02.000000000 -0800
++++ b/third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.h	2026-12-12 14:20:43.322106262 -0800
+@@ -23,7 +23,7 @@
+ #include "iamf/cli/codec/decoder_base.h"
+ #include "iamf/obu/decoder_config/opus_decoder_config.h"
+ #include "iamf/obu/substream_channel_count.h"
+-#include "include/opus.h"
++#include <opus.h>
+ 
+ namespace iamf_tools {
+ 
