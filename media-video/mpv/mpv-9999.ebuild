@@ -389,6 +389,7 @@ src_configure() {
 		$(meson_feature vulkan)
 
 		# hardware decoding
+		-Damf=disabled
 		$(meson_feature nvenc cuda-hwaccel)
 		$(meson_feature soc v4l2request)
 		$(meson_feature vaapi)
