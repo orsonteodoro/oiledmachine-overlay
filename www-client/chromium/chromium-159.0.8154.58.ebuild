@@ -4883,6 +4883,7 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/angle"
 		"third_party/angle/src/common/third_party/xxhash"
 		"third_party/angle/src/third_party/ceval"
+		"third_party/angle/src/third_party/libxnvctrl"
 		"third_party/angle/src/third_party/volk"
 		"third_party/anonymous_tokens"
 		"third_party/apple_apsl"
@@ -5018,7 +5019,6 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/libaddressinput"
 		$(_keeplibs_usex system-libaom '' 'third_party/libaom')
 		$(_keeplibs_usex system-libaom '' 'third_party/libaom/source/libaom/third_party/fastfeat')
-		$(_keeplibs_usex system-libaom '' 'third_party/libaom/source/libaom/third_party/vector')
 		$(_keeplibs_usex system-libaom '' 'third_party/libaom/source/libaom/third_party/x86inc')
 		"third_party/libc++"
 		"third_party/libdrm"
@@ -5068,6 +5068,7 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/oak/src/oak_session/tls"
 		"third_party/omnibox_proto"
 		"third_party/one_euro_filter"
+		"third_party/openh264rs"
 		"third_party/openscreen"
 		"third_party/openscreen/src/third_party/"
 		"third_party/openscreen/src/third_party/tinycbor/src/src"
