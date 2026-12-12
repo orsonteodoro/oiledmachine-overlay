@@ -28,14 +28,6 @@ CXX_STANDARD=20 # See https://github.com/nodejs/node/blob/v26.15.0/common.gypi#L
 LTO_TYPE="none" # Global var
 PYTHON_COMPAT=( "python3_"{10..13} ) # See configure
 PYTHON_REQ_USE="threads(+)"
-RUST_MAX_VER="1.92.0" # Pinned for version sensitive num-traits crate
-RUST_MIN_VER="1.92.0"
-RUST_VER="${RUST_MAX_VER}"
-# Rust 1.102.0-nightly	- breaks
-# Rust 1.100.1		- breaks
-# Rust 1.98.1		- breaks
-# Rust 1.94.1		- breaks
-# Rust 1.92.0		- works
 TPGO_CONFIGURE_DONT_SET_FLAGS=1
 UOPTS_SUPPORT_EBOLT=0
 UOPTS_SUPPORT_EPGO=0
@@ -126,7 +118,7 @@ LIBCXX_USEDEP_LTS="llvm_slot_skip(+)"
 inherit bash-completion-r1 cflags-hardened check-compiler-switch check-linker
 inherit chkl flag-o-matic flag-o-matic-om lcnr libcxx-slot libstdcxx-slot
 inherit linux-info multiprocessing ninja-utils pax-utils python-any-r1
-inherit rust sandbox-changes toolchain-funcs uopts xdg-utils
+inherit sandbox-changes toolchain-funcs uopts xdg-utils
 
 KEYWORDS="~amd64 ~arm64"
 S="${WORKDIR}/node-v${PV}"
@@ -219,10 +211,6 @@ BDEPEND+="
 	dev-build/ninja
 	virtual/coreutils
 	virtual/pkgconfig
-	|| (
-		~dev-lang/rust-${RUST_VER}
-		~dev-lang/rust-bin-${RUST_VER}
-	)
 	mold? (
 		>=sys-devel/mold-${MOLD_PV}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	)
@@ -338,7 +326,6 @@ ewarn
 	uopts_setup
 	libcxx-slot_verify
 	libstdcxx-slot_verify
-	rust_pkg_setup
 }
 
 src_prepare() {
@@ -663,6 +650,9 @@ _src_configure() {
 		#--shared-nghttp2
 
 		--shared-zlib
+
+	# Don't depend on Rust older than 6 months.
+		--v8-disable-temporal-support
 	)
 
 	check-compiler-switch_end
