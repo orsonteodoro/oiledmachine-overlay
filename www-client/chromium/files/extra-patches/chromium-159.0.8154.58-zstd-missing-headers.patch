@@ -1,0 +1,18 @@
+# This is an AI suggested patch.
+
+This patch addresses this issue:
+
+ERROR Unresolved dependencies.
+//tools/binary_size/libsupersize/viewer/caspian:caspian-lib(//build/toolchain/linux/unbundle:default)
+  needs //third_party/zstd:headers(//build/toolchain/linux/unbundle:default)
+
+--- a/build/linux/unbundle/zstd.gn.orig	2026-12-01 16:03:02.000000000 -0800
++++ b/build/linux/unbundle/zstd.gn	2026-12-12 09:48:44.892272926 -0800
+@@ -26,3 +26,7 @@ source_set("decompress") {
+   public_configs = [ ":system_zstd" ]
+   public_deps = [ ":zstd_headers" ]
+ }
++
++source_set("headers") {
++  public_configs = [ ":system_zstd" ]
++}
