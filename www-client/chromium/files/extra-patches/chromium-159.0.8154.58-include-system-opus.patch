@@ -1,11 +1,52 @@
---- a/third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.h.orig	2026-12-01 16:03:02.000000000 -0800
-+++ b/third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.h	2026-12-12 14:20:43.322106262 -0800
+--- a/third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.h.orig	2026-12-12 15:51:58.670292856 -0800
++++ b/third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.h	2026-12-12 15:52:07.404761596 -0800
 @@ -23,7 +23,7 @@
  #include "iamf/cli/codec/decoder_base.h"
  #include "iamf/obu/decoder_config/opus_decoder_config.h"
  #include "iamf/obu/substream_channel_count.h"
 -#include "include/opus.h"
-+#include <opus.h>
++#include <opus/opus.h>
+ 
+ namespace iamf_tools {
+ 
+--- a/third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.cc.orig	2026-12-01 16:03:02.000000000 -0800
++++ b/third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.cc	2026-12-12 15:50:45.568760685 -0800
+@@ -30,8 +30,8 @@
+ #include "iamf/obu/decoder_config/opus_decoder_config.h"
+ #include "iamf/obu/substream_channel_count.h"
+ #include "iamf/obu/types.h"
+-#include "include/opus.h"
+-#include "include/opus_types.h"
++#include <opus/opus.h>
++#include <opus/opus_types.h>
+ 
+ namespace iamf_tools {
+ 
+--- a/third_party/iamf_tools/src/iamf/cli/codec/opus_encoder.cc.orig	2026-12-01 16:03:02.000000000 -0800
++++ b/third_party/iamf_tools/src/iamf/cli/codec/opus_encoder.cc	2026-12-12 15:53:02.972401883 -0800
+@@ -32,9 +32,9 @@
+ #include "iamf/common/utils/validation_utils.h"
+ #include "iamf/obu/decoder_config/opus_decoder_config.h"
+ #include "iamf/obu/substream_channel_count.h"
+-#include "include/opus.h"
+-#include "include/opus_defines.h"
+-#include "include/opus_types.h"
++#include <opus/opus.h>
++#include <opus/opus_defines.h>
++#include <opus/opus_types.h>
+ 
+ namespace iamf_tools {
+ 
+--- a/third_party/iamf_tools/src/iamf/cli/codec/opus_encoder.h.orig	2026-12-01 16:03:02.000000000 -0800
++++ b/third_party/iamf_tools/src/iamf/cli/codec/opus_encoder.h	2026-12-12 15:54:22.906047277 -0800
+@@ -22,8 +22,8 @@
+ #include "iamf/obu/codec_config.h"
+ #include "iamf/obu/decoder_config/opus_decoder_config.h"
+ #include "iamf/obu/substream_channel_count.h"
+-#include "include/opus.h"
+-#include "include/opus_defines.h"
++#include <opus/opus.h>
++#include <opus/opus_defines.h>
  
  namespace iamf_tools {
  
