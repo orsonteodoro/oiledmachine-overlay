@@ -19,6 +19,7 @@ EAPI=8
 # 1.28.5 -> 1.28.6
 # 1.28.6 -> 1.28.7
 # 1.28.7 -> 1.28.8
+# 1.28.8 -> 1.28.10
 
 # Security checklist:
 
@@ -64,7 +65,7 @@ RUST_PV="${RUST_MAX_VER}"
 RUSTFLAGS_HARDENED_USE_CASES="multithreaded-confidential network p2p plugin secure-critical sensitive-data server untrusted-data"
 SECURE_VERSION_RUST_EBUILD_UPDATE=1793670667
 
-GSTREAMER_RS_COMMIT="3a174f1023fa292acc8afd7c12f7aa4aa663d252" # The ID from GIT_CRATES variable below at the [gstreamer] row
+GSTREAMER_RS_COMMIT="75f747f64dc2297fc918f230babc24a7e74f7d23" # The ID from GIT_CRATES variable below at the [gstreamer] row
 
 MODULES=(
 	"analytics"
@@ -185,32 +186,33 @@ CRATES="
 addr2line-0.24.2
 adler2-2.0.1
 aead-0.5.2
-aegis-0.9.20
+aegis-0.9.22
 aes-0.8.4
+aes-0.9.4
 aes-gcm-0.10.3
-ahash-0.8.12
+ahash-0.8.17
 aho-corasick-1.1.5
 aligned-0.4.3
 aligned-vec-0.5.0
 aligned-vec-0.6.4
-allocator-api2-0.2.21
+allocator-api2-0.2.22
 allocator-api2-0.4.0
-android_system_properties-0.1.6
-anstream-1.0.0
-anstyle-1.0.14
-anstyle-parse-1.0.0
-anstyle-query-1.1.5
-anstyle-wincon-3.0.11
+android_system_properties-0.1.7
+anstream-1.0.1
+anstyle-1.0.15
+anstyle-parse-1.0.1
+anstyle-query-1.1.6
+anstyle-wincon-3.0.12
 antithesis_sdk-0.3.0
-anyhow-1.0.104
+anyhow-1.0.105
 anymap3-1.1.0
 arbitrary-1.4.2
-arc-swap-1.9.3
+arc-swap-1.9.5
 arg_enum_proc_macro-0.3.4
 aristo-0.4.1
 aristo-macros-0.4.1
 array-init-2.1.0
-arrayvec-0.7.8
+arrayvec-0.7.9
 ash-0.38.0+1.3.281
 asn1-rs-0.7.2
 asn1-rs-derive-0.6.0
@@ -220,15 +222,18 @@ assoc-0.1.3
 async-channel-2.5.0
 async-compression-0.4.36
 async-lock-3.4.1
-async-recursion-1.1.1
 async-stream-0.3.6
 async-stream-impl-0.3.6
-async-task-4.7.1
+async-task-4.8.0
 async-trait-0.1.89
 async-tungstenite-0.35.0
 atomic_float-1.1.0
 atomic_refcell-0.1.14
 atomic-waker-1.1.2
+audioadapter-5.0.0
+audioadapter-buffers-5.2.0
+audioadapter-sample-5.2.0
+audio-codec-algorithms-0.8.1
 autocfg-1.5.1
 av1-grain-0.2.4
 av-data-0.4.4
@@ -241,36 +246,36 @@ awint_ext-0.19.0
 awint_internals-0.19.0
 awint_macro_internals-0.19.0
 awint_macros-0.19.0
-aws-config-1.13.0
-aws-credential-types-1.3.1
-aws-lc-rs-1.19.0
-aws-lc-sys-0.47.0
-aws-runtime-1.10.2
-aws-sdk-kinesisvideo-1.122.0
-aws-sdk-kinesisvideosignaling-1.119.0
-aws-sdk-polly-1.127.0
-aws-sdk-s3-1.157.0
-aws-sdk-sso-1.119.0
-aws-sdk-sts-1.124.0
-aws-sdk-transcribestreaming-1.126.0
-aws-sdk-translate-1.120.0
-aws-sigv4-1.6.4
+aws-config-1.14.0
+aws-credential-types-1.3.2
+aws-lc-rs-1.20.0
+aws-lc-sys-0.48.0
+aws-runtime-1.11.0
+aws-sdk-kinesisvideo-1.128.0
+aws-sdk-kinesisvideosignaling-1.125.0
+aws-sdk-polly-1.135.0
+aws-sdk-s3-1.165.0
+aws-sdk-sso-1.125.0
+aws-sdk-sts-1.133.0
+aws-sdk-transcribestreaming-1.132.0
+aws-sdk-translate-1.126.0
+aws-sigv4-1.7.0
 aws-smithy-async-1.3.1
-aws-smithy-cbor-0.64.1
-aws-smithy-checksums-0.65.0
+aws-smithy-cbor-0.64.3
+aws-smithy-checksums-0.65.2
 aws-smithy-eventstream-0.61.6
 aws-smithy-http-0.64.3
-aws-smithy-http-client-1.5.2
-aws-smithy-json-0.65.1
-aws-smithy-observability-0.3.0
-aws-smithy-query-0.64.0
-aws-smithy-runtime-1.16.2
-aws-smithy-runtime-api-1.19.2
+aws-smithy-http-client-1.6.1
+aws-smithy-json-0.65.2
+aws-smithy-observability-0.3.1
+aws-smithy-query-0.64.1
+aws-smithy-runtime-1.17.1
+aws-smithy-runtime-api-1.23.0
 aws-smithy-runtime-api-macros-1.2.0
-aws-smithy-schema-1.1.2
-aws-smithy-types-1.9.1
-aws-smithy-xml-0.64.1
-aws-types-1.7.0
+aws-smithy-schema-1.3.1
+aws-smithy-types-1.10.0
+aws-smithy-xml-0.64.3
+aws-types-1.8.0
 backtrace-0.3.74
 base16ct-1.0.0
 base32-0.5.1
@@ -285,7 +290,8 @@ bindgen-0.69.5
 bindgen-0.70.1
 bindgen-0.71.1
 bindgen-0.72.1
-bit_field-0.10.3
+bindgen-0.73.2
+bit_field-0.10.4
 bitflags-1.3.2
 bitflags-2.13.2
 bitreader-0.3.11
@@ -297,12 +303,12 @@ bitvec-1.1.1
 block2-0.5.1
 block2-0.6.2
 block-buffer-0.10.4
-block-buffer-0.12.1
+block-buffer-0.12.2
 bon-3.10.3
 bon-macros-3.10.3
 branches-0.4.6
 bs58-0.5.1
-bstr-1.13.1
+bstr-1.14.0
 buildid-1.1.0
 built-0.7.6
 built-0.8.1
@@ -336,17 +342,17 @@ burn-vision-0.22.1
 burn-wgpu-0.22.1
 bytemuck-1.25.2
 bytemuck_derive-1.11.0
-byteorder-1.5.0
+byteorder-1.5.1
 byteorder-lite-0.1.0
 byteorder_slice-3.0.0
-bytes-1.12.1
+bytes-1.12.2
 byte-slice-cast-1.2.3
 bytes-utils-0.1.4
 bzip2-0.4.4
 bzip2-sys-0.1.13+1.0.8
 c2rust-bitfields-0.20.0
 c2rust-bitfields-derive-0.20.0
-cc-1.11.0
+cc-1.14.0
 cdg-0.1.0
 cdg_renderer-0.8.0
 cdp-types-0.3.0
@@ -357,43 +363,44 @@ cexpr-0.6.0
 cfg_aliases-0.2.2
 cfg_block-0.1.1
 cfg-expr-0.15.8
-cfg-expr-0.20.10
+cfg-expr-0.17.2
 cfg-if-1.0.5
 chacha20-0.10.2
-chrono-0.4.45
+chrono-0.4.46
 ciborium-0.2.2
 ciborium-io-0.2.2
 ciborium-ll-0.2.2
 cipher-0.4.4
+cipher-0.5.2
 clang-sys-1.9.1
-clap-4.6.7
-clap_builder-4.6.7
-clap_derive-4.6.7
-clap_lex-1.1.1
+clap-4.6.10
+clap_builder-4.6.10
+clap_derive-4.6.9
+clap_lex-1.1.2
 claxon-0.4.3
 cmake-0.1.58
 cmov-0.5.4
 codespan-reporting-0.13.1
-colorchoice-1.0.5
+colorchoice-1.0.6
 colored-3.1.1
 color-name-1.2.0
 color_quant-1.1.0
 color-thief-0.2.2
-combine-4.6.9
-compression-codecs-0.4.47
+combine-4.6.10
+compression-codecs-0.4.49
 compression-core-0.4.34
 concurrent-queue-2.5.0
-console-0.16.6
+console-0.16.8
 constant_time_eq-0.1.5
 constcat-0.6.1
 const_fn-0.4.12
-const-oid-0.10.2
+const-oid-0.10.3
 const-oid-0.9.6
-const-random-0.1.18
-const-random-macro-0.1.16
+const-random-0.1.19
+const-random-macro-0.1.17
 convert_case-0.10.0
 convert_case-0.11.0
-cookie-0.18.2
+cookie-0.18.4
 cookie-factory-0.3.3
 cookie_store-0.22.0
 core-foundation-0.10.1
@@ -401,9 +408,9 @@ core-foundation-0.9.4
 core-foundation-sys-0.8.7
 cpubits-0.1.1
 cpufeatures-0.2.17
-cpufeatures-0.3.1
+cpufeatures-0.3.2
 crc32c-0.6.9
-crc32fast-1.5.4
+crc32fast-1.5.6
 crc-fast-1.10.0
 critical-section-1.2.0
 crossbeam-channel-0.5.17
@@ -411,36 +418,37 @@ crossbeam-deque-0.8.8
 crossbeam-epoch-0.9.21
 crossbeam-utils-0.8.23
 crunchy-0.2.4
-crypto-bigint-0.7.10
+crypto-bigint-0.7.12
 crypto-common-0.1.7
 crypto-common-0.2.2
 csound-0.1.8
 csound-sys-0.1.2
+ctr-0.10.1
 ctr-0.9.2
 ctrlc-3.5.2
-ctutils-0.4.8
-cubecl-0.11.3
-cubecl-common-0.11.3
-cubecl-core-0.11.3
-cubecl-cpp-0.11.3
-cubecl-cpu-0.11.3
-cubecl-cuda-0.11.3
-cubecl-environment-0.11.3
-cubecl-hip-0.11.3
-cubecl-hip-sys-7.14.6085001
-cubecl-ir-0.11.3
-cubecl-llvm-0.11.3
-cubecl-macros-0.11.3
-cubecl-macros-internal-0.11.3
-cubecl-metal-0.11.3
-cubecl-monitoring-0.11.3
-cubecl-opt-0.11.3
-cubecl-runtime-0.11.3
-cubecl-server-0.11.3
-cubecl-spirv-0.11.3
-cubecl-std-0.11.3
-cubecl-wgpu-0.11.3
-cubecl-zspace-0.11.3
+ctutils-0.4.9
+cubecl-0.11.4
+cubecl-common-0.11.4
+cubecl-core-0.11.4
+cubecl-cpp-0.11.4
+cubecl-cpu-0.11.4
+cubecl-cuda-0.11.4
+cubecl-environment-0.11.4
+cubecl-hip-0.11.4
+cubecl-hip-sys-7.14.6085002
+cubecl-ir-0.11.4
+cubecl-llvm-0.11.4
+cubecl-macros-0.11.4
+cubecl-macros-internal-0.11.4
+cubecl-metal-0.11.4
+cubecl-monitoring-0.11.4
+cubecl-opt-0.11.4
+cubecl-runtime-0.11.4
+cubecl-server-0.11.4
+cubecl-spirv-0.11.4
+cubecl-std-0.11.4
+cubecl-wgpu-0.11.4
+cubecl-zspace-0.11.4
 cubek-0.3.1
 cubek-attention-0.3.1
 cubek-convolution-0.3.1
@@ -465,7 +473,7 @@ darling_core-0.24.1
 darling_macro-0.20.11
 darling_macro-0.21.3
 darling_macro-0.24.1
-dash-mpd-0.20.5
+dash-mpd-core-0.1.0
 dasp-0.11.0
 dasp_envelope-0.11.0
 dasp_frame-0.11.0
@@ -480,10 +488,7 @@ dasp_window-0.11.1
 data-encoding-2.11.1
 dav1d-0.11.1
 dav1d-sys-0.8.2
-deepgram-0.11.0
-defmt-1.1.1
-defmt-macros-1.1.1
-defmt-parser-1.0.0
+deepgram-0.14.0
 der-0.7.10
 der-0.8.3
 deranged-0.5.9
@@ -513,18 +518,14 @@ dyn-clone-1.0.20
 dyn-stack-0.13.2
 dyn-stack-macros-0.1.3
 easyfft-0.4.2
-ebml-iterable-0.7.1
-ebml-iterable-specification-0.4.0
-ebml-iterable-specification-derive-0.4.0
 ebur128-0.1.11
-ecdsa-0.17.0
+ecdsa-0.17.1
 ed25519-1.5.3
-edit-distance-2.2.2
 either-1.19.0
 elliptic-curve-0.14.3
 embassy-futures-0.1.2
-embassy-time-0.5.1
-embassy-time-driver-0.2.2
+embassy-time-0.5.2
+embassy-time-driver-0.2.3
 embedded-hal-0.2.7
 embedded-hal-1.0.0
 embedded-hal-async-1.0.0
@@ -534,15 +535,15 @@ enum-as-inner-0.6.1
 enumn-0.1.14
 enumset-1.1.15
 enumset_derive-0.15.1
-env_filter-2.0.0
+env_filter-2.1.0
 env_logger-0.10.2
-env_logger-0.11.11
+env_logger-0.11.13
 equator-0.4.2
 equator-macro-0.4.2
 equivalent-1.0.3
-errno-0.3.14
+errno-0.3.15
 etcetera-0.11.0
-etherparse-0.21.0
+etherparse-0.21.1
 event-listener-5.4.2
 event-listener-strategy-0.5.4
 exr-1.74.0
@@ -555,10 +556,9 @@ ff-0.14.0
 fiat-crypto-0.2.9
 field-offset-0.3.6
 filetime-0.2.27
-find-msvc-tools-0.1.15
-fixedbitset-0.4.2
-fixedbitset-0.5.7
-flate2-1.1.10
+find-msvc-tools-0.1.18
+fixedbitset-0.5.9
+flate2-1.1.11
 float4-0.2.0
 float8-0.7.0
 float-ord-0.3.2
@@ -566,17 +566,17 @@ flume-0.12.0
 fnv-1.0.7
 foldhash-0.1.5
 foldhash-0.2.0
-form_urlencoded-1.2.2
+form_urlencoded-1.2.3
 fs_extra-1.3.0
 fslock-0.2.1
 fst-0.4.7
 funty-2.0.0
-futures-0.3.31
+futures-0.3.34
 futures-channel-0.3.34
 futures-core-0.3.34
-futures-executor-0.3.31
+futures-executor-0.3.34
 futures-io-0.3.34
-futures-lite-2.6.1
+futures-lite-2.7.0
 futures-macro-0.3.34
 futures-sink-0.3.34
 futures-task-0.3.34
@@ -600,7 +600,7 @@ generic_singleton-0.5.1
 getifaddrs-0.6.2
 getrandom-0.2.17
 getrandom-0.3.4
-getrandom-0.4.3
+getrandom-0.4.4
 ghash-0.5.1
 gif-0.13.3
 gif-0.14.2
@@ -613,17 +613,16 @@ governor-0.10.4
 gpu-allocator-0.28.0
 group-0.14.0
 h2-0.3.27
-h2-0.4.20
+h2-0.4.21
 half-2.7.1
 hashbrown-0.12.3
 hashbrown-0.13.2
 hashbrown-0.14.5
 hashbrown-0.15.5
 hashbrown-0.16.1
-hashbrown-0.17.1
+hashbrown-0.17.2
 headers-0.4.2
 headers-core-0.3.0
-heck-0.4.1
 heck-0.5.0
 hermit-abi-0.5.3
 hex-0.4.3
@@ -633,9 +632,9 @@ hmac-0.12.1
 hmac-0.13.0
 home-0.5.5
 hound-3.5.1
-hrtf-0.8.1
+hrtf-0.10.0
 http-0.2.12
-http-1.5.0
+http-1.6.0
 httparse-1.10.1
 http-body-0.4.6
 http-body-1.1.0
@@ -643,10 +642,9 @@ http-body-util-0.1.5
 httpdate-1.0.3
 human_bytes-0.4.3
 humantime-2.4.0
-hxdmp-0.2.1
-hybrid-array-0.4.15
+hybrid-array-0.4.16
 hyper-0.14.32
-hyper-1.12.0
+hyper-1.13.1
 hyper-proxy2-0.1.0
 hyper-rustls-0.24.2
 hyper-rustls-0.26.0
@@ -656,7 +654,7 @@ hyphenation-0.8.4
 hyphenation_commons-0.8.4
 iana-time-zone-0.1.65
 iana-time-zone-haiku-0.1.2
-icu_collator-2.4.0
+icu_collator-2.4.1
 icu_collator_data-2.4.0
 icu_collections-1.5.0
 icu_collections-2.4.0
@@ -689,32 +687,37 @@ image_hasher-3.1.1
 image-webp-0.2.0
 imgref-1.12.3
 indexmap-1.9.3
-indexmap-2.14.2
+indexmap-2.15.0
 indicatif-0.18.6
 inflections-1.1.1
 inout-0.1.4
+inout-0.2.6
 internment-0.8.1
 interpolate_name-0.2.4
 intrusive-collections-0.9.7
 inventory-0.3.25
-io-uring-0.7.15
-ipnet-2.12.2
+io-uring-0.7.17
+ipnet-2.12.3
 is-docker-0.2.0
 iso8601-0.6.6
 is-terminal-0.4.17
 is_terminal_polyfill-1.48.2
 is-wsl-0.4.0
-itertools-0.11.0
 itertools-0.12.1
 itertools-0.13.0
 itertools-0.14.0
 itertools-0.15.0
-itoa-1.0.18
-jiff-0.2.39
-jiff-core-0.1.2
-jiff-static-0.2.39
-jiff-tzdb-0.1.9
+itoa-1.0.19
+jiff-0.2.46
+jiff-1.1.1
+jiff-core-0.1.8
+jiff-core-1.1.1
+jiff-static-0.2.46
+jiff-static-1.1.1
+jiff-tzdb-0.1.10
+jiff-tzdb-1.0.0
 jiff-tzdb-platform-0.1.3
+jiff-tzdb-platform-1.0.0
 jni-0.21.1
 jni-0.22.4
 jni-macros-0.22.4
@@ -727,7 +730,7 @@ jsonwebtoken-10.4.0
 js-sys-0.3.107
 khronos_api-3.1.0
 khronos-egl-6.0.0
-kio-0.5.9
+kio-0.6.4
 kstring-2.0.0
 lazycell-1.3.0
 lazy_static-1.5.1
@@ -736,9 +739,9 @@ lewton-0.10.2
 libc-0.2.191
 libfuzzer-sys-0.4.13
 libloading-0.8.8
-libloading-0.9.0
+libloading-0.9.1
 liblzma-0.4.9
-liblzma-sys-0.4.9
+liblzma-sys-0.4.10
 libm-0.2.16
 libredox-0.1.25
 librespot-audio-0.8.0
@@ -756,20 +759,24 @@ linux-raw-sys-0.12.1
 linux-raw-sys-0.4.15
 litemap-0.7.3
 litemap-0.8.3
-litrs-1.0.1
-livekit-api-0.5.6
-livekit-common-0.1.6
-livekit-protocol-0.7.13
-livekit-protocol-0.8.2
-livekit-runtime-0.4.0
-llvm-sys-231.0.2
+litrs-1.1.0
+livekit-api-0.10.2
+livekit-common-0.1.7
+livekit-net-0.1.4
+livekit-net-0.2.0
+livekit-protocol-0.8.3
+livekit-region-0.1.2
+livekit-signaling-0.1.9
+livekit-signaling-0.2.0
+livekit-token-0.4.1
+llvm-sys-231.0.4
 lock_api-0.4.14
 log-0.3.9
 log-0.4.35
 loom-0.7.2
 loop9-0.1.5
 lru-0.18.5
-lru-0.19.0
+lru-0.19.2
 lru-slab-0.1.3
 m3u8-rs-6.0.1
 macerator-0.5.2
@@ -778,28 +785,27 @@ matchers-0.2.0
 matrixmultiply-0.3.11
 maybe-rayon-0.1.1
 md-5-0.11.0
-memchr-2.8.3
+memchr-2.8.4
 memmap2-0.9.12
 memoffset-0.9.1
 miette-7.6.0
 miette-derive-7.6.0
-mime-0.3.17
+mime-0.3.18
 mime_guess-2.0.5
 minicbor-2.3.1
 minimal-lexical-0.2.1
 miniz_oxide-0.8.9
 miniz_oxide-0.9.1
-mio-1.2.4
+mio-1.2.6
 moddef-0.3.0
 more-asserts-0.3.1
-mp4-atom-0.15.0
+mp4-atom-0.17.1
 muldiv-1.0.1
 multimap-0.10.1
-multimap-0.8.3
 mutants-0.0.3
-mykey-1.0.0
-naga-30.0.1
-naga-types-30.0.1
+mykey-2.3.1
+naga-30.0.2
+naga-types-30.0.2
 nasm-rs-0.3.2
 nb-0.1.3
 nb-1.1.0
@@ -807,7 +813,7 @@ ndarray-0.16.1
 ndarray-0.17.2
 ndk-sys-0.6.0+11769913
 new_debug_unreachable-1.0.6
-nix-0.31.3
+nix-0.31.4
 nnnoiseless-0.5.2
 nom-7.1.3
 nom-8.0.0
@@ -870,24 +876,18 @@ ordered-float-5.4.0
 os_info-3.15.0
 outref-0.5.2
 owo-colors-3.5.0
-oxideav-core-0.1.41
-oxideav-pixfmt-0.1.11
-oxideav-subtitle-0.1.4
 p256-0.14.0
 pack1-1.1.0
 parking-2.2.1
 parking_lot-0.12.5
 parking_lot_core-0.9.12
-parse_link_header-0.4.1
+parse_link_header-0.4.3
 password-hash-0.4.2
 paste-1.0.15
 pastey-0.1.1
 pastey-0.2.3
-pbjson-0.6.0
 pbjson-0.9.0
-pbjson-build-0.6.2
 pbjson-build-0.9.0
-pbjson-types-0.6.0
 pbjson-types-0.9.0
 pbkdf2-0.11.0
 pbkdf2-0.12.2
@@ -896,11 +896,10 @@ pem-3.0.6
 pem-rfc7468-0.7.0
 pem-rfc7468-1.0.0
 percent-encoding-2.3.2
-petgraph-0.6.5
 petgraph-0.8.3
 pin-project-1.1.10
 pin-project-internal-1.1.10
-pin-project-lite-0.2.17
+pin-project-lite-0.2.19
 pin-utils-0.1.1
 pkcs1-0.7.5
 pkcs8-0.10.2
@@ -933,14 +932,11 @@ proc-macro2-1.0.107
 proc-macro-crate-3.5.0
 profiling-1.0.18
 profiling-procmacros-1.0.18
-prost-0.12.3
-prost-0.14.4
-prost-build-0.12.3
-prost-build-0.14.4
-prost-derive-0.12.3
-prost-derive-0.14.4
-prost-types-0.12.3
-prost-types-0.14.4
+progenitor-client-0.15.1
+prost-0.14.6
+prost-build-0.14.6
+prost-derive-0.14.6
+prost-types-0.14.6
 protobuf-3.7.2
 protobuf-codegen-3.7.2
 protobuf-json-mapping-3.7.2
@@ -950,11 +946,11 @@ psl-types-2.0.11
 publicsuffix-2.3.0
 pulp-0.22.3
 pulp-wasm-simd-flag-0.1.1
-pyo3-0.29.3
-pyo3-build-config-0.29.3
-pyo3-ffi-0.29.3
-pyo3-macros-0.29.3
-pyo3-macros-backend-0.29.3
+pyo3-0.30.1
+pyo3-build-config-0.30.1
+pyo3-ffi-0.30.1
+pyo3-macros-0.30.1
+pyo3-macros-backend-0.30.1
 pytorch-reader-0.22.1
 qoi-0.4.1
 quick-error-2.0.1
@@ -965,7 +961,7 @@ quinn-proto-0.11.19
 quinn-udp-0.5.4
 quote-1.0.47
 radium-0.7.0
-rand-0.10.3
+rand-0.10.5
 rand-0.8.8
 rand-0.9.5
 rand_chacha-0.3.1
@@ -975,11 +971,11 @@ rand_core-0.6.4
 rand_core-0.9.5
 rand_distr-0.5.1
 rand_distr-0.6.0
-rand_pcg-0.10.2
+rand_pcg-0.10.3
 rand_pcg-0.3.1
 range-alloc-0.1.5
 rapidhash-4.5.1
-raptorq-2.0.1
+raptorq-2.0.2
 rav1e-0.7.1
 rav1e-0.8.1
 ravif-0.11.5
@@ -999,11 +995,11 @@ redox_users-0.5.3
 ref-cast-1.0.25
 ref-cast-impl-1.0.25
 r-efi-5.3.0
-r-efi-6.0.0
-regex-1.13.1
-regex-automata-0.4.18
+r-efi-7.2.0
+regex-1.13.2
+regex-automata-0.4.19
 regex-lite-0.1.9
-regex-syntax-0.8.11
+regex-syntax-0.8.12
 renderdoc-sys-1.1.0
 reqwest-0.12.28
 reqwest-0.13.5
@@ -1014,9 +1010,9 @@ roaring-0.11.5
 rqrr-0.11.0
 rsa-0.9.10
 rtcp-types-0.3.0
-rtp-types-0.1.2
-rtsp-types-0.1.3
-rubato-0.14.1
+rtp-types-0.2.0
+rtsp-types-0.2.0
+rubato-5.1.1
 rustc_apfloat-0.2.3+llvm-462a31f5a5ab
 rustc-demangle-0.1.28
 rustc-hash-1.1.0
@@ -1030,16 +1026,16 @@ rustix-0.38.44
 rustix-1.1.6
 rustls-0.21.12
 rustls-0.22.4
-rustls-0.23.46
+rustls-0.23.49
 rustls-native-certs-0.7.3
 rustls-native-certs-0.8.5
 rustls-pemfile-2.2.0
-rustls-pki-types-1.15.1
+rustls-pki-types-1.16.0
 rustls-platform-verifier-0.7.1
 rustls-platform-verifier-android-0.2.0
 rustls-webpki-0.101.7
 rustls-webpki-0.102.8
-rustls-webpki-0.103.16
+rustls-webpki-0.103.17
 rustversion-1.0.23
 ryu-1.0.22
 safe_arch-0.7.4
@@ -1061,18 +1057,18 @@ security-framework-3.6.0
 security-framework-sys-2.16.0
 semver-1.0.28
 seq-macro-0.3.6
-serde-1.0.229
+serde-1.0.230
 serde_bytes-0.11.19
-serde_core-1.0.229
+serde_core-1.0.230
 serdect-0.4.3
-serde_derive-1.0.229
-serde_json-1.0.154
+serde_derive-1.0.230
+serde_json-1.0.157
 serde_path_to_error-0.1.20
 serde_spanned-0.6.9
-serde_spanned-1.1.2
+serde_spanned-1.1.3
 serde_urlencoded-0.7.1
-serde_with-3.24.0
-serde_with_macros-3.24.0
+serde_with-3.25.0
+serde_with_macros-3.25.0
 serial_test-3.5.0
 serial_test_derive-3.5.0
 sfv-0.15.0
@@ -1080,7 +1076,7 @@ sha1-0.10.7
 sha1-0.11.0
 sha1_smol-1.0.1
 sha2-0.10.9
-sha2-0.11.1
+sha2-0.11.3
 sha256-1.6.0
 shannon-0.2.0
 sharded-slab-0.1.7
@@ -1089,27 +1085,27 @@ shlex-1.3.0
 shlex-2.0.1
 shuttle-0.8.1
 signal-hook-0.4.6
-signal-hook-registry-1.4.8
+signal-hook-registry-1.4.9
 signalsmith-stretch-0.1.3
 signature-1.6.4
 signature-2.2.0
 signature-3.0.0
 simd-adler32-0.3.10
-simd_cesu8-1.2.0
-simd_helpers-0.1.0
+simd_cesu8-1.2.1
+simd_helpers-0.1.1
 simdutf8-0.1.5
 simsimd-6.5.16
-siphasher-1.0.4
-skia-bindings-0.153.3
-skia-safe-0.153.3
+siphasher-1.0.5
+skia-bindings-0.157.0
+skia-safe-0.157.0
 slab-0.4.12
 slotmap-1.1.1
-smallvec-1.16.4
+smallvec-1.16.6
 smawk-0.3.3
 socket2-0.5.10
-socket2-0.6.5
+socket2-0.6.7
 sodiumoxide-0.2.7
-softaes-0.1.7
+softaes-0.1.8
 spin-0.10.1
 spin-0.12.3
 spin-0.9.9
@@ -1121,7 +1117,6 @@ sprintf-0.4.3
 stable_deref_trait-1.2.1
 static_assertions-1.1.0
 strength_reduce-0.2.4
-strip-ansi-escapes-0.2.1
 strsim-0.11.1
 strum-0.26.3
 strum_macros-0.26.4
@@ -1137,8 +1132,8 @@ symphonia-metadata-0.5.5
 symphonia-utils-xiph-0.5.5
 syn-1.0.109
 syn-2.0.114
-syn-3.0.9
-sync_wrapper-1.0.2
+syn-3.0.10
+sync_wrapper-1.0.3
 synstructure-0.13.2
 synstructure-0.14.0
 sysctl-0.6.0
@@ -1147,20 +1142,18 @@ sysinfo-0.39.6
 system-configuration-0.7.0
 system-configuration-sys-0.6.0
 system-deps-6.2.2
-system-deps-7.0.4
+system-deps-7.0.3
 system-deps-9.0.1
 tap-1.0.1
 tar-0.4.46
 target-lexicon-0.12.16
-target-lexicon-0.13.5
+target-lexicon-0.13.6
 tch-0.22.0
 tempfile-3.27.0
 termcolor-1.4.1
-test-log-0.2.14
-test-log-macros-0.2.14
 test-with-0.16.3
 test-with-derive-0.16.3
-textdistance-1.1.1
+textdistance-1.1.2
 text_placeholder-0.5.1
 textwrap-0.16.1
 thiserror-1.0.69
@@ -1176,7 +1169,7 @@ tiny-keccak-2.0.2
 tinystr-0.7.6
 tinystr-0.8.5
 tinyvec-1.13.3
-tokio-1.54.1
+tokio-1.54.2
 tokio-macros-2.7.2
 tokio-rustls-0.24.1
 tokio-rustls-0.25.0
@@ -1186,15 +1179,15 @@ tokio-tungstenite-0.28.0
 tokio-tungstenite-0.29.0
 tokio-util-0.7.20
 toml-0.8.23
-toml-1.1.8+spec-1.1.0
+toml-1.2.3+spec-1.1.0
 toml_datetime-0.6.11
 toml_datetime-0.7.1
-toml_datetime-1.1.2+spec-1.1.0
+toml_datetime-1.1.3+spec-1.1.0
 toml_edit-0.22.27
 toml_edit-0.23.5
-toml_edit-0.25.17+spec-1.1.0
-toml_parser-1.1.5+spec-1.1.0
-toml_writer-1.1.3+spec-1.1.0
+toml_edit-0.25.21+spec-1.1.0
+toml_parser-1.1.7+spec-1.1.0
+toml_writer-1.2.0+spec-1.1.0
 torch-sys-0.22.0
 tower-0.5.3
 tower-http-0.6.11
@@ -1210,20 +1203,20 @@ tracing-core-0.1.36
 tracing-log-0.2.0
 tracing-subscriber-0.3.23
 transpose-0.2.3
-triple_arena-0.15.1
+triple_arena-0.15.2
 try-lock-0.2.5
 tungstenite-0.28.0
 tungstenite-0.29.0
 tungstenite-0.30.0
-turso-0.8.3
-turso_core-0.8.3
-turso_ext-0.8.3
-turso_macros-0.8.3
-turso_parser-0.8.3
-turso_sdk_kit-0.8.3
-turso_sdk_kit_macros-0.8.3
-turso_sync_engine-0.8.3
-turso_sync_sdk_kit-0.8.3
+turso-0.8.4
+turso_core-0.8.4
+turso_ext-0.8.4
+turso_macros-0.8.4
+turso_parser-0.8.4
+turso_sdk_kit-0.8.4
+turso_sdk_kit_macros-0.8.4
+turso_sync_engine-0.8.4
+turso_sync_sdk_kit-0.8.4
 twox-hash-2.1.5
 tynm-0.2.0
 typed-path-0.13.0
@@ -1244,7 +1237,7 @@ untrusted-0.9.0
 ureq-2.10.1
 ureq-3.4.2
 ureq-proto-0.6.5
-url-2.5.8
+url-2.5.9
 urlencoding-2.1.3
 url-escape-0.1.2
 utf16_iter-1.0.5
@@ -1253,7 +1246,7 @@ utf8-chars-3.0.7
 utf8_iter-1.0.4
 utf8parse-0.2.2
 utf8-zero-0.8.1
-uuid-1.29.0
+uuid-1.29.3
 va_list-0.1.4
 valuable-0.1.1
 variadics_please-2.0.0
@@ -1265,15 +1258,15 @@ vergen-lib-9.1.0
 version_check-0.9.5
 version-compare-0.2.1
 v_frame-0.3.8
+visibility-0.1.1
 void-1.0.2
 vsimd-0.8.0
-vte-0.14.1
 vvdec-0.6.11
 vvdec-sys-0.7.0
 waker-fn-1.2.0
-walkdir-2.5.0
+walkdir-2.5.1
 want-0.3.2
-warp-0.4.3
+warp-0.4.4
 wasi-0.11.1+wasi-snapshot-preview1
 wasip2-1.0.4+wasi-0.2.12
 wasm-bindgen-0.2.130
@@ -1283,7 +1276,6 @@ wasm-bindgen-macro-support-0.2.130
 wasm-bindgen-shared-0.2.130
 wasm-streams-0.5.0
 wayland-sys-0.31.8
-webm-iterable-0.7.1
 webpki-0.22.4
 webpki-root-certs-1.0.7
 webpki-roots-0.26.11
@@ -1291,17 +1283,17 @@ webpki-roots-1.0.7
 web-sys-0.3.107
 web-time-1.1.0
 web-transport-proto-0.6.4
-web-transport-quinn-0.12.1
-web-transport-trait-0.4.0
+web-transport-quinn-0.13.6
+web-transport-trait-0.5.3
 weezl-0.1.12
-wgpu-30.0.1
-wgpu-core-30.0.1
-wgpu-core-deps-apple-30.0.1
-wgpu-core-deps-emscripten-30.0.1
-wgpu-core-deps-windows-linux-android-30.0.1
-wgpu-hal-30.0.1
-wgpu-naga-bridge-30.0.1
-wgpu-types-30.0.1
+wgpu-30.0.2
+wgpu-core-30.0.2
+wgpu-core-deps-apple-30.0.2
+wgpu-core-deps-emscripten-30.0.2
+wgpu-core-deps-windows-linux-android-30.0.2
+wgpu-hal-30.0.2
+wgpu-naga-bridge-30.0.2
+wgpu-types-30.0.2
 which-4.4.2
 whisper-rs-0.16.0
 whisper-rs-sys-0.15.0
@@ -1311,6 +1303,7 @@ winapi-0.3.9
 winapi-i686-pc-windows-gnu-0.4.0
 winapi-util-0.1.11
 winapi-x86_64-pc-windows-gnu-0.4.0
+windowfunctions-0.1.1
 windows-0.56.0
 windows-0.58.0
 windows-0.61.3
@@ -1347,6 +1340,7 @@ windows-implement-0.60.2
 windows-interface-0.56.0
 windows-interface-0.58.0
 windows-interface-0.59.3
+windows-link-0.101.0
 windows-link-0.1.3
 windows-link-0.2.1
 windows-numerics-0.2.0
@@ -1385,7 +1379,7 @@ windows_x86_64_msvc-0.48.5
 windows_x86_64_msvc-0.52.6
 windows_x86_64_msvc-0.53.1
 winnow-0.7.15
-winnow-1.0.4
+winnow-1.0.5
 wit-bindgen-0.57.1
 wnaf-0.14.1
 wrapcenum-derive-0.4.1
@@ -1400,7 +1394,7 @@ xml-1.4.0
 xmlparser-0.13.6
 xml-rs-0.8.27
 xmltree-0.12.0
-xxhash-rust-0.8.19
+xxhash-rust-0.8.21
 y4m-0.8.0
 yansi-1.0.1
 yasna-0.5.2
@@ -1408,8 +1402,8 @@ yoke-0.7.4
 yoke-0.8.4
 yoke-derive-0.7.5
 yoke-derive-0.8.4
-zerocopy-0.8.63
-zerocopy-derive-0.8.63
+zerocopy-0.8.66
+zerocopy-derive-0.8.66
 zerofrom-0.1.8
 zerofrom-derive-0.1.6
 zeroize-1.8.2
@@ -1420,20 +1414,20 @@ zerovec-0.11.9
 zerovec-derive-0.10.4
 zerovec-derive-0.11.7
 zip-0.6.6
-zip-9.3.0
-zlib-rs-0.6.8
+zip-9.4.1
+zlib-rs-0.6.9
 zmij-1.0.19
 zstd-0.11.2+zstd.1.5.2
 zstd-safe-5.0.2+zstd.1.5.2
-zstd-sys-2.1.2+zstd.1.5.7
+zstd-sys-2.2.0+zstd.1.6.0
 zune-core-0.4.12
 zune-inflate-0.2.54
 zune-jpeg-0.4.21
 "
 
 declare -A GIT_CRATES=(
-[cairo-rs]="https://github.com/gtk-rs/gtk-rs-core;08a30b9cccafc82194cb24df13806a176f20b0ae;gtk-rs-core-%commit%/cairo" # 0.22.10
-[cairo-sys-rs]="https://github.com/gtk-rs/gtk-rs-core;08a30b9cccafc82194cb24df13806a176f20b0ae;gtk-rs-core-%commit%/cairo/sys" # 0.22.10
+[cairo-rs]="https://github.com/gtk-rs/gtk-rs-core;33d328cfce9cc79ce3475d242ba3ebf68cfe619a;gtk-rs-core-%commit%/cairo" # 0.22.11
+[cairo-sys-rs]="https://github.com/gtk-rs/gtk-rs-core;33d328cfce9cc79ce3475d242ba3ebf68cfe619a;gtk-rs-core-%commit%/cairo/sys" # 0.22.11
 [ffv1]="https://github.com/rust-av/ffv1;bd9eabfc14c9ad53c37b32279e276619f4390ab8;ffv1-%commit%" # 0.0.0
 [flavors]="https://github.com/rust-av/flavors;833508af656d298c269f2397c8541a084264d992;flavors-%commit%" # 0.2.0
 [gdk4]="https://github.com/gtk-rs/gtk4-rs;2fcbc1544689df84b4f607d4dd6e7be668482494;gtk4-rs-%commit%/gdk4" # 0.11.5
@@ -1444,64 +1438,64 @@ declare -A GIT_CRATES=(
 [gdk4-win32-sys]="https://github.com/gtk-rs/gtk4-rs;2fcbc1544689df84b4f607d4dd6e7be668482494;gtk4-rs-%commit%/gdk4-win32/sys" # 0.11.5
 [gdk4-x11]="https://github.com/gtk-rs/gtk4-rs;2fcbc1544689df84b4f607d4dd6e7be668482494;gtk4-rs-%commit%/gdk4-x11" # 0.11.5
 [gdk4-x11-sys]="https://github.com/gtk-rs/gtk4-rs;2fcbc1544689df84b4f607d4dd6e7be668482494;gtk4-rs-%commit%/gdk4-x11/sys" # 0.11.5
-[gdk-pixbuf]="https://github.com/gtk-rs/gtk-rs-core;08a30b9cccafc82194cb24df13806a176f20b0ae;gtk-rs-core-%commit%/gdk-pixbuf" # 0.22.10
-[gdk-pixbuf-sys]="https://github.com/gtk-rs/gtk-rs-core;08a30b9cccafc82194cb24df13806a176f20b0ae;gtk-rs-core-%commit%/gdk-pixbuf/sys" # 0.22.10
-[gio]="https://github.com/gtk-rs/gtk-rs-core;08a30b9cccafc82194cb24df13806a176f20b0ae;gtk-rs-core-%commit%/gio" # 0.22.10
-[gio-sys]="https://github.com/gtk-rs/gtk-rs-core;08a30b9cccafc82194cb24df13806a176f20b0ae;gtk-rs-core-%commit%/gio/sys" # 0.22.10
-[glib]="https://github.com/gtk-rs/gtk-rs-core;08a30b9cccafc82194cb24df13806a176f20b0ae;gtk-rs-core-%commit%/glib" # 0.22.10
-[glib-macros]="https://github.com/gtk-rs/gtk-rs-core;08a30b9cccafc82194cb24df13806a176f20b0ae;gtk-rs-core-%commit%/glib-macros" # 0.22.10
-[glib-sys]="https://github.com/gtk-rs/gtk-rs-core;08a30b9cccafc82194cb24df13806a176f20b0ae;gtk-rs-core-%commit%/glib/sys" # 0.22.10
-[gobject-sys]="https://github.com/gtk-rs/gtk-rs-core;08a30b9cccafc82194cb24df13806a176f20b0ae;gtk-rs-core-%commit%/glib/gobject-sys" # 0.22.10
-[graphene-rs]="https://github.com/gtk-rs/gtk-rs-core;08a30b9cccafc82194cb24df13806a176f20b0ae;gtk-rs-core-%commit%/graphene" # 0.22.10
-[graphene-sys]="https://github.com/gtk-rs/gtk-rs-core;08a30b9cccafc82194cb24df13806a176f20b0ae;gtk-rs-core-%commit%/graphene/sys" # 0.22.10
+[gdk-pixbuf]="https://github.com/gtk-rs/gtk-rs-core;33d328cfce9cc79ce3475d242ba3ebf68cfe619a;gtk-rs-core-%commit%/gdk-pixbuf" # 0.22.11
+[gdk-pixbuf-sys]="https://github.com/gtk-rs/gtk-rs-core;33d328cfce9cc79ce3475d242ba3ebf68cfe619a;gtk-rs-core-%commit%/gdk-pixbuf/sys" # 0.22.11
+[gio]="https://github.com/gtk-rs/gtk-rs-core;33d328cfce9cc79ce3475d242ba3ebf68cfe619a;gtk-rs-core-%commit%/gio" # 0.22.11
+[gio-sys]="https://github.com/gtk-rs/gtk-rs-core;33d328cfce9cc79ce3475d242ba3ebf68cfe619a;gtk-rs-core-%commit%/gio/sys" # 0.22.11
+[glib]="https://github.com/gtk-rs/gtk-rs-core;33d328cfce9cc79ce3475d242ba3ebf68cfe619a;gtk-rs-core-%commit%/glib" # 0.22.11
+[glib-macros]="https://github.com/gtk-rs/gtk-rs-core;33d328cfce9cc79ce3475d242ba3ebf68cfe619a;gtk-rs-core-%commit%/glib-macros" # 0.22.11
+[glib-sys]="https://github.com/gtk-rs/gtk-rs-core;33d328cfce9cc79ce3475d242ba3ebf68cfe619a;gtk-rs-core-%commit%/glib/sys" # 0.22.11
+[gobject-sys]="https://github.com/gtk-rs/gtk-rs-core;33d328cfce9cc79ce3475d242ba3ebf68cfe619a;gtk-rs-core-%commit%/glib/gobject-sys" # 0.22.11
+[graphene-rs]="https://github.com/gtk-rs/gtk-rs-core;33d328cfce9cc79ce3475d242ba3ebf68cfe619a;gtk-rs-core-%commit%/graphene" # 0.22.11
+[graphene-sys]="https://github.com/gtk-rs/gtk-rs-core;33d328cfce9cc79ce3475d242ba3ebf68cfe619a;gtk-rs-core-%commit%/graphene/sys" # 0.22.11
 [gsk4]="https://github.com/gtk-rs/gtk4-rs;2fcbc1544689df84b4f607d4dd6e7be668482494;gtk4-rs-%commit%/gsk4" # 0.11.5
 [gsk4-sys]="https://github.com/gtk-rs/gtk4-rs;2fcbc1544689df84b4f607d4dd6e7be668482494;gtk4-rs-%commit%/gsk4/sys" # 0.11.5
-[gstreamer-allocators]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-allocators" # 0.25.4
-[gstreamer-allocators-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-allocators/sys" # 0.25.4
-[gstreamer-analytics]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-analytics" # 0.25.4
-[gstreamer-analytics-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-analytics/sys" # 0.25.4
-[gstreamer-app]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-app" # 0.25.4
-[gstreamer-app-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-app/sys" # 0.25.4
-[gstreamer-audio]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-audio" # 0.25.4
-[gstreamer-audio-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-audio/sys" # 0.25.4
-[gstreamer-base]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-base" # 0.25.4
-[gstreamer-base-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-base/sys" # 0.25.4
-[gstreamer-check]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-check" # 0.25.4
-[gstreamer-check-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-check/sys" # 0.25.4
-[gstreamer-gl-egl]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-gl/egl" # 0.25.4
-[gstreamer-gl-egl-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-gl/egl/sys" # 0.25.4
-[gstreamer-gl]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-gl" # 0.25.4
-[gstreamer-gl-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-gl/sys" # 0.25.4
-[gstreamer-gl-wayland]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-gl/wayland" # 0.25.4
-[gstreamer-gl-wayland-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-gl/wayland/sys" # 0.25.4
-[gstreamer-gl-x11]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-gl/x11" # 0.25.4
-[gstreamer-gl-x11-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-gl/x11/sys" # 0.25.4
-[gstreamer]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer" # 0.25.4
-[gstreamer-net]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-net" # 0.25.4
-[gstreamer-net-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-net/sys" # 0.25.4
-[gstreamer-pbutils]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-pbutils" # 0.25.4
-[gstreamer-pbutils-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-pbutils/sys" # 0.25.4
-[gstreamer-rtp]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-rtp" # 0.25.4
-[gstreamer-rtp-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-rtp/sys" # 0.25.4
-[gstreamer-sdp]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-sdp" # 0.25.4
-[gstreamer-sdp-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-sdp/sys" # 0.25.4
-[gstreamer-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer/sys" # 0.25.4
-[gstreamer-tag]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-tag" # 0.25.4
-[gstreamer-tag-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-tag/sys" # 0.25.4
-[gstreamer-utils]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-utils" # 0.25.4
-[gstreamer-validate]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-validate" # 0.25.4
-[gstreamer-validate-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-validate/sys" # 0.25.4
-[gstreamer-video]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-video" # 0.25.4
-[gstreamer-video-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-video/sys" # 0.25.4
-[gstreamer-webrtc]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-webrtc" # 0.25.4
-[gstreamer-webrtc-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;3a174f1023fa292acc8afd7c12f7aa4aa663d252;gstreamer-rs-%commit%/gstreamer-webrtc/sys" # 0.25.4
+[gstreamer]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer" # 0.25.4
+[gstreamer-allocators]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-allocators" # 0.25.4
+[gstreamer-allocators-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-allocators/sys" # 0.25.4
+[gstreamer-analytics]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-analytics" # 0.25.4
+[gstreamer-analytics-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-analytics/sys" # 0.25.4
+[gstreamer-app]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-app" # 0.25.4
+[gstreamer-app-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-app/sys" # 0.25.4
+[gstreamer-audio]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-audio" # 0.25.4
+[gstreamer-audio-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-audio/sys" # 0.25.4
+[gstreamer-base]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-base" # 0.25.4
+[gstreamer-base-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-base/sys" # 0.25.4
+[gstreamer-check]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-check" # 0.25.4
+[gstreamer-check-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-check/sys" # 0.25.4
+[gstreamer-gl]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-gl" # 0.25.4
+[gstreamer-gl-egl]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-gl/egl" # 0.25.4
+[gstreamer-gl-egl-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-gl/egl/sys" # 0.25.4
+[gstreamer-gl-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-gl/sys" # 0.25.4
+[gstreamer-gl-wayland]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-gl/wayland" # 0.25.4
+[gstreamer-gl-wayland-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-gl/wayland/sys" # 0.25.4
+[gstreamer-gl-x11]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-gl/x11" # 0.25.4
+[gstreamer-gl-x11-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-gl/x11/sys" # 0.25.4
+[gstreamer-net]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-net" # 0.25.4
+[gstreamer-net-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-net/sys" # 0.25.4
+[gstreamer-pbutils]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-pbutils" # 0.25.4
+[gstreamer-pbutils-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-pbutils/sys" # 0.25.4
+[gstreamer-rtp]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-rtp" # 0.25.4
+[gstreamer-rtp-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-rtp/sys" # 0.25.4
+[gstreamer-sdp]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-sdp" # 0.25.4
+[gstreamer-sdp-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-sdp/sys" # 0.25.4
+[gstreamer-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer/sys" # 0.25.4
+[gstreamer-tag]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-tag" # 0.25.4
+[gstreamer-tag-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-tag/sys" # 0.25.4
+[gstreamer-utils]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-utils" # 0.25.4
+[gstreamer-validate]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-validate" # 0.25.4
+[gstreamer-validate-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-validate/sys" # 0.25.4
+[gstreamer-video]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-video" # 0.25.4
+[gstreamer-video-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-video/sys" # 0.25.4
+[gstreamer-webrtc]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-webrtc" # 0.25.4
+[gstreamer-webrtc-sys]="https://gitlab.freedesktop.org/gstreamer/gstreamer-rs;75f747f64dc2297fc918f230babc24a7e74f7d23;gstreamer-rs-%commit%/gstreamer-webrtc/sys" # 0.25.4
 [gtk4]="https://github.com/gtk-rs/gtk4-rs;2fcbc1544689df84b4f607d4dd6e7be668482494;gtk4-rs-%commit%/gtk4" # 0.11.5
 [gtk4-macros]="https://github.com/gtk-rs/gtk4-rs;2fcbc1544689df84b4f607d4dd6e7be668482494;gtk4-rs-%commit%/gtk4-macros" # 0.11.5
 [gtk4-sys]="https://github.com/gtk-rs/gtk4-rs;2fcbc1544689df84b4f607d4dd6e7be668482494;gtk4-rs-%commit%/gtk4/sys" # 0.11.5
-[pangocairo]="https://github.com/gtk-rs/gtk-rs-core;08a30b9cccafc82194cb24df13806a176f20b0ae;gtk-rs-core-%commit%/pangocairo" # 0.22.10
-[pangocairo-sys]="https://github.com/gtk-rs/gtk-rs-core;08a30b9cccafc82194cb24df13806a176f20b0ae;gtk-rs-core-%commit%/pangocairo/sys" # 0.22.10
-[pango]="https://github.com/gtk-rs/gtk-rs-core;08a30b9cccafc82194cb24df13806a176f20b0ae;gtk-rs-core-%commit%/pango" # 0.22.10
-[pango-sys]="https://github.com/gtk-rs/gtk-rs-core;08a30b9cccafc82194cb24df13806a176f20b0ae;gtk-rs-core-%commit%/pango/sys" # 0.22.10
+[pango]="https://github.com/gtk-rs/gtk-rs-core;33d328cfce9cc79ce3475d242ba3ebf68cfe619a;gtk-rs-core-%commit%/pango" # 0.22.11
+[pangocairo]="https://github.com/gtk-rs/gtk-rs-core;33d328cfce9cc79ce3475d242ba3ebf68cfe619a;gtk-rs-core-%commit%/pangocairo" # 0.22.11
+[pangocairo-sys]="https://github.com/gtk-rs/gtk-rs-core;33d328cfce9cc79ce3475d242ba3ebf68cfe619a;gtk-rs-core-%commit%/pangocairo/sys" # 0.22.11
+[pango-sys]="https://github.com/gtk-rs/gtk-rs-core;33d328cfce9cc79ce3475d242ba3ebf68cfe619a;gtk-rs-core-%commit%/pango/sys" # 0.22.11
 )
 		inherit cargo
 		SRC_URI+="$(cargo_crate_uris)"
@@ -1533,7 +1527,7 @@ ${MODULES[@]}
 ${PATENT_STATUS_IUSE[@]}
 aom clang doc gcc nvcodec qsv openh264 rav1e system-libsodium vaapi vpx vulkan x264 x265
 webrtc-aws webrtc-livekit
-ebuild_revision_74
+ebuild_revision_75
 "
 WEBRTC_AV1_ENCODERS_REQUIRED_USE="
 	!patent_status_nonfree? (
@@ -2079,7 +2073,7 @@ _gen_cargo_lockfile() {
 	[[ "${GEN_CARGO_LOCKFILE}" == "1" ]] || return
 	cd "${S}" || die
 	sed -i -e "s|git-fetch-with-cli = true|git-fetch-with-cli = false|g" "${S}/.cargo/config.toml" || die
-	eapply "${FILESDIR}/gst-plugins-rs-1.28.8-symbolize-cargo-toml.patch"
+	eapply "${FILESDIR}/gst-plugins-rs-1.28.10-symbolize-cargo-toml.patch"
 	sed -i \
 		-e "s|@RUST_AWS_CONFIG_PV@|${RUST_AWS_CONFIG_PV}|g" \
 		-e "s|@RUST_AWS_CREDENTIAL_TYPES_PV@|${RUST_AWS_CREDENTIAL_TYPES_PV}|g" \
@@ -2155,7 +2149,6 @@ src_unpack() {
 		"${FILESDIR}/${PV}"* \
 		"${S}" \
 		|| die
-#	die # For manual lockfile update
 
 	if [[ "${GENERATE_LOCKFILE}" =~ "1" && "${LOCKFILE_SOURCE}" == "upstream" ]] ; then
 		_lockfile_gen_unpack_upstream
