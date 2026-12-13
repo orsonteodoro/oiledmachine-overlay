@@ -21,7 +21,7 @@ CHKL_TIMESTAMPS=(
 
 inherit cflags-hardened chkl go-module linux-info optfeature secure-version systemd toolchain-funcs udev
 
-GIT_COMMIT="70efc0e31da3a115fc87574d1b786fa2b867c346" # Same as commit associated with git tagged release
+GIT_COMMIT="d47b4722349508a1cdad9fe684a649feedec33de" # Same as commit associated with git tagged release
 
 DESCRIPTION="The core functions you need to create Docker images and run Docker containers"
 HOMEPAGE="https://www.docker.com/"

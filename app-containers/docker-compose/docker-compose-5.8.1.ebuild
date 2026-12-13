@@ -47,7 +47,9 @@ RDEPEND="
 		)
 	)
 "
-BDEPEND=">=dev-lang/go-${GO_PV}:="
+BDEPEND="
+	>=dev-lang/go-${GO_PV}:=
+"
 
 src_configure() {
 	chkl_check_many_timestamps

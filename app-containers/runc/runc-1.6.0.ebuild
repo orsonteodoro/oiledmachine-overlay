@@ -8,6 +8,7 @@ MY_PV="${PV/_/-}"
 CFLAGS_HARDENED_APPEND_GOFLAGS=1
 CFLAGS_HARDENED_USE_CASES="security-critical sensitive-data untrusted-data"
 CHKL_TIMESTAMPS=(
+	"dev-lang/go-9999"
 	"sys-libs/libseccomp-9999"
 )
 
@@ -15,7 +16,7 @@ inherit cflags-hardened chkl go-module linux-info secure-version
 
 # Update on bump. You need to look for the commit ID on release tag.
 # https://github.com/opencontainers/runc
-RUNC_COMMIT="29dd3dc2b13b4123162e5fe132504bb4b15569f1" # Same as commit associated with git tagged release
+RUNC_COMMIT="8445dfbfd07c1253fbe1264277655037e62bb1d6" # Same as commit associated with git tagged release
 
 DESCRIPTION="CLI tool for spawning and running containers"
 HOMEPAGE="https://github.com/opencontainers/runc/"
@@ -24,7 +25,7 @@ S="${WORKDIR}/${PN}-${MY_PV}"
 
 LICENSE="Apache-2.0 BSD-2 BSD MIT"
 SLOT="0"
-KEYWORDS="amd64 ~arm arm64 ppc64 ~riscv ~x86"
+KEYWORDS="~amd64 ~arm ~arm64 ~ppc64 ~riscv ~x86"
 IUSE="apparmor +seccomp selinux test"
 
 COMMON_DEPEND="
@@ -42,6 +43,7 @@ RDEPEND="${COMMON_DEPEND}
 	)
 	selinux? ( sec-policy/selinux-container:* )"
 BDEPEND="
+	>=dev-lang/go-${GO_PV}:=
 	dev-go/go-md2man
 	test? ( ${RDEPEND} )"
 
