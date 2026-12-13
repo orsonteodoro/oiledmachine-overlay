@@ -44,13 +44,13 @@ RDEPEND+="
 	$(secure-version_gen_python_depends)
 	>=dev-python/anyio-4.5.2[${PYTHON_USEDEP}]
 	>=dev-python/certifi-${PYTHON_CERTIFI_PV}[${PYTHON_USEDEP}]
-	>=dev-python/h11-0.14.0[${PYTHON_USEDEP}]
-	>=dev-python/httpcore-1.0.7[${PYTHON_USEDEP}]
+	>=dev-python/h11-0.16.0[${PYTHON_USEDEP}]
+	>=dev-python/httpcore-1.0.9[${PYTHON_USEDEP}]
 	>=dev-python/httpx-0.28.1[${PYTHON_USEDEP}]
-	>=dev-python/idna-3.10[${PYTHON_USEDEP}]
+	>=dev-python/idna-3.20[${PYTHON_USEDEP}]
 	>=dev-python/pydantic-2.10.6[${PYTHON_USEDEP}]
 	>=dev-python/sniffio-1.3.1[${PYTHON_USEDEP}]
-	>=dev-python/typing-extensions-4.12.2[${PYTHON_USEDEP}]
+	>=dev-python/typing-extensions-4.16.0[${PYTHON_USEDEP}]
 "
 DEPEND+="
 	${RDEPEND}
@@ -59,10 +59,9 @@ BDEPEND+="
 	dev-python/hatch-vcs[${PYTHON_USEDEP}]
 	dev-python/hatchling[${PYTHON_USEDEP}]
 	dev? (
-		>=dev-python/pytest-8.3.4[${PYTHON_USEDEP}]
-		>=dev-python/pytest-anyio-0.24.0[${PYTHON_USEDEP}]
-		>=dev-python/pytest-cov-5.0[${PYTHON_USEDEP}]
-		>=dev-python/pytest-httpserver-1.1.0[${PYTHON_USEDEP}]
+		dev-python/pytest[${PYTHON_USEDEP}]
+		dev-python/pytest-anyio[${PYTHON_USEDEP}]
+		dev-python/pytest-httpserver[${PYTHON_USEDEP}]
 		>=dev-util/ruff-0.9.1
 	)
 "
