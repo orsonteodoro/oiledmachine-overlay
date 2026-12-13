@@ -4,6 +4,8 @@
 
 EAPI=8
 
+# This ebuild contains AI suggested fixes.
+
 # Add `www-client/chromium-toolchain -llvm_slot_24` to
 # `/etc/portage/profile/package.use.mask` to bypass the distro's FAFO hard mask
 # guardrail.
@@ -84,7 +86,11 @@ else
 	USE_FALLBACK_COMMIT=""
 fi
 
-inherit check-compiler-switch edo flag-o-matic flag-o-matic-om libcxx-slot libstdcxx-slot multilib-minimal ninja-utils python-single-r1 toolchain-funcs
+CHKL_TIMESTAMPS=(
+	"net-misc/curl-9999"
+)
+
+inherit check-compiler-switch chkl edo flag-o-matic flag-o-matic-om libcxx-slot libstdcxx-slot multilib-minimal ninja-utils python-single-r1 toolchain-funcs
 
 if [[ "${GN_USE_GIT}" == "1" ]] ; then
 	EGIT_CHECKOUT_DIR="${WORKDIR}/gn"
@@ -235,7 +241,7 @@ SLOT="0"
 IUSE+="
 ${LLVM_COMPAT[@]/#/llvm_slot_}
 +cfi +pgo -system-clang -system-rust
-ebuild_revision_38
+ebuild_revision_39
 "
 REQUIRED_USE="
 	${PYTHON_REQUIRED_USE}
@@ -253,6 +259,12 @@ REQUIRED_USE="
 
 RDEPEND+="
 	!<www-client/chromium-toolchain-${PV}
+	!system-rust? (
+		>=net-misc/curl-${CURL_PV}[gnutls,ssl]
+		>=sys-libs/glibc-${GLIBC_PV}
+		>=virtual/zlib-${ZLIB_PV}
+		sys-devel/gcc[cxx]
+	)
 	system-clang? (
 		$(python_gen_cond_dep '
 			>=dev-python/clang-'${LLVM_SYSTEM_SLOT}'[${PYTHON_USEDEP}]
@@ -282,6 +294,9 @@ DEPEND+="
 	${RDEPEND}
 "
 BDEPEND+="
+	!system-rust? (
+		dev-util/patchelf
+	)
 "
 DOCS=( )
 
@@ -460,6 +475,10 @@ src_unpack() {
 			fi
 			echo "${VENDORED_RUST_VER}" > "rust-ver.txt" || die
 		popd >/dev/null 2>&1 || die
+
+	# This is an AI suggested fix.
+	# Fix libcurl-gnutls.so.4 => not found
+		find "${WORKDIR}/rust" -type f -executable -exec sh -c 'ldd "$1" 2>/dev/null | grep -q "libcurl-gnutls.so.4" && patchelf --replace-needed libcurl-gnutls.so.4 libcurl.so.4 "$1"' _ {} \;
 	fi
 }
 
@@ -472,6 +491,10 @@ src_prepare() {
 }
 
 src_configure() {
+	if ! use system-rust ; then
+		chkl_check_many_timestamps
+	fi
+
 	# Try to limit memory usage
 	sed -i -e "s|'-g'|'-g0'|g" "${S}/gn/build/gen.py" || die
 
