@@ -5566,8 +5566,8 @@ _configure_compiler_common() {
 	fi
 
 	if use system-rust ; then
-ewarn "You are using system-rust which disables -fsanitize=alloc-token which decreases security."
-ewarn "Disable the system-rust to use the vendored Rust to restore back the security mitigation."
+ewarn "You are using system-rust which disables -fsanitize=alloc-token which decreases security, removing mitigation for type confusion and heap grooming attacks."
+ewarn "Disable the system-rust to use the vendored Rust to restore back the security baseline."
 	# The system's Rust 1.100.1 has an issue with -fsanitize=alloc-token because it is missing.
 	# This must be disabled when using Rust 1.100.1 (latest tagged on Dec 12, 2026) to avoid segfault.
 		myconf_gn+=(
