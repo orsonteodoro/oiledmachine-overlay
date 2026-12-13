@@ -68,7 +68,7 @@ EGO_PN="github.com/ollama/ollama"
 GEN_EBUILD=0
 LLAMA_CPP_UPDATE=0
 
-LLAMA_CPP_TAG="b12973" # See https://github.com/ollama/ollama/blob/main/LLAMA_CPP_VERSION
+LLAMA_CPP_TAG="b13085" # See https://github.com/ollama/ollama/blob/main/LLAMA_CPP_VERSION
 
 # U20
 # For depends see
@@ -582,7 +582,7 @@ if [[ "${PV}" =~ "9999" ]] ; then
 	EGIT_REPO_URI="https://github.com/ollama/ollama.git"
 	EGIT_BRANCH="main"
 	EGIT_CHECKOUT_DIR="${WORKDIR}/${P}"
-	FALLBACK_COMMIT="5823000cfc7ce4f4d30b291503eeedd0441a9510" # Dec 4, 2026
+	FALLBACK_COMMIT="0befa6ed6d8915a24ea23879090bb3cceb0ae1e8" # Dec 12, 2026
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
 		IUSE+=" fallback-commit"
 	fi
