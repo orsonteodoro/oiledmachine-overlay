@@ -1,5 +1,5 @@
---- build/config/compiler/BUILD.gn.orig	2026-12-13 07:13:56.174766886 -0800
-+++ build/config/compiler/BUILD.gn	2026-12-13 07:14:12.366007349 -0800
+--- a/build/config/compiler/BUILD.gn.orig	2026-12-13 07:13:56.174766886 -0800
++++ b/build/config/compiler/BUILD.gn	2026-12-13 07:14:12.366007349 -0800
 @@ -324,6 +324,7 @@ declare_args() {
        chrome_pgo_phase == 2 ||
        (is_chromeos &&
