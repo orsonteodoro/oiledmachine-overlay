@@ -1485,12 +1485,6 @@ REQUIRED_USE+="
 			X
 		)
 	)
-	!system-clang? (
-		!system-rust
-	)
-	!system-rust? (
-		!system-clang
-	)
 	?? (
 		gtk3
 		gtk4
@@ -1753,12 +1747,6 @@ REQUIRED_USE+="
 	screencast? (
 		wayland
 	)
-	system-clang? (
-		system-rust
-	)
-	system-rust? (
-		system-clang
-	)
 	test? (
 		cfi
 	)
@@ -1806,8 +1794,6 @@ if is_cromite_compatible ; then
 			dav1d
 			pdf
 			plugins
-			system-clang
-			system-rust
 		)
 		official? (
 			!cromite
@@ -1834,8 +1820,6 @@ if is_ungoogle_chromium_compatible ; then
 			!hangouts
 			!pgo
 			!reporting-api
-			system-clang
-			system-rust
 		)
 		official? (
 			!ungoogled-chromium
@@ -3448,7 +3432,7 @@ eerror "gn >= ${GN_MIN_VER} is required"
 		die
 	fi
 
-	if use system-clang || use system-rust ; then
+	if use system-rust ; then
 		mkdir -p "${S}/third_party/rust-toolchain"
 		cat "${CHROMIUM_TOOLCHAIN_PREFIX}/rust/VERSION" > "${S}/third_party/rust-toolchain/VERSION" || die
 		cat "${CHROMIUM_TOOLCHAIN_PREFIX}/rust/INSTALLED_VERSION" > "${S}/third_party/rust-toolchain/INSTALLED_VERSION" || die
@@ -5578,6 +5562,15 @@ _configure_compiler_common() {
 		myconf_gn+=(
 			"is_clang=true"
 			"use_system_clang=false"
+		)
+	fi
+
+	if use system-rust ; then
+ewarn "You are using system-rust which disables -fsanitize=alloc-token which decreases security."
+ewarn "Disable the system-rust to use the vendored Rust to restore back the security mitigation."
+	# The system's Rust 1.100.1 has an issue with -fsanitize=alloc-token because it is missing.
+		myconf_gn+=(
+			"use_alloc_token=false"
 		)
 	fi
 
