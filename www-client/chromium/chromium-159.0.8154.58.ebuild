@@ -2604,6 +2604,10 @@ einfo "PATH:  ${PATH} (After)"
 }
 
 setup_vendored_rust_paths_pre() {
+	export RUSTC="/usr/share/chromium/${PV}/toolchain/rust/bin/rustc"
+	export RUST_TYPE="vendored"
+	export RUST_SLOT="${RUST_SLOT_VENDORED}" # Check every bump
+
 	# Sanitize/isolate before adding
 	PATH=$(echo "${PATH}" | tr ":" $'\n' | sed -e "/rust-toolchain/d" | tr $'\n' ":")
 	PATH=$(echo "${PATH}" | tr ":" $'\n' | sed -e "\|/rust/bin|d" | tr $'\n' ":")
