@@ -18,25 +18,24 @@ esac
 
 # This section is AI assisted to better explain the formula.
 
-# TODO:
-# Proposed commits:
-# | oiledmachine-overlay   | c156885 [2]   | 20261206 | 24.0.0-git | 116/127    | 0                      | 17                 | 1                           | 1                         | 2                  | missing       |
-
 #
-# Commit snapshot quality comparison on Oct 21, 2026
+# Commit snapshot quality comparison on Dec 13, 2026
 #
-# | Source                 | Commit ID     | Date     | LLVM slot  | Checkmarks | sanitizer-* test fails | sanitizer-* checks | llvm-clang-*-pauthtest pass | llvm-clang-*-pac-ret pass | libc-*-asan passed | clangd-*-tsan |
-# | -----------------------|---------------|----------|------------|------------|------------------------|--------------------|-----------------------------|---------------------------|--------------------|---------------|
-# | chromium-toolchain     | 62397f8b [1]  | 20260907 | 24.0.0-git | 62/70      | 0                      | 1 [5]              | 0 [6]                       | 1                         | 2                  | missing [6]   |
-# | distro                 | c5904d2 [3]   | 20261018 | 24.0.0-git | 46/50      | 2 [6]                  | 10                 | 0 [6]                       | 0 [6]                     | 2                  | missing [6]   |
-# | distro                 | 53310c9 [3]   | 20261009 | 24.0.0-git | 83/86      | 1 [6]                  | 13                 | 0 [6]                       | 1                         | 2                  | fail [6]      |
-# | oiledmachine-overlay   | 9a0f815 [2]   | 20261018 | 24.0.0-git | 104/107    | 0                      | 13                 | 1                           | 1                         | 2                  | pass          |
+# | Source                 | Commit ID      | Date     | LLVM slot  | Checkmarks | sanitizer-* test fails | sanitizer-* checks | llvm-clang-*-pauthtest pass | llvm-clang-*-pac-ret pass | libc-*-asan passed | clangd-*-tsan |
+# | -----------------------|----------------|----------|------------|------------|------------------------|--------------------|-----------------------------|---------------------------|--------------------|---------------|
+# | chromium-toolchain     | c322391 [2]    | 20261029 | 24.0.0-git | 35/35      | 0                      | 9                  | 0                           | 0                         | 1                  | pass          |
+# | distro                 | 1e1744c [3]    | 20261203 | 24.0.0-git | 9/9        | 0                      | 0                  | 0                           | 0                         | 0                  | missing       |
+# | distro                 | 765cd7a [3]    | 20261128 | 24.0.0-git | 97/110     | 0                      | 18                 | 1                           | 1                         | 2                  | pass          |
+# | oiledmachine-overlay   | 9a0f815 [2][7] | 20261018 | 24.0.0-git | 104/107    | 0                      | 13                 | 1                           | 1                         | 2                  | pass          |
+# | oiledmachine-overlay   | c156885 [2][8] | 20261206 | 24.0.0-git | 116/127    | 0                      | 17                 | 1                           | 1                         | 2                  | missing       |
 #
 # [1] Based on Chromium 156.0.8078.47, https://github.com/chromium/chromium/blob/156.0.8078.47/tools/clang/scripts/update.py#L42
 # [2] Based on latest with 100+ checks passed and no failed sanitizers in check results in main branch, https://github.com/llvm/llvm-project/commits/main
 # [3] Based on llvm.org.eclass, https://github.com/gentoo/gentoo/blob/master/eclass/llvm.org.eclass#L74
 # [5] Passed the sanitizer-x86_64-linux-fuzzer check
 # [6] This is an example of FAFO, or trust but no verify.
+# [7] Current snapshot release
+# [8] The proposed next snapshot release.  A replacement is still being conducted.
 
 #
 # My AI prompt:
