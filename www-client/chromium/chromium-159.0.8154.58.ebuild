@@ -1121,10 +1121,8 @@ fi
 # For source code level fixes, musl fixes
 if [[ "${COPIUM_PATCHSET}" == "1" ]] ; then
 	COPIUM_PATCHSET_URI="
-	system-clang? (
 https://codeberg.org/selfisekai/copium/archive/${COPIUM_PV}.tar.gz
 	-> copium-${COPIUM_PV}.tar.gz
-	)
 	"
 else
 	COPIUM_PATCHSET_URI="
