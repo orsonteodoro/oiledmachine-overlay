@@ -1327,7 +1327,7 @@ ${SYSTEM_USE[@]}
 +plugins +pulseaudio +reporting-api -qt6 +rar +screencast
 selinux -system-clang -system-rust systemd test +v8-snapshot +wayland
 +webassembly -widevine +X
-ebuild_revision_41
+ebuild_revision_42
 "
 # What is considered a proprietary codec can be found at:
 #
@@ -5833,7 +5833,12 @@ einfo "Using the system toolchain"
 	# When LLVM_CONFIG="llvm-config", it is set to LLVM_CONFIG="${BROOT}/usr/lib/llvm/${LLVM_SLOT}/bin/llvm-config".
 	# oiledmachine-overlay:  Removed LLVM_CONFIG change
 
-	setup_system_rust_paths
+	if use system-rust ; then
+		setup_system_rust_paths
+	else
+		setup_vendored_rust_paths
+	fi
+
 	[[ -z "${RUST_SLOT}" ]] && die "QA:  RUST_SLOT is not initalized."
 	[[ -z "${RUST_TYPE}" ]] && die "QA:  RUST_TYPE is not initalized."
 	einfo "Using Rust slot ${RUST_SLOT}, ${RUST_TYPE} to build"
