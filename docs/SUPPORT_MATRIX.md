@@ -99,6 +99,7 @@ Compilers and interpreters used in this overlay
 | GCC 15 [D]                        | Fully supported                       | F43 (15.3.1), G (15.3.0), U26 (15.2.0)                                                 | 5m ago                      |
 | GCC 16			    | Available                             | F45 (16.2.1), G (16.2.1_p20260926), Nunstable (16.2.0)                                 | 3m ago                      |
 | GCC 17                            | Available but not supported           | G**                                                                                    | Now                         |
+| Go 1.27.5                         | Fully supported                       | D13 (1.24.4, 1.27.4), F44 (1.26.11), F45 (1.27.5), Frawhide (1.27.5), G (1.27.4), G~ (1.27.5), Nunstable (1.27.4), U22 (1.18.1, 1.26.8), U24 (1.22.2, 1.26.8), U26 (1.26.8) | 5d ago                      |
 | Lua <= 5.3                        | Not supported                         |                                                                                        | 6y ago                      |
 | Lua 5.4                           | Fully supported                       | Nunstable (5.4.9)                                                                      | 4m ago                      |
 | Lua 5.5                           | Fully supported                       | Nunstable (5.5.1)                                                                      | 5m ago                      |
