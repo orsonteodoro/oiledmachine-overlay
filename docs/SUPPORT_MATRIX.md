@@ -88,7 +88,7 @@ Compilers and interpreters used in this overlay
 | Clang 24                          | Limited support                       | G**                                                                                    | Now                         |
 | Cython 0.29.37.1 [4]              | Deprecated, limited [4]               | D12 (0.29.32), U22 (0.29), Nunstable (0.29.37)                                         | 3y ago                      |
 | Cython 3.0.12 [4]                 | Deprecated, limited [4]               | D13 (3.0.11), U24 (3.0.8)                                                              | 1y ago                      |
-| Cython 3.1.0 [4]                  | Deprecated, limited [4]               | F43 (3.1.3), U26 (3.1.6)                                                               | 11m ago                     |
+| Cython 3.1.8 [4]                  | Deprecated, limited [4]               | F43 (3.1.3), U26 (3.1.6)                                                               | 11m ago                     |
 | Cython 3.2.9 [LTS]                | Available                             | F44 (3.2.4), F45 (3.2.8), G (3.2.8), Nunstable (3.2.5)                                 | 4m ago                      |
 | Cython 3.3.2 [RSC][D]             | Available                             | G~ (3.3.1), Nunstable (3.3.0)                                                          | 3w ago                      |
 | GCC <= 10                         | Not supported                         |                                                                                        | 3y ago                      |
