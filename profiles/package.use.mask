@@ -300,5 +300,5 @@ media-plugins/gst-plugins-rs burn # AFW, RCE in zip crate
 dev-games/godot-editor portable
 
 # Mitigate type confusion, heap feng shui (aka heap grooming attack), force working -fsanitize=alloc-token
-www-client/chromium-toolchain system-rust
-www-client/chromium system-rust
+www-client/chromium-toolchain system-rust system-clang
+www-client/chromium system-rust system-clang
