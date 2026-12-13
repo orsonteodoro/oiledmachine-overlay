@@ -3270,7 +3270,7 @@ ewarn "Using the prebuilt Rust could weaken the security."
 einfo "Rust compiler:  Rust (vendored)"
 	# It is possible that the prebuilt is a trojanized compiler.
 ewarn "Disabling system-rust could weaken the security or privacy."
-		setup_vendored_rust_paths
+		setup_vendored_rust_paths_pre
 		verify_vendored_rust
 	fi
 
@@ -5539,6 +5539,15 @@ _src_configure_compiler() {
 	else
 		_set_vendor_cc
 	fi
+
+	if use system-rust ; then
+		setup_system_rust_paths
+		verify_system_rust
+	else
+		setup_vendored_rust_paths
+		verify_vendored_rust
+	fi
+
 	strip-unsupported-flags
 	if use official ; then
 		filter-flags "-march=*"
