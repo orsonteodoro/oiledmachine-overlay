@@ -3393,15 +3393,6 @@ ewarn "This recursive copy will take ~23 minutes on HDD, ~4 minutes on SATA SSD,
 einfo "End time:  "$(date)
 	export PATH="${CHROMIUM_TOOLCHAIN_PREFIX}/gn/out:${PATH}" # Adds gn to PATH.
 
-	# The tarball method doesn't work which is missing Cargo.toml.
-	# This must go after Chromium sources copy into ${S}
-	EGIT_BRANCH="main"
-	EGIT_CHECKOUT_DIR="${S}/third_party/rust-toolchain/crubit/lib/third_party/crubit"
-	EGIT_COMMIT="${CRUBIT_COMMIT}"
-	EGIT_REPO_URI="https://github.com/google/crubit.git"
-	git-r3_fetch
-	git-r3_checkout
-
 	local golang_arch
 	if use arm64 ; then
 		golang_arch="arm64"
@@ -3445,6 +3436,15 @@ eerror "gn >= ${GN_MIN_VER} is required"
 		rm -rf "${S}/third_party/rust-toolchain" || true
 		dep_prepare_cp "${CHROMIUM_TOOLCHAIN_PREFIX}/rust" "${S}/third_party/rust-toolchain" || die
 	fi
+
+	# The tarball method doesn't work which is missing Cargo.toml.
+	# This must go after Chromium sources copy into ${S} and Rust setup.
+	EGIT_BRANCH="main"
+	EGIT_CHECKOUT_DIR="${S}/third_party/rust-toolchain/crubit/lib/third_party/crubit"
+	EGIT_COMMIT="${CRUBIT_COMMIT}"
+	EGIT_REPO_URI="https://github.com/google/crubit.git"
+	git-r3_fetch
+	git-r3_checkout
 
 	pushd "${S}/third_party/rust-toolchain/crubit/lib/third_party/crubit" >/dev/null 2>&1 || die
 einfo "Downloading Crubit cargo packages ..."
