@@ -50,3 +50,14 @@
  
  namespace iamf_tools {
  
+--- a/third_party/iamf_tools/src/iamf/cli/codec/opus_utils.cc.orig	2026-12-01 16:03:02.000000000 -0800
++++ b/third_party/iamf_tools/src/iamf/cli/codec/opus_utils.cc	2026-12-12 17:05:59.866226653 -0800
+@@ -14,7 +14,7 @@
+ #include "absl/status/status.h"
+ #include "absl/strings/str_cat.h"
+ #include "absl/strings/string_view.h"
+-#include "include/opus_defines.h"
++#include <opus/opus_defines.h>
+ 
+ namespace iamf_tools {
+ 
