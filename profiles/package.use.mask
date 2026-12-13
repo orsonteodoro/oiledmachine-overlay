@@ -299,6 +299,6 @@ media-plugins/gst-plugins-rs burn # AFW, RCE in zip crate
 # Protect Godot built apps (e.g. chat or messenger apps) that use certs and to mitigate MITM from eMudhra intermediate CA.
 dev-games/godot-editor portable
 
-# Mitigate type confusion, heap feng shui, force working -fsanitize=alloc-token
+# Mitigate type confusion, heap feng shui (aka heap grooming attack), force working -fsanitize=alloc-token
 www-client/chromium-toolchain system-rust
 www-client/chromium system-rust
