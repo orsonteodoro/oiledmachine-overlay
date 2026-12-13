@@ -5575,11 +5575,12 @@ _configure_compiler_common() {
 		)
 	fi
 
-	if use system-rust ; then
-ewarn "You are using system-rust which disables -fsanitize=alloc-token which decreases security, removing mitigation for type confusion and heap grooming attacks."
-ewarn "Disable the system-rust to use the vendored Rust to restore back the security baseline."
-	# The system's Rust 1.100.1 has an issue with -fsanitize=alloc-token because it is missing.
-	# This must be disabled when using Rust 1.100.1 (latest tagged on Dec 12, 2026) to avoid segfault.
+	# Not an issue with vendored Rust.
+	if use system-clang ; then
+ewarn "You are using system-clang which disables -fsanitize=alloc-token which decreases security, removing mitigation for type confusion and heap grooming attacks."
+ewarn "Disable the system-clang to restore back the security baseline."
+	# The system's Clang has an issue with -fsanitize=alloc-token because it is missing.
+	# This must be disabled when using Clang live before Oct 29, 2026 to avoid segfault.
 		myconf_gn+=(
 			"use_alloc_token=false"
 		)
