@@ -18,6 +18,10 @@ esac
 
 # This section is AI assisted to better explain the formula.
 
+# TODO:
+# Proposed commits:
+# | oiledmachine-overlay   | c156885 [2]   | 20261206 | 24.0.0-git | 116/127    | 0                      | 17                 | 1                           | 1                         | 2                  | missing       |
+
 #
 # Commit snapshot quality comparison on Oct 21, 2026
 #
