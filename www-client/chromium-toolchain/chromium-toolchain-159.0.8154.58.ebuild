@@ -261,9 +261,9 @@ RDEPEND+="
 	!<www-client/chromium-toolchain-${PV}
 	!system-rust? (
 		>=net-misc/curl-${CURL_PV}[gnutls,ssl]
+		>=sys-devel/gcc-9.1.0[cxx]
 		>=sys-libs/glibc-${GLIBC_PV}
 		>=virtual/zlib-${ZLIB_PV}
-		sys-devel/gcc[cxx]
 	)
 	system-clang? (
 		$(python_gen_cond_dep '
