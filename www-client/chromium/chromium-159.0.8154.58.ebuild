@@ -2616,6 +2616,10 @@ einfo "PATH:  ${PATH} (After)"
 }
 
 setup_vendored_rust_paths() {
+	export RUSTC="${S}/third_party/rust-toolchain/bin/rustc"
+	export RUST_TYPE="vendored"
+	export RUST_SLOT="${RUST_SLOT_VENDORED}" # Check every bump
+
 	# Sanitize/isolate before adding
 	PATH=$(echo "${PATH}" | tr ":" $'\n' | sed -e "/rust-toolchain/d" | tr $'\n' ":")
 	PATH=$(echo "${PATH}" | tr ":" $'\n' | sed -e "\|/rust/bin|d" | tr $'\n' ":")
@@ -2727,13 +2731,6 @@ eerror "USE=-system-rust:  ${CATEGORY}/${PN}"
 eerror
 		die
 	fi
-}
-
-setup_vendored_rust_paths() {
-	export PATH="${S}/third_party/rust-toolchain/bin:${PATH}"
-	export RUSTC="${S}/third_party/rust-toolchain/bin/rustc"
-	export RUST_TYPE="vendored"
-	export RUST_SLOT="${RUST_SLOT_VENDORED}" # Check every bump
 }
 
 has_all_hardening_flags() {
