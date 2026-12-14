@@ -10,7 +10,7 @@ PYTHON_COMPAT=( "python3_"{13..14} )
 
 inherit libstdcxx-compat
 GCC_COMPAT=(
-	"${LIBSTDCXX_COMPAT_STDCXX23[@]}"
+	"gcc_slot_16_2"
 )
 LIBSTDCXX_USEDEP_LTS="gcc_slot_skip(+)"
 
