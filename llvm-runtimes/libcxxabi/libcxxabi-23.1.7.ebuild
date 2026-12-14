@@ -41,7 +41,7 @@ inherit cflags-hardened check-compiler-switch cmake-multilib crossdev flag-o-mat
 
 LLVM_MAX_SLOT="${LLVM_MAJOR}"
 KEYWORDS="
-amd64 arm arm64 ~loong ~riscv ~sparc x86 ~arm64-macos ~x64-macos
+~amd64 ~arm ~arm64 ~loong ~riscv ~sparc ~x86 ~arm64-macos ~x64-macos
 "
 
 DESCRIPTION="Low level support for a standard C++ library"

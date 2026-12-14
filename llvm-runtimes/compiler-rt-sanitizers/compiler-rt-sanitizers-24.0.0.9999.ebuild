@@ -58,6 +58,7 @@ ebuild_revision_21
 SANITIZER_FLAGS=(
 	asan
 	cfi
+	copyprof
 	dfsan
 	gwp-asan
 	hwasan
@@ -466,13 +467,16 @@ src_configure() {
 		# builtins & crt installed by llvm-runtimes/compiler-rt
 		-DCOMPILER_RT_BUILD_BUILTINS=OFF
 		-DCOMPILER_RT_BUILD_CRT=OFF
-		-DCOMPILER_RT_BUILD_CTX_PROFILE=$(usex ctx-profile)
-		-DCOMPILER_RT_BUILD_LIBFUZZER=$(usex libfuzzer)
-		-DCOMPILER_RT_BUILD_MEMPROF=$(usex memprof)
-		-DCOMPILER_RT_BUILD_ORC=$(usex orc)
-		-DCOMPILER_RT_BUILD_PROFILE=$(usex profile)
+		# in CMakeLists.txt order
 		-DCOMPILER_RT_BUILD_SANITIZERS="${want_sanitizer}"
 		-DCOMPILER_RT_BUILD_XRAY=$(usex xray)
+		-DCOMPILER_RT_BUILD_LIBFUZZER=$(usex libfuzzer)
+		-DCOMPILER_RT_BUILD_PROFILE=$(usex profile)
+		-DCOMPILER_RT_BUILD_CTX_PROFILE=$(usex ctx-profile)
+		-DCOMPILER_RT_BUILD_MEMPROF=$(usex memprof)
+		-DCOMPILER_RT_BUILD_COPYPROF=$(usex copyprof)
+		-DCOMPILER_RT_BUILD_ORC=$(usex orc)
+
 		-DCOMPILER_RT_HAS_MSSE3_FLAG=$(usex cpu_flags_x86_sse3)
 		-DCOMPILER_RT_HAS_MSSE4_2_FLAG=$(usex cpu_flags_x86_sse4_2)
 

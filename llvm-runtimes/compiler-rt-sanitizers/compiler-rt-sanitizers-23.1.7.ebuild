@@ -34,7 +34,7 @@ inherit cflags-hardened check-compiler-switch check-reqs cmake flag-o-matic flag
 
 LLVM_MAX_SLOT=${LLVM_MAJOR}
 KEYWORDS="
-amd64 arm arm64 ~loong ~mips ppc64 ~riscv x86 ~x64-macos
+~amd64 ~arm ~arm64 ~loong ~mips ~ppc64 ~riscv ~x86 ~x64-macos
 "
 
 DESCRIPTION="Compiler runtime libraries for clang (sanitizers & xray)"

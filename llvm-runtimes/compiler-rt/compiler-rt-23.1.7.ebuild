@@ -33,7 +33,7 @@ inherit cflags-hardened check-compiler-switch cmake crossdev flag-o-matic flag-o
 inherit toolchain-funcs
 
 KEYWORDS="
-amd64 arm arm64 ~loong ~mips ppc64 ~riscv x86 ~arm64-macos ~x64-macos
+~amd64 ~arm ~arm64 ~loong ~mips ~ppc64 ~riscv ~x86 ~arm64-macos ~x64-macos
 "
 
 DESCRIPTION="Compiler runtime library for clang (built-in part)"

@@ -50,7 +50,7 @@ LIBCXX_USEDEP_LTS="llvm_slot_skip(+)"
 inherit check-compiler-switch cflags-hardened cmake-multilib crossdev flag-o-matic libcxx-slot libstdcxx-slot llvm.org llvm-utils python-any-r1 toolchain-funcs
 
 KEYWORDS="
-amd64 arm arm64 ~loong ~riscv ~sparc x86 ~arm64-macos ~x64-macos
+~amd64 ~arm ~arm64 ~loong ~riscv ~sparc ~x86 ~arm64-macos ~x64-macos
 "
 
 SRC_URI+="

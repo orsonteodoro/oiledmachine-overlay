@@ -38,7 +38,7 @@ inherit cflags-hardened check-compiler-switch chkl cmake dhms flag-o-matic git-r
 inherit multilib-minimal ninja-utils prefix python-single-r1 secure-version toolchain-funcs
 
 KEYWORDS="
-amd64 arm arm64 ~loong ~mips ppc ppc64 ~riscv ~sparc x86 ~arm64-macos ~x64-macos
+~amd64 ~arm ~arm64 ~loong ~mips ~ppc ~ppc64 ~riscv ~sparc ~x86 ~arm64-macos ~x64-macos
 "
 
 DESCRIPTION="C language family frontend for LLVM"

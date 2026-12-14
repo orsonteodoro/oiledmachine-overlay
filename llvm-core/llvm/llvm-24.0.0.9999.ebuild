@@ -467,6 +467,7 @@ get_distribution_components() {
 			count
 			not
 			yaml-bench
+			UnicodeCharSetsGenerator
 			UnicodeNameMappingGenerator
 
 			# tools
@@ -562,6 +563,10 @@ get_distribution_components() {
 
 			# python modules
 			opt-viewer
+		)
+
+		use llvm_targets_AMDGPU && out+=(
+			llvm-calc-occupancy
 		)
 
 		if llvm_are_manpages_built; then

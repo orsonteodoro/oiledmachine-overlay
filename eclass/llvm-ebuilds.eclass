@@ -26,9 +26,9 @@ esac
 # | chromium-toolchain     | c322391 [2]    | 20261029 | 24.0.0-git | 35/35      | 0                      | 9                  | 0                           | 0                         | 1                  | pass          |
 # | distro                 | 1e1744c [3]    | 20261203 | 24.0.0-git | 9/9        | 0                      | 0                  | 0                           | 0                         | 0                  | missing       |
 # | distro                 | 765cd7a [3]    | 20261128 | 24.0.0-git | 97/110     | 0                      | 18                 | 1                           | 1                         | 2                  | pass          |
-# | oiledmachine-overlay   | 9a0f815 [2][7] | 20261018 | 24.0.0-git | 104/107    | 0                      | 13                 | 1                           | 1                         | 2                  | pass          |
-# | oiledmachine-overlay   | c156885 [2][8] | 20261206 | 24.0.0-git | 116/127    | 0                      | 17                 | 1                           | 1                         | 2                  | missing       |
+# | oiledmachine-overlay   | f7fe6f1 [2][7] | 20261129 | 24.0.0-git | 117/132    | 0                      | 16                 | 1                           | 1                         | 2                  | pass          |
 #
+
 # [1] Based on Chromium 156.0.8078.47, https://github.com/chromium/chromium/blob/156.0.8078.47/tools/clang/scripts/update.py#L42
 # [2] Based on latest with 100+ checks passed and no failed sanitizers in check results in main branch, https://github.com/llvm/llvm-project/commits/main
 # [3] Based on llvm.org.eclass, https://github.com/gentoo/gentoo/blob/master/eclass/llvm.org.eclass#L74
@@ -126,11 +126,11 @@ esac
 # zero-tolerance policy or bump once a month to balance the costs/benefits.
 #
 
-LLVM_EBUILDS_LLVM24_FALLBACK_COMMIT="9a0f815169377748c2bb65b7fc395e3591058ecb" # Oct 18, 2026 (104 / 107 green checkmarks)
+LLVM_EBUILDS_LLVM24_FALLBACK_COMMIT="f7fe6f1a86f3ad5e773a22e301b844ac08938c83" # Nov 29, 2026 (117 / 132 green checkmarks)
 
 LLVM_EBUILDS_LLVM24_BRANCH="main"
 
-LLVM_EBUILDS_LLVM24_REVISION="llvm24_revision_6"
+LLVM_EBUILDS_LLVM24_REVISION="llvm24_revision_7"
 
 if [[ -z "${_LLVM_EBUILDS_ECLASS}" ]] ; then
 

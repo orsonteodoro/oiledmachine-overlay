@@ -59,7 +59,7 @@ RESTRICT="
 SLOT="0/${LLVM_SOABI}"
 IUSE+="
 ${LLVM_EBUILDS_LLVM24_REVISION}
-+clang cuda +debug gdb-plugin hwloc level-zero offload ompt remote-offloading rocm test llvm_targets_NVPTX
++clang cuda +debug fortran gdb-plugin hwloc level-zero offload ompt remote-offloading rocm test llvm_targets_NVPTX
 ebuild_revision_13
 "
 REQUIRED_USE="
@@ -162,8 +162,16 @@ PATCHES=(
 )
 
 MULTILIB_WRAPPED_HEADERS=(
-	/usr/include/offload/OffloadPrint.hpp
 	/usr/include/offload/OffloadAPI.h
+	/usr/include/offload/OffloadPrint.hpp
+	/usr/include/offload/cuda/cuda_runtime.h
+	/usr/include/offload/hip/hip_runtime.h
+	/usr/include/offload/kernel/DefineLanguageNames.inc
+	/usr/include/offload/kernel/LanguageErrors.h
+	/usr/include/offload/kernel/LanguageLaunch.h
+	/usr/include/offload/kernel/LanguageRuntime.h
+	/usr/include/offload/kernel/Types.h
+	/usr/include/offload/kernel/UndefineLanguageNames.inc
 )
 
 pkg_pretend() {
@@ -216,6 +224,13 @@ multilib_src_configure() {
 		strip-unsupported-flags
 	fi
 
+	if use fortran ; then
+		local -x FC=flang-${LLVM_MAJOR} F77=flang-${LLVM_MAJOR}
+		strip-unsupported-flags
+	else
+		local -x FC= F77=
+	fi
+
 	use offload && llvm_prepend_path "${LLVM_MAJOR}"
 
 	cflags-hardened_append
@@ -253,6 +268,18 @@ multilib_src_configure() {
 		# this breaks building static target libs
 		-DBUILD_SHARED_LIBS=OFF
 	)
+
+	if multilib_is_native_abi && use fortran ; then
+		mycmakeargs+=(
+			# cmake.eclass does not set if it we don't inherit fortran-2
+			# and upstream code relies on it being set before Fortran logic
+			# kicks in and reds envvars
+			-DCMAKE_Fortran_COMPILER="${FC}"
+			-DRUNTIMES_FORTRAN_MODULES=ON
+			-DRUNTIMES_INSTALL_RESOURCE_PATH="${EPREFIX}/usr/lib/clang/${LLVM_MAJOR}"
+			-DOPENMP_TEST_Fortran_FLAGS="-I${WORKDIR}/offload/test"
+		)
+	fi
 
 	if use offload && has "${CHOST%%-*}" "aarch64" "powerpc64le" "x86_64" ; then
 		mycmakeargs+=(
@@ -324,11 +351,10 @@ eerror
 
 	use test && mycmakeargs+=(
 		-DLLVM_LIT_ARGS="$(get_lit_flags)"
-		-DOPENMP_TEST_C_COMPILER="$(type -P "${CHOST}-clang-${LLVM_MAJOR}")"
-		-DOPENMP_TEST_CXX_COMPILER="$(type -P "${CHOST}-clang++-${LLVM_MAJOR}")"
-	# Disable Fortran tests for now
-	# (TODO: enable where we have flang keyworded)
-		-DOPENMP_TEST_Fortran_COMPILER=
+		-DOPENMP_TEST_C_COMPILER="$(type -P "${CHOST}"-clang-"${LLVM_MAJOR}")"
+		-DOPENMP_TEST_CXX_COMPILER="$(type -P "${CHOST}"-clang++-"${LLVM_MAJOR}")"
+		# may be set to empty above
+		-DOPENMP_TEST_Fortran_COMPILER="${FC}"
 	)
 
 	if use remote-offloading ; then
@@ -359,11 +385,22 @@ eerror
 }
 
 multilib_src_test() {
-	# Respect TMPDIR!
+	# respect TMPDIR!
 	local -x LIT_PRESERVES_TMP=1
 	local targets=( check-openmp )
-	if multilib_is_native_abi && use offload; then
-		targets+=( check-offload check-offload-unit )
+	if multilib_is_native_abi && use offload ; then
+		targets+=(
+			"check-offload"
+			"check-offload-unit"
+		)
 	fi
+
+	if multilib_is_native_abi && use fortran ; then
+		# hack header search around by copying the modules to a directory
+		# that is already given via -I
+		cp "${BUILD_DIR}/$(get_libdir)/clang/"*"/finclude/flang/"*"/"*".mod" \
+			"${WORKDIR}/offload/test/" || die
+	fi
+
 	cmake_build "${targets[@]}"
 }

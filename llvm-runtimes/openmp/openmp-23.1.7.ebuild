@@ -36,9 +36,8 @@ if [[ "${PV}" =~ "9999" ]] ; then
 		EGIT_OVERRIDE_COMMIT_LLVM_LLVM_PROJECT="${LLVM_EBUILDS_LLVM23_FALLBACK_COMMIT}"
 	fi
 else
-	:
 	KEYWORDS="
-amd64 arm arm64 ~loong ~mips ppc64 ~riscv x86 ~x64-macos
+~amd64 ~arm ~arm64 ~loong ~mips ~ppc64 ~riscv ~x86 ~x64-macos
 	"
 fi
 
@@ -389,7 +388,7 @@ multilib_src_test() {
 	if multilib_is_native_abi && use fortran ; then
 	# Hack header search around by copying the modules to a directory
 	# that is already given via -I
-		cp "${BUILD_DIR}/$(get_libdir)/clang"/*/finclude/flang/*/*.mod \
+		cp "${BUILD_DIR}/$(get_libdir)/clang/"*"/finclude/flang/"*"/"*".mod" \
 			"${WORKDIR}/offload/test/" || die
 	fi
 
