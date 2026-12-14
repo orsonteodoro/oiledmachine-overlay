@@ -24,7 +24,7 @@ esac
 # | Source                 | Commit ID      | Date     | LLVM slot  | Checkmarks | sanitizer-* test fails | sanitizer-* checks | llvm-clang-*-pauthtest pass | llvm-clang-*-pac-ret pass | libc-*-asan passed | clangd-*-tsan |
 # | -----------------------|----------------|----------|------------|------------|------------------------|--------------------|-----------------------------|---------------------------|--------------------|---------------|
 # | chromium-toolchain     | c322391 [2]    | 20261029 | 24.0.0-git | 35/35      | 0                      | 9                  | 0                           | 0                         | 1                  | pass          |
-# | distro                 | 1e1744c [3]    | 20261203 | 24.0.0-git | 9/9        | 0                      | 0                  | 0                           | 0                         | 0                  | missing       |
+# | distro                 | 1e1744c [3][9] | 20261203 | 24.0.0-git | 9/9        | 0 [9][6]               | 0                  | 0                           | 0                         | 0                  | missing       |
 # | distro                 | 765cd7a [3]    | 20261128 | 24.0.0-git | 97/110     | 0                      | 18                 | 1                           | 1                         | 2                  | pass          |
 # | oiledmachine-overlay   | f7fe6f1 [2][7] | 20261129 | 24.0.0-git | 117/132    | 0                      | 16                 | 1                           | 1                         | 2                  | pass          |
 #
@@ -36,6 +36,10 @@ esac
 # [6] This is an example of FAFO, or trust but no verify.
 # [7] Current snapshot release
 # [8] The proposed next snapshot release.  A replacement is still being conducted.
+# [9] Did not clear its orbit for sanitizer failures on the commit history page.
+#     Sanitizers failures above and below detected.
+#     9cd8e5542954ccd19aed6011d54a9f8ff852bb3b
+#     8155a41daa16b555e5fdb92009b8a8d27e071f28
 
 #
 # My AI prompt:
