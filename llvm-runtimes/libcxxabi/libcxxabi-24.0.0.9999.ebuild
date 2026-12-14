@@ -10,13 +10,14 @@ PYTHON_COMPAT=( "python3_"{13..14} )
 
 inherit libstdcxx-compat
 GCC_COMPAT=(
-	# See include/c++/v1/__configuration/compiler.h
+	# See https://github.com/llvm/llvm-project/blob/main/libcxx/include/__configuration/compiler.h
 	"gcc_slot_16_2"
 )
 LIBSTDCXX_USEDEP_LTS="gcc_slot_skip(+)"
 
 inherit libcxx-compat
 LLVM_COMPAT=(
+	# See https://github.com/llvm/llvm-project/blob/main/libcxx/include/__configuration/compiler.h
 	"${LIBCXX_COMPAT_STDCXX23[@]/llvm_slot_}"
 )
 LIBCXX_USEDEP_LTS="llvm_slot_skip(+)"

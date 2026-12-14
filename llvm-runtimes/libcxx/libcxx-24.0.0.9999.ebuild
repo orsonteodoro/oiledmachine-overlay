@@ -37,12 +37,14 @@ LLVM_COMPONENTS=(
 
 inherit libstdcxx-compat
 GCC_COMPAT=(
-	"${LIBSTDCXX_COMPAT_STDCXX23[@]}"
+	# See https://github.com/llvm/llvm-project/blob/main/libcxx/include/__configuration/compiler.h
+	"gcc_slot_16_2"
 )
 LIBSTDCXX_USEDEP_LTS="gcc_slot_skip(+)"
 
 inherit libcxx-compat
 LLVM_COMPAT=(
+	# See https://github.com/llvm/llvm-project/blob/main/libcxx/include/__configuration/compiler.h
 	"${LIBCXX_COMPAT_STDCXX23[@]/llvm_slot_}"
 )
 LIBCXX_USEDEP_LTS="llvm_slot_skip(+)"
