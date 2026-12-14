@@ -82,7 +82,7 @@ if [[ "${_ELECTRON_DEP_ROUTE}" == "secure" ]] ; then
 	ELECTRON_APP_ELECTRON_PV="${NODE_24_ELECTRON_PV}"
 else
 	# Upstream's choice
-	ELECTRON_APP_ELECTRON_PV="45.0.0" # Chromium 156.0.8078.48, Node 24.22.0
+	ELECTRON_APP_ELECTRON_PV="45.4.1" # Chromium 156.0.8078.100, Node 24.22.3
 fi
 
 NPM_INSTALL_ARGS=(
@@ -131,11 +131,11 @@ LICENSE="
 "
 if [[ "${_ELECTRON_DEP_ROUTE}" == "secure" ]] ; then
 	LICENSE+="
-		electron-45.3.0-chromium.html
+		electron-45.7.0-chromium.html
 	"
 else
 	LICENSE+="
-		electron-45.0.0-chromium.html
+		electron-45.4.1-chromium.html
 	"
 fi
 SLOT="0"
