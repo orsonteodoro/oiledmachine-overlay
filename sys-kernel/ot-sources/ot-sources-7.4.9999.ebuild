@@ -9,14 +9,14 @@ EAPI=8
 # See also https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/
 
 GENPATCHES_FALLBACK_COMMIT="d4fa92430e875432c3a61bb3abd9b6e68ea9fcbd" # 2026-06-04 18:26:32 -0400
-LINUX_SOURCES_FALLBACK_COMMIT="d14d00a5fea1ee2540be6a2238314b7ba1e41f86" # 2026-12-05 18:31:31 -0800 @ Merge tag 'firewire-fixes-7.4-rc6'
+LINUX_SOURCES_FALLBACK_COMMIT="0c2bc7e77f8a46125d6da37a048612fe7dd4be24" # 2026-12-13 14:02:06 -0800 @ Linux 7.4-rc7
 RC_PV="" # See https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Makefile#n5
 
 # See
 # https://gitweb.gentoo.org/proj/linux-patches.git/log/?h=7.4
 # https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
 
-EBUILD_REV="ebuild_revision_76"
+EBUILD_REV="ebuild_revision_77"
 GENPATCHES_VER="9999" # can be live only when 9999
 PATCH_PROJC_VER="7.3-r0"
 PATCH_RT_VER="7.3-rt2"
