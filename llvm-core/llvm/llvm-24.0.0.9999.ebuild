@@ -467,7 +467,7 @@ get_distribution_components() {
 			count
 			not
 			yaml-bench
-			UnicodeCharSetsGenerator
+			#UnicodeCharSetsGenerator
 			UnicodeNameMappingGenerator
 
 			# tools
