@@ -452,7 +452,7 @@ UKSM_BASE_URI="https://raw.githubusercontent.com/dolohow/uksm/master/v${KV_MAJOR
 UKSM_FN="uksm-${KV_MAJOR_MINOR}.patch"
 UKSM_SRC_URI="${UKSM_BASE_URI}${UKSM_FN}"
 
-MITIGATION_DATE="2026-12-07 1:32 UTC" # Advisory date
+MITIGATION_DATE="2026-12-10 14:33 UTC" # Advisory date
 MITIGATION_LAST_UPDATE=1796516357 # From `date --date="Sun Dec 6, 2026 09:19:17 +0900" +%s` from changelog for latest tag from either mainline, stable, or longterm
 MITIGATION_URI="https://lore.kernel.org/linux-cve-announce/"
 VULNERABILITIES_FIXED=(
