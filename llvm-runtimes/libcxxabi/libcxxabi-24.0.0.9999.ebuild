@@ -10,6 +10,7 @@ PYTHON_COMPAT=( "python3_"{13..14} )
 
 inherit libstdcxx-compat
 GCC_COMPAT=(
+	# See include/c++/v1/__configuration/compiler.h
 	"gcc_slot_16_2"
 )
 LIBSTDCXX_USEDEP_LTS="gcc_slot_skip(+)"
