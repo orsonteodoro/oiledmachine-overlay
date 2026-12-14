@@ -35,7 +35,7 @@ EAPI=8
 
 # To update use:
 # PATH=$(realpath "../../scripts")":${PATH}"
-# PNPM_UPDATER_PROJECT_ROOT="Signal-Desktop-8.32.0" pnpm_updater_update_locks.sh
+# PNPM_UPDATER_PROJECT_ROOT="Signal-Desktop-8.38.0" pnpm_updater_update_locks.sh
 
 # Ignore if error:
 # Could not detect abi for version ' + target + ' and runtime ' + runtime + '.  Updating "node-abi" might help solve this issue if it is a new release of ' + runtime)
@@ -47,6 +47,8 @@ EAPI=8
 
 MY_PN="Signal-Desktop"
 MY_PN2="Signal"
+
+inherit secure-version secure-version-node
 
 # See
 # https://releases.electronjs.org/releases.json
@@ -60,11 +62,11 @@ PNPM_AUDIT_FIX_ARG="override" # Avoid [ELIFECYCLE] Command failed.
 PNPM_SLOT="9" # Upstream CI/CD uses pnpm 11.24.0:9
 NODE_SLOT="24" # Upstream uses 24.14.0 from .nvmrc
 NODE_ENV="development"
-RUST_MAX_VER="1.93.1" # Inclusive
-RUST_MIN_VER="1.93.1" # llvm-21.1.  Rust is required for @swc/core@1.10.16
-# https://github.com/rust-lang/rust/commits/main/src/version		# nightly-2024-10-07
-# https://github.com/swc-project/swc/blob/v1.10.16/rust-toolchain	# Find date at or before 2024-10-07
-SECURE_VERSION_NODE_EBUILD_UPDATE=1793204443
+RUST_MAX_VER="${RUST_LLVM_LIVE_PV}" # Inclusive
+RUST_MIN_VER="${RUST_LLVM_LIVE_PV}" # llvm-23.1.  Rust is required to build @swc/core@1.16.22 from source but not required to build signal-desktop.
+# https://github.com/rust-lang/rust/commits/main/src/version		# nightly-2026-04-10
+# https://github.com/swc-project/swc/blob/v1.16.22/rust-toolchain	# Find committer-date:2026-04-10 or committer-date:<=2026-04-10 in rust repo
+SECURE_VERSION_NODE_EBUILD_UPDATE=1797261973
 VIRTUALX_REQUIRED="manual"
 
 RUST_PV="${RUST_MIN_VER}"
@@ -73,8 +75,6 @@ RUST_PV="${RUST_MIN_VER}"
 PNPM_INSTALL_ARGS=(
 )
 
-inherit secure-version secure-version-node
-
 ELECTRON_BUILDER_PV="26.15.7" # 26.11.1 no longer works
 
 if [[ "${_ELECTRON_DEP_ROUTE}" == "secure" ]] ; then
@@ -82,7 +82,7 @@ if [[ "${_ELECTRON_DEP_ROUTE}" == "secure" ]] ; then
 	ELECTRON_APP_ELECTRON_PV="${NODE_24_ELECTRON_PV}"
 else
 	# Upstream's choice
-	ELECTRON_APP_ELECTRON_PV="44.9.1" # Chromium 152.0.7977.167, Node 24.22.0
+	ELECTRON_APP_ELECTRON_PV="45.0.0" # Chromium 156.0.8078.48, Node 24.22.0
 fi
 
 NPM_INSTALL_ARGS=(
@@ -131,11 +131,11 @@ LICENSE="
 "
 if [[ "${_ELECTRON_DEP_ROUTE}" == "secure" ]] ; then
 	LICENSE+="
-		electron-45.0.0-chromium.html
+		electron-45.3.0-chromium.html
 	"
 else
 	LICENSE+="
-		electron-44.9.1-chromium.html
+		electron-45.0.0-chromium.html
 	"
 fi
 SLOT="0"
@@ -232,6 +232,14 @@ eerror "Rust ${RUST_PV} required for @swc/core"
 	# [ELIFECYCLE] Command failed with exit code 1.
 	export NPM_CONFIG_LOGLEVEL="verbose"
 	export NPM_CONFIG_NODE_GYP="echo"
+
+#└─ Failed in 16.1s at /var/tmp/portage/net-im/signal-desktop-8.38.0/work/Signal-Desktop-8.38.0/packages/types
+#[ELIFECYCLE] Command failed with exit code 132.
+	if [[ "${ARCH}" == "amd64" && ! "${CFLAGS}" =~ "-march" ]] ; then
+ewarn "Adding -march=x86-64 to CFLAGS/CXXFLAGS"
+		export CFLAGS="-march=x86-64 ${CFLAGS}"
+		export CXXFLAGS="-march=x86-64 ${CXXFLAGS}"
+	fi
 }
 
 pnpm_audit_post() {
@@ -280,7 +288,7 @@ _apply_patches() {
 		[[ -z "${PNPM_PV}" ]] && die "QA:  PNPM_PV is undefined"
 einfo "NODE_PV:  ${NODE_PV}"
 einfo "PNPM_PV:  ${PNPM_PV}"
-		eapply "${FILESDIR}/${PN}-8.32.0-project-files-changes.patch"
+		eapply "${FILESDIR}/${PN}-8.38.0-project-files-changes.patch"
 
 		sed -i -e "s|@NODE_PV@|${NODE_PV}|g" "${S}/package.json" || die
 		sed -i -e "s|@PNPM_PV@|${PNPM_PV}|g" "${S}/package.json" || die
@@ -302,6 +310,7 @@ einfo "PNPM_PV:  ${PNPM_PV}"
 		sed -i -e "s|@NODE_JS_YAML_4_PV@|${NODE_JS_YAML_4_PV}|g" "${S}/pnpm-workspace.yaml" || die
 		sed -i -e "s|@NODE_JWS_3_PV@|${NODE_JWS_3_PV}|g" "${S}/pnpm-workspace.yaml" || die
 		sed -i -e "s|@NODE_LINKIFY_IT_5_PV@|${NODE_LINKIFY_IT_5_PV}|g" "${S}/pnpm-workspace.yaml" || die
+		sed -i -e "s|@NODE_MINIMATCH_11_PV@|${NODE_MINIMATCH_11_PV}|g" "${S}/pnpm-workspace.yaml" || die
 		sed -i -e "s|@NODE_MOMENT_PV@|${NODE_MOMENT_PV}|g" "${S}/pnpm-workspace.yaml" || die
 		sed -i -e "s|@NODE_NODE_ABI_4_PV@|${NODE_NODE_ABI_4_PV}|g" "${S}/pnpm-workspace.yaml" || die
 		sed -i -e "s|@NODE_PICOMATCH_2_PV@|${NODE_PICOMATCH_2_PV}|g" "${S}/pnpm-workspace.yaml" || die
@@ -319,6 +328,7 @@ einfo "PNPM_PV:  ${PNPM_PV}"
 		sed -i -e "s|@NODE_UUID_13_PV@|${NODE_UUID_13_PV}|g" "${S}/pnpm-workspace.yaml" || die
 		sed -i -e "s|@NODE_VITE_8_PV@|${NODE_VITE_8_PV}|g" "${S}/pnpm-workspace.yaml" || die
 		sed -i -e "s|@NODE_WEBPACK_5_PV@|${NODE_WEBPACK_5_PV}|g" "${S}/pnpm-workspace.yaml" || die
+		sed -i -e "s|@NODE_ZOD_PV@|${NODE_ZOD_PV}|g" "${S}/pnpm-workspace.yaml" || die
 
 	# Prevent:
 	# [WARN] Issues with peer dependencies found. Run "pnpm peers check" to list them.

@@ -484,6 +484,16 @@ VULNERABILITIES_FIXED=(
 	"Use-After-Rebirth, CVE-2026-143466;UAF, OOBW, LPE, CB, DoS, DT, ID;7.8 High"
 
 	# Less popular or under the radar:
+	"CVE-2026-143467;IV;Rejected"
+	"CVE-2026-74645;IV;Rejected"
+	"CVE-2026-74645;IV;Rejected"
+	"CVE-2026-93105;IV;Rejected"
+	"CVE-2026-97951;H, IV;Rejected"
+	"CVE-2026-98231;IV;Rejected"
+	"CVE-2026-98828;IV;Rejected"
+	"CVE-2026-98890;IV;Rejected"
+	"CVE-2026-98980;IV;Rejected"
+
 	"CVE-2026-145928;;"
 	"CVE-2026-145927;;"
 	"CVE-2026-145926;;"

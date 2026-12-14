@@ -7,9 +7,9 @@ EAPI=8
 # Contains patches derived from AI generated code.
 
 EBUILD_REV="ebuild_revision_12"
-GENPATCHES_VER="211"
+GENPATCHES_VER="212"
 PATCH_PROJC_VER="6.1-r5"
-PATCH_RT_VER="6.1.193-rt73"
+PATCH_RT_VER="6.1.194-rt74"
 
 inherit ot-kernel-v6.1
 
