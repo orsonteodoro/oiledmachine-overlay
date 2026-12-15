@@ -29,10 +29,18 @@ _SECURE_VERSION_NODE_ECLASS=1
 SECURE_VERSION_NODE_ECLASS_UPDATE=1797310727
 
 #
-# Security note:
+# Security notes:
 #
 # Electron uses the frequent backport technique for Chromium with whole sync on
 # every new major release.  Do not rely solely on Chromium major version bumps.
+#
+# Source based packages if they are security-critical, process untrusted data,
+# or process sensitive data should use the cflags-hardened eclass.
+#
+# To detect them:
+#
+# find node_modules -name "binding.gyp"
+# grep -e "node-gyp rebuild" $(find node_modules -name "package.json")
 #
 
 # Version sensitive to Node slot
