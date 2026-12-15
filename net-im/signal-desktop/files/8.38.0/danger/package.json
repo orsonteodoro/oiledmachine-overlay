@@ -16,7 +16,7 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "11.24.0"
+      "version": "@PNPM_PV@"
     }
   }
 }

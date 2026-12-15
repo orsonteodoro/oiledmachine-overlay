@@ -66,7 +66,7 @@ RUST_MAX_VER="${RUST_LLVM_LIVE_PV}" # Inclusive
 RUST_MIN_VER="${RUST_LLVM_LIVE_PV}" # llvm-23.1.  Rust is required to build @swc/core@1.16.22 from source but not required to build signal-desktop.
 # https://github.com/rust-lang/rust/commits/main/src/version		# nightly-2026-04-10
 # https://github.com/swc-project/swc/blob/v1.16.22/rust-toolchain	# Find committer-date:2026-04-10 or committer-date:<=2026-04-10 in rust repo
-SECURE_VERSION_NODE_EBUILD_UPDATE=1797261973
+SECURE_VERSION_NODE_EBUILD_UPDATE=1797296372
 VIRTUALX_REQUIRED="manual"
 
 RUST_PV="${RUST_MIN_VER}"
@@ -75,7 +75,11 @@ RUST_PV="${RUST_MIN_VER}"
 PNPM_INSTALL_ARGS=(
 )
 
-ELECTRON_BUILDER_PV="26.15.7" # 26.11.1 no longer works
+ELECTRON_BUILDER_PV="${NODE_ELECTRON_BUILDER_PV}" # Same as upstream.
+#NODE_APP_BUILDER_LIB_PV="26.11.1" # Same as upstream
+#NODE_DMG_BUILDER_PV="26.11.1" # Same as upstream
+#NODE_ELECTRON_BUILDER_SQUIRREL_WINDOWS_PV="26.11.1" # Same as upstream.
+NODE_TAR_PV="7.5.22" # Same as upstream.
 
 if [[ "${_ELECTRON_DEP_ROUTE}" == "secure" ]] ; then
 	# Ebuild maintainer's choice
@@ -159,6 +163,7 @@ RDEPEND+="
 "
 # Both pnpm/npm are strict versioning because of vulnerability history and lockfile compatibility.
 BDEPEND+="
+	>=app-arch/unzip-${UNZIP_PV}
 	>=net-libs/nodejs-${NODEJS_24_PV}:${NODE_SLOT}=[webassembly(+)]
 	|| (
 		~sys-apps/pnpm-${NODE_PNPM_12_PV}:9
@@ -274,6 +279,10 @@ einfo "DEBUG:  Deleting newer zod version suggested by pnpm audit --fix"
 	# Only webpack-dev-middleware 6.x is allowed for @storybook/builder-webpack5
 #einfo "DEBUG:  Deleting newer webpack-dev-middleware version suggested by pnpm audit --fix"
 #		sed -i -e "\|webpack-dev-middleware|d" "${S}/pnpm-workspace.yaml" || die
+
+einfo "DEBUG:  Deleting newer tar version suggested by pnpm audit --fix"
+		sed -i -e "\|tar@<8.0.0|d" "${S}/pnpm-workspace.yaml" || die
+		sed -i -e "\|tar@<8.0.2|d" "${S}/pnpm-workspace.yaml" || die
 	fi
 }
 
@@ -332,9 +341,9 @@ einfo "PNPM_PV:  ${PNPM_PV}"
 
 	# Prevent:
 	# [WARN] Issues with peer dependencies found. Run "pnpm peers check" to list them.
-		sed -i -e "s|@NODE_APP_BUILDER_LIB_PV@|26.15.7|g" "${S}/pnpm-workspace.yaml" || die
-		sed -i -e "s|@NODE_DMG_BUILDER_PV@|26.15.7|g" "${S}/pnpm-workspace.yaml" || die
-		sed -i -e "s|@NODE_ELECTRON_BUILDER_SQUIRREL_WINDOWS_PV@|26.15.7|g" "${S}/pnpm-workspace.yaml" || die
+		sed -i -e "s|@NODE_APP_BUILDER_LIB_PV@|${NODE_APP_BUILDER_LIB_PV}|g" "${S}/pnpm-workspace.yaml" || die
+		sed -i -e "s|@NODE_DMG_BUILDER_PV@|${NODE_DMG_BUILDER_PV}|g" "${S}/pnpm-workspace.yaml" || die
+		sed -i -e "s|@NODE_ELECTRON_BUILDER_SQUIRREL_WINDOWS_PV@|${NODE_ELECTRON_BUILDER_SQUIRREL_WINDOWS_PV}|g" "${S}/pnpm-workspace.yaml" || die
 		sed -i -e "s|@NODE_REACT_19_PV@|${NODE_REACT_19_PV}|g" "${S}/pnpm-workspace.yaml" || die
 		sed -i -e "s|@NODE_REACT_DOM_19_PV@|${NODE_REACT_DOM_19_PV}|g" "${S}/pnpm-workspace.yaml" || die
 
@@ -528,18 +537,55 @@ eerror "${FUNCNAME} needs XDG_RUNTIME_DIR to be set; try xdg_environment_reset"
 	return ${r}
 }
 
+get_arch() {
+	if use amd64 ; then
+		echo "x64"
+	elif use arm64 ; then
+		echo "arm64"
+	else
+eerror "ARCH=${ARCH} is not supported"
+		die
+	fi
+}
+
+_get_electron() {
+einfo "Downloading Electron ${electron_pv} ..."
+	local electron_pv="${NODE_24_ELECTRON_PV}"
+	mkdir -p "${T}/electron-${electron_pv}-dist"
+	local arch=$(get_arch)
+	curl \
+		-L \
+		-o "${T}/electron.zip" \
+		"https://github.com/electron/electron/releases/download/v${electron_pv}/electron-v${electron_pv}-linux-${arch}.zip" \
+		|| die
+	unzip -q "${T}/electron.zip" -d "${T}/electron-${electron_pv}-dist" || die
+	chmod +x "${T}/electron-${electron_pv}-dist/electron"
+einfo "Testing Electron for CPU instruction check ..."
+	"${T}/electron-${electron_pv}-dist/electron" --version --no-sandbox || die
+
+	export ELECTRON_OVERRIDE_DIST_PATH="${T}/electron-${electron_pv}-dist"
+	export ELECTRON_SKIP_BINARY_DOWNLOAD=1
+	# Portage runs as an unprivileged user / sandbox — Electron's
+	# sandbox often fails there, so disable it for the build step:
+	export ELECTRON_DISABLE_SANDBOX=1
+}
+
 src_compile() {
 	pnpm_hydrate
 
 	export ELECTRON_USE_REMOTE_CHECKSUMS=0
 	# The zip gets wiped for some reason in src_unpack.
 	electron-app_cp_electron
+	_get_electron
 
 	# Prevent:
 	# fatal: not a git repository (or any of the parent directories): .git
 	gen_git_tag "${S}" "v${PV}"
 
 	epnpm run "build:emoji-data"
+
+einfo "Prepare beta build"
+	epnpm run prepare-beta-build
 
 einfo "Building TypeScript"
 	epnpm run "generate"
@@ -558,6 +604,7 @@ einfo "Building TypeScript"
 	addpredict "/dev/dri/renderD128"
 	addpredict "/var/lib/portage/home/.cache/dconf"
 	addpredict "/var/lib/portage/home/.config"
+
 	if use X ; then
 ewarn "Generating preload-cache using xvfb."
 		virtx epnpm run "build:preload-cache"
@@ -566,6 +613,9 @@ ewarn "Generating preload-cache is EXPERIMENTAL."
 ewarn "If preload-cache generation fails, enable the X USE flag."
 		virtwl epnpm run "build:preload-cache"
 	fi
+
+einfo "Setting build architecture"
+	epnpm run "prepare-linux-build" "deb" $(get_arch)
 
 	# Same as `epnpm run "build-linux"`
 	run-s build:policy-files generate build:rolldown:prod

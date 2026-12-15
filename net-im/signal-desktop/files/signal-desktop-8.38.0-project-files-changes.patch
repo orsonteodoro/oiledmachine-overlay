@@ -1,5 +1,16 @@
+--- a/danger/package.json.orig	2026-12-14 17:59:32.363205350 -0800
++++ b/danger/package.json	2026-12-14 18:14:28.291309006 -0800
+@@ -16,7 +16,7 @@
+   "devEngines": {
+     "packageManager": {
+       "name": "pnpm",
+-      "version": "11.24.0"
++      "version": "@PNPM_PV@"
+     }
+   }
+ }
 --- a/package.json.orig	2026-12-10 14:07:54.000000000 -0800
-+++ b/package.json	2026-12-13 20:20:25.546551525 -0800
++++ b/package.json	2026-12-14 14:57:46.522261591 -0800
 @@ -367,16 +367,16 @@
      "zod": "4.6.6"
    },
@@ -29,7 +40,7 @@
    }
  }
 --- a/pnpm-workspace.yaml.orig	2026-12-10 14:07:54.000000000 -0800
-+++ b/pnpm-workspace.yaml	2026-12-13 20:29:42.137845019 -0800
++++ b/pnpm-workspace.yaml	2026-12-14 14:58:30.835374670 -0800
 @@ -1,5 +1,5 @@
  saveExact: true
 -blockExoticSubdeps: true
@@ -73,12 +84,12 @@
 +  - '@remix-run/router@@NODE_AT_REMIX_RUN_ROUTER_PV@'
 +  - '@signalapp/libsignal-client'
 +  - '@signalapp/*'
-+  - 'dmg-builder@@NODE_DMG_BUILDER_PV@'
 +  - '@storybook/core@@NODE_STORYBOOK_8_PV@'
 +  - '@storybook/theming@@NODE_STORYBOOK_8_PV@'
 +  - '@xmldom/xmldom@@NODE_AT_XMLDOM_XMLDOM_PV@'
 +  - 'ajv@@NODE_AJV_PV@'
 +  - 'csv-parse@@NODE_CSV_PARSE_PV@'
++  - 'dmg-builder@@NODE_DMG_BUILDER_PV@'
 +  - 'tar@@NODE_TAR_PV@'
 +  - 'electron@@NODE_24_ELECTRON_PV@'
 +  - 'electron-builder@@ELECTRON_BUILDER_PV@'
@@ -109,7 +120,7 @@
  
  trustPolicy: no-downgrade
  trustPolicyExclude:
-@@ -50,20 +92,97 @@ trustPolicyExclude:
+@@ -50,20 +92,103 @@ trustPolicyExclude:
    - 'reselect@5.1.1'
    - 'rollup@3.30.0'
    - 'semver@5.7.2 || 6.3.1'
@@ -134,8 +145,10 @@
  overrides:
 +  # Security fixes
 +  '@babel/core': '@NODE_BABEL_CORE_7_PV@'
++  '@electron/rebuild@4.0.3>tar': '@NODE_TAR_PV@'
 +  '@reduxjs/toolkit@1.9.5>@babel/runtime': '@NODE_BABEL_RUNTIME_7_PV@'
 +  '@signalapp/ringrtc@2.69.7>tar': '@NODE_TAR_PV@'
++  '@signalapp/ringrtc@2.76.0>tar': '@NODE_TAR_PV@'
 +  '@storybook/test-runner@0.22.0>js-yaml': '@NODE_JS_YAML_4_PV@'
 +  '@typescript-eslint/eslint-plugin@5.59.0>js-yaml': '@NODE_JS_YAML_4_PV@'
 +  '@typescript-eslint/eslint-plugin@5.59.0>picomatch': '@NODE_PICOMATCH_2_PV@'
@@ -149,7 +162,8 @@
 +  '@vitejs/plugin-react@3.1.0>rollup': '@NODE_ROLLUP_3_PV@'
 +  '@vitejs/plugin-react@3.1.0>vite': '@NODE_VITE_8_PV@'
 +  'app-builder-lib': '@NODE_APP_BUILDER_LIB_PV@'
-+  'app-builder-lib@26.11.1>electron-builder-squirrel-windows': '@NODE_ELECTRON_BUILDER_SQUIRREL_WINDOWS_PV@'
++  'app-builder-lib@@NODE_APP_BUILDER_LIB_PV@>electron-builder-squirrel-windows': '@NODE_ELECTRON_BUILDER_SQUIRREL_WINDOWS_PV@'
++  'app-builder-lib@@NODE_APP_BUILDER_LIB_PV@>tar': '@NODE_TAR_PV@'
 +  'csv-parse': '@NODE_CSV_PARSE_PV@'
 +  'danger@13.0.10>js-yaml': '@NODE_JS_YAML_4_PV@'
 +  'danger@13.0.10>jws': '@NODE_JWS_3_PV@'
@@ -160,7 +174,7 @@
 +  'electron': '@NODE_24_ELECTRON_PV@'
 +  'electron-builder': '@ELECTRON_BUILDER_PV@'
 +  'sticker-creator>vite': '@NODE_VITE_8_PV@'
-+  #'electron-builder@@ELECTRON_BUILDER_PV@>tar': '@NODE_TAR_PV@'
++  'electron-builder@@ELECTRON_BUILDER_PV@>tar': '@NODE_TAR_PV@'
 +  'electron-builder-squirrel-windows': '@NODE_ELECTRON_BUILDER_SQUIRREL_WINDOWS_PV@'
 +  'eslint@8.38.0>js-yaml': '@NODE_JS_YAML_4_PV@'
 +  'eslint-config-airbnb-typescript-prettier@5.0.0>js-yaml': '@NODE_JS_YAML_4_PV@'
@@ -169,6 +183,7 @@
 +  'js-yaml': '@NODE_JS_YAML_4_PV@'
 +  'linkify-it': '@NODE_LINKIFY_IT_5_PV@'
 +  'moment': '@NODE_MOMENT_PV@'
++  'node-gyp@13.1.0>tar': '@NODE_TAR_PV@'
 +  'npm-run-all2@8.0.4>shell-quote': '@NODE_SHELL_QUOTE_PV@'
 +  'react': '@NODE_REACT_19_PV@'
 +  'react-dom': '@NODE_REACT_DOM_19_PV@'
@@ -186,6 +201,8 @@
 +  'sass@1.62.0>picomatch': '@NODE_PICOMATCH_2_PV@'
 +  'shell-quote': '@NODE_SHELL_QUOTE_PV@'
 +  'storybook': '@NODE_STORYBOOK_8_PV@'
++  'tar@>=8.0.0': '@NODE_TAR_PV@'
++  'tar@>=7.0.0 <8.0.0': '@NODE_TAR_PV@'
 +  'uuid@>=13.0.0 <@NODE_UUID_13_PV@': '@NODE_UUID_13_PV@'
 +  'vite@4.5.3>esbuild': '@NODE_ESBUILD_PV@'
 +  'vite@4.5.3>immutable': '@NODE_IMMUTABLE_4_PV@'
@@ -213,7 +230,7 @@
    '@electron/get>undici': '7.30.1'
    '@signalapp/libsignal-client>@signalapp/types': 'workspace:*'
    '@xmldom/xmldom@0.8': '^0.8.15'
-@@ -72,21 +191,15 @@ overrides:
+@@ -72,21 +192,15 @@ overrides:
    'brace-expansion@2': '^2.1.6'
    'brace-expansion@1': '^1.1.20'
    'builder-util-runtime': '9.7.0'
@@ -236,7 +253,7 @@
    csv-parse@<7.0.2: ^7.0.2
    diff@>=6.0.0 <8.0.3: ^8.0.3
    serialize-javascript@>=5.0.0 <7.1.3: ^7.1.3
-@@ -100,24 +213,24 @@ overrides:
+@@ -100,24 +214,24 @@ overrides:
  allowUnusedPatches: false
  patchedDependencies:
    # Note: Prefer adding without version so that pnpm attempts to re-apply the patch after an upgrade
@@ -267,7 +284,7 @@
  
  strictDepBuilds: true
  allowBuilds:
-@@ -129,54 +242,73 @@ allowBuilds:
+@@ -129,54 +243,73 @@ allowBuilds:
    #   ex: 'package@0.0.0': true
    '@indutny/mac-screen-share@1.0.13': true
    '@indutny/simple-windows-notifications@2.0.16': true
@@ -342,9 +359,9 @@
    'jest-playwright-preset': '4.0.0'
    'jest-process-manager': '0.4.0'
    'lodash.isequal': '4.5.0'
-+  'node-abort-controller': '3.1.1'
-   'node-domexception': '1.0.0'
--  'node-abort-controller': '3.1.1'
+-  'node-domexception': '1.0.0'
+   'node-abort-controller': '3.1.1'
++  'node-domexception': '1.0.0'
 +  'npmlog': '5.0.1'
 +  'request': '2.88.2'
 +  'request-promise-native': '1.0.9'
