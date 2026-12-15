@@ -17,6 +17,8 @@ esac
 if [[ -z "${_SECURE_VERSION_NODE_ECLASS}" ]] ; then
 _SECURE_VERSION_NODE_ECLASS=1
 
+# This ebuild uses AI for security suggestions.
+
 # Node package(s) with vulnerabilities that are found in multiple ebuilds should have an entry here.
 # Node package(s) with vulnerabilities that are found in a single ebuild do not require an entry here.
 
@@ -40,7 +42,57 @@ SECURE_VERSION_NODE_ECLASS_UPDATE=1797310727
 # To detect them:
 #
 # find node_modules -name "binding.gyp"
-# grep -e "node-gyp rebuild" $(find node_modules -name "package.json")
+# grep -E -e "(gypfile.*true|node-gyp rebuild)" $(find node_modules -name "package.json")
+#
+# Sample list of packages that should use cflags-hardened_append:
+#
+# Auth
+# Compression
+# Cryptography
+# Database
+# Image processing
+# Low level I/O
+# Media processing
+# Networking
+# Parsers
+# Serializers
+# Storage drivers
+#
+# argon2
+# bcrypt
+# better-sqlite3
+# bufferutil
+# canvas
+# epoll
+# grpc
+# leveldown
+# libxmljs
+# libxmljs2
+# lz4
+# msgpackr-extract
+# msnodesqlv8
+# node-expat
+# node-forge
+# node-gd
+# node-pty
+# node-sass
+# oracledb
+# pcap
+# pg-native
+# protobufjs
+# raw-socket
+# secp256k1
+# serialport
+# sharp
+# snappy
+# sodium-native
+# sqlite3
+# tedious
+# usb
+# utf-8-validate
+# ws
+# zlib
+# zlib-sync
 #
 
 # Version sensitive to Node slot
