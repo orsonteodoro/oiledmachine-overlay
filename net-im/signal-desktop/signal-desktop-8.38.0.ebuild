@@ -279,10 +279,6 @@ einfo "DEBUG:  Deleting newer app-builder-lib version suggested by pnpm audit --
 einfo "DEBUG:  Deleting newer zod version suggested by pnpm audit --fix"
 		sed -i -e "\|zod@<4.6.6|d" "${S}/pnpm-workspace.yaml" || die
 
-	# Only webpack-dev-middleware 6.x is allowed for @storybook/builder-webpack5
-#einfo "DEBUG:  Deleting newer webpack-dev-middleware version suggested by pnpm audit --fix"
-#		sed -i -e "\|webpack-dev-middleware|d" "${S}/pnpm-workspace.yaml" || die
-
 einfo "DEBUG:  Deleting newer tar version suggested by pnpm audit --fix"
 		sed -i -e "\|tar@<8.0.0.*8.0.0|d" "${S}/pnpm-workspace.yaml" || die
 		sed -i -e "\|tar@<8.0.2.*8.0.2|d" "${S}/pnpm-workspace.yaml" || die
