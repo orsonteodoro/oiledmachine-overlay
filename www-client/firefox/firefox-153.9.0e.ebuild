@@ -7,7 +7,7 @@ EAPI=8
 # This ebuild contains AI generated code and AI synthetic data.
 
 # D11, D12, D13, D14, F36, F37, F38, F39, F40, F41, F42, F43, U22, U24, U25
-# See /var/tmp/portage/www-client/firefox-161.0.1/work/firefox-161.0.1/taskcluster/kinds/bootstrap/kind.yml
+# See /var/tmp/portage/www-client/firefox-153.9.0e/work/firefox-153.9.0/taskcluster/kinds/bootstrap/kind.yml
 
 # 127.0.1 -> 129.0.2
 # 129.0.2 -> 130.0.0
@@ -43,13 +43,13 @@ EAPI=8
 # 152.0.5 -> 153.0.1
 # 153.0.1 -> 153.0.4
 # 153.0 -> 155.0.1
-# 155.0.1 -> 156.0
-# 156.0 -> 157.0
-# 157.0 -> 157.0.1
-# 157.0.1 -> 158.0
-# 158.0.1 -> 159.0.1
-# 159.0.1 -> 160.0
-# 160.0 -> 161.0
+# 156.0 -> 153.3.0
+# 153.3.0 -> 153.4.0
+# 153.4.0 -> 153.5.0
+# 153.5.1 -> 153.6.0
+# 153.6.0 -> 153.7.0
+# 153.7.0 -> 153.8.0
+# 153.8.0 -> 153.9.0
 
 # Originally based on the firefox-89.0.ebuild from the gentoo-overlay,
 # with update sync updated to this version of the ebuild.
@@ -65,28 +65,28 @@ EAPI=8
 #
 # For dependency versioning, see also
 # https://firefox-source-docs.mozilla.org/setup/linux_build.html
-# https://www.mozilla.org/en-US/firefox/161.0.1/system-requirements/
-# /var/tmp/portage/www-client/firefox-161.0.1/work/firefox-161.0.1/moz.configure
-# /var/tmp/portage/www-client/firefox-161.0.1/work/firefox-161.0.1/dom/media/platforms/ffmpeg//FFmpegRuntimeLinker.cpp L41 [y component in x.y.z subslot in ebuild.  >= n0.8 for 53]
-# /var/tmp/portage/www-client/firefox-161.0.1/work/firefox-161.0.1/security/nss/lib/nss/nss.h
-# /var/tmp/portage/www-client/firefox-161.0.1/work/firefox-161.0.1/gfx/graphite2/include/graphite2/Font.h L31
-# /var/tmp/portage/www-client/firefox-161.0.1/work/firefox-161.0.1/gfx/harfbuzz/moz.yaml
-# /var/tmp/portage/www-client/firefox-161.0.1/work/firefox-161.0.1/intl/icu/source/common/unicode/uvernum.h L63
-# /var/tmp/portage/www-client/firefox-161.0.1/work/firefox-161.0.1/ipc/chromium/src/third_party/libevent/configure.ac L8
-# /var/tmp/portage/www-client/firefox-161.0.1/work/firefox-161.0.1/media/libjpeg/jconfig.h L7
-# /var/tmp/portage/www-client/firefox-161.0.1/work/firefox-161.0.1/media/libpng/png.h L281
-# /var/tmp/portage/www-client/firefox-161.0.1/work/firefox-161.0.1/media/libvpx/config/vpx_version.h L8
-# /var/tmp/portage/www-client/firefox-161.0.1/work/firefox-161.0.1/media/libwebp/moz.yaml L16, live
-# /var/tmp/portage/www-client/firefox-161.0.1/work/firefox-161.0.1/modules/freetype2/include/freetype/freetype.h L5175
-# /var/tmp/portage/www-client/firefox-161.0.1/work/firefox-161.0.1/nsprpub/pr/include/prinit.h L35
-# /var/tmp/portage/www-client/firefox-161.0.1/work/firefox-161.0.1/third_party/aom/CHANGELOG
-# /var/tmp/portage/www-client/firefox-161.0.1/work/firefox-161.0.1/third_party/dav1d/meson.build L26
-# /var/tmp/portage/www-client/firefox-161.0.1/work/firefox-161.0.1/third_party/pipewire/pipewire/version.h L49
-# /var/tmp/portage/www-client/firefox-161.0.1/work/firefox-161.0.1/taskcluster/kinds/toolchain/node.yml
-# /var/tmp/portage/www-client/firefox-161.0.1/work/firefox-161.0.1/taskcluster/kinds/toolchain/rust.yml
-# /var/tmp/portage/www-client/firefox-161.0.1/work/firefox-161.0.1/taskcluster/kinds/fetch/toolchains.yml
+# https://www.mozilla.org/en-US/firefox/153.9.0/system-requirements/
+# /var/tmp/portage/www-client/firefox-153.9.0e/work/firefox-153.9.0/moz.configure
+# /var/tmp/portage/www-client/firefox-153.9.0e/work/firefox-153.9.0/dom/media/platforms/ffmpeg//FFmpegRuntimeLinker.cpp L41 [y component in x.y.z subslot in ebuild.  >= n0.8 for 53]
+# /var/tmp/portage/www-client/firefox-153.9.0e/work/firefox-153.9.0/security/nss/lib/nss/nss.h
+# /var/tmp/portage/www-client/firefox-153.9.0e/work/firefox-153.9.0/gfx/graphite2/include/graphite2/Font.h L31
+# /var/tmp/portage/www-client/firefox-153.9.0e/work/firefox-153.9.0/gfx/harfbuzz/moz.yaml
+# /var/tmp/portage/www-client/firefox-153.9.0e/work/firefox-153.9.0/intl/icu/source/common/unicode/uvernum.h L63
+# /var/tmp/portage/www-client/firefox-153.9.0e/work/firefox-153.9.0/ipc/chromium/src/third_party/libevent/configure.ac L8
+# /var/tmp/portage/www-client/firefox-153.9.0e/work/firefox-153.9.0/media/libjpeg/jconfig.h L7
+# /var/tmp/portage/www-client/firefox-153.9.0e/work/firefox-153.9.0/media/libpng/png.h L281
+# /var/tmp/portage/www-client/firefox-153.9.0e/work/firefox-153.9.0/media/libvpx/config/vpx_version.h L8
+# /var/tmp/portage/www-client/firefox-153.9.0e/work/firefox-153.9.0/media/libwebp/moz.yaml L16, live
+# /var/tmp/portage/www-client/firefox-153.9.0e/work/firefox-153.9.0/modules/freetype2/include/freetype/freetype.h L5175
+# /var/tmp/portage/www-client/firefox-153.9.0e/work/firefox-153.9.0/nsprpub/pr/include/prinit.h L35
+# /var/tmp/portage/www-client/firefox-153.9.0e/work/firefox-153.9.0/third_party/aom/CHANGELOG
+# /var/tmp/portage/www-client/firefox-153.9.0e/work/firefox-153.9.0/third_party/dav1d/meson.build L26
+# /var/tmp/portage/www-client/firefox-153.9.0e/work/firefox-153.9.0/third_party/pipewire/pipewire/version.h L49
+# /var/tmp/portage/www-client/firefox-153.9.0e/work/firefox-153.9.0/taskcluster/kinds/toolchain/node.yml
+# /var/tmp/portage/www-client/firefox-153.9.0e/work/firefox-153.9.0/taskcluster/kinds/toolchain/rust.yml
+# /var/tmp/portage/www-client/firefox-153.9.0e/work/firefox-153.9.0/taskcluster/kinds/fetch/toolchains.yml
 #   Keyword searches:  cbindgen-, llvm-, nasm, pkgconf-, zlib
-# /var/tmp/portage/www-client/firefox-161.0.1/work/firefox-161.0.1/taskcluster
+# /var/tmp/portage/www-client/firefox-153.9.0e/work/firefox-153.9.0/taskcluster
 #   Keyword search:  gtk
 
 # Track http://ftp.mozilla.org/pub/firefox/releases/ for version updates.
@@ -108,7 +108,7 @@ unset __
 
 # To check every minor version or update MOZ_LANGS use the code below:
 __='
-PV="161.0.1"
+PV="153.9.0"
 wget -q -O - "http://ftp.mozilla.org/pub/firefox/releases/${PV}/linux-x86_64/xpi/" \
 	| grep "href.*linux-x86_64"  \
 	| cut -f 3 -d ">" \
@@ -125,7 +125,7 @@ unset __
 
 __='
 # For dependency versions, scan also with:
-SRC="/var/tmp/portage/www-client/firefox-161.0.1/work/firefox-161.0.1"
+SRC="/var/tmp/portage/www-client/firefox-153.9.0e/work/firefox-153.9.0"
 grep -E \
 	-e "[0-9]+\.[0-9]+(\.[0-9]+)?" \
 	-e "dependency" \
@@ -148,8 +148,8 @@ grep -E \
 unset __
 #   Keyword search:  aom, dbus, fontconfig, pango, perl, pixman, xkbcommon, xrandr
 
-MOZ_ESR=
-MOZ_PV="${PV}"
+MOZ_ESR="yes"
+MOZ_PV="${PV/e}"
 MOZ_PV_SUFFIX=
 if [[ "${PV}" =~ ("_"("alpha"|"beta"|"rc").*)$ ]] ; then
 	MOZ_PV_SUFFIX=${BASH_REMATCH[1]}
@@ -192,12 +192,12 @@ RUSTFLAGS_HARDENED_USE_CASES="network sensitive-data untrusted-data web-browser"
 RUSTFLAGS_HARDENED_VULNERABILITY_HISTORY="BO CE DOS HO IBC ID IO JITM MC NPD OOBA OOBR OOBW PE SA SB SBE SO SOPB UAF UM TC"
 DBUS_PV="0.60"
 EBUILD_MAINTAINER_MODE=0
-FIREFOX_PATCHSET="firefox-${PV%%.*}-patches-01.tar.xz"
+FIREFOX_PATCHSET="firefox-${PV%%.*}esr-patches-08.tar.xz"
 GAPI_KEY_MD5="709560c02f94b41f9ad2c49207be6c54"
 GLOCATIONAPI_KEY_MD5="ffb7895e35dedf832eb1c5d420ac7420"
 LICENSE_FINGERPRINT="\
-6d4370034a13abfc832044dea972d8c1462a5be63247136d513156765a412a6a\
-375a89ab2ed10534dd33a549534ab6079c65390d5cdbcd08139fb67e64e2f2f5\
+8dc633d29bd4270a8947c6c95bbd051273a2f6cbe3212a2f01b615431ac84300\
+1c72b1a426ea76d3fba1cbff7c7853b7c3dc9827b45864f29d3f623faf36c1db\
 " # SHA512
 LTO_TYPE="" # Global variable
 MAPI_KEY_MD5="3927726e9442a8e8fa0e46ccc39caa27"
@@ -304,121 +304,114 @@ declare -A CFLAGS_RDEPEND=(
 	["media-libs/libvpx"]=">=;-O1" # -O0 causes FPS to lag below 25 FPS.
 )
 
-MITIGATION_DATE="Nov 24, 2026" # Official annoucement (advisories)
-MITIGATION_LAST_UPDATE=1795469220 # From `date +%s -d "23-Nov-2026 13:27"` From https://ftp.mozilla.org/pub/firefox/releases/161.0/source/
-MITIGATION_URI="https://www.mozilla.org/en-US/security/advisories/mfsa2026-131/"
+MITIGATION_DATE="Dec 8, 2026" # Official annoucement (advisories)
+MITIGATION_LAST_UPDATE=1796729700 # From `date +%s -d "08-Dec-2026 03:35"` From https://ftp.mozilla.org/pub/firefox/releases/153.9.0esr/source/
+MITIGATION_URI="https://www.mozilla.org/en-US/security/advisories/mfsa2026-138/"
 VULNERABILITIES_FIXED=(
-	# 161.0
-	"CVE-2026-135500;IO, PE;"
+	# 153.9.0
+	"CVE-2026-147139;PE;"
 	"CVE-2026-135501;UAF, SBE;"
 	"CVE-2026-135502;IOV;"
-	"CVE-2026-135503;;"
-	"CVE-2026-135504;UAF, PE;"
-	"CVE-2026-135505;IBC, PE;"
-	"CVE-2026-135506;SBE;"
-	"CVE-2026-135507;UAF;"
-	"CVE-2026-135508;UAF, SBE;"
-	"CVE-2026-135509;UAF, SBE;"
-	"CVE-2026-135510;SBE;"
-	"CVE-2026-135511;UAF;"
-	"CVE-2026-135512;UAF;"
+	"CVE-2026-147062;IOV;"
 	"CVE-2026-135513;UAF, SBE;"
-	"CVE-2026-135514;UAF;"
-	"CVE-2026-135515;IBC;"
-	"CVE-2026-135516;;"
-	"CVE-2026-135517;UAF;"
-	"CVE-2026-135518;UAF;"
-	"CVE-2026-135519;UAF, SBE;"
-	"CVE-2026-135520;SBE;"
-	"CVE-2026-135521;SBE;"
+	"CVE-2026-147025;IBC;"
+	"CVE-2026-147063;SOPB, WBSPB;"
+	"CVE-2026-147026;UM, ID;"
+	"CVE-2026-147064;IBC, SBE;"
 	"CVE-2026-135522;IBC;"
-	"CVE-2026-135523;;"
-	"CVE-2026-135524;UAF;"
-	"CVE-2026-135525;UAF, SBE;"
-	"CVE-2026-135526;UAF;"
-	"CVE-2026-135527;UAF;"
-	"CVE-2026-135528;RC;"
-	"CVE-2026-135529;SBE;"
-	"CVE-2026-135530;IBC, SBE;"
-	"CVE-2026-135531;UAF, PE;"
-	"CVE-2026-135532;UAF;"
-	"CVE-2026-135533;IBC;"
-	"CVE-2026-135534;UAF;"
-	"CVE-2026-135535;IBC;"
-	"CVE-2026-135536;UM, ID;"
-	"CVE-2026-135537;IBC;"
-	"CVE-2026-135538;UAF;"
-	"CVE-2026-135539;UAF;"
-	"CVE-2026-135540;IBC;"
-	"CVE-2026-135541;UAF;"
-	"CVE-2026-135542;IBC;"
-	"CVE-2026-135543;;"
-	"CVE-2026-135544;;"
-	"CVE-2026-135545;;"
-	"CVE-2026-135546;IBC, PE;"
-	"CVE-2026-135547;IBC, SBE;"
-	"CVE-2026-135548;UAF;"
-	"CVE-2026-135549;UAF;"
-	"CVE-2026-135550;;"
-	"CVE-2026-135551;UAF;"
-	"CVE-2026-135552;UAF;"
-	"CVE-2026-135553;UAF;"
-	"CVE-2026-135554;UAF;"
-	"CVE-2026-135555;UAF;"
-	"CVE-2026-135556;;"
-	"CVE-2026-135557;UAF;"
-	"CVE-2026-135558;UM, ID;"
-	"CVE-2026-135559;;"
-	"CVE-2026-135560;UAF;"
-	"CVE-2026-135561;;"
-	"CVE-2026-135562;IOV;"
-	"CVE-2026-135563;IOV;"
-	"CVE-2026-135564;SB;"
-	"CVE-2026-135565;UAF;"
-	"CVE-2026-135566;UAF;"
-	"CVE-2026-135567;IBC;"
-	"CVE-2026-135568;UAF;"
-	"CVE-2026-135569;IOV;"
-	"CVE-2026-135570;UAF;"
-	"CVE-2026-135571;UAF, SBE;"
-	"CVE-2026-135572;ID;"
-	"CVE-2026-135573;SB;"
-	"CVE-2026-135574;IBC;"
+	"CVE-2026-147065;UAF, SBE;"
+	"CVE-2026-147027;UAF;"
+	"CVE-2026-147028;SBE;"
+	"CVE-2026-147029;UAF;"
+	"CVE-2026-147030;UAF, SBE;"
+	"CVE-2026-147066;UAF;"
+	"CVE-2026-147031;IBC;"
+	"CVE-2026-147032;UAF;"
+	"CVE-2026-147067;UAF;"
+	"CVE-2026-147033;UAF;"
+	"CVE-2026-147034;IBC;"
+	"CVE-2026-147035;UAF;"
+	"CVE-2026-147068;UAF, SBE;"
+	"CVE-2026-147036;UAF;"
+	"CVE-2026-147037;IBC;"
+	"CVE-2026-147069;UAF;"
+	"CVE-2026-147038;UAF;"
+	"CVE-2026-147039;UAF;"
+	"CVE-2026-147040;UAF;"
+	"CVE-2026-147041;IBC, SBE;"
+	"CVE-2026-147042;;"
+	"CVE-2026-147043;;"
+	"CVE-2026-147044;;"
+	"CVE-2026-147070;PE;"
+	"CVE-2026-147140;UAF;"
+	"CVE-2026-147071;PE;"
+	"CVE-2026-147045;SBE;"
+	"CVE-2026-147072;UAF;"
+	"CVE-2026-147073;SBE;"
+	"CVE-2026-147046;UAF;"
+	"CVE-2026-147047;IBC, SBE;"
+	"CVE-2026-147074;UAF;"
+	"CVE-2026-147048;UAF;"
+	"CVE-2026-147049;IBC;"
+	"CVE-2026-147076;UAF;"
+	"CVE-2026-147050;IBC, PE;"
+	"CVE-2026-147051;UAF;"
+	"CVE-2026-147052;IBC;"
+	"CVE-2026-147077;;"
+	"CVE-2026-147053;UAF;"
+	"CVE-2026-147054;PE;"
+	"CVE-2026-147078;UAF;"
+	"CVE-2026-147055;SBE;"
+	"CVE-2026-147079;UAF;"
+	"CVE-2026-147080;UAF;"
+	"CVE-2026-147056;UAF;"
+	"CVE-2026-147057;IBC;"
+	"CVE-2026-147058;UB;"
+	"CVE-2026-147081;;"
+	"CVE-2026-147082;IBC;"
+	"CVE-2026-147083;UAF;"
+	"CVE-2026-147084;IBC;"
+	"CVE-2026-147059;IBC;"
+	"CVE-2026-147141;ID;"
+	"CVE-2026-147085;UAF;"
+	"CVE-2026-147086;UAF;"
+	"CVE-2026-147087;PE;"
+	"CVE-2026-147088;SB;"
+	"CVE-2026-147090;PE;"
+	"CVE-2026-147091;IBC, SBE;"
+	"CVE-2026-147092;PE;"
+	"CVE-2026-147093;IOV;"
+	"CVE-2026-147094;IBC, PE;"
+	"CVE-2026-147096;ID, IOV;"
+	"CVE-2026-124925;ID;"
+	"CVE-2026-147097;IBC;"
+	"CVE-2026-147099;IBC, SBE;"
 	"CVE-2026-135575;UAF;"
-	"CVE-2026-135576;SBE;"
-	"CVE-2026-135577;IOV;"
-	"CVE-2026-135578;UAF, SBE;"
-	"CVE-2026-135579;IBC, PE;"
-	"CVE-2026-135580;UAF;"
-	"CVE-2026-135581;UAF;"
-	"CVE-2026-135582;UAF, SBE;"
-	"CVE-2026-135583;UAF;"
-	"CVE-2026-135584;RC;"
-	"CVE-2026-135585;UAF, OF;"
-	"CVE-2026-135586;SC;"
-	"CVE-2026-135587;ID;"
-	"CVE-2026-135588;UAF;"
-	"CVE-2026-135589;RC;"
-	"CVE-2026-135590;UAF;"
-	"CVE-2026-135591;IBC;"
-	"CVE-2026-135592;;"
-	"CVE-2026-135593;IBC;"
-	"CVE-2026-135594;;"
-	"CVE-2026-135595;UM, ID;"
-	"CVE-2026-135596;IBC, SBE;"
-	"CVE-2026-135597;UAF, SBE;"
-	"CVE-2026-135598;SB;"
+	"CVE-2026-147100;IBC;"
+	"CVE-2026-147101;ID;"
+	"CVE-2026-147103;ID;"
+	"CVE-2026-147107;IBC;"
+	"CVE-2026-147108;IBC;"
+	"CVE-2026-147109;UAF;"
+	"CVE-2026-147112;SOPB, WBSPB;"
+	"CVE-2026-147113;IOV;"
+	"CVE-2026-147114;ID;"
+	"CVE-2026-147116;UAF;"
+	"CVE-2026-147060;UAF;"
+	"CVE-2026-147117;IOV;"
+	"CVE-2026-147118;UAF;"
+	"CVE-2026-147120;;"
+	"CVE-2026-147122;ID;"
 	"CVE-2026-135599;UAF, SBE;"
-	"CVE-2026-135600;UAF;"
-	"CVE-2026-135601;;"
+	"CVE-2026-147128;ID;"
+	"CVE-2026-147129;;"
 	"CVE-2026-135602;;"
-	"CVE-2026-135603;;"
-	"CVE-2026-135604;;"
-	"CVE-2026-135605;SB;"
-	"CVE-2026-135606;;"
-	"CVE-2026-135607;;"
-	"CVE-2026-135608;;"
-	"CVE-2026-135609;;"
+	"CVE-2026-147132;SB;"
+	"CVE-2026-147133;SB;"
+	"CVE-2026-147134;;"
+	"CVE-2026-147135;;"
+	"CVE-2026-147136;;"
+	"CVE-2026-147137;PE;"
 )
 
 inherit cflags-depends cflags-hardened check-compiler-switch check-linker
@@ -428,8 +421,8 @@ inherit node optfeature pax-utils python-any-r1 readme.gentoo-r1 rust
 inherit rustflags-hardened toolchain-funcs virtualx vf web-kernel-config xdg
 
 KEYWORDS="~amd64 ~arm64 ~loong ~ppc64 ~riscv ~x86"
-S="${WORKDIR}/${PN}-${PV%_*}"
-S_BAK="${WORKDIR}/${PN}-${PV%_*}"
+S="${WORKDIR}/${PN}-${PV/e}"
+S_BAK="${WORKDIR}/${PN}-${PV/e}"
 if [[ "${PV}" == *"_rc"* ]] ; then
 	MOZ_SRC_BASE_URI="https://archive.mozilla.org/pub/${MOZ_PN}/candidates/${MOZ_PV}-candidates/build${PV##*_rc}"
 else
@@ -499,7 +492,7 @@ ${PATENT_STATUS[@]}
 ${PULSEAUDIO_IMPL[@]/+}
 ${WIFI_IMPL[@]/+}
 alsa cpu_flags_arm_neon cups +dbus debug eme-free firejail +hardened
--hwaccel jack +jemalloc +jit libcanberra libnotify libproxy
+-hwaccel jack +jemalloc +jit jpegxl libcanberra libnotify libproxy
 libsecret mold +pgo +pulseaudio
 selinux sndio speech +system-av1
 +system-harfbuzz +system-icu +system-jpeg +system-libevent
@@ -813,12 +806,12 @@ DEPEND+="
 if [[ -n "${MOZ_ESR}" ]] ; then
 	RDEPEND+="
 		!www-client/firefox:rapid
-		~www-client/firefox-l10n-${PV}:0/esr
+		~www-client/firefox-l10n-${PV/e}:0/esr
 	"
 else
 	RDEPEND+="
 		!www-client/firefox:esr
-		~www-client/firefox-l10n-${PV}:0/rapid
+		~www-client/firefox-l10n-${PV/e}:0/rapid
 	"
 fi
 
@@ -1651,7 +1644,6 @@ eerror "Failed to copy '${_src_file}' to '${_lp_dir}'!"
 	done
 }
 
-# FIXME, it is missing
 verify_license_fingerprint() {
 einfo "Verifying about:license fingerprint"
 	local actual_fp=$(sha512sum "${S}/toolkit/content/license.html" \
@@ -1659,7 +1651,7 @@ einfo "Verifying about:license fingerprint"
 	# Check patched versions and/or new features for differences.
 	if [[ "${EBUILD_MAINTAINER_MODE}" == "1" ]] ; then
 	# For ebuild maintainers
-		local license_file_name="Firefox-$(ver_cut 1-2 ${PV}).x-Licenses.html"
+		local license_file_name="Firefox-ESR-$(ver_cut 1-2 ${PV}).x-Licenses.html"
 		if [[ \
 			   ! ( "${LICENSE}" =~ "${license_file_name}" ) \
 			|| ! -e "${MY_OVERLAY_DIR}/licenses/${license_file_name}" \
@@ -1757,8 +1749,13 @@ einfo "Time passed since the last security update:  ${dhms_passed}"
 }
 
 src_prepare() {
+	if is-flagq '-flto*' ; then
+		rm -fv "${WORKDIR}/firefox-patches/"*"-LTO-Only-enable-LTO-"*".patch"
+	fi
+
 	# Workaround for bgo#915651 and bmo#1988166 on musl
 	if use elibc_glibc ; then
+		rm -v "${WORKDIR}/firefox-patches/"*"bgo-748849-RUST_TARGET_override.patch" || die
 		rm -v "${WORKDIR}/firefox-patches/"*"bgo-967694-musl-prctrl-exception-on-musl.patch" || die
 	fi
 
@@ -1786,7 +1783,7 @@ ewarn "The oiledmachine-overlay patchset is not ready.  Skipping."
 	# use the build information for 64-bit linking, which should be 32-bit.
 
 	# Prevent tab crash
-	_eapply_oiledmachine_set "${FILESDIR}/extra-patches/${PN}-160.0-disable-broken-flags-dom-bindings.patch"
+	_eapply_oiledmachine_set "${FILESDIR}/extra-patches/${PN}-143.0.3-disable-broken-flags-dom-bindings.patch"
 
 	# Prevent video seek bug
 	_eapply_oiledmachine_set "${FILESDIR}/extra-patches/${PN}-122.0-disable-broken-flags-ipc-chromium-chromium-config.patch"
@@ -1955,7 +1952,7 @@ ewarn
 	echo -n "${MOZ_API_KEY_LOCATION//gGaPi/}" > "${S}/api-location.key" || die
 	echo -n "${MOZ_API_KEY_MOZILLA//m0ap1/}" > "${S}/api-mozilla.key" || die
 
-	#verify_license_fingerprint # FIXME
+	verify_license_fingerprint
 
 	(( ${NABIS} > 1 )) && multilib_copy_sources
 
@@ -2296,6 +2293,7 @@ einfo
 		"--disable-strip" \
 		"--disable-tests" \
 		"--disable-updater" \
+		"--disable-wmf" \
 		"--enable-negotiateauth" \
 		"--enable-new-pass-manager" \
 		"--enable-official-branding" \
@@ -2353,6 +2351,7 @@ einfo
 	# riscv-related options, bgo#947337, bgo#947338, bgo#977845
 	if use riscv ; then
 		mozconfig_add_options_ac 'Disable webrtc for RISC-V' --disable-webrtc
+		mozconfig_add_options_ac 'Disable JIT for RISC-V' --disable-jit
 	fi
 
 	mozconfig_use_enable valgrind
@@ -2427,7 +2426,7 @@ einfo "Building without Mozilla API key ..."
 
 	mozconfig_use_enable "dbus"
 	mozconfig_use_enable "libproxy"
-	#mozconfig_use_enable "cups" "printing"
+	mozconfig_use_enable "cups" "printing"
 	multilib_is_native_abi && mozconfig_use_enable "speech" "synth-speechd"
 	mozconfig_use_enable "webrtc"
 	mozconfig_use_enable "webspeech"
@@ -2512,6 +2511,8 @@ einfo "Detected compiler switch.  Disabling LTO."
 		filter-lto
 		LTO_TYPE=""
 	fi
+
+	use jpegxl || mozconfig_add_options_ac "-jpegxl" "--disable-jxl"
 
 	# Upstream only supports lld or mold when using clang.
 	if [[ "${LTO_TYPE}" =~ ("bfdlto"|"moldlto"|"thinlto") ]]
@@ -2996,7 +2997,7 @@ EOF
 
 	# Force hwaccel prefs if USE=hwaccel is enabled
 	if use hwaccel ; then
-		cat "${FILESDIR}/gentoo-hwaccel-prefs.js-r7" \
+		cat "${FILESDIR}/gentoo-hwaccel-prefs.js-r4" \
 		>>"${GENTOO_PREFS}" \
 || die "failed to add prefs to force hardware-accelerated rendering to all-gentoo.js"
 
@@ -3010,9 +3011,17 @@ pref("gfx.x11-egl.force-enabled", true);
 EOF
 		fi
 
-	# Install the gfxtest binary on supported arches
+	# Install the vaapitest binary on supported arches (122.0 supports all platforms, bmo#1865969)
 		exeinto "${MOZILLA_FIVE_HOME}"
-		doexe "${BUILD_DIR}/dist/bin/gfxtest"
+		doexe "${BUILD_DIR}/dist/bin/vaapitest"
+		doexe "${BUILD_DIR}/dist/bin/vulkantest"
+
+	# Install the v4l2test on supported arches (+ arm, + riscv64 when keyworded)
+		if use arm64 ; then
+			exeinto "${MOZILLA_FIVE_HOME}"
+			doexe "${BUILD_DIR}/dist/bin/v4l2test"
+		fi
+
 	fi
 
 	if ! use gmp-autoupdate ; then
@@ -3039,14 +3048,6 @@ EOF
 	# options stop working.
 	if ! use telemetry ; then
 		cat "${FILESDIR}/gentoo-telemetry-prefs.js" >>"${GENTOO_PREFS}" || die "failed to set telemetry prefs"
-
-	# When not building "official" copy of Firefox, ie when building with '-telemetry' use flag, these
-	# prefs are turned on causing verbose messaging in sysjournal. Guard these prefs behind 'telemetry'
-	# use flag so they get enabled for '+debug' builds correctly. # bgo#956677
-cat >>"${GENTOO_PREFS}" <<-EOF || die "failed to set non-official debug prefs"
-sticky_pref("browser.dom.window.dump.enabled", false);
-sticky_pref("devtools.console.stdout.chrome", false);
-EOF
 	fi
 
 	# Install icons
@@ -3119,6 +3120,12 @@ EOF
 			-e "s/firefox.desktop/${desktop_filename}/g" \
 			"${ED}/usr/share/gnome-shell/search-providers/org.mozilla.firefox.search-provider.ini" \
 			|| die "Failed to sed search-provider file."
+	fi
+
+	if use jpegxl ; then
+		cat >>"${GENTOO_PREFS}" <<-EOF || die "failed to enable jpegxl via pref"
+		pref("image.jxl.enabled", true);
+		EOF
 	fi
 
 	# Install wrapper script
