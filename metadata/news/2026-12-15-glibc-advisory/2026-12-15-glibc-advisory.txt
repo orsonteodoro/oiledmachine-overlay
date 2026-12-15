@@ -11,6 +11,8 @@ glibc 2.44-r7 for mitigation.
 
 Vulnerability ID:  CVE-2026-136270
 Date disclosed by threat intelligence:  Dec 8, 2026
+Date remediated version by distro:  Dec 15, 2026
+Date remediated by upstream on master:  Dec 8, 2026
 Impact vectors:  LPE, DoS, DT, ID
 Severity:  7.8 High
 Active exploitation (SSVC):  No
