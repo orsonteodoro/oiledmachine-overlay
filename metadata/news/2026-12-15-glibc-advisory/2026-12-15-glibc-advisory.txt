@@ -2,7 +2,7 @@ Title: glibc advisory
 Author: Orson Teodoro <orsonteodoro@hotmail.com>
 Content-Type: text/plain
 Posted: 2026-12-15
-Revision: 1
+Revision: 2
 News-Item-Format: 2.0
 Display-If-Installed: sys-libs/glibc
 
@@ -23,6 +23,12 @@ DT - Data Tampering
 ID - Information Disclosure
 
 To remediate:
+
+Contents of /etc/portage/package.accept_keywords/glibc:
+=sys-libs/glibc-2.44-r7 ~amd64 **
+
+Contents of /etc/portage/package.unmask/glibc:
+=sys-libs/glibc-2.44-r7
 
 emaint sync -A
 emerge -avuDN @system
