@@ -263,7 +263,6 @@ overrides:
   shell-quote: 1.12.0
   storybook: 8.6.19
   tar@>=8.0.0: 7.5.24
-  tar@>=7.0.0 <8.0.0: ^8.0.0
   uuid@>=13.0.0 <13.0.2: 13.0.2
   vite@4.5.3>esbuild: 0.28.2
   vite@4.5.3>immutable: 4.3.9
@@ -271,7 +270,7 @@ overrides:
   vite@4.5.3>postcss: 8.5.31
   vite@4.5.3>rollup: 3.30.0
   webpack: 5.111.1
-  zod: 4.6.7
+  zod: 4.6.6
   canvas: '-'
   electron@39.8.1: '-'
   jsdom: '-'
@@ -304,9 +303,6 @@ overrides:
   css-what@>=2.0.0 <8.1.0: ^8.1.0
   css-what@>=3.0.0 <8.1.0: ^8.1.0
   glob@<=14.0.5: ^14.0.6
-  tar@>=7.5.0 <8.0.0: ^8.0.0
-  tar@>=7.5.22 <8.0.0: ^8.0.0
-  tar@>=7.5.5 <8.0.0: ^8.0.0
 
 pnpmfileChecksum: sha256-kZhZMMNSEVrDJz3i6QaIAFyPKzgAok2pnw9DPvVf18o=
 
@@ -324,6 +320,7 @@ patchedDependencies:
   node-fetch@3.3.2: 1dc57b3827aeb8d0a7f3f6c39c51df08119ff45aff99d9a03db2360e99d3a826
   qrcode-generator: d70b44e0a29e1109f8b55b2a89c4f600bb3907877375cb50d0d363e16a2636ad
   react-popper@2.3.0: 31853f1935158d259c801b8fbbe0316c7e86a315b9969f5f61ae19d67bb826d6
+  zod: 871d870e3c3b2e00947d8726adbbab5d6ec555b0982dd73afa2e69f28ce204f8
 
 importers:
 
@@ -1036,8 +1033,8 @@ importers:
         specifier: 7.0.1
         version: 7.0.1
       zod:
-        specifier: 4.6.7
-        version: 4.6.7
+        specifier: 4.6.6
+        version: 4.6.6(patch_hash=871d870e3c3b2e00947d8726adbbab5d6ec555b0982dd73afa2e69f28ce204f8)
     optionalDependencies:
       fs-xattr:
         specifier: 0.4.0
@@ -1106,8 +1103,8 @@ importers:
         specifier: ^8.22.0
         version: 8.23.2
       zod:
-        specifier: 4.6.7
-        version: 4.6.7
+        specifier: 4.6.6
+        version: 4.6.6(patch_hash=871d870e3c3b2e00947d8726adbbab5d6ec555b0982dd73afa2e69f28ce204f8)
     devDependencies:
       '@types/debug':
         specifier: ^4.1.13
@@ -1168,8 +1165,8 @@ importers:
         specifier: 13.0.2
         version: 13.0.2
       zod:
-        specifier: 4.6.7
-        version: 4.6.7
+        specifier: 4.6.6
+        version: 4.6.6(patch_hash=871d870e3c3b2e00947d8726adbbab5d6ec555b0982dd73afa2e69f28ce204f8)
     devDependencies:
       '@arethetypeswrong/core':
         specifier: 0.18.5
@@ -11992,8 +11989,8 @@ packages:
       '@yuku-toolchain/wasm':
         optional: true
 
-  zod@4.6.7:
-    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==, tarball: https://registry.npmjs.org/zod/-/zod-4.6.7.tgz}
+  zod@4.6.6:
+    resolution: {integrity: sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA==, tarball: https://registry.npmjs.org/zod/-/zod-4.6.6.tgz}
 
 snapshots:
 
@@ -15683,7 +15680,7 @@ snapshots:
       '@signalapp/types': link:packages/types
       node-gyp-build: 4.8.4
       type-fest: 5.5.0
-      zod: 4.6.7
+      zod: 4.6.6(patch_hash=871d870e3c3b2e00947d8726adbbab5d6ec555b0982dd73afa2e69f28ce204f8)
     optionalDependencies:
       '@signalapp/libsignal-client-darwin': 0.108.8
       '@signalapp/libsignal-client-linux': 0.108.8
@@ -20464,7 +20461,7 @@ snapshots:
       tinyglobby: 0.2.17
       unbash: 3.0.0
       yaml: 2.9.1
-      zod: 4.6.7
+      zod: 4.6.6(patch_hash=871d870e3c3b2e00947d8726adbbab5d6ec555b0982dd73afa2e69f28ce204f8)
 
   known-css-properties@0.37.0: {}
 
@@ -23744,4 +23741,4 @@ snapshots:
       '@yuku-toolchain/win32-arm64': 0.30.2
       '@yuku-toolchain/win32-x64': 0.30.2
 
-  zod@4.6.7: {}
+  zod@4.6.6(patch_hash=871d870e3c3b2e00947d8726adbbab5d6ec555b0982dd73afa2e69f28ce204f8): {}

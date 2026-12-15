@@ -76,6 +76,7 @@ PNPM_INSTALL_ARGS=(
 )
 
 ELECTRON_BUILDER_PV="${NODE_ELECTRON_BUILDER_PV}" # Same as upstream.
+NODE_ZOD_PV="4.6.6" # Same as upstream
 
 if [[ "${_ELECTRON_DEP_ROUTE}" == "secure" ]] ; then
 	# Ebuild maintainer's choice
@@ -143,7 +144,7 @@ KEYWORDS="-* amd64"
 RESTRICT="splitdebug binchecks strip mirror" # Prevent slow down and snooping
 IUSE+="
 firejail wayland +X
-ebuild_revision_117
+ebuild_revision_118
 "
 REQUIRED_USE+="
 	|| (
@@ -277,8 +278,12 @@ einfo "DEBUG:  Deleting newer zod version suggested by pnpm audit --fix"
 #		sed -i -e "\|webpack-dev-middleware|d" "${S}/pnpm-workspace.yaml" || die
 
 einfo "DEBUG:  Deleting newer tar version suggested by pnpm audit --fix"
-		sed -i -e "\|tar@<8.0.0|d" "${S}/pnpm-workspace.yaml" || die
-		sed -i -e "\|tar@<8.0.2|d" "${S}/pnpm-workspace.yaml" || die
+		sed -i -e "\|tar@<8.0.0.*8.0.0|d" "${S}/pnpm-workspace.yaml" || die
+		sed -i -e "\|tar@<8.0.2.*8.0.2|d" "${S}/pnpm-workspace.yaml" || die
+		sed -i -e "\|tar@>=7.0.0 <8.0.0.*8.0.0|d" "${S}/pnpm-workspace.yaml" || die
+		sed -i -e "\|tar@>=7.5.0 <8.0.0.*8.0.0|d" "${S}/pnpm-workspace.yaml" || die
+		sed -i -e "\|tar@>=7.5.22 <8.0.0.*8.0.0|d" "${S}/pnpm-workspace.yaml" || die
+		sed -i -e "\|tar@>=7.5.5 <8.0.0.*8.0.0|d" "${S}/pnpm-workspace.yaml" || die
 	fi
 }
 

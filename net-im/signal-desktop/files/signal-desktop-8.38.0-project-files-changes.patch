@@ -280,7 +280,7 @@
    'qrcode-generator': 'patches/qrcode-generator.patch'
    'react-popper@2.3.0': 'patches/react-popper@2.3.0.patch'
 -  'zod': 'patches/zod@4.6.6.patch'
-+  #'zod': 'patches/zod@4.6.6.patch'
++  'zod': 'patches/zod@4.6.6.patch'
  
  strictDepBuilds: true
  allowBuilds:
