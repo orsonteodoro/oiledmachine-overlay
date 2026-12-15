@@ -307,7 +307,7 @@ declare -A CFLAGS_RDEPEND=(
 
 MITIGATION_DATE="Dec 15, 2026" # Official annoucement (advisories)
 MITIGATION_LAST_UPDATE=1797323880 # From `date +%s -d "15-Dec-2026 00:38"` From https://ftp.mozilla.org/pub/firefox/releases/162.0.1/source/
-MITIGATION_URI="https://www.mozilla.org/en-US/security/advisories/mfsa2026-136/"
+MITIGATION_URI="https://www.mozilla.org/en-US/security/advisories/mfsa2026-142/"
 VULNERABILITIES_FIXED=(
 	# 162.0.1
 	"CVE-2026-151049;IPR;"
