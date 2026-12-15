@@ -51,7 +51,7 @@ IUSE+="
 ${LLVM_EBUILDS_LLVM23_REVISION}
 +abi_x86_32 abi_x86_64 +clang +ctx-profile +debug hexagon +libfuzzer +memprof
 +orc +profile test +xray
-ebuild_revision_21
+ebuild_revision_22
 "
 # sanitizer targets, keep in sync with config-ix.cmake
 # NB: ubsan, scudo deliberately match two entries
@@ -424,6 +424,9 @@ src_prepare() {
 src_configure() {
 	llvm_prepend_path "${LLVM_MAJOR}"
 	llvm-ebuilds_fix_toolchain # Compiler switch
+
+	# Prevent _FORTIFY_SOURCE bypass.
+	sed -i -e "s|APPEND SANITIZER_COMMON_CFLAGS -O3|APPEND SANITIZER_COMMON_CFLAGS -O2|g" "${S}/CMakeLists.txt" || die
 
 	# LLVM_ENABLE_ASSERTIONS=NO does not guarantee this for us, #614844
 	use debug || local -x CPPFLAGS="${CPPFLAGS} -DNDEBUG"
