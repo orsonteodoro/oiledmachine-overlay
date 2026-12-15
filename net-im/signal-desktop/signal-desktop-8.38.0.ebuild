@@ -111,7 +111,12 @@ QA_PREBUILT="
 	opt/Signal/signal-desktop
 "
 
-inherit edo electron-app lcnr pax-utils pnpm npm rust unpacker virtualx xdg
+CHKL_TIMESTAMPS=(
+	"net-misc/curl-9999"
+	"sys-apps/firejail-9999"
+)
+
+inherit chkl edo electron-app lcnr pax-utils pnpm npm rust unpacker virtualx xdg
 
 S="${WORKDIR}/${MY_PN}-${PV}"
 SRC_URI="
@@ -162,6 +167,7 @@ RDEPEND+="
 BDEPEND+="
 	>=app-arch/unzip-${UNZIP_PV}
 	>=net-libs/nodejs-${NODEJS_24_PV}:${NODE_SLOT}=[webassembly(+)]
+	>=net-misc/curl-${CURL_PV}
 	|| (
 		~sys-apps/pnpm-${NODE_PNPM_12_PV}:9
 		~sys-apps/pnpm-${NODE_PNPM_11_PV}:9
@@ -507,6 +513,7 @@ src_prepare() {
 }
 
 src_configure() {
+	chkl_check_many_timestamps
 	export SIGNAL_ENV="production"
 }
 
