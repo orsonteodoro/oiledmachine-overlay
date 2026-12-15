@@ -66,7 +66,7 @@ RUST_MAX_VER="${RUST_LLVM_LIVE_PV}" # Inclusive
 RUST_MIN_VER="${RUST_LLVM_LIVE_PV}" # llvm-23.1.  Rust is required to build @swc/core@1.16.22 from source but not required to build signal-desktop.
 # https://github.com/rust-lang/rust/commits/main/src/version		# nightly-2026-04-10
 # https://github.com/swc-project/swc/blob/v1.16.22/rust-toolchain	# Find committer-date:2026-04-10 or committer-date:<=2026-04-10 in rust repo
-SECURE_VERSION_NODE_EBUILD_UPDATE=1797296372
+SECURE_VERSION_NODE_EBUILD_UPDATE=1797310727
 VIRTUALX_REQUIRED="manual"
 
 RUST_PV="${RUST_MIN_VER}"
@@ -76,10 +76,6 @@ PNPM_INSTALL_ARGS=(
 )
 
 ELECTRON_BUILDER_PV="${NODE_ELECTRON_BUILDER_PV}" # Same as upstream.
-#NODE_APP_BUILDER_LIB_PV="26.11.1" # Same as upstream
-#NODE_DMG_BUILDER_PV="26.11.1" # Same as upstream
-#NODE_ELECTRON_BUILDER_SQUIRREL_WINDOWS_PV="26.11.1" # Same as upstream.
-NODE_TAR_PV="7.5.22" # Same as upstream.
 
 if [[ "${_ELECTRON_DEP_ROUTE}" == "secure" ]] ; then
 	# Ebuild maintainer's choice
@@ -331,7 +327,7 @@ einfo "PNPM_PV:  ${PNPM_PV}"
 		sed -i -e "s|@NODE_SHELL_QUOTE_PV@|${NODE_SHELL_QUOTE_PV}|g" "${S}/pnpm-workspace.yaml" || die
 		sed -i -e "s|@NODE_STORYBOOK_8_PV@|${NODE_STORYBOOK_8_PV}|g" "${S}/pnpm-workspace.yaml" || die
 		sed -i -e "s|@NODE_SVGO_4_PV@|${NODE_SVGO_4_PV}|g" "${S}/pnpm-workspace.yaml" || die
-		sed -i -e "s|@NODE_TAR_PV@|${NODE_TAR_PV}|g" "${S}/pnpm-workspace.yaml" || die
+		sed -i -e "s|@NODE_TAR_PV@|${NODE_TAR_7_PV}|g" "${S}/pnpm-workspace.yaml" || die
 		sed -i -e "s|@NODE_QS_PV@|${NODE_QS_PV}|g" "${S}/pnpm-workspace.yaml" || die
 		sed -i -e "s|@NODE_UNDICI_6_PV@|${NODE_UNDICI_6_PV}|g" "${S}/pnpm-workspace.yaml" || die
 		sed -i -e "s|@NODE_UUID_13_PV@|${NODE_UUID_13_PV}|g" "${S}/pnpm-workspace.yaml" || die
