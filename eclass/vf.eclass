@@ -480,6 +480,9 @@ einfo "IOV = Inadquate Origin Validation"
 		if [[ "${VULNERABILITIES_FIXED[@]}" =~ (^|" "|";"|",")"IP"($|" "|";"|",") ]] ; then
 einfo "IP = Improper Permissions"
 		fi
+		if [[ "${VULNERABILITIES_FIXED[@]}" =~ (^|" "|";"|",")"IPR"($|" "|";"|",") ]] ; then
+einfo "IPR = Invalid Pointer Release"
+		fi
 		if [[ "${VULNERABILITIES_FIXED[@]}" =~ (^|" "|";"|",")"IAPC"($|" "|";"|",") ]] ; then
 # Incorrect or missing.  Missing is still not correct/pass.
 einfo "IAPC = Incorrect Authorized Permissions Check"
@@ -504,6 +507,9 @@ einfo "IRoM = Improper Release of Memory"
 		fi
 		if [[ "${VULNERABILITIES_FIXED[@]}" =~ (^|" "|";"|",")("IRoR"|"IROR")($|" "|";"|",") ]] ; then
 einfo "IRoR = Improper Release of Resources"
+		fi
+		if [[ "${VULNERABILITIES_FIXED[@]}" =~ (^|" "|";"|",")"IRR"($|" "|";"|",") ]] ; then
+einfo "IRR = Invalid Reference Release"
 		fi
 		if [[ "${VULNERABILITIES_FIXED[@]}" =~ (^|" "|";"|",")"IRRES"($|" "|";"|",") ]] ; then
 einfo "IRRES = Improper Release of Resources"
