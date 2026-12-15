@@ -3,12 +3,9 @@
 
 EAPI="8"
 
-# U24
+# U26
 
-# U24 default LLVM is 18.  U24 allows LLVM 17-22.
-#LLVM_COMPAT=( 18 ) # Based on https://github.com/python/cpython/blob/v3.13.18/.github/workflows/jit.yml#L69
-LLVM_COMPAT=( 19 ) # Testing
-LLVM_OPTIONAL=1
+VERIFY_SIG_METHOD=sigstore
 WANT_LIBTOOL="none"
 
 CFLAGS_HARDENED_USE_CASES="login network security-critical sensitive-data system-set untrusted-data"
@@ -19,6 +16,7 @@ CHKL_TIMESTAMPS=(
 	"app-arch/xz-utils-9999"
 	"dev-libs/expat-9999"
 	"dev-libs/libffi-9999"
+	"app-arch/zstd-9999"
 	"sys-apps/util-linux-9999"
 	"sys-libs/readline-9999"
 	"dev-db/sqlite-9999"
@@ -28,7 +26,7 @@ CHKL_TIMESTAMPS=(
 	"net-wireless/bluez-9999"
 )
 
-inherit autotools cflags-hardened check-reqs chkl flag-o-matic linux-info llvm-r1
+inherit autotools cflags-hardened check-reqs chkl eapi9-ver flag-o-matic linux-info
 inherit multiprocessing pax-utils python-utils-r1 secure-version toolchain-funcs
 inherit verify-sig
 
@@ -46,23 +44,21 @@ SRC_URI="
 	https://www.python.org/ftp/python/${PV%%_*}/${MY_P}.tar.xz
 	https://distfiles.gentoo.org/pub/proj/python/patchsets/${PYVER%t}/${PATCHSET}.tar.xz
 	verify-sig? (
-		https://www.python.org/ftp/python/${PV%%_*}/${MY_P}.tar.xz.asc
+		https://www.python.org/ftp/python/${PV%%_*}/${MY_P}.tar.xz.sigstore
 	)
 "
 S="${WORKDIR}/${MY_P}"
 
 LICENSE="PSF-2"
 SLOT="${PYVER}"
-KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~m68k ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
+if [[ ${PV} != *_[abr]* ]]; then
+	KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~m68k ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
+fi
 IUSE="
-	bluetooth debug +ensurepip examples gdbm jit libedit +ncurses pgo
-	+readline +sqlite +ssl test tk valgrind
+	bluetooth build debug +ensurepip examples gdbm libedit +ncurses pgo
+	+readline +sqlite +ssl tail-call-interp test tk valgrind
 "
-# PGO + fzero-call-used-regs=all causes illegal instruction in 3.14.
-REQUIRED_USE="
-!pgo
-jit? ( ${LLVM_REQUIRED_USE} )
-"
+REQUIRED_USE=""
 RESTRICT="!test? ( test )"
 
 # Do not add a dependency on dev-lang/python to this ebuild.
@@ -73,7 +69,6 @@ RESTRICT="!test? ( test )"
 RDEPEND="
 	>=app-arch/bzip2-${BZIP2_PV}:=
 	>=app-arch/xz-utils-${XZ_UTILS_PV}:=
-	>=app-crypt/libb2-${LIBB2_PV}:=
 	app-misc/mime-types:=
 	>=dev-libs/expat-${EXPAT_PV}:=
 	>=dev-libs/libffi-${LIBFFI_PV}:=
@@ -82,6 +77,7 @@ RDEPEND="
 	>=sys-apps/util-linux-${UTIL_LINUX_PV}:=
 	>=virtual/zlib-${ZLIB_PV}:=
 	virtual/libintl:*
+	!build? ( >=app-arch/zstd-${ZSTD_PV}:= )
 	gdbm? ( sys-libs/gdbm:=[berkdb] )
 	ncurses? ( >=sys-libs/ncurses-${NCURSES_PV}:= )
 	readline? (
@@ -104,6 +100,7 @@ DEPEND="
 	test? (
 		dev-python/ensurepip-pip
 		dev-python/ensurepip-setuptools
+		dev-python/ensurepip-wheel
 	)
 	valgrind? ( dev-debug/valgrind:= )
 "
@@ -112,13 +109,12 @@ BDEPEND="
 	dev-build/autoconf-archive
 	app-alternatives/awk
 	virtual/pkgconfig
-	jit? (
-		$(llvm_gen_dep '
-			llvm-core/clang:${LLVM_SLOT}
-			llvm-core/llvm:${LLVM_SLOT}
-		')
+	tail-call-interp? (
+		|| (
+			>=sys-devel/gcc-16:*
+			>=llvm-core/clang-19:*
+		)
 	)
-	verify-sig? ( >=sec-keys/openpgp-keys-python-20260805 )
 "
 if [[ ${PV} != *_alpha* ]]; then
 	RDEPEND+="
@@ -129,12 +125,14 @@ PDEPEND="
 	ensurepip? ( dev-python/ensurepip-pip )
 "
 
-VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/python.org.asc
+# https://www.python.org/downloads/metadata/sigstore/
+VERIFY_SIG_CERT_IDENTITY=hugo@python.org
+VERIFY_SIG_CERT_OIDC_ISSUER=https://github.com/login/oauth
 
 # large file tests involve a 2.5G file being copied (duplicated)
 CHECKREQS_DISK_BUILD=5500M
 
-QA_PKGCONFIG_VERSION=${PYVER}
+QA_PKGCONFIG_VERSION=${PYVER%t}
 # false positives -- functions specific to *BSD
 QA_CONFIG_IMPL_DECL_SKIP=( chflags lchflags )
 
@@ -148,18 +146,24 @@ pkg_pretend() {
 		check-reqs_pkg_pretend
 	fi
 
-	if use jit; then
-		ewarn "USE=jit is considered experimental upstream.  Using it"
-		ewarn "could lead to unexpected breakage, including race conditions"
-		ewarn "and crashes, respectively.  Please do not file Gentoo bugs, unless"
-		ewarn "you can reproduce the problem with dev-lang/python[-jit].  Instead,"
-		ewarn "please consider reporting JIT problems upstream."
+	if [[ ${MERGE_TYPE} != buildonly ]] && ver_replacing -lt 3.15.0_beta4; then
+		ewarn
+		ewarn "Python 3.15.0b4 has broken its extension ABI.  The extensions built"
+		ewarn "with older versions may crash at runtime or worse after upgrading."
+		ewarn "A rebuild is recommended after the merge is complete, e.g. using:"
+		ewarn
+		ewarn "  emerge -1v \$(find /usr/lib/python3.15/site-packages -name '*.cpython-315-*.so')"
+		ewarn
+		ewarn "Note that if you enabled both python3_15 and python3_15t, then"
+		ewarn "the 3.15 rebuild should cover all 3.15t packages already."
+		ewarn "If you do not wish to perform the rebuild at the time, it is"
+		ewarn "recommended to abort the upgrade."
+		ewarn
 	fi
 }
 
 pkg_setup() {
 	if [[ ${MERGE_TYPE} != binary ]]; then
-		use jit && llvm-r1_pkg_setup
 		if use test || use pgo; then
 			check-reqs_pkg_setup
 
@@ -169,12 +173,16 @@ pkg_setup() {
 			done
 			linux-info_pkg_setup
 		fi
+		if use tail-call-interp; then
+			tc-check-min_ver gcc 16
+			tc-check-min_ver clang 19
+		fi
 	fi
 }
 
 src_unpack() {
 	if use verify-sig; then
-		verify-sig_verify_detached "${DISTDIR}"/${MY_P}.tar.xz{,.asc}
+		verify-sig_verify_detached "${DISTDIR}"/${MY_P}.tar.xz{,.sigstore}
 	fi
 	default
 }
@@ -396,6 +404,10 @@ src_configure() {
 			# Hangs (actually runs indefinitely executing itself w/ many cpython builds)
 			# bug #900429
 			-x test_tools
+
+			# Test terminates abruptly which corrupts written profile data
+			# bug #964023
+			-x test_pyrepl
 		)
 
 		if has_version "app-arch/rpm" ; then
@@ -432,9 +444,9 @@ src_configure() {
 		--enable-gil
 
 		$(use_with debug assertions)
-		$(use_enable jit experimental-jit)
 		$(use_enable pgo optimizations)
 		$(use_with readline readline "$(usex libedit editline readline)")
+		$(use_with tail-call-interp)
 		$(use_with valgrind)
 	)
 
@@ -449,6 +461,7 @@ src_configure() {
 	cat > Modules/Setup.local <<-EOF || die
 		*disabled*
 		nis
+		$(usev build '_zstd')
 		$(usev !gdbm '_gdbm _dbm')
 		$(usev !sqlite '_sqlite3')
 		$(usev !ssl '_hashlib _ssl')
@@ -561,9 +574,14 @@ src_test() {
 
 src_install() {
 	local libdir=${ED}/usr/lib/python${PYVER}
+	local build_dir=$(<pybuilddir.txt)
 
 	# -j1 hack for now for bug #843458
 	emake -j1 DESTDIR="${D}" TEST_MODULES=no altinstall
+
+	# Install build-details.json manually because it was randomly removed
+	# from altinstall in https://github.com/python/cpython/pull/142269.
+	cp "${build_dir}"/build-details.json "${libdir}"/ || die
 
 	# Fix collisions between different slots of Python.
 	rm "${ED}/usr/$(get_libdir)/libpython3.so" || die
@@ -643,5 +661,18 @@ src_install() {
 	# idle
 	if use tk; then
 		ln -s "../../../bin/idle${PYVER}" "${scriptdir}/idle" || die
+	fi
+}
+
+pkg_postinst() {
+	if ver_replacing -lt 3.15.0_beta4; then
+		ewarn "Python 3.15.0b4 has broken its extension ABI.  The extensions built"
+		ewarn "with older versions may crash at runtime or worse.  To prevent this,"
+		ewarn "please rebuild all extensions using the versoned ABI, e.g. using:"
+		ewarn
+		ewarn "  emerge -1v \$(find /usr/lib/python3.15/site-packages -name '*.cpython-315-*.so')"
+		ewarn
+		ewarn "Note that if you enabled both python3_15 and python3_15t, then"
+		ewarn "the 3.15 rebuild should cover all 3.15t packages already."
 	fi
 }
