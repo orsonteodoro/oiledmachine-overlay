@@ -2,7 +2,7 @@ Title: glibc advisory
 Author: Orson Teodoro <orsonteodoro@hotmail.com>
 Content-Type: text/plain
 Posted: 2026-12-15
-Revision: 2
+Revision: 3
 News-Item-Format: 2.0
 Display-If-Installed: sys-libs/glibc
 
@@ -33,3 +33,4 @@ Contents of /etc/portage/package.unmask/glibc:
 emaint sync -A
 emerge -avuDN @system
 emerge -avuDN @world
+# A reboot is required to complete remediation.
