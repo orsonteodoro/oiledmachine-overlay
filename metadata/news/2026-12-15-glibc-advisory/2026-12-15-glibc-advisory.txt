@@ -1,0 +1,27 @@
+Title: glibc advisory
+Author: Orson Teodoro <orsonteodoro@hotmail.com>
+Content-Type: text/plain
+Posted: 2026-12-15
+Revision: 1
+News-Item-Format: 2.0
+Display-If-Installed: sys-libs/glibc
+
+There was a 26-year-old LPE in glibc.  The repo is now requiring
+glibc 2.44-r7 for mitigation.
+
+Vulnerability ID:  CVE-2026-136270
+Date disclosed by threat intelligence:  Dec 8, 2026
+Impact vectors:  LPE, DoS, DT, ID
+Severity:  7.8 High
+Active exploitation (SSVC):  No
+
+LPE - Local Privilege Escalation
+DoS - Denial of Service
+DT - Data Tampering
+ID - Information Disclosure
+
+To remediate:
+
+emaint sync -A
+emerge -avuDN @system
+emerge -avuDN @world
