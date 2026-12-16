@@ -102,6 +102,8 @@ src_unpack() {
 		emoji_family="Noto COLRv1"
 	fi
 
+einfo "Making ${emoji_family} the preferred variant, followed by high fidelity variants, followed by lower fidelity variants."
+
 	sed -i \
 		-e "s|@NOTO_COLOR_EMOJI_PATH@|${path}|g" \
 		-e "s|@EMOJI_FAMILY@|${emoji_family}|g" \
