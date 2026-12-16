@@ -245,7 +245,6 @@ ${LLVM_COMPAT[@]/#/llvm_slot_}
 +cfi +pgo -system-clang -system-rust
 ebuild_revision_39
 "
-# libcxx and libcxxabi requires GCC 16.2
 REQUIRED_USE="
 	${PYTHON_REQUIRED_USE}
 	system-clang? (
