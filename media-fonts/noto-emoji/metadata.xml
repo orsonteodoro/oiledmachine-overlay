@@ -6,4 +6,12 @@
     <email>orsonteodoro@hotmail.com</email>
     <name>Orson Teodoro</name>
   </maintainer>
+  <use>
+    <flag name="2d">
+      Add the 2D flat version.
+    </flag>
+    <flag name="3d">
+      Add the 3D prerendered high resolution bitmap version.
+    </flag>
+  </use>
 </pkgmetadata>

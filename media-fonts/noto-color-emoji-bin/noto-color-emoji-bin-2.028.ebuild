@@ -6,27 +6,52 @@ EAPI=8
 # See NotoColorEmoji.tmpl.ttx.tmpl for versioning at
 # <namerecord nameID="5" platformID="3" platEncID="1" langID="0x409">
 
-inherit font
+CHKL_TIMESTAMPS=(
+	"media-libs/fontconfig-9999"
+	"media-libs/freetype-9999"
+	"x11-libs/cairo-9999"
+)
+
+inherit chkl font secure-version
 
 DESCRIPTION="A prebuilt font for colored emojis"
 HOMEPAGE="https://www.google.com/get/noto/#emoji-qaae-color"
 LICENSE="OFL-1.1"
 KEYWORDS="~amd64"
 SLOT="0/$(ver_cut 1-2 ${PV})"
+IUSE="bw +cbdt +cbdt-win"
+REQUIRED_USE="
+	|| (
+		bw
+		cbdt
+		cbdt-win
+	)
+"
 RDEPEND="
-	>=media-libs/fontconfig-2.11.91
-        >=x11-libs/cairo-1.16
-	media-libs/freetype[png]
+	>=media-libs/fontconfig-${FONTCONFIG_PV}
+	>=media-libs/freetype-${FREETYPE_PV}[png]
+        >=x11-libs/cairo-${CAIRO_PV}
 "
 DEPEND="
         ${RDEPEND}
 	dev-python/fonttools
 "
-EGIT_COMMIT="aac7ccaa4d1dea4543453b96f7d6fc47066a57ff"
+EGIT_COMMIT="c05b4b47c8250ccd232780cae46d66a8179e77ab"
 GH_URI="https://github.com/googlefonts/noto-emoji/raw/${EGIT_COMMIT}/fonts/"
 SRC_URI="
 	${GH_URI}/LICENSE -> ${P}.LICENSE
-	${GH_URI}/NotoColorEmoji.ttf -> ${P}.ttf
+	bw? (
+		${GH_URI}/NotoEmoji-Regular.ttf
+			-> NotoEmoji-Regular.ttf.${EGIT_COMMIT:0:7}
+	)
+	cbdt? (
+		${GH_URI}/NotoColorEmoji.ttf
+			-> NotoColorEmoji.ttf.${EGIT_COMMIT:0:7}
+	)
+	cbdt-win? (
+		${GH_URI}/NotoColorEmoji_WindowsCompatible.ttf
+			-> NotoColorEmoji_WindowsCompatible.ttf.${EGIT_COMMIT:0:7}
+	)
 "
 RESTRICT="mirror"
 S="${WORKDIR}"
@@ -35,14 +60,32 @@ FONT_CONF=( )
 
 src_unpack() {
 	mkdir -p "${S}" || die
-	cp "${DISTDIR}/${P}.LICENSE" LICENSE || die
-	cp "${DISTDIR}/${P}.ttf" NotoColorEmoji.ttf || die
+	cp "${DISTDIR}/${P}.LICENSE" "LICENSE" || die
+
+	if use bw ; then
+		cp "${DISTDIR}/NotoEmoji-Regular.ttf.${EGIT_COMMIT:0:7}" \
+			"NotoEmoji-Regular.ttf" || die
+	fi
+
+	if use cbdt ; then
+		cp "${DISTDIR}/NotoColorEmoji.ttf.${EGIT_COMMIT:0:7}" \
+			"NotoColorEmoji.ttf" || die
+	fi
+
+	if use cbdt-win ; then
+		cp "${DISTDIR}/NotoColorEmoji_WindowsCompatible.ttf.${EGIT_COMMIT:0:7}" \
+			"NotoColorEmoji_WindowsCompatible.ttf" || die
+	fi
+}
+
+src_configure() {
+	chkl_check_many_timestamps
 }
 
 src_install() {
 	font_src_install
-	docinto licenses
-	dodoc LICENSE
+	docinto "licenses"
+	dodoc "LICENSE"
 }
 
 pkg_postinst() {

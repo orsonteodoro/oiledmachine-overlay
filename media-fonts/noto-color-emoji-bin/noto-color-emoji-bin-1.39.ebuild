@@ -6,17 +6,30 @@ EAPI=8
 # See NotoColorEmoji.tmpl.ttx.tmpl for versioning at
 # <namerecord nameID="5" platformID="3" platEncID="1" langID="0x409">
 
-inherit font
+CHKL_TIMESTAMPS=(
+	"media-libs/fontconfig-9999"
+	"media-libs/freetype-9999"
+	"x11-libs/cairo-9999"
+)
+
+inherit chkl font secure-version
 
 DESCRIPTION="A prebuilt font for colored emojis"
 HOMEPAGE="https://www.google.com/get/noto/#emoji-qaae-color"
 LICENSE="OFL-1.1"
 KEYWORDS="~amd64"
 SLOT="0/$(ver_cut 1-2 ${PV})"
+IUSE="bw +cbdt"
+REQUIRED_USE="
+	|| (
+		bw
+		cbdt
+	)
+"
 RDEPEND="
-	>=media-libs/fontconfig-2.11.91
-        >=x11-libs/cairo-1.16
-	media-libs/freetype[png]
+	>=media-libs/fontconfig-${FONTCONFIG_PV}
+	>=media-libs/freetype-${FREETYPE_PV}[png]
+        >=x11-libs/cairo-${CAIRO_PV}
 "
 DEPEND="
         ${RDEPEND}
@@ -26,7 +39,14 @@ EGIT_COMMIT="ca22132c45adb022c1a6c6bed96df76cf0c4fb18"
 GH_URI="https://github.com/googlefonts/noto-emoji/raw/${EGIT_COMMIT}/fonts/"
 SRC_URI="
 	${GH_URI}/LICENSE -> ${P}.LICENSE
-	${GH_URI}/NotoColorEmoji.ttf -> ${P}.ttf
+	bw? (
+		${GH_URI}/NotoEmoji-Regular.ttf
+			-> NotoEmoji-Regular.ttf.${EGIT_COMMIT:0:7}
+	)
+	cbdt? (
+		${GH_URI}/NotoColorEmoji.ttf
+			-> NotoColorEmoji.ttf.${EGIT_COMMIT:0:7}
+	)
 "
 RESTRICT="mirror"
 S="${WORKDIR}"
@@ -35,14 +55,27 @@ FONT_CONF=( )
 
 src_unpack() {
 	mkdir -p "${S}" || die
-	cp "${DISTDIR}/${P}.LICENSE" LICENSE || die
-	cp "${DISTDIR}/${P}.ttf" NotoColorEmoji.ttf || die
+	cp "${DISTDIR}/${P}.LICENSE" "LICENSE" || die
+
+	if use bw ; then
+		cp "${DISTDIR}/NotoEmoji-Regular.ttf.${EGIT_COMMIT:0:7}" \
+			"NotoEmoji-Regular.ttf" || die
+	fi
+
+	if use cbdt ; then
+		cp "${DISTDIR}/NotoColorEmoji.ttf.${EGIT_COMMIT:0:7}" \
+			"NotoColorEmoji.ttf" || die
+	fi
+}
+
+src_configure() {
+	chkl_check_many_timestamps
 }
 
 src_install() {
 	font_src_install
-	docinto licenses
-	dodoc LICENSE
+	docinto "licenses"
+	dodoc "LICENSE"
 }
 
 pkg_postinst() {

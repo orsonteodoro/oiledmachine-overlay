@@ -32,6 +32,10 @@
 
     Noto Color Emoji 2.051 adds Unicode 17.0 support and new emojis.
 
+    Noto Color Emoji 2.057 adds Unicode 18.0 support and 2D support.
+
+    Noto Color Emoji 3.054 adds Unicode 18.0 support and 3D support.
+
   -->
   <upstream>
     <bugs-to>
@@ -40,22 +44,68 @@
     <doc lang="en">https://www.google.com/get/noto/help/emoji/</doc>
     <remote-id type="github">googlefonts/noto-emoji</remote-id>
   </upstream>
+  <!-- This file used AI derived information to better inform the user. -->
   <use>
+    <flag name="3d-128">
+      Add 3D standard resolution support (128 DPI, 1080p) for compact desktop/app builds with all emojis.
+
+      (Decent for predominantly non-zoomed configuration but may pixelize on zoom.)
+    </flag>
+    <flag name="3d-128-flagsonly">
+      Add 3D standard resolution support (128 DPI, 1080p) for compact desktop/app builds with flags emojis only.
+    </flag>
+    <flag name="3d-128-noflags">
+      Add 3D standard resolution support (128 DPI, 1080p) for compact desktop/app builds without flags emojis.
+    </flag>
+    <flag name="3d-192">
+      Add 3D high resolution support (192 DPI, HiDPI, 4K) for desktop/web and modern Android builds with all emojis.
+
+      (Recommened by AI even though 1080p and 4+ GiB VRAM GPU to avoid zooming pixelization.)
+    </flag>
+    <flag name="3d-192-flagsonly">
+      Add 3D high resolution support (192 DPI, HiDPI, 4K) for desktop/web and modern Android builds with flags emojis only.
+    </flag>
+    <flag name="3d-192-noflags">
+      Add 3D high resolution support (192 DPI, HiDPI, 4K) for desktop/web and modern Android builds without flags emojis.
+    </flag>
+    <flag name="3d-watch">
+      Add 3D support (at 64 DPI) for Wear OS smartwatches at 64 DPI with all emojis.
+    </flag>
+    <flag name="3d-watch-flagsonly">
+      Add 3D support (at 64 DPI) for Wear OS smartwatches with flag emojis only.
+    </flag>
+    <flag name="3d-watch-noflags">
+      Add 3D support (at 64 DPI) for Wear OS smartwatches without flag emojis only.
+    </flag>
+    <flag name="bw">
+      The monochromatic version for non color text rendering pipelines (e.g. PDF/TeX).
+    </flag>
     <flag name="cbdt">
-      Color bitmap font in older format.  (Compatible systemwide)
+      Color bitmap font in older format with all emojis.
+    </flag>
+    <flag name="cbdt-emojicompat">
+      Color bitmap font for use in Android.
+    </flag>
+    <flag name="cbdt-flagsonly">
+      Color bitmap font with only flags.
+    </flag>
+    <flag name="cbdt-noflags">
+      Color bitmap font without flags.
     </flag>
     <flag name="cbdt-win">
-      Color bitmap font in older format for Windows.
-
-      (For use by web developers or cross platform developers)
+      Color bitmap font in older format for Windows or Qt based apps.
     </flag>
     <flag name="colrv1">
-      Build fonts as COLRv1 increasing scaling quality and decreasing storage
-      size.  (Blink 93+ only)
+      Add vector based fonts as COLRv1 increasing scaling quality and decreasing storage
+      size with all emojis.
     </flag>
-    <flag name="colrv1-no-flags">
-      Special build that replaces unknown flags with a single placeholder
-      unknown flag image and removal of region flags.  (Blink 93+ only)
+    <flag name="colrv1-emojicompat">
+      Add vector based fonts as COLRv1 increasing scaling quality and decreasing storage
+      size for use in Android.
+    </flag>
+    <flag name="colrv1-noflags">
+      Add vector based fonts as COLRv1 increasing scaling quality and decreasing storage
+      size without flag emojis.
     </flag>
   </use>
 </pkgmetadata>
