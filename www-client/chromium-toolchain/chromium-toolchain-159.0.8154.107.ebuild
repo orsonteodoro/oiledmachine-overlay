@@ -11,7 +11,7 @@ EAPI=8
 # guardrail.
 
 # To obtain expected file count numbers, use
-# `USE="-system-clang -system-rust" ebuild chromium-toolchain-159.0.8154.58.ebuild digest clean unpack prepare compile install merge`
+# `USE="-system-clang -system-rust" ebuild chromium-toolchain-159.0.8154.107.ebuild digest clean unpack prepare compile install merge`
 
 inherit dhms secure-version
 
@@ -27,7 +27,7 @@ PYTHON_COMPAT=( "python3_"{13..14} ) # D13 (3.13), U26 (3.14)
 # llvm = c++17
 CXX_STANDARD=23 # Same as libcxx and chromium.
 # For commit history, see https://gn.googlesource.com/gn/+log
-# For the pinned gn version associated with a specific Chromium release, see https://github.com/chromium/chromium/blob/159.0.8154.58/DEPS#L571
+# For the pinned gn version associated with a specific Chromium release, see https://github.com/chromium/chromium/blob/159.0.8154.107/DEPS#L571
 GN_COMMIT="4df39f484f1f49f5c7f6264adc88d27811cb7b00"
 GN_PV="0.2616" # See get_gn_ver.sh to obtain the version.
 GN_USE_GIT=1
@@ -41,8 +41,8 @@ LLVM_SYSTEM_SLOT_LIVE="1"
 # commit has passed > 100 checks, all tested sanitizers, most recent commit with
 # all sanitizers passed to mitigate multiple miscompilation bugs/vulnerabilities.
 LLVM_SYSTEM_TIMESTAMP_LIVE="Oct 18, 2026 5:09 AM PDT"
-# Vendored LLVM commit reference:  https://github.com/chromium/chromium/blob/159.0.8154.58/DEPS#L1074 \
-# Vendored LLVM commit reference (CLANG_SUB_REVISION):  https://github.com/chromium/chromium/blob/159.0.8154.58/tools/clang/scripts/update.py
+# Vendored LLVM commit reference:  https://github.com/chromium/chromium/blob/159.0.8154.107/DEPS#L1074 \
+# Vendored LLVM commit reference (CLANG_SUB_REVISION):  https://github.com/chromium/chromium/blob/159.0.8154.107/tools/clang/scripts/update.py
 # Vendored is before -rc release before -rc1 miscompile fixes.
 LLVM_VENDORED_COMMIT="c3223914" # Without the g prefix; See also https://github.com/llvm/llvm-project/blob/62397f8b/cmake/Modules/LLVMVersion.cmake
 LLVM_VENDORED_N_COMMITS="17044" # The number to the right of -init- in llvmorg-24-init-7747-g62397f8b.  The exact number of commits after llvmorg-24-init.
@@ -52,7 +52,7 @@ RUST_SYSTEM_LIVE_TIMESTAMP="${RUST_LLVM_LIVE_TIMESTAMP}"
 RUST_SYSTEM_LIVE_VER="${RUST_LLVM_LIVE_PV}"
 RUST_SYSTEM_LIVE_LLVM_SLOT="${RUST_LLVM_LIVE_SLOT}"
 RUST_SYSTEM_LIVE_LLVM_COMMIT="7bec0dd6f361d3ec5f63294253dc1fc7eae98c29" # Placeholder
-# Vendored Rust commit reference:  https://github.com/chromium/chromium/blob/159.0.8154.58/tools/rust/update_rust.py#L37 \
+# Vendored Rust commit reference:  https://github.com/chromium/chromium/blob/159.0.8154.107/tools/rust/update_rust.py#L37 \
 # grep 'RUST_REVISION = ' ${S}/tools/rust/update_rust.py -A1 | cut -c 17- # \
 RUST_VENDORED_COMMIT="96a18bf5ffa2b24f9cf3d1c731a9eb121c1acad9" # Vendored commit
 RUST_VENDORED_SUB_REV="4"
