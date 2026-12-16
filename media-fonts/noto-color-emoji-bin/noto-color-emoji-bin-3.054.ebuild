@@ -21,7 +21,7 @@ DESCRIPTION="A prebuilt font for colored emojis"
 HOMEPAGE="https://www.google.com/get/noto/#emoji-qaae-color"
 LICENSE="OFL-1.1"
 KEYWORDS="~amd64"
-SLOT="0/$(ver_cut 1-2 ${PV})"
+SLOT="3/$(ver_cut 1-2 ${PV})"
 IUSE="+3d-128 3d-128-flagsonly 3d-128-noflags 3d-192 3d-192-flagsonly 3d-192-noflags 3d-watch 3d-watch-flagsonly 3d-watch-noflags"
 REQUIRED_USE="
 	|| (

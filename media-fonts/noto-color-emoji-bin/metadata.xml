@@ -36,6 +36,8 @@
 
     Noto Color Emoji 3.054 adds Unicode 18.0 support and 3D support.
 
+    The AI said that the 2D and 3D emojis can be installed at the same time.
+
   -->
   <upstream>
     <bugs-to>
@@ -108,4 +110,12 @@
       size without flag emojis.
     </flag>
   </use>
+  <slots>
+    <slot name="0">
+      2D emojis
+    </slot>
+    <slot name="3">
+      3D emojis
+    </slot>
+  </slots>
 </pkgmetadata>
