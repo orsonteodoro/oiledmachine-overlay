@@ -3255,6 +3255,64 @@ ewarn "Missing kernel .config file."
 	check_extra_config
 }
 
+_check_gn_file_count() {
+	local tc_count_actual_gn=$(cat "${CHROMIUM_TOOLCHAIN_PREFIX}/gn-file-count")
+	local tc_count_expected_gn=${TC_COUNT_EXPECTED_GN}
+	if (( ${tc_count_actual_gn} != ${tc_count_expected_gn} )) ; then
+ewarn
+ewarn "The emerge package manager may have overpruned."
+ewarn
+ewarn "Actual file count (gn):  ${tc_count_actual_gn}"
+ewarn "Expected file count (gn):  ${tc_count_expected_gn}"
+ewarn
+	fi
+}
+
+_check_clang_file_count() {
+	if ! use system-clang ; then
+		local tc_count_actual_clang=$(cat "${CHROMIUM_TOOLCHAIN_PREFIX}/clang-file-count")
+		local tc_count_expected_clang=${TC_COUNT_EXPECTED_RUST}
+		if (( ${tc_count_actual_clang} != ${tc_count_expected_clang} )) ; then
+ewarn
+ewarn "The emerge package manager may have overpruned."
+ewarn
+ewarn "Actual file count (clang):  ${tc_count_actual_clang}"
+ewarn "Expected file count (clang):  ${tc_count_expected_clang}"
+ewarn
+		fi
+	fi
+}
+
+_check_rust_file_count() {
+	if ! use system-rust ; then
+		local tc_count_actual_rust=$(cat "${CHROMIUM_TOOLCHAIN_PREFIX}/rust-file-count")
+		local tc_count_expected_rust=${TC_COUNT_EXPECTED_RUST}
+		if (( ${tc_count_actual_clang} != ${tc_count_expected_clang} )) ; then
+ewarn
+ewarn "The emerge package manager may have overpruned."
+ewarn
+ewarn "Actual file count (rust):  ${tc_count_actual_rust}"
+ewarn "Expected file count (rust):  ${tc_count_expected_rust}"
+ewarn
+ewarn
+		fi
+	fi
+}
+
+_check_source_file_count() {
+	local sources_count_actual=$(cat "${CHROMIUM_SOURCES_PREFIX}/file-count")
+	local sources_count_expected=${SOURCES_COUNT_EXPECTED}
+	if (( ${sources_count_actual} != ${sources_count_expected} )) ; then
+ewarn
+ewarn "The emerge package system may have overpruned."
+ewarn "The chromium-sources file count is not the same.  Please re-emerge the chromium-sources package."
+ewarn
+ewarn "Actual file count:  ${sources_count_actual}"
+ewarn "Expected file count:  ${sources_count_expected}"
+ewarn
+	fi
+}
+
 pkg_setup() {
 ewarn "This ebuild is still under maintenance."
 	if [[ "${MAINTENANCE_MODE}" == "1" || "${GEN_LICENSE_FILE}" == "1" ]] && [[ "${OILEDMACHINE_OVERLAY_MAINTAINER:-0}" == "0" ]] ; then
@@ -3270,67 +3328,10 @@ eerror "The ebuild patch update is still incomplete"
 	# The emerge package system will over prune when it should not when it
 	# uses the mv merge technique with sandbox disabled.
 
-	local tc_count_expected_clang=${TC_COUNT_EXPECTED_RUST}
-	local tc_count_expected_gn=${TC_COUNT_EXPECTED_GN}
-	local tc_count_expected_rust=${TC_COUNT_EXPECTED_RUST}
-	local tc_count_actual_clang=0
-	local tc_count_actual_gn=0
-	local tc_count_actual_rust=0
-	local tc_count_expected_total=0
-	local tc_count_actual_total=0
-	if use system-clang && use system-rust ; then
-		tc_count_expected_total=$(( ${tc_count_expected_gn} ))
-		tc_count_actual_gn=$(cat "${CHROMIUM_TOOLCHAIN_PREFIX}/gn-file-count")
-		tc_count_actual_total=$(( ${tc_count_actual_gn} ))
-		if (( ${tc_count_actual_total} != ${tc_count_expected_total} )) ; then
-ewarn
-ewarn "The emerge package manager may have overpruned."
-ewarn
-ewarn "The chromium-toolchain file count is not the same.  Please re-emerge the chromium-toolchain package."
-ewarn
-ewarn "Actual file count (gn):  ${tc_count_actual_gn}"
-ewarn "Actual file count (total):  ${tc_count_actual_total}"
-ewarn
-ewarn "Expected file count (gn):  ${tc_count_expected_gn}"
-ewarn "Expected file count (total):  ${tc_count_expected_total}"
-ewarn
-		fi
-	else
-		tc_count_expected_total=$(( ${tc_count_expected_clang} + ${tc_count_expected_gn} + ${tc_count_expected_rust} ))
-		tc_count_actual_clang=$(cat "${CHROMIUM_TOOLCHAIN_PREFIX}/clang-file-count")
-		tc_count_actual_gn=$(cat "${CHROMIUM_TOOLCHAIN_PREFIX}/gn-file-count")
-		tc_count_actual_rust=$(cat "${CHROMIUM_TOOLCHAIN_PREFIX}/rust-file-count")
-		tc_count_actual_total=$(( ${tc_count_actual_clang} + ${tc_count_actual_gn} + ${tc_count_actual_rust} ))
-		if (( ${tc_count_actual_total} != ${tc_count_expected_total} )) ; then
-ewarn
-ewarn "The emerge package manager may have overpruned."
-ewarn
-ewarn "The chromium-toolchain file count is not the same.  Please re-emerge the chromium-toolchain package."
-ewarn
-ewarn "Actual file count (gn):  ${tc_count_actual_gn}"
-ewarn "Actual file count (clang):  ${tc_count_actual_clang}"
-ewarn "Actual file count (rust):  ${tc_count_actual_rust}"
-ewarn "Actual file count (total):  ${tc_count_actual_total}"
-ewarn
-ewarn "Expected file count (gn):  ${tc_count_expected_gn}"
-ewarn "Expected file count (clang):  ${tc_count_expected_clang}"
-ewarn "Expected file count (rust):  ${tc_count_expected_rust}"
-ewarn "Expected file count (total):  ${tc_count_expected_total}"
-ewarn
-		fi
-	fi
-
-	local sources_count_expected=${SOURCES_COUNT_EXPECTED}
-	local sources_count_actual=$(cat "${CHROMIUM_SOURCES_PREFIX}/file-count")
-	if (( ${sources_count_actual} != ${sources_count_expected} )) ; then
-ewarn
-ewarn "The emerge package system may have overpruned."
-ewarn "The chromium-sources file count is not the same.  Please re-emerge the chromium-sources package."
-ewarn
-ewarn "Actual file count:  ${sources_count_actual}"
-ewarn "Expected file count:  ${sources_count_expected}"
-ewarn
-	fi
+	_check_gn_file_count
+	_check_clang_file_count
+	_check_rust_file_count
+	_check_source_file_count
 
 einfo "Release channel:  Stable"
 	if [[ -n "${MITIGATION_URI}" ]] ; then
