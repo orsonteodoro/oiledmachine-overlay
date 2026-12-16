@@ -4524,6 +4524,7 @@ einfo "Removing SupportedLaneCount"
 		#"${FILESDIR}/extra-patches/${PN}-158.0.8127.107-simdutf-binary_to_base64.patch" # File removed
 		"${FILESDIR}/extra-patches/${PN}-159.0.8154.58-zstd-missing-headers.patch"
 		$(use system-opus && echo "${FILESDIR}/extra-patches/${PN}-159.0.8154.58-include-system-opus.patch")
+		"${FILESDIR}/extra-patches/${PN}-159.0.8154.107-disable-version-assert-checks.patch"
 	)
 }
 
