@@ -17,7 +17,10 @@ EAPI=8
 DESCRIPTION="A redirect or compatibility package to noto-color-emoji-bin"
 LICENSE="metapackage"
 SLOT="0"
-IUSE="2d 3d"
+IUSE="
+2d 3d
+ebuild_revision_1
+"
 REQUIRED_USE="
 	|| (
 		2d
@@ -26,10 +29,10 @@ REQUIRED_USE="
 "
 RDEPEND="
 	2d? (
-		~media-fonts/noto-color-emoji-bin-2.057:=
+		~media-fonts/noto-color-emoji-bin-2.057:0=
 	)
 	3d? (
-		~media-fonts/noto-color-emoji-bin-3.054:=
+		~media-fonts/noto-color-emoji-bin-3.054:3=
 	)
 "
 DEPEND="
