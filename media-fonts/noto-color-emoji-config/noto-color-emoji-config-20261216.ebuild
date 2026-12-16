@@ -119,7 +119,7 @@ src_install() {
 }
 
 pkg_postinst() {
-	eselect fontconfig enable 61-noto.conf
+	eselect "fontconfig" "enable" "61-noto.conf"
 	font_pkg_postinst
 ewarn
 ewarn "To see emojis in your x11-term you need to switch to a utf8 locale."
