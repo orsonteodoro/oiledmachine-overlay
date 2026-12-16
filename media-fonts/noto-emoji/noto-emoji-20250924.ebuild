@@ -18,7 +18,7 @@ DESCRIPTION="A redirect or compatibility package to noto-color-emoji-bin"
 LICENSE="metapackage"
 SLOT="0"
 RDEPEND="
-	~media-fonts/noto-color-emoji-bin-2.051_p20250818_p20250915
+	~media-fonts/noto-color-emoji-bin-2.057_p20260911_p20260924
 	media-fonts/noto-color-emoji-bin:=
 "
 DEPEND="
