@@ -3670,12 +3670,14 @@ eerror "gn >= ${GN_MIN_VER} is required"
 		cat "${CHROMIUM_TOOLCHAIN_PREFIX}/rust/VERSION" > "${S}/third_party/rust-toolchain/VERSION" || die
 		cat "${CHROMIUM_TOOLCHAIN_PREFIX}/rust/INSTALLED_VERSION" > "${S}/third_party/rust-toolchain/INSTALLED_VERSION" || die
 	else
+		rm -rf "${S}/third_party/rust-toolchain" || true
+		dep_prepare_cp "${CHROMIUM_TOOLCHAIN_PREFIX}/rust" "${S}/third_party/rust-toolchain" || die
+	fi
+
+	if ! use system-clang ; then
 		rm -rf "${S}/third_party/llvm-build/Release+Asserts" || true
 		mkdir -p "${S}/third_party/llvm-build"
 		ln -s "${CHROMIUM_TOOLCHAIN_PREFIX}/clang" "${S}/third_party/llvm-build/Release+Asserts" || die
-
-		rm -rf "${S}/third_party/rust-toolchain" || true
-		dep_prepare_cp "${CHROMIUM_TOOLCHAIN_PREFIX}/rust" "${S}/third_party/rust-toolchain" || die
 	fi
 
 	# The tarball method doesn't work which is missing Cargo.toml.
