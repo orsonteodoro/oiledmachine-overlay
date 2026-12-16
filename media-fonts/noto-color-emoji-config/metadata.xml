@@ -35,21 +35,38 @@
 
   </longdescription>
   <use>
+    <flag name="128-dpi">
+      Make the 3D variant at 128 DPI with all the emojis the default.
+    </flag>
+    <flag name="128-dpi-noflags">
+      Make the 3D variant at 128 DPI without flags the default.
+    </flag>
+    <flag name="192-dpi">
+      Make the 3D variant at 192 DPI with all the emojis the default.
+    </flag>
+    <flag name="192-dpi-noflags">
+      Make the 3D variant at 192 DPI without flags the default.
+    </flag>
+    <flag name="bw">
+      Make the 2D monochrome variant the default.
+    </flag>
     <flag name="cbdt">
-      Color bitmap font in older format.  (Compatible systemwide)
+      Make the 2D bitmap variant with all the emojis the default.
     </flag>
     <flag name="cbdt-win">
-      Color bitmap font in older format for Windows.
-
-      (For use by web developers or cross platform developers)
+      Make the 2D bitmap variant for Windows and Qt the default.
     </flag>
     <flag name="colrv1">
-      Build fonts as COLRv1 increasing scaling quality and decreasing storage
-      size.  (Blink 93+ only)
+      Make the 2D vector variant with all the emojis the default.
     </flag>
-    <flag name="colrv1-no-flags">
-      Special build that replaces unknown flags with a single placeholder
-      unknown flag image and removal of region flags.  (Blink 93+ only)
+    <flag name="colrv1-noflags">
+      Make the 2D vector variant without flags the default.
+    </flag>
+    <flag name="watch">
+      Make the 3D variant at 64 DPI for smartwatches and wearables with all emojis the default.
+    </flag>
+    <flag name="watch-noflags">
+      Make the 3D variant at 64 DPI for smartwatches and wearables without flags the default.
     </flag>
   </use>
 </pkgmetadata>
