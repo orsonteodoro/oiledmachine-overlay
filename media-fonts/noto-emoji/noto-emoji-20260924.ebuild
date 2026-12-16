@@ -18,7 +18,7 @@ DESCRIPTION="A redirect or compatibility package to noto-color-emoji-bin"
 LICENSE="metapackage"
 SLOT="0"
 IUSE="
-2d 3d
++2d +3d
 ebuild_revision_1
 "
 REQUIRED_USE="
