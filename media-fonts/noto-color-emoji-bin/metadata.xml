@@ -86,7 +86,8 @@
       Color bitmap font without flags.
     </flag>
     <flag name="cbdt-win">
-      Color bitmap font in older format for Windows or Qt based apps.
+      Color bitmap font in older format for Windows or Qt based apps.  It prevents
+      font rejection with additional tables for TrueType compatibility.
     </flag>
     <flag name="colrv1">
       Add vector based fonts as COLRv1 increasing scaling quality and decreasing storage
