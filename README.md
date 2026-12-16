@@ -46,6 +46,7 @@ to the .txt file at:
 
 The selected first news items:
 
+* 2026-12-16 - [redis advisory](https://github.com/orsonteodoro/oiledmachine-overlay/blob/master/metadata/news/2026-12-16-redis-advisory/2026-12-16-redis-advisory.txt)
 * 2026-12-15 - [glibc advisory](https://github.com/orsonteodoro/oiledmachine-overlay/blob/master/metadata/news/2026-12-15-glibc-advisory/2026-12-15-glibc-advisory.txt)
 * 2026-12-06 - [uutils coreutils is ready](https://github.com/orsonteodoro/oiledmachine-overlay/blob/master/metadata/news/2026-12-06-uutils-coreutils-ready/2026-12-06-uutils-coreutils-ready.txt)
 * 2026-11-22 - [PHP advisory](https://github.com/orsonteodoro/oiledmachine-overlay/blob/master/metadata/news/2026-11-23-php-advisory/2026-11-23-php-advisory.txt)

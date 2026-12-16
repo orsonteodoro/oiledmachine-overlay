@@ -1,0 +1,23 @@
+Title: redis advisory
+Author: Orson Teodoro <orsonteodoro@hotmail.com>
+Content-Type: text/plain
+Posted: 2026-12-16
+Revision: 1
+News-Item-Format: 2.0
+Display-If-Installed: dev-db/redis
+
+There is an attempted supply chain attack on the redis project.  It has been
+shared on social media.  The commit has been pinned to Oct 14 but the
+fallback-commit USE flag was not properly appended but is now fixed.  The AI
+has verified the incident.  The fallback-commit is fixed and is now the USE
+USE flag is now set to forced enabled for this ebuild.
+
+The news is recent.  If you recently merged live Redis around Dec 14, 2026
+consider a clean install and rotate passwords and reset/renew credentials.
+
+It was recommended to put the auto update on pause.
+
+Redis is not currently installed on this machine indicating that it is not a
+hard requirement.
+
+This overlay used live Redis as the default for mitigation.
