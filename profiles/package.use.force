@@ -93,3 +93,6 @@ sci-ml/therock fallback-commit
 
 # Pinned to avoid build failure
 sys-devel/hip-clang fallback-commit
+
+# Pinned to mitigate alleged supply chain attack.  AI said the attempt was on Dec 14, 2026.
+dev-db/redis fallback-commit
