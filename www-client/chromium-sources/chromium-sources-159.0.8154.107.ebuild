@@ -199,8 +199,7 @@ pkg_postinst() {
 ewarn "When emerge runs after the speedup changes it will wipe some files.  Please re-emerge again."
 	local count=$(find "${INSTALL_PREFIX}/sources/" -type f | wc -l)
 	echo "${count}" > "${INSTALL_PREFIX}/sources/file-count"
-einfo "Files merged:"
-	find "${INSTALL_PREFIX}/sources"
+einfo "Files merged complete"
 einfo "QA:  Update chromium ebuild with sources_count_expected=${count}"
 
 	if [[ -e "/usr/share/chromium/sources" ]] ; then

@@ -683,8 +683,7 @@ pkg_preinst() {
 		echo "${rust_count}" >> "${INSTALL_PREFIX}/toolchain/rust-file-count"
 	fi
 
-einfo "Files merged:"
-	find "${INSTALL_PREFIX}/toolchain/"
+einfo "Files merged complete"
 
 	if ! use system-clang ; then
 einfo "QA:  Update chromium ebuild with tc_count_expected_clang=${clang_count}"
