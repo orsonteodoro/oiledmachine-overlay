@@ -226,7 +226,7 @@ EAPI=8
 TC_COUNT_EXPECTED_CLANG=423
 TC_COUNT_EXPECTED_GN=1340
 TC_COUNT_EXPECTED_RUST=7442
-SOURCES_COUNT_EXPECTED=547136 # Update with DOWNLOAD_FLAVOR change
+SOURCES_COUNT_EXPECTED=547182 # Update with DOWNLOAD_FLAVOR change
 MAINTENANCE_MODE=0 # Also set GEN_LICENSE_FILE
 GEN_LICENSE_FILE=0
 
@@ -305,14 +305,14 @@ fi
 inherit multilib-build
 
 ALPINE_PATCHSET_BRANCH="master"
-ALPINE_PATCHSET_COMMIT="c7f59199c056b697c6bbb6f7b6a9d2ad621494f5"
-ALPINE_PATCHSET_PV="158.0.8127.107"
-ARCH_PATCHSET_PV="159.0.8154.58"
+ALPINE_PATCHSET_COMMIT="c2733471f3354b7b16ba2bdf352f5c04fcafa399"
+ALPINE_PATCHSET_PV="159.0.8154.58"
+ARCH_PATCHSET_PV="159.0.8154.107"
 ARCH_PATCHSET_REV="1"
-COPIUM_PV="159.2"
+COPIUM_PV="159.3"
 CROMITE_PV="153.0.8010.37"
 CROMITE_ID="11507ac1061b5ea227806f5e84db5a57df6ccf6a" # Not the same as the tagged commit but the ID from the commit message
-DEBIAN_PATCHSET_PV="156.0.8078.129"
+DEBIAN_PATCHSET_PV="156.0.8078.149"
 DEBIAN_PATCHSET_REV="1"
 DEBIAN_PATCHSET_TAG="" # It can be "" for (sid/unstable), "_deb13u1", "_deb12u1"	# Use the version closest for latest glibc, gcc, llvm with G23.
 FEDORA_PATCHSET_BRANCH="rawhide"							# Use only the version with similar versions for glibc, GCC, LLVM, Rust with G23
@@ -628,10 +628,248 @@ IUSE_CODECS=(
 	"+vpx"
 )
 
-MITIGATION_DATE="Dec 8, 2026" # Official annoucement (blog)
-MITIGATION_LAST_UPDATE=1796169782 # From `date +%s -d "Tue, 1 Dec 2026 16:03:02 -0800"` From GitHub date
-MITIGATION_URI="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html"
+MITIGATION_DATE="Dec 15, 2026" # Official annoucement (blog)
+MITIGATION_LAST_UPDATE=1797289774 # From `date +%s -d "Mon, 14 Dec 2026 15:09:34 -0800"` From GitHub date
+MITIGATION_URI="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html"
 VULNERABILITIES_FIXED=(
+	# 159.0.8154.107
+	"CVE-2026-153134;UAF;"
+	"CVE-2026-153207;UAF;"
+	"CVE-2026-153241;BO;"
+	"CVE-2026-153227;;"
+	"CVE-2026-153324;TC;"
+	"CVE-2026-153226;BO;"
+	"CVE-2026-153268;UAF;"
+	"CVE-2026-153270;UAF;"
+	"CVE-2026-153124;UAF;"
+	"CVE-2026-153315;UAF;"
+	"CVE-2026-153260;UAF;"
+	"CVE-2026-153100;UAF;"
+	"CVE-2026-153102;UAF;"
+	"CVE-2026-153115;UAF;"
+	"CVE-2026-153117;UAF;"
+	"CVE-2026-153119;UAF;"
+	"CVE-2026-153280;UAF;"
+	"CVE-2026-153281;UAF;"
+	"CVE-2026-153284;UAF;"
+	"CVE-2026-153285;UAF;"
+	"CVE-2026-153299;UAF;"
+	"CVE-2026-153172;UAF;"
+	"CVE-2026-153205;IAPC;"
+	"CVE-2026-153196;UAF;"
+	"CVE-2026-153130;UAF;"
+	"CVE-2026-153150;UAF;"
+	"CVE-2026-153173;UAF;"
+	"CVE-2026-153182;UAF;"
+	"CVE-2026-153259;IAPC;"
+	"CVE-2026-153201;IAPC;"
+	"CVE-2026-153127;;"
+	"CVE-2026-153277;IAPC;"
+	"CVE-2026-153109;UAF;"
+	"CVE-2026-153269;UAF;"
+	"CVE-2026-153231;TC;"
+	"CVE-2026-153210;IAPC;"
+	"CVE-2026-153170;UAF;"
+	"CVE-2026-153308;BO;"
+	"CVE-2026-153311;INFOLEAK, ID;"
+	"CVE-2026-153250;UAF;"
+	"CVE-2026-153317;URES;"
+	"CVE-2026-153143;UAF;"
+	"CVE-2026-153136;URES;"
+	"CVE-2026-153305;OOBR;"
+	"CVE-2026-153209;IAPC;"
+	"CVE-2026-153287;UAF;"
+	"CVE-2026-153307;IAPC;"
+	"CVE-2026-153298;;"
+	"CVE-2026-153161;UoRR;"
+	"CVE-2026-153329;IV;"
+	"CVE-2026-153159;UAF;"
+	"CVE-2026-153165;UAF;"
+	"CVE-2026-153110;UAF;"
+	"CVE-2026-153212;URES;"
+	"CVE-2026-153186;RC;"
+	"CVE-2026-153114;IO;"
+	"CVE-2026-153131;RC;"
+	"CVE-2026-153290;URES;"
+	"CVE-2026-153258;;"
+	"CVE-2026-153154;UAF;"
+	"CVE-2026-153245;UAF;"
+	"CVE-2026-153111;RC;"
+	"CVE-2026-153248;UAF;"
+	"CVE-2026-153149;IV;"
+	"CVE-2026-153184;IAPC;"
+	"CVE-2026-153156;IV;"
+	"CVE-2026-153181;UAF;"
+	"CVE-2026-153319;IAPC;"
+	"CVE-2026-153125;UAF;"
+	"CVE-2026-153302;IAPC;"
+	"CVE-2026-153141;UAF;"
+	"CVE-2026-153135;;"
+	"CVE-2026-153236;UAF;"
+	"CVE-2026-153192;TC;"
+	"CVE-2026-153195;RC;"
+	"CVE-2026-153108;RC;"
+	"CVE-2026-153155;IAPC;"
+	"CVE-2026-153106;PE, CD;"
+	"CVE-2026-153229;UAF;"
+	"CVE-2026-153276;URES;"
+	"CVE-2026-153331;OOBW;"
+	"CVE-2026-153304;IV;"
+	"CVE-2026-153171;OOBW;"
+	"CVE-2026-153244;BO;"
+	"CVE-2026-153217;UAF;"
+	"CVE-2026-153238;UAF;"
+	"CVE-2026-153272;IAPC;"
+	"CVE-2026-153249;TC;"
+	"CVE-2026-153257;ICU;"
+	"CVE-2026-153282;UAF;"
+	"CVE-2026-153288;IV;"
+	"CVE-2026-153292;UAF;"
+	"CVE-2026-153239;BO;"
+	"CVE-2026-153214;IAPC;"
+	"CVE-2026-153219;UAF;"
+	"CVE-2026-153220;UAF;"
+	"CVE-2026-153222;TC;"
+	"CVE-2026-153223;IAPC;"
+	"CVE-2026-153301;TC;"
+	"CVE-2026-153306;UAF;"
+	"CVE-2026-153266;TC;"
+	"CVE-2026-153176;UAF;"
+	"CVE-2026-153118;RC;"
+	"CVE-2026-153122;UAF;"
+	"CVE-2026-153113;UAF;"
+	"CVE-2026-153325;UAF;"
+	"CVE-2026-153326;UAF;"
+	"CVE-2026-153328;UAF;"
+	"CVE-2026-153137;UAF;"
+	"CVE-2026-153203;UAF;"
+	"CVE-2026-153204;UAF;"
+	"CVE-2026-153213;;"
+	"CVE-2026-153191;UAF;"
+	"CVE-2026-153194;UAF;"
+	"CVE-2026-153262;IAPC;"
+	"CVE-2026-153264;RC;"
+	"CVE-2026-153267;UoRR;"
+	"CVE-2026-153251;UAF;"
+	"CVE-2026-153255;UAF;"
+	"CVE-2026-153121;IV;"
+	"CVE-2026-153228;UAF;"
+	"CVE-2026-153098;UAF;"
+	"CVE-2026-153103;UAF;"
+	"CVE-2026-153104;UAF;"
+	"CVE-2026-153105;UAF;"
+	"CVE-2026-153116;UAF;"
+	"CVE-2026-153123;UAF;"
+	"CVE-2026-153279;UAF;"
+	"CVE-2026-153286;UAF;"
+	"CVE-2026-153291;UAF;"
+	"CVE-2026-153309;WPP2BWBUI, UI;"
+	"CVE-2026-153310;IAPC;"
+	"CVE-2026-153312;INFOLEAK, ID;"
+	"CVE-2026-153313;IAPC;"
+	"CVE-2026-153233;UAF;"
+	"CVE-2026-153240;ICU;"
+	"CVE-2026-153112;UAF;"
+	"CVE-2026-153183;UAF;"
+	"CVE-2026-153278;UAF;"
+	"CVE-2026-153283;UAF;"
+	"CVE-2026-153221;UAF;"
+	"CVE-2026-153162;UAF;"
+	"CVE-2026-153256;UAF;"
+	"CVE-2026-153230;UAF;"
+	"CVE-2026-153138;UAF;"
+	"CVE-2026-153126;UAF;"
+	"CVE-2026-153128;UAF;"
+	"CVE-2026-153216;UAF;"
+	"CVE-2026-153318;UAF;"
+	"CVE-2026-153202;UAF;"
+	"CVE-2026-153133;IO;"
+	"CVE-2026-153234;OOBR;"
+	"CVE-2026-153193;UAF;"
+	"CVE-2026-153197;UAF;"
+	"CVE-2026-153199;UAF;"
+	"CVE-2026-153200;UAF;"
+	"CVE-2026-153185;UAF;"
+	"CVE-2026-153187;UAF;"
+	"CVE-2026-153225;UAF;"
+	"CVE-2026-153180;OOBR;"
+	"CVE-2026-153316;UAF;"
+	"CVE-2026-153321;UAF;"
+	"CVE-2026-153322;UAF;"
+	"CVE-2026-153323;UAF;"
+	"CVE-2026-153243;UAF;"
+	"CVE-2026-153247;UAF;"
+	"CVE-2026-153174;UAF;"
+	"CVE-2026-153177;UAF;"
+	"CVE-2026-153179;UAF;"
+	"CVE-2026-153157;UAF;"
+	"CVE-2026-153296;UAF;"
+	"CVE-2026-153300;UAF;"
+	"CVE-2026-153303;UAF;"
+	"CVE-2026-153208;UAF;"
+	"CVE-2026-153242;UAF;"
+	"CVE-2026-153107;UAF;"
+	"CVE-2026-153142;BO;"
+	"CVE-2026-153297;BO;"
+	"CVE-2026-153158;OOBW;"
+	"CVE-2026-153232;BO;"
+	"CVE-2026-153294;MC;"
+	"CVE-2026-153097;UAF;"
+	"CVE-2026-153101;UAF;"
+	"CVE-2026-153151;UAF;"
+	"CVE-2026-153175;UAF;"
+	"CVE-2026-153178;UAF;"
+	"CVE-2026-153146;OOBW;"
+	"CVE-2026-153164;UAF;"
+	"CVE-2026-153167;UAF;"
+	"CVE-2026-153169;UAF;"
+	"CVE-2026-153273;UAF;"
+	"CVE-2026-153211;UAF;"
+	"CVE-2026-153215;UAF;"
+	"CVE-2026-153188;UAF;"
+	"CVE-2026-153189;UAF;"
+	"CVE-2026-153190;UAF;"
+	"CVE-2026-153144;UAF;"
+	"CVE-2026-153099;UAF;"
+	"CVE-2026-153235;UAF;"
+	"CVE-2026-153152;UAF;"
+	"CVE-2026-153168;UAF;"
+	"CVE-2026-153274;UAF;"
+	"CVE-2026-153289;OOBW;"
+	"CVE-2026-153147;TC;"
+	"CVE-2026-153096;TC;"
+	"CVE-2026-153129;TC;"
+	"CVE-2026-153265;BO;"
+	"CVE-2026-153198;UAF;"
+	"CVE-2026-153314;UAF;"
+	"CVE-2026-153320;UAF;"
+	"CVE-2026-153327;RC;"
+	"CVE-2026-153275;UAF;"
+	"CVE-2026-153132;UAF;"
+	"CVE-2026-153252;UAF;"
+	"CVE-2026-153139;UAF;"
+	"CVE-2026-153145;RC;"
+	"CVE-2026-153148;UAF;"
+	"CVE-2026-153120;UAF;"
+	"CVE-2026-153253;RC;"
+	"CVE-2026-153246;PE;"
+	"CVE-2026-153271;UAF;"
+	"CVE-2026-153254;IV;"
+	"CVE-2026-153224;RC;"
+	"CVE-2026-153293;ICU;"
+	"CVE-2026-153160;URES;"
+	"CVE-2026-153261;RC;"
+	"CVE-2026-153237;RC;"
+	"CVE-2026-153163;RC;"
+	"CVE-2026-153295;TC;"
+	"CVE-2026-153330;WPP2BWBUI, UI;"
+	"CVE-2026-153206;IAPC;"
+	"CVE-2026-153263;;"
+	"CVE-2026-153140;UAF;"
+	"CVE-2026-153218;;"
+	"CVE-2026-153166;OOBR;"
+	"CVE-2026-153153;UAF;"
+
 	# 159.0.8154.58
 	"CVE-2026-147933;BO;"
 	"CVE-2026-148045;BO;"
@@ -3590,6 +3828,7 @@ einfo "Applying the Arch patchset ..."
 
 # See PKGBUILD for patch order.
 
+
 "${base_path}/use-oauth2-client-switches-as-default.patch"				# Enabled like MJ patchset
 #"${base_path}/chromium-138-nodejs-version-check.patch"
 #"${base_path}/compiler-rt-adjust-paths.patch"
@@ -3607,6 +3846,7 @@ einfo "Applying the Arch patchset ..."
 "${base_path}/chromium-158-isolatedDeclarations.patch"					# For fixing build errors
 "${base_path}/chromium-157-typescript.patch"						# Unvendor, use system's tsc
 "${base_path}/chromium-158-revert-gn-check-includes.patch"				# For pre-build step ; patching issues
+#"${base_path}/chromium-159-libdrm-includes.patch"
 	)
 }
 
@@ -3620,7 +3860,7 @@ einfo "Applying the Debian patchset ..."
 	local base_path="${WORKDIR}/chromium-debian-${DEBIAN_PATCHSET_PV}-${DEBIAN_PATCHSET_REV}${DEBIAN_PATCHSET_TAG}/debian/patches"
 
 	PATCHES+=(
-# From `grep -r -e "^fixes/" /var/tmp/portage/www-client/chromium-159.0.8154.107/work/chromium-debian-156.0.8078.129-1/debian/patches/series`
+# From `grep -r -e "^fixes/" /var/tmp/portage/www-client/chromium-159.0.8154.107/work/chromium-debian-156.0.8078.149-1/debian/patches/series`
 #"${base_path}/fixes/ps-print.patch"
 #"${base_path}/fixes/widevine-locations.patch"
 "${base_path}/fixes/rust-clanglib.patch"				# Original used in MJ, Fedora patchsets
@@ -3649,7 +3889,7 @@ einfo "Applying the Debian patchset ..."
 # For using system-libs instead
 # Only enable if build breakage.
 	PATCHES+=(
-# From `grep "^system/" /var/tmp/portage/www-client/chromium-159.0.8154.107/work/chromium-debian-156.0.8078.129-1/debian/patches/series`
+# From `grep "^system/" /var/tmp/portage/www-client/chromium-159.0.8154.107/work/chromium-debian-156.0.8078.149-1/debian/patches/series`
 #"${base_path}/system/golang.patch"
 #"${base_path}/system/icu-shim.patch"
 #"${base_path}/system/jpeg.patch"
@@ -3666,7 +3906,7 @@ einfo "Applying the Debian patchset ..."
 
 	# LLVM support like G23 distro patchset.
 	PATCHES+=(
-# From `grep -r -e "^llvm-22" /var/tmp/portage/www-client/chromium-159.0.8154.107/work/chromium-debian-156.0.8078.129-1/debian/patches/series`
+# From `grep -r -e "^llvm-22" /var/tmp/portage/www-client/chromium-159.0.8154.107/work/chromium-debian-156.0.8078.149-1/debian/patches/series`
 # Testing all disabled since same llvm slot
 #"${base_path}/llvm-22/ignore-for-ubsan.patch"				# Equivalent to cr149-ubsan-feature.patch in MJ patchset
 #"${base_path}/llvm-22/clang22.patch"					# Equivalent to cr147-disable-fno-lifetime-dse.patch and cr151-fdiagnostics-show-inlining-chain.patch in MJ patchset, equivalent to compiler.patch.
@@ -3679,7 +3919,7 @@ einfo "Applying the Debian patchset ..."
 	)
 
 	if [[ "${CHOST}" =~ "powerpc64le" && "${PPC64_PATCHSET_PROVIDER}" == "debian" ]] && use ppc64 ; then
-#From `grep -r -e "^ppc64le" /var/tmp/portage/www-client/chromium-159.0.8154.107/work/chromium-debian-156.0.8078.129-1/debian/patches/series`
+#From `grep -r -e "^ppc64le" /var/tmp/portage/www-client/chromium-159.0.8154.107/work/chromium-debian-156.0.8078.149-1/debian/patches/series`
 		PATCHES+=(
 "${base_path}/ppc64le/sandbox/0001-sandbox-Enable-seccomp_bpf-for-ppc64.patch"
 "${base_path}/ppc64le/sandbox/0009-sandbox-ignore-byte-span-error.patch"
@@ -3726,7 +3966,7 @@ $(use cpu_flags_ppc_vsx3 && echo "${base_path}/ppc64le/core/baseline-isa-3-0.pat
 	fi
 
 	if use loong ; then
-# From `grep -r -e "^loongarch64" /var/tmp/portage/www-client/chromium-159.0.8154.107/work/chromium-debian-156.0.8078.129-1/debian/patches/series`
+# From `grep -r -e "^loongarch64" /var/tmp/portage/www-client/chromium-159.0.8154.107/work/chromium-debian-156.0.8078.149-1/debian/patches/series`
 		PATCHES+=(
 "${base_path}/loongarch64/0001-loong64-core-add-loong64-architecture-to-extensions.patch"
 "${base_path}/loongarch64/0002-loong64-sandbox-Enable-seccomp_bpf-for-loongarch64.patch"
@@ -3794,11 +4034,13 @@ einfo "Applying the copium patchset ..."
 #"${WORKDIR}/copium/cr159-unbundle-zstd-1.6-net-tests.patch"
 #"${WORKDIR}/copium/cr159-unbundle-zstd-caspian.patch"
 #"${WORKDIR}/copium/cr159-v8-no-san-trap.patch"
+#"${WORKDIR}/copium/cr160-unbundle-libdrm-drm_fourcc.patch"
 		)
 	elif use elibc_musl ; then
 		PATCHES+=(
 # Same as Alpine enabled set in APKBUILD
 # Enabled means it was used in the Alpine patchset
+
 "${WORKDIR}/copium/cr133-ffmpeg-no-noh264parse.patch"
 "${WORKDIR}/copium/cr138-node-version-check.patch"				# Equivalent to patch in MJ patchset
 "${WORKDIR}/copium/cr140-musl-prctl.patch"
@@ -3826,6 +4068,7 @@ einfo "Applying the copium patchset ..."
 "${WORKDIR}/copium/cr159-unbundle-zstd-1.6-net-tests.patch"
 "${WORKDIR}/copium/cr159-unbundle-zstd-caspian.patch"
 "${WORKDIR}/copium/cr159-v8-no-san-trap.patch"
+#"${WORKDIR}/copium/cr160-unbundle-libdrm-drm_fourcc.patch"
 		)
 	fi
 }
