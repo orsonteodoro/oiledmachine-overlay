@@ -1493,6 +1493,9 @@ REQUIRED_USE+="
 	)
 	partitionalloc
 	^^ (
+		${GCC_COMPAT[@]}
+	)
+	^^ (
 		${LLVM_COMPAT[@]/#/llvm_slot_}
 	)
 	amd64? (
@@ -1744,6 +1747,9 @@ REQUIRED_USE+="
 	)
 	screencast? (
 		wayland
+	)
+	system-clang? (
+		gcc_slot_16_2
 	)
 	test? (
 		cfi
