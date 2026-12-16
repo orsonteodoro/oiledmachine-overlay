@@ -4460,7 +4460,10 @@ einfo "V8 version:  ${v8_pv_c1}.${v8_pv_c2}.${v8_pv_c3}.${v8_pv_c4}"
 		"${FILESDIR}/extra-patches/${PN}-159.0.8154.58-optionalize-clang-flags.patch"
 		"${FILESDIR}/extra-patches/${PN}-153.0.8010.36-optionalize-omit-frame-pointer.patch"
 		"${FILESDIR}/extra-patches/${PN}-152.0.7977.82-dedupe-use-system-zlib.patch" # It appears twice in cromite build
-		"${FILESDIR}/extra-patches/${PN}-159.0.8154.58-optionalize-clang-warning-suppression-mappings.patch"
+
+		"${FILESDIR}/extra-patches/${PN}-159.0.8154.58-optionalize-clang-warning-suppression-mappings.patch" # Depends on use-system-clang.patch if !system-clang, or clang-paths.patch if system-clang
+		$(use system-clang || echo "${FILESDIR}/extra-patches/${PN}-159.0.8154.107-use-system-clang.patch") # Required by optionalize-clang-warning-suppression-mappings.patch
+
 		"${FILESDIR}/extra-patches/${PN}-148.0.7778.167-system-clang-flags.patch"
 #		"${FILESDIR}/extra-patches/${PN}-145.0.7632.159-libcxx-headers.patch"
 		"${FILESDIR}/extra-patches/${PN}-145.0.7632.159-libcxx-hardening-flag.patch"
