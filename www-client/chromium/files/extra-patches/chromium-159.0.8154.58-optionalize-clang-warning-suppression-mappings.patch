@@ -4,7 +4,7 @@
        chrome_pgo_phase == 2 ||
        (is_chromeos &&
         (clang_use_default_sample_profile || clang_sample_profile_path != ""))
-+  use_system_clang = false
++  #use_system_clang = false
  }
  
  is_bot = false

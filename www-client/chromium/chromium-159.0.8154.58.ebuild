@@ -4233,6 +4233,7 @@ einfo "V8 version:  ${v8_pv_c1}.${v8_pv_c2}.${v8_pv_c3}.${v8_pv_c4}"
 			"${FILESDIR}/extra-patches/${PN}-146.0.7680.80-mojom-bool_values-for-system-clang.patch"
 			"${FILESDIR}/extra-patches/${PN}-159.0.8154.58-private_key_factory-find-increment-change-for-system-clang.patch"
 			"${FILESDIR}/extra-patches/${PN}-146.0.7680.164-qt_shim-avoid-toStdString-for-system-libcxx.patch"
+			"${FILESDIR}/extra-patches/${PN}-159.0.8154.58-include-stddef.patch"
 		)
 	fi
 
@@ -5577,9 +5578,13 @@ _configure_compiler_common() {
 	fi
 
 	# Not an issue with vendored Rust.
-	if use system-clang ; then
-ewarn "You are using system-clang which disables -fsanitize=alloc-token which decreases security, removing mitigation for type confusion and heap grooming attacks."
-ewarn "Disable the system-clang to restore back the security baseline."
+	local merged_timestamp=$(cat "${ESYSROOT}/var/db/pkg/llvm-core/clang-24.0.0.9999/BUILD_TIME")
+	local vendored_timestamp=$(date --date="Thu, 29 Oct 2026 21:45:18 +0100" "+%s")
+	if (( ${merged_timestamp} < ${vendored_timestamp} )) && use system-clang ; then
+	# The current system-clang assumes >= vendored commit (c322391, 20261029).
+ewarn "Detected older system-clang.  Disabling alloc token to avoid build time segfault."
+ewarn "Disabling alloc token removes use of -fsanitize=alloc-token which decreases security, removing mitigation for type confusion and heap grooming attacks."
+ewarn "Re-emerge system-clang to a newer commit to restore back the security baseline."
 	# The system's Clang has an issue with -fsanitize=alloc-token because it is missing.
 	# This must be disabled when using Clang live before Oct 29, 2026 to avoid segfault.
 		myconf_gn+=(

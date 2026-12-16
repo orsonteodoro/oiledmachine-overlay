@@ -1,0 +1,10 @@
+--- a/base/allocator/partition_allocator/src/partition_alloc/internal_allocator_forward.h.orig	2026-12-01 16:03:02.000000000 -0800
++++ b/base/allocator/partition_allocator/src/partition_alloc/internal_allocator_forward.h	2026-12-16 02:10:54.704847584 -0800
+@@ -7,6 +7,7 @@
+ 
+ #include <new>
+ #include <type_traits>
++#include <stddef.h>
+ 
+ #include "partition_alloc/partition_alloc_base/component_export.h"
+ 
