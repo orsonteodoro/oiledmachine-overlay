@@ -28,7 +28,7 @@ LICENSE="CC-PD"
 KEYWORDS="~amd64"
 IUSE="
 ${FONT_VARIANTS[@]}
-ebuild_revision_3
+ebuild_revision_4
 "
 REQUIRED_USE="
 	^^ (
