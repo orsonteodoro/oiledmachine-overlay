@@ -1748,9 +1748,6 @@ REQUIRED_USE+="
 	screencast? (
 		wayland
 	)
-	system-clang? (
-		gcc_slot_16_2
-	)
 	test? (
 		cfi
 	)

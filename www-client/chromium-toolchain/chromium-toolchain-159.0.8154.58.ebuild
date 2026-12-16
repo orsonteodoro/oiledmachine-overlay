@@ -72,6 +72,7 @@ GCC_COMPAT=(
 	"${LIBSTDCXX_COMPAT_STDCXX23[@]}" # 15-16, for chromium
 )
 LIBSTDCXX_USEDEP_LTS="gcc_slot_skip(+)"
+LIBSTDCXX_USEDEP_IGNORE="gcc_slot_skip(+)"
 
 inherit libcxx-compat
 LLVM_COMPAT=(
@@ -79,6 +80,7 @@ LLVM_COMPAT=(
 	24 # system-clang
 )
 LIBCXX_USEDEP_LTS="llvm_slot_skip(+)"
+LIBCXX_USEDEP_IGNORE="llvm_slot_skip(+)"
 
 if [[ "${LLVM_SYSTEM_SLOT_LIVE}" -eq "1" ]] ; then
 	USE_FALLBACK_COMMIT=",fallback-commit"
@@ -247,7 +249,6 @@ ebuild_revision_39
 REQUIRED_USE="
 	${PYTHON_REQUIRED_USE}
 	system-clang? (
-		gcc_slot_16_2
 		llvm_slot_${LLVM_SYSTEM_SLOT}
 	)
 	!system-clang? (
@@ -274,8 +275,8 @@ RDEPEND+="
 		$(python_gen_cond_dep '
 			>=dev-python/clang-'${LLVM_SYSTEM_SLOT}'[${PYTHON_USEDEP}]
 		')
-		>=llvm-runtimes/libcxx-${LLVM_SYSTEM_SLOT}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP},libcxxabi${USE_FALLBACK_COMMIT}]
-		>=llvm-runtimes/libcxxabi-${LLVM_SYSTEM_SLOT}:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}${USE_FALLBACK_COMMIT}]
+		>=llvm-runtimes/libcxx-${LLVM_SYSTEM_SLOT}:=[${LIBCXX_USEDEP_IGNORE},${LIBSTDCXX_USEDEP_IGNORE},libcxxabi${USE_FALLBACK_COMMIT}]
+		>=llvm-runtimes/libcxxabi-${LLVM_SYSTEM_SLOT}:=[${LIBCXX_USEDEP_IGNORE},${LIBSTDCXX_USEDEP_IGNORE}${USE_FALLBACK_COMMIT}]
 		=llvm-runtimes/compiler-rt-${LLVM_SYSTEM_SLOT}*:=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}${USE_FALLBACK_COMMIT}]
 		=llvm-runtimes/clang-runtime-${LLVM_SYSTEM_SLOT}*:=[${MULTILIB_USEDEP},compiler-rt,sanitize]
 		llvm-core/clang:${LLVM_SYSTEM_SLOT}=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP},${PYTHON_SINGLE_USEDEP}${USE_FALLBACK_COMMIT}]
