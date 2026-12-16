@@ -1,49 +1,62 @@
---- a/build/config/compiler/BUILD.gn.orig	2026-12-16 14:52:26.216567222 -0800
-+++ b/build/config/compiler/BUILD.gn	2026-12-16 15:09:40.311673728 -0800
-@@ -1932,13 +1932,13 @@ config("clang_revision") {
-         # TODO(agrieve): Change filter_include to _clang_revision ==
-         # _expected_clang_revision once angle & webrtc use a GCS DEPS entry
-         # rather than a update.py runhook.
--        assert(
--            filter_include([ _clang_revision ],
--                           [
--                             _expected_clang_revision,
--                             "$_expected_clang_revision,*",
--                           ]) != [],
--            "clang_revision=\"$_clang_revision\" but update.py expected \"$_expected_clang_revision\". Did you forget to gclient sync?")
-+        #assert(
-+        #    filter_include([ _clang_revision ],
-+        #                   [
-+        #                     _expected_clang_revision,
-+        #                     "$_expected_clang_revision,*",
-+        #                   ]) != [],
-+        #    "clang_revision=\"$_clang_revision\" but update.py expected \"$_expected_clang_revision\". Did you forget to gclient sync?")
+--- a/build/config/compiler/BUILD.gn.orig	2026-12-16 15:39:54.755745010 -0800
++++ b/build/config/compiler/BUILD.gn	2026-12-16 15:43:00.120089821 -0800
+@@ -1917,7 +1917,7 @@ config("clang_revision") {
+               "trim string")
+ 
+       # Ensure that the synced clang version matches what's in git.
+-      if (_perform_consistency_checks) {
++      if (false && _perform_consistency_checks) {
+         # Parse the clang version from the Python script.
+         _clang_version_lines = filter_include(
+                 read_file("//tools/clang/scripts/update.py", "list lines"),
+@@ -1942,7 +1942,7 @@ config("clang_revision") {
        }
      }
  
-@@ -1946,9 +1946,9 @@ config("clang_revision") {
+-    if (_perform_consistency_checks) {
++    if (false && _perform_consistency_checks) {
        # Ensure that the revision matches the version major expected by GN.
        _versions_match = filter_include([ _clang_revision ],
                                         [ "llvmorg-$clang_version-*" ]) != []
--      assert(
--          _versions_match,
--          "clang_revision=\"$_clang_revision\" but clang_version=\"$clang_version\". clang_version in build/toolchain/toolchain.gni is likely outdated.")
-+      #assert(
-+      #    _versions_match,
-+      #    "clang_revision=\"$_clang_revision\" but clang_version=\"$clang_version\". clang_version in build/toolchain/toolchain.gni is likely outdated.")
-     }
+@@ -1984,23 +1984,25 @@ config("clang_revision") {
+         },
+       ]
  
-     if (toolchain_has_rust && _perform_consistency_checks &&
-@@ -1998,9 +1998,9 @@ config("clang_revision") {
-                              "'",
-                              "")
+-      foreach(_tool, _tools) {
+-        if (defined(_tool.expected_pattern)) {
+-          _expected = _tool.expected_pattern
+-        } else {
+-          _lines = []
+-          _lines = filter_include(_rust_update_lines,
+-                                  [ "${_tool.update_variable} = *" ])
+-          _expected =
+-              string_replace(string_replace(_lines[0],
+-                                            "${_tool.update_variable} = '",
+-                                            "${_tool.name}: "),
+-                             "'",
+-                             "")
++      if (false) {
++        foreach(_tool, _tools) {
++          if (defined(_tool.expected_pattern)) {
++            _expected = _tool.expected_pattern
++          } else {
++            _lines = []
++            _lines = filter_include(_rust_update_lines,
++                                    [ "${_tool.update_variable} = *" ])
++            _expected =
++                string_replace(string_replace(_lines[0],
++                                              "${_tool.update_variable} = '",
++                                              "${_tool.name}: "),
++                               "'",
++                               "")
++          }
++          assert(
++              filter_include(_version_lines, [ _expected ]) != [],
++              "${_tool.name} revision in //third_party/rust-toolchain/VERSION does not match update_rust.py. Run \"gclient sync\"?")
          }
 -        assert(
 -            filter_include(_version_lines, [ _expected ]) != [],
 -            "${_tool.name} revision in //third_party/rust-toolchain/VERSION does not match update_rust.py. Run \"gclient sync\"?")
-+        #assert(
-+        #    filter_include(_version_lines, [ _expected ]) != [],
-+        #    "${_tool.name} revision in //third_party/rust-toolchain/VERSION does not match update_rust.py. Run \"gclient sync\"?")
        }
      }
  
