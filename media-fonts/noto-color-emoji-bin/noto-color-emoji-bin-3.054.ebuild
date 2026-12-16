@@ -22,20 +22,20 @@ HOMEPAGE="https://www.google.com/get/noto/#emoji-qaae-color"
 LICENSE="OFL-1.1"
 KEYWORDS="~amd64"
 SLOT="3/$(ver_cut 1-2 ${PV})"
-IUSE="3d-128 3d-128-flagsonly 3d-128-noflags +3d-192 3d-192-flagsonly 3d-192-noflags 3d-watch 3d-watch-flagsonly 3d-watch-noflags"
+IUSE="128-dpi 128-dpi-flagsonly 128-dpi-noflags +192-dpi 192-dpi-flagsonly 192-dpi-noflags watch watch-flagsonly watch-noflags"
 REQUIRED_USE="
 	|| (
-		3d-128
-		3d-128-flagsonly
-		3d-128-noflags
+		128-dpi
+		128-dpi-flagsonly
+		128-dpi-noflags
 
-		3d-192
-		3d-192-flagsonly
-		3d-192-noflags
+		192-dpi
+		192-dpi-flagsonly
+		192-dpi-noflags
 
-		3d-watch
-		3d-watch-flagsonly
-		3d-watch-noflags
+		watch
+		watch-flagsonly
+		watch-noflags
 	)
 "
 RDEPEND="
@@ -51,41 +51,41 @@ EGIT_COMMIT="e20cbc2bbec1926686be9f9bee7d1d2cfa1fea0e"
 GH_URI="https://github.com/googlefonts/noto-emoji/raw/${EGIT_COMMIT}/3D/fonts/"
 SRC_URI="
 	${GH_URI}/LICENSE -> ${P}.LICENSE
-	3d-128? (
+	128-dpi? (
 		${GH_URI}/Noto-3D-128.ttf
 			-> Noto-3D-128.ttf.${EGIT_COMMIT:0:7}
 	)
-	3d-128-flagsonly? (
+	128-dpi-flagsonly? (
 		${GH_URI}/Noto-3D-128-flagsonly.ttf
 			-> Noto-3D-128-flagsonly.ttf.${EGIT_COMMIT:0:7}
 	)
-	3d-128-noflags? (
+	128-dpi-noflags? (
 		${GH_URI}/Noto-3D-128-noflags.ttf
 			-> Noto-3D-128-noflags.ttf.${EGIT_COMMIT:0:7}
 	)
 
-	3d-192? (
+	192-dpi? (
 		${GH_URI}/Noto-3D-192.ttf
 			-> Noto-3D-192.ttf.${EGIT_COMMIT:0:7}
 	)
-	3d-192-flagsonly? (
+	192-dpi-flagsonly? (
 		${GH_URI}/Noto-3D-192-flagsonly.ttf
 			-> Noto-3D-192-flagsonly.ttf.${EGIT_COMMIT:0:7}
 	)
-	3d-192-noflags? (
+	192-dpi-noflags? (
 		${GH_URI}/Noto-3D-192-noflags.ttf
 			-> Noto-3D-192-noflags.ttf.${EGIT_COMMIT:0:7}
 	)
 
-	3d-watch? (
+	watch? (
 		${GH_URI}/Noto-3D-watch.ttf
 			-> Noto-3D-watch.ttf.${EGIT_COMMIT:0:7}
 	)
-	3d-watch-flagsonly? (
+	watch-flagsonly? (
 		${GH_URI}/Noto-3D-watch-flagsonly.ttf
 			-> Noto-3D-watch-flagsonly.ttf.${EGIT_COMMIT:0:7}
 	)
-	3d-watch-noflags? (
+	watch-noflags? (
 		${GH_URI}/Noto-3D-watch-noflags.ttf
 			-> Noto-3D-watch-noflags.ttf.${EGIT_COMMIT:0:7}
 	)
@@ -99,47 +99,47 @@ src_unpack() {
 	mkdir -p "${S}" || die
 	cp "${DISTDIR}/${P}.LICENSE" "LICENSE" || die
 
-	if use 3d-128 ; then
+	if use 128-dpi ; then
 		cp "${DISTDIR}/Noto-3D-128.ttf.${EGIT_COMMIT:0:7}" \
 			"Noto-3D-128.ttf" || die
 	fi
 
-	if use 3d-128-flagsonly ; then
+	if use 128-dpi-flagsonly ; then
 		cp "${DISTDIR}/Noto-3D-128-flagsonly.ttf.${EGIT_COMMIT:0:7}" \
 			"Noto-3D-128-flagsonly.ttf" || die
 	fi
 
-	if use 3d-128-noflags ; then
+	if use 128-dpi-noflags ; then
 		cp "${DISTDIR}/Noto-3D-128-noflags.ttf.${EGIT_COMMIT:0:7}" \
 			"Noto-3D-128-noflags.ttf" || die
 	fi
 
-	if use 3d-192 ; then
+	if use 192-dpi ; then
 		cp "${DISTDIR}/Noto-3D-192.ttf.${EGIT_COMMIT:0:7}" \
 			"Noto-3D-192.ttf" || die
 	fi
 
-	if use 3d-192-flagsonly ; then
+	if use 192-dpi-flagsonly ; then
 		cp "${DISTDIR}/Noto-3D-192-flagsonly.ttf.${EGIT_COMMIT:0:7}" \
 			"Noto-3D-192-flagsonly.ttf" || die
 	fi
 
-	if use 3d-192-noflags ; then
+	if use 192-dpi-noflags ; then
 		cp "${DISTDIR}/Noto-3D-192-noflags.ttf.${EGIT_COMMIT:0:7}" \
 			"Noto-3D-192-noflags.ttf" || die
 	fi
 
-	if use 3d-watch ; then
+	if use watch ; then
 		cp "${DISTDIR}/Noto-3D-watch.ttf.${EGIT_COMMIT:0:7}" \
 			"Noto-3D-watch.ttf" || die
 	fi
 
-	if use 3d-watch-flagsonly ; then
+	if use watch-flagsonly ; then
 		cp "${DISTDIR}/Noto-3D-watch-flagsonly.ttf.${EGIT_COMMIT:0:7}" \
 			"Noto-3D-watch-flagsonly.ttf" || die
 	fi
 
-	if use 3d-watch-noflags ; then
+	if use watch-noflags ; then
 		cp "${DISTDIR}/Noto-3D-watch-noflags.ttf.${EGIT_COMMIT:0:7}" \
 			"Noto-3D-watch-noflags.ttf" || die
 	fi

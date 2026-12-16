@@ -48,36 +48,27 @@
   </upstream>
   <!-- This file used AI derived information to better inform the user. -->
   <use>
-    <flag name="3d-128">
+    <flag name="128-dpi">
       Add 3D standard resolution support (128 DPI, 1080p) for compact desktop/app builds with all emojis.
 
       (Decent for predominantly non-zoomed configuration but may pixelize on zoom.)
     </flag>
-    <flag name="3d-128-flagsonly">
+    <flag name="128-dpi-flagsonly">
       Add 3D standard resolution support (128 DPI, 1080p) for compact desktop/app builds with flags emojis only.
     </flag>
-    <flag name="3d-128-noflags">
+    <flag name="128-dpi-noflags">
       Add 3D standard resolution support (128 DPI, 1080p) for compact desktop/app builds without flags emojis.
     </flag>
-    <flag name="3d-192">
+    <flag name="192-dpi">
       Add 3D high resolution support (192 DPI, HiDPI, 4K) for desktop/web and modern Android builds with all emojis.
 
       (Recommened by AI even though 1080p and 4+ GiB VRAM GPU to avoid zooming pixelization.)
     </flag>
-    <flag name="3d-192-flagsonly">
+    <flag name="192-dpi-flagsonly">
       Add 3D high resolution support (192 DPI, HiDPI, 4K) for desktop/web and modern Android builds with flags emojis only.
     </flag>
-    <flag name="3d-192-noflags">
+    <flag name="192-dpi-noflags">
       Add 3D high resolution support (192 DPI, HiDPI, 4K) for desktop/web and modern Android builds without flags emojis.
-    </flag>
-    <flag name="3d-watch">
-      Add 3D support (at 64 DPI) for Wear OS smartwatches at 64 DPI with all emojis.
-    </flag>
-    <flag name="3d-watch-flagsonly">
-      Add 3D support (at 64 DPI) for Wear OS smartwatches with flag emojis only.
-    </flag>
-    <flag name="3d-watch-noflags">
-      Add 3D support (at 64 DPI) for Wear OS smartwatches without flag emojis only.
     </flag>
     <flag name="bw">
       The monochromatic version for non color text rendering pipelines (e.g. PDF/TeX).
@@ -108,6 +99,15 @@
     <flag name="colrv1-noflags">
       Add vector based fonts as COLRv1 increasing scaling quality and decreasing storage
       size without flag emojis.
+    </flag>
+    <flag name="watch">
+      Add 3D support (at 64 DPI) for Wear OS smartwatches at 64 DPI with all emojis.
+    </flag>
+    <flag name="watch-flagsonly">
+      Add 3D support (at 64 DPI) for Wear OS smartwatches with flag emojis only.
+    </flag>
+    <flag name="watch-noflags">
+      Add 3D support (at 64 DPI) for Wear OS smartwatches without flag emojis only.
     </flag>
   </use>
   <slots>
