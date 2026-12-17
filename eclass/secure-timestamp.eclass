@@ -205,7 +205,6 @@ SECURE_TIMESTAMP["dev_libs_nss_9999"]="Dec 8, 2026 10:24 AM PST"
 # https://openssl-library.org/policies/releasestrat/index.html
 SECURE_TIMESTAMP["dev_libs_openssl_4_1_9999"]="Dec 17, 2026 6:02 AM PST"
 SECURE_TIMESTAMP["dev_libs_openssl_4_0_9999"]="Dec 17, 2026 6:04 AM PST"
-SECURE_TIMESTAMP["dev_libs_openssl_3_6_9999"]="Oct 30, 2026 6:51 AM PDT" # EOL
 SECURE_TIMESTAMP["dev_libs_openssl_3_5_9999"]="Dec 17, 2026 8:47 AM PST"
 
 SECURE_TIMESTAMP["dev_libs_pugixml_9999"]="Jun 15, 2026 1:38 PM PDT"
