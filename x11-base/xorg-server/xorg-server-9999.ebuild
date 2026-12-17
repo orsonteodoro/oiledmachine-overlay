@@ -14,6 +14,7 @@ CFLAGS_HARDENED_VULNERABILITY_HISTORY="BO BU BOR CE CRSH DOS DT DBZ DP HO ID IL 
 FALLBACK_COMMIT="f6839e1d9bef466caf75ff0d9c57a8c9e162771b"
 
 CHKL_TIMESTAMPS=(
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 	"media-libs/libglvnd-9999"
@@ -44,7 +45,7 @@ fi
 IUSE_SERVERS="xephyr xnest xorg xvfb"
 IUSE+="
 ${IUSE_SERVERS} debug +elogind minimal pciaccess selinux suid systemd test +udev unwind xcsecurity
-ebuild_revision_15
+ebuild_revision_16
 "
 RESTRICT="!test? ( test )"
 
