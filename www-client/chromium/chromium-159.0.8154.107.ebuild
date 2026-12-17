@@ -226,7 +226,8 @@ EAPI=8
 TC_COUNT_EXPECTED_CLANG=423
 TC_COUNT_EXPECTED_GN=1340
 TC_COUNT_EXPECTED_RUST=7442
-SOURCES_COUNT_EXPECTED=547182 # Update with DOWNLOAD_FLAVOR change
+#SOURCES_COUNT_EXPECTED=547182 # tarball-lite.  Update with DOWNLOAD_FLAVOR change
+SOURCES_COUNT_EXPECTED=1200128 # tarball-full.  lite Update with DOWNLOAD_FLAVOR change
 MAINTENANCE_MODE=0 # Also set GEN_LICENSE_FILE
 GEN_LICENSE_FILE=0
 
@@ -264,6 +265,8 @@ CURRENT_PROFDATA_VERSION= # Global variable
 CURRENT_PROFDATA_LLVM_VERSION= # Global variable
 CXX_STANDARD=23
 DOWNLOAD_FLAVOR="tarball-full" # tarball-lite, tarball-full, depot_tools; Same as chromium-sources.
+# tarball-lite - only system-clang allowed, overprunes third_party/llvm-libclang/lib/libclang.so needed by vendored-clang
+# tarball-full - both system-clang and vendored-clang allowed.
 DISABLE_AUTOFORMATTING="yes"
 DISTRIBUTED_BUILD=0 # Global variable
 ENABLE_FULL_OPTIMIZATION=1 # Global variable
@@ -5290,6 +5293,7 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/libdrm"
 		"third_party/libgav1"
 		"third_party/libjingle"
+		$(_keeplibs_usex system-clang '' 'third_party/llvm-libclang')					# Allow vendored prebuilt libclang.so for vendored-clang.
 		$(_keeplibs_usex system-libjpeg-turbo '' 'third_party/libjpeg_turbo')
 		"third_party/libpfm4"
 		"third_party/libphonenumber"
@@ -5537,14 +5541,17 @@ einfo "Unbundling third party internal libraries and packages ..."
 	fi
 
 	# This section must go after remove_bundled_libraries.py.
-einfo "Fixing dev-python/clang bindings detection ..."
-	mkdir -p "${S}/third_party/llvm-libclang/bindings/python"
-	ln -s \
-		"/usr/lib/${EPYTHON}/site-packages/clang" \
-		"${S}/third_party/llvm-libclang/bindings/python/clang" \
-		|| die
-	ls -l "${S}/third_party/llvm-libclang/bindings/python/clang/cindex.py" || die
 	if use system-clang ; then
+	# Uses the system's dev-python/clang instead of vendored in tarball-full.
+einfo "Fixing dev-python/clang bindings detection ..."
+		mkdir -p "${S}/third_party/llvm-libclang/bindings/python"
+		ln -s \
+			"/usr/lib/${EPYTHON}/site-packages/clang" \
+			"${S}/third_party/llvm-libclang/bindings/python/clang" \
+			|| die
+		ls -l "${S}/third_party/llvm-libclang/bindings/python/clang/cindex.py" || die
+
+	# Uses the system's libclang.so instead of vendored libclang.so.
 einfo "Fixing libclang.so detection ..."
 		local libdir=$(get_libdir)
 		mkdir -p "${S}/third_party/llvm-libclang/lib"
