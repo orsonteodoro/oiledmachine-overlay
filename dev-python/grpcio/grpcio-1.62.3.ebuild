@@ -33,6 +33,9 @@ LLVM_COMPAT=(
 )
 
 CHKL_TIMESTAMPS=(
+	"dev-libs/openssl-4.1.9999"
+	"dev-libs/openssl-4.0.9999"
+	"dev-libs/openssl-3.5.9999"
 	"net-dns/c-ares-9999"
 )
 
@@ -55,7 +58,7 @@ SLOT="${GRPC_SLOT}/"$(ver_cut "1-2" "${PV}") # Use wrapper for PYTHONPATH
 IUSE+="
 ${_CXX_STANDARD[@]}
 doc protobuf
-ebuild_revision_13
+ebuild_revision_14
 "
 REQUIRED_USE="
 	^^ (
