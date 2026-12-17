@@ -31,6 +31,11 @@ CHKL_TIMESTAMPS=(
 )
 
 inherit cflags-hardened chkl flag-o-matic gnome.org libcxx-slot libstdcxx-slot meson secure-version python-any-r1
+GNOME_TARBALL_SUFFIX="gz"
+SRC_URI="
+https://github.com/GNOME/vte/archive/refs/tags/${PV}.tar.gz
+	-> ${GNOME_ORG_MODULE}-${GNOME_ORG_PV}.tar.${GNOME_TARBALL_SUFFIX}
+"
 
 DESCRIPTION="Library providing a virtual terminal emulator widget"
 HOMEPAGE="https://gitlab.gnome.org/GNOME/vte"
