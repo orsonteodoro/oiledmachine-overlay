@@ -3628,6 +3628,8 @@ einfo "Start time:  "$(date)
 	# Without progress indicator
 		if [[ "${DOWNLOAD_FLAVOR}" == "tarball-lite" ]] ; then
 ewarn "This recursive copy will take ~35 minutes on HDD, ~10 minutes on SATA SSD, ~4 minutes on NVMe SSD." # Dec 2026
+		elif [[ "${DOWNLOAD_FLAVOR}" =~ ("depot_tools"|"tarball-full") ]] ; then
+ewarn "This recursive copy will take ~106 minutes on HDD, ~20 minutes on SATA SSD, ~8 minutes on NVMe SSD." # Dec 2026, estimate
 		fi
 		time cp -aT "${CHROMIUM_SOURCES_PREFIX}" "${S}" || die
 	}
@@ -3636,7 +3638,7 @@ ewarn "This recursive copy will take ~35 minutes on HDD, ~10 minutes on SATA SSD
 	# With progress percent, transfer speed, ETA (Estimated Time of Arrival)
 		if [[ "${DOWNLOAD_FLAVOR}" == "tarball-lite" ]] ; then
 ewarn "This recursive copy will take ~23 minutes on HDD, ~4 minutes on SATA SSD, ~2 minutes on NVMe SSD." # Dec 2026
-		elif [[ "${DOWNLOAD_FLAVOR}" == "tarball-full" ]] ; then
+		elif [[ "${DOWNLOAD_FLAVOR}" =~ ("depot_tools"|"tarball-full") ]] ; then
 ewarn "This recursive copy will take ~70 minutes on HDD, ~8 minutes on SATA SSD, ~4 minutes on NVMe SSD." # Dec 2026
 		fi
 		time rsync -a --info=progress2 --no-inc-recursive \
