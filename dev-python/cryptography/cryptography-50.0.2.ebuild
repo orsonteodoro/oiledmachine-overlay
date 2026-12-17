@@ -67,6 +67,7 @@ vcpkg-0.2.15
 "
 
 CHKL_TIMESTAMPS=(
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 )
@@ -107,7 +108,7 @@ LICENSE+="
 RESTRICT="mirror" # Speed up and prevent snooping
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~loong ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
-IUSE+=" ebuild_revision_5"
+IUSE+=" ebuild_revision_6"
 RDEPEND="
 	$(python_gen_cond_dep '
 		>=dev-python/cffi-'${PYTHON_CFFI_PV}':=[${PYTHON_USEDEP}]
