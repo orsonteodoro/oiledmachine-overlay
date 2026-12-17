@@ -525,6 +525,7 @@ zstd-sys-2.2.0+zstd.1.6.0
 
 CHKL_TIMESTAMPS=(
 	"app-arch/zstd-9999"
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 )
@@ -557,7 +558,10 @@ LICENSE+="
 "
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~loong ~ppc64"
-IUSE="azure dist-client dist-server gcs memcached redis s3 webdav"
+IUSE+="
+azure dist-client dist-server gcs memcached redis s3 webdav
+ebuild_revision_2
+"
 
 BDEPEND="virtual/pkgconfig"
 DEPEND="
