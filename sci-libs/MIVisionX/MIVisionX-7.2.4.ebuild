@@ -41,6 +41,7 @@ GCC_COMPAT=(
 )
 
 CHKL_TIMESTAMPS=(
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 	"dev-libs/rapidjson-9999"
@@ -96,11 +97,11 @@ LICENSE="
 # GPL-3+ - apps/cloud_inference/client_app/qcustomplot.h
 # The distro's MIT license template does not contain All rights reserved.
 SLOT="0/${ROCM_SLOT}"
-IUSE="
+IUSE+="
 caffe cpu +enhanced-message ffmpeg -fp16 +ieee1394 +loom +migraphx -minimal +neural-net
 nnef onnx opencl opencv +rocal +rocal-python +rocm +rpp system-nnef-parser
 system-rapidjson
-ebuild_revision_34
+ebuild_revision_35
 "
 REQUIRED_USE="
 	${PYTHON_REQUIRED_USE}
