@@ -4,6 +4,7 @@
 EAPI=8
 
 # This ebuild uses AI inference to help fix split-usr.
+# The https://github.com/util-linux/util-linux/commits/master/ is preferred to verify code quality.
 
 CFLAGS_HARDENED_USE_CASES="security-critical sensitive-data system-set untrusted-data"
 CFLAGS_HARDENED_VULNERABILITY_HISTORY="ACB AW BO BOR BUR CE DC DOS DZ ID IO LI PE RC SB"
@@ -27,7 +28,7 @@ DESCRIPTION="Various useful Linux utilities"
 HOMEPAGE="https://www.kernel.org/pub/linux/utils/util-linux/ https://github.com/util-linux/util-linux"
 
 if [[ ${PV} == 9999 ]] ; then
-	FALLBACK_COMMIT="e840a17ee4d9a9232d64d35d8d4c66baabae615a"
+	FALLBACK_COMMIT="a9ddc8be6bb4a4da6c5fa47d717526c3cdf3c9fa"
 	EGIT_BRANCH="master"
 	EGIT_REPO_URI="https://git.kernel.org/pub/scm/utils/util-linux/util-linux.git"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -55,7 +56,7 @@ SLOT="0"
 # oiledmachine-overlay: added split-usr
 IUSE+="
 audit build caps +cramfs cryptsetup fdformat +hardlink kill +logger magic ncurses nls pam python +readline rtas selinux slang split-usr static-libs +su +suid systemd test tty-helpers udev unicode uuidd
-ebuild_revision_13
+ebuild_revision_14
 "
 
 # Most lib deps here are related to programs rather than our libs,
