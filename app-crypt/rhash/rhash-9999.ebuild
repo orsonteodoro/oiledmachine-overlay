@@ -7,7 +7,6 @@ CFLAGS_HARDENED_USE_CASES="security-critical sensitive-data untrusted-data"
 
 CHKL_TIMESTAMPS=(
 	"dev-libs/openssl-4.0.9999"
-	"dev-libs/openssl-3.6.9999"
 	"dev-libs/openssl-3.5.9999"
 )
 
@@ -38,7 +37,7 @@ LICENSE="0BSD"
 SLOT="0/${SOVER}"
 IUSE="
 cpu_flags_x86_sha debug nls ssl static-libs
-ebuild_revision_1
+ebuild_revision_2
 "
 
 RDEPEND="
