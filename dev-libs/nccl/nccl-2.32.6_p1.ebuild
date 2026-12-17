@@ -26,9 +26,15 @@ LLVM_COMPAT=(
 S_TESTS="${WORKDIR}/nccl-tests-${NCCL_TESTS_PV}"
 PYTHON_COMPAT=( "python3_"{11..14} )
 
+CHKL_TIMESTAMPS=(
+	"dev-libs/openssl-4.1.9999"
+	"dev-libs/openssl-4.0.9999"
+	"dev-libs/openssl-3.5.9999"
+)
+
 # TODO:  Retest with clang
 # inherit libcxx-slot
-inherit check-compiler-switch cmake cuda flag-o-matic libcxx-slot libstdcxx-slot
+inherit check-compiler-switch chkl cmake cuda flag-o-matic libcxx-slot libstdcxx-slot
 inherit linux-info secure-version python-any-r1
 
 S="${WORKDIR}/${PN}-${MY_PV}"
@@ -63,9 +69,9 @@ LICENSE="
 RESTRICT="mirror test"
 SOVER=$(ver_cut "1" "${PV}")
 SLOT="0/${SOVER}"
-IUSE="
+IUSE+="
 -gdrcopy openssl peermem rdma roce test -verbs
-ebuild_revision_10
+ebuild_revision_11
 "
 REQUIRED_USE="
 	^^ (
@@ -91,7 +97,7 @@ RDEPEND="
 		dev-libs/gdrcopy:=
 	)
 	openssl? (
-		$(secure-version_gen_openssl_depends '3.5-3.6')
+		$(secure-version_gen_openssl_depends '3.5-')
 	)
 	peermem? (
 		dev-util/DOCA-Host:=[${LIBSTDCXX_USEDEP},mlnx-ofed-kernel]
@@ -235,6 +241,8 @@ _get_cuda_targets() {
 }
 
 src_configure() {
+	chkl_check_many_timestamps
+
 	export CC="${CHOST}-gcc"
 	export CXX="${CHOST}-g++"
 	export CPP="${CC} -E"
