@@ -14,6 +14,9 @@ RUSTFLAGS_HARDENED_USE_CASES="cflags-hardened jit sensitive-data untrusted-data"
 CHKL_TIMESTAMPS=(
 	"dev-libs/jemalloc-9999"
 	"dev-libs/libffi-9999"
+	"dev-libs/openssl-4.1.9999"
+	"dev-libs/openssl-4.0.9999"
+	"dev-libs/openssl-3.5.9999"
 )
 
 inherit autotools cflags-hardened chkl flag-o-matic multiprocessing rust rustflags-hardened
@@ -44,9 +47,9 @@ SLOT=${MY_SLOT}
 MY_SUFFIX=$(ver_rs 1 '' ${SLOT})
 RUBYVERSION=${SLOT}.0
 
-IUSE="
+IUSE+="
 berkdb debug doc examples gdbm gmp jemalloc jit socks5 +ssl static-libs systemtap tk valgrind xemacs
-ebuild_revision_6
+ebuild_revision_7
 "
 
 RDEPEND="
