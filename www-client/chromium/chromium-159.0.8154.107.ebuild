@@ -263,7 +263,7 @@ CHROMIUM_TOOLCHAIN_PREFIX="/usr/share/chromium/${PV}/toolchain"
 CURRENT_PROFDATA_VERSION= # Global variable
 CURRENT_PROFDATA_LLVM_VERSION= # Global variable
 CXX_STANDARD=23
-DOWNLOAD_FLAVOR="tarball-lite" # tarball-lite, tarball-full, depot_tools; Same as chromium-sources.
+DOWNLOAD_FLAVOR="tarball-full" # tarball-lite, tarball-full, depot_tools; Same as chromium-sources.
 DISABLE_AUTOFORMATTING="yes"
 DISTRIBUTED_BUILD=0 # Global variable
 ENABLE_FULL_OPTIMIZATION=1 # Global variable
@@ -5831,27 +5831,14 @@ _configure_compiler_common() {
 	fi
 
 	# Not an issue with vendored Rust.
-	if use system-clang ; then
-		local merged_timestamp=$(cat "${ESYSROOT}/var/db/pkg/llvm-core/clang-24.0.0.9999/BUILD_TIME")
-		local vendored_timestamp_long="Thu, 29 Oct 2026 21:45:18 +0100"
-		local vendored_commit="c3223914b50811fb3be915840f06456acb83d096"
-		local vendored_timestamp=$(date --date="${vendored_timestamp_long}" "+%s")
-		if (( ${merged_timestamp} < ${vendored_timestamp} )) ; then
-	# The current system-clang assumes >= vendored commit.
+	if [[ "${DOWNLOAD_FLAVOR}" =~ "tarball-lite" ]] ; then
 ewarn
-ewarn "Detected older system-clang.  Disabling alloc token to avoid build time segfault."
+ewarn "Detected tarball-lite ..."
 ewarn "Disabling alloc token removes use of -fsanitize=alloc-token which decreases security, removing mitigation for type confusion and heap grooming attacks."
-ewarn "Re-emerge system-clang with a recent commit to a newer commit to restore back the security baseline."
 ewarn
-ewarn "Vendored commit:  ${vendored_commit}"
-ewarn "Vendored timestamp:  ${vendored_timestamp_long}"
-ewarn
-ewarn "Merged timestamp:  "$(date --date="@${merged_timestamp}")
-ewarn
-			myconf_gn+=(
-				"use_alloc_token=false"
-			)
-		fi
+		myconf_gn+=(
+			"use_alloc_token=false"
+		)
 	fi
 
 	myconf_gn+=(

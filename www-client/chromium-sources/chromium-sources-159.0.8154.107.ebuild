@@ -12,7 +12,7 @@ DISTDIR_DIR="/var/cache/distfiles"
 BASE_DIR="${DISTDIR_DIR}/chromium-src"
 CACHE_DIR="${DISTDIR_DIR}/chromium-src/${PV}"
 INSTALL_PREFIX="/usr/share/chromium/${PV}"
-DOWNLOAD_FLAVOR="tarball-lite" # tarball-full, tarball-lite, depot_tools
+DOWNLOAD_FLAVOR="tarball-full" # tarball-full, tarball-lite, depot_tools
 PYTHON_COMPAT=( "python3_11" ) # See https://chromium.googlesource.com/chromium/tools/depot_tools/+/refs/heads/main/vpython.toml#1
 
 # For lite versus full tarball see:
@@ -55,7 +55,7 @@ LICENSE="
 "
 RESTRICT="binchecks mirror strip test"
 SLOT="0"
-IUSE+=" ebuild_revision_10"
+IUSE+=" ebuild_revision_11"
 RDEPEND+="
 	!www-client/chromium-sources:155.0.8059.84
 "
