@@ -168,6 +168,7 @@ BIN_NON_ESSENTIAL=(
 
 CHKL_TIMESTAMPS=(
 	"app-arch/xz-utils-9999"
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 	"sys-apps/acl-9999"
@@ -214,7 +215,7 @@ LICENSE="GPL-3+"
 SLOT="0"
 IUSE+="
 acl caps gmp hostname kill multicall nls +openssl selinux static test test-full vanilla xattr
-ebuild_revision_10
+ebuild_revision_11
 "
 RESTRICT="!test? ( test )"
 
