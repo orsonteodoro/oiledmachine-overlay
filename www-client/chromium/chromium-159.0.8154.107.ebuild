@@ -3662,15 +3662,20 @@ eerror "${ARCH} is not supported.  Missing Go support for Dawn used for WebGPU."
 
 	if [[ "${DOWNLOAD_FLAVOR}" =~ "depot_tools" ]] ; then
 	# See purge_directories in https://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipes/publish_tarball.py;l=416
-einfo "Removing some dirs to mimic lite tarball to reduce ebuild changes ..."
+einfo "Removing some dirs to mimic tarball-lite to reduce ebuild changes ..."
 		rm -rf "${S}/build/linux/debian_bullseye_amd64-sysroot"
 		rm -rf "${S}/build/linux/debian_bullseye_i386-sysroot"
 		rm -rf "${S}/third_party/dawn/tools/golang"
-		rm -rf "${S}/third_party/llvm"
-		rm -rf "${S}/third_party/llvm-build"
-		rm -rf "${S}/third_party/llvm-build-tools"
-		rm -rf "${S}/third_party/node/linux"
-		rm -rf "${S}/third_party/rust-src"
+		if use system-clang ; then
+			rm -rf "${S}/third_party/llvm"
+			rm -rf "${S}/third_party/llvm-build"
+			rm -rf "${S}/third_party/llvm-build-tools"
+		fi
+		if use system-rust ; then
+			rm -rf "${S}/third_party/node/linux"
+			rm -rf "${S}/third_party/rust-src"
+			rm -rf "${S}/third_party/rust-toolchain"
+		fi
 	fi
 
 	# Sanity checks for development convenience
