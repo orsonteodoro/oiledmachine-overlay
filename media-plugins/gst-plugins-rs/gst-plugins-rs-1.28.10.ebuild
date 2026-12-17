@@ -144,7 +144,6 @@ CHKL_TIMESTAMPS=(
 	"dev-libs/glib-2.91.9999"
 	"dev-libs/libsodium-9999"
 	"dev-libs/openssl-4.0.9999"
-	"dev-libs/openssl-3.6.9999"
 	"dev-libs/openssl-3.5.9999"
 	"gui-libs/gtk-4.25.9999"
 	"media-libs/dav1d-9999"
@@ -1527,7 +1526,7 @@ ${MODULES[@]}
 ${PATENT_STATUS_IUSE[@]}
 aom clang doc gcc nvcodec qsv openh264 rav1e system-libsodium vaapi vpx vulkan x264 x265
 webrtc-aws webrtc-livekit
-ebuild_revision_75
+ebuild_revision_76
 "
 WEBRTC_AV1_ENCODERS_REQUIRED_USE="
 	!patent_status_nonfree? (
