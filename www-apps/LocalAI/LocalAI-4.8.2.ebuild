@@ -163,6 +163,9 @@ FFMPEG_COMPAT_SLOTS=(
 
 CHKL_TIMESTAMPS=(
 	"app-accessibility/espeak-ng-9999"
+	"dev-libs/openssl-4.1.9999"
+	"dev-libs/openssl-4.0.9999"
+	"dev-libs/openssl-3.5.9999"
 	"dev-vcs/git-9999"
 	"dev-vcs/git-9999-r1"
 	"dev-vcs/git-9999-r2"
@@ -260,7 +263,7 @@ ${MODES[@]/+}
 ${PYTHON_BACKENDS[@]/#/localai_backends_}
 ci cuda debug devcontainer docker +firejail native openblas opencl
 openrc rag rocm stt sycl-f16 sycl-f32 systemd tts vulkan
-ebuild_revision_54
+ebuild_revision_55
 "
 
 REQUIRED_USE="
