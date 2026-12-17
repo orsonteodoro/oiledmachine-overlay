@@ -11,7 +11,7 @@ inherit cflags-hardened systemd optfeature secure-version toolchain-funcs
 if [[ ${PV} == 9999 ]]; then
 	EGIT_BRANCH="master"
 	EGIT_REPO_URI="https://github.com/NetworkConfiguration/dhcpcd.git"
-	FALLBACK_COMMIT="1f5937625511ee806b314d3223717ed087b42dc4"
+	FALLBACK_COMMIT="db1a5fe53208670583f2cbcbd27dbbe6dd31648e"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
 		IUSE+=" fallback-commit"
 	fi
@@ -38,7 +38,10 @@ HOMEPAGE="https://github.com/NetworkConfiguration/dhcpcd/ https://roy.marples.na
 
 LICENSE="BSD-2 BSD ISC MIT"
 SLOT="0"
-IUSE+=" debug +embedded ipv6 privsep +udev"
+IUSE+="
+debug +embedded ipv6 privsep +udev
+ebuild_revision_1
+"
 
 DEPEND="
 	>=app-crypt/libmd-${LIBMD_PV}:=
