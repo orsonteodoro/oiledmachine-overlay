@@ -19,7 +19,6 @@ CHKL_TIMESTAMPS=(
 	"sys-libs/readline-9999"
 	"dev-db/sqlite-9999"
 	"dev-libs/openssl-4.0.9999"
-	"dev-libs/openssl-3.6.9999"
 	"dev-libs/openssl-3.5.9999"
 	"net-wireless/bluez-9999"
 )
