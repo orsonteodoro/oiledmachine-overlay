@@ -150,7 +150,7 @@ src_configure() {
 		-Dgtk4=false
 		$(meson_use icu)
 		$(meson_use sixel)
-		$(meson_use sysprof)
+		$(meson_feature sysprof)
 		$(meson_use systemd _systemd)
 		$(meson_use vala vapi)
 	)
