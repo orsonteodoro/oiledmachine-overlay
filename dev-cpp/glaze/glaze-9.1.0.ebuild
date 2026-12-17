@@ -6,6 +6,7 @@ EAPI=8
 # U24
 
 CHKL_TIMESTAMPS=(
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 )
@@ -22,7 +23,10 @@ HOMEPAGE="https://github.com/stephenberry/glaze"
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="amd64"
-IUSE="eetf examples fuzzing ssl test"
+IUSE+="
+eetf examples fuzzing ssl test
+ebuild_revision_2
+"
 RESTRICT="
 	!test? (
 		test
