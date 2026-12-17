@@ -6,6 +6,7 @@ EAPI=8
 CFLAGS_HARDENED_USE_CASES="security-critical sensitive-data untrusted-data"
 
 CHKL_TIMESTAMPS=(
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 )
@@ -35,9 +36,9 @@ HOMEPAGE="https://rhash.sourceforge.net/"
 
 LICENSE="0BSD"
 SLOT="0/${SOVER}"
-IUSE="
+IUSE+="
 cpu_flags_x86_sha debug nls ssl static-libs
-ebuild_revision_2
+ebuild_revision_3
 "
 
 RDEPEND="
