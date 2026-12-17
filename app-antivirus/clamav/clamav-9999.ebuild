@@ -384,6 +384,9 @@ CHKL_TIMESTAMPS=(
 	"dev-libs/libmspack-9999"
 	"dev-libs/libpcre2-9999"
 	"dev-libs/libxml2-9999"
+	"dev-libs/openssl-4.1.9999"
+	"dev-libs/openssl-4.0.9999"
+	"dev-libs/openssl-3.5.9999"
 	"net-misc/curl-9999"
 )
 
@@ -484,7 +487,7 @@ SLOT="0/live" # sts or lts or live
 IUSE+="
 doc clamonacc +clamapp custom-cflags experimental jit libclamav-only man milter rar
 selinux +system-mspack systemd test valgrind
-ebuild_revision_59
+ebuild_revision_60
 "
 REQUIRED_USE="
 	clamonacc? (
