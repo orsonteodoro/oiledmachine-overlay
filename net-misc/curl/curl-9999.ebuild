@@ -25,14 +25,15 @@ VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/danielstenberg.asc
 CHKL_TIMESTAMPS=(
 	"app-arch/brotli-9999"
 	"app-arch/zstd-9999"
+	"dev-libs/openssl-4.1.9999"
+	"dev-libs/openssl-4.0.9999"
+	"dev-libs/openssl-3.5.9999"
 	"net-libs/gnutls-3.8.9999"
 	"net-libs/libssh2-9999"
 	"net-libs/nghttp2-9999"
 	"net-libs/rustls-ffi-9999"
 	"net-dns/c-ares-9999"
 	"net-nds/openldap-9999"
-	"dev-libs/openssl-4.0.9999"
-	"dev-libs/openssl-3.5.9999"
 )
 
 inherit dot-a autotools cflags-hardened chkl multilib-minimal multiprocessing prefix secure-version toolchain-funcs verify-sig
@@ -69,7 +70,7 @@ IUSE+=" mbedtls +openssl +pop3 +psl +quic rustls sasl-scram +smtp ssh ssl static
 IUSE+=" telnet +tftp +websockets zstd"
 # These select the default tls implementation / which quic impl to use
 IUSE+=" curl_ssl_gnutls curl_ssl_mbedtls +curl_ssl_openssl curl_ssl_rustls"
-IUSE+=" ebuild_revision_20"
+IUSE+=" ebuild_revision_21"
 RESTRICT="!test? ( test )"
 
 # HTTPS RR is technically usable with the threaded resolver, but it still uses c-ares to
@@ -159,7 +160,7 @@ RDEPEND="
 		openssl? (
 			$(secure-version_gen_openssl_depends '' '[static-libs?,${MULTILIB_USEDEP}]')
 			ech? (
-				$(secure-version_gen_openssl_depends '4.0' '[static-libs?,${MULTILIB_USEDEP}]')
+				$(secure-version_gen_openssl_depends '4.0-' '[static-libs?,${MULTILIB_USEDEP}]')
 			)
 		)
 		rustls? (
