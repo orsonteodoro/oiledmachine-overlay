@@ -42,7 +42,6 @@ GCC_COMPAT=(
 
 CHKL_TIMESTAMPS=(
 	"dev-libs/openssl-4.0.9999"
-	"dev-libs/openssl-3.6.9999"
 	"dev-libs/openssl-3.5.9999"
 	"dev-libs/rapidjson-9999"
 	"media-libs/libjpeg-turbo-9999"
@@ -101,7 +100,7 @@ IUSE="
 caffe cpu +enhanced-message ffmpeg -fp16 +ieee1394 +loom +migraphx -minimal +neural-net
 nnef onnx opencl opencv +rocal +rocal-python +rocm +rpp system-nnef-parser
 system-rapidjson
-ebuild_revision_33
+ebuild_revision_34
 "
 REQUIRED_USE="
 	${PYTHON_REQUIRED_USE}
