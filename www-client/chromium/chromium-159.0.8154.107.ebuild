@@ -3281,7 +3281,7 @@ ewarn
 _check_clang_file_count() {
 	if ! use system-clang ; then
 		local tc_count_actual_clang=$(cat "${CHROMIUM_TOOLCHAIN_PREFIX}/clang-file-count")
-		local tc_count_expected_clang=${TC_COUNT_EXPECTED_RUST}
+		local tc_count_expected_clang=${TC_COUNT_EXPECTED_CLANG}
 		if (( ${tc_count_actual_clang} != ${tc_count_expected_clang} )) ; then
 ewarn
 ewarn "The emerge package manager may have overpruned."
@@ -3297,7 +3297,7 @@ _check_rust_file_count() {
 	if ! use system-rust ; then
 		local tc_count_actual_rust=$(cat "${CHROMIUM_TOOLCHAIN_PREFIX}/rust-file-count")
 		local tc_count_expected_rust=${TC_COUNT_EXPECTED_RUST}
-		if (( ${tc_count_actual_clang} != ${tc_count_expected_clang} )) ; then
+		if (( ${tc_count_actual_rust} != ${tc_count_expected_rust} )) ; then
 ewarn
 ewarn "The emerge package manager may have overpruned."
 ewarn
