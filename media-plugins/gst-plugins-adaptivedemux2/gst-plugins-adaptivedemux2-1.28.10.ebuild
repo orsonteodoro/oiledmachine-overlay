@@ -10,6 +10,7 @@ CHKL_TIMESTAMPS=(
 	"dev-libs/libxml2-9999"
 	"dev-libs/libgcrypt-9999"
 	"dev-libs/nettle-9999"
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 )
@@ -19,9 +20,9 @@ inherit cflags-hardened chkl multilib-build secure-version gstreamer-meson
 KEYWORDS="~amd64 ~arm64"
 
 DESCRIPTION="Adaptive demuxer plugins for GStreamer"
-IUSE="
+IUSE+="
 libgcrypt nettle openssl
-ebuild_revision_26
+ebuild_revision_27
 "
 REQUIRED_USE="
 	|| (
