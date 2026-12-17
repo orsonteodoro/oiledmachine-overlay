@@ -1,62 +1,11 @@
---- a/build/config/compiler/BUILD.gn.orig	2026-12-16 15:39:54.755745010 -0800
-+++ b/build/config/compiler/BUILD.gn	2026-12-16 15:43:00.120089821 -0800
-@@ -1917,7 +1917,7 @@ config("clang_revision") {
-               "trim string")
- 
-       # Ensure that the synced clang version matches what's in git.
--      if (_perform_consistency_checks) {
-+      if (false && _perform_consistency_checks) {
-         # Parse the clang version from the Python script.
-         _clang_version_lines = filter_include(
-                 read_file("//tools/clang/scripts/update.py", "list lines"),
-@@ -1942,7 +1942,7 @@ config("clang_revision") {
-       }
-     }
- 
--    if (_perform_consistency_checks) {
-+    if (false && _perform_consistency_checks) {
-       # Ensure that the revision matches the version major expected by GN.
-       _versions_match = filter_include([ _clang_revision ],
-                                        [ "llvmorg-$clang_version-*" ]) != []
-@@ -1984,23 +1984,25 @@ config("clang_revision") {
-         },
-       ]
- 
--      foreach(_tool, _tools) {
--        if (defined(_tool.expected_pattern)) {
--          _expected = _tool.expected_pattern
--        } else {
--          _lines = []
--          _lines = filter_include(_rust_update_lines,
--                                  [ "${_tool.update_variable} = *" ])
--          _expected =
--              string_replace(string_replace(_lines[0],
--                                            "${_tool.update_variable} = '",
--                                            "${_tool.name}: "),
--                             "'",
--                             "")
-+      if (false) {
-+        foreach(_tool, _tools) {
-+          if (defined(_tool.expected_pattern)) {
-+            _expected = _tool.expected_pattern
-+          } else {
-+            _lines = []
-+            _lines = filter_include(_rust_update_lines,
-+                                    [ "${_tool.update_variable} = *" ])
-+            _expected =
-+                string_replace(string_replace(_lines[0],
-+                                              "${_tool.update_variable} = '",
-+                                              "${_tool.name}: "),
-+                               "'",
-+                               "")
-+          }
-+          assert(
-+              filter_include(_version_lines, [ _expected ]) != [],
-+              "${_tool.name} revision in //third_party/rust-toolchain/VERSION does not match update_rust.py. Run \"gclient sync\"?")
-         }
--        assert(
--            filter_include(_version_lines, [ _expected ]) != [],
--            "${_tool.name} revision in //third_party/rust-toolchain/VERSION does not match update_rust.py. Run \"gclient sync\"?")
-       }
-     }
- 
+--- a/build/config/compiler/BUILD.gn.orig	2026-12-16 16:15:58.801755249 -0800
++++ b/build/config/compiler/BUILD.gn	2026-12-16 16:19:36.982853818 -0800
+@@ -1900,7 +1900,7 @@ config("compiler_deterministic") {
+ config("clang_revision") {
+   if (is_clang && clang_base_path == default_clang_base_path &&
+       current_os != "zos") {
+-    _perform_consistency_checks = current_toolchain == default_toolchain
++    _perform_consistency_checks = false
+     if (llvm_force_head_revision) {
+       _head_revision_stamp_path = "//third_party/llvm-build/force_head_revision"
+       _head_revision = ""
