@@ -7,6 +7,7 @@ CFLAGS_HARDENED_USE_CASES="plugin network security-critical untrusted-data"
 GST_ORG_MODULE="gst-plugins-bad"
 
 CHKL_TIMESTAMPS=(
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 )
@@ -16,8 +17,8 @@ inherit cflags-hardened chkl multilib-build secure-version gstreamer-meson
 KEYWORDS="~amd64 ~arm64 ~x86"
 
 DESCRIPTION="DTLS encoder/decoder with SRTP support plugin for GStreamer"
-IUSE="
-ebuild_revision_25
+IUSE+="
+ebuild_revision_26
 "
 RDEPEND="
 	$(secure-version_gen_openssl_depends '' '[${MULTILIB_USEDEP}]')
