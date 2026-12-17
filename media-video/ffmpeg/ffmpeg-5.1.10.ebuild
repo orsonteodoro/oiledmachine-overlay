@@ -408,6 +408,7 @@ CHKL_TIMESTAMPS=(
 	"dev-libs/libcdio-paranoia-9999"
 	"dev-libs/libgcrypt-9999"
 	"dev-libs/libxml2-9999"
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 	"dev-util/glslang-9999"
@@ -565,7 +566,7 @@ ${USE_LICENSES[@]}
 alsa -clear-config-first cuda cuda-filters doc +encode gdbm liblensfun
 mold openvino oss pgo +re-codecs sndio sr static-libs tensorflow test v4l
 wayland
-ebuild_revision_61
+ebuild_revision_62
 "
 
 # x means plus.  There is a bug in the USE flag system where + is not recognized.
