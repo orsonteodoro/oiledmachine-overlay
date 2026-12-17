@@ -26,7 +26,6 @@ GOOGLEAPIS_COMMIT="2da477b6a72168c65fdb4245530cfa702cc4b029"
 CHKL_TIMESTAMPS=(
 	"dev-cpp/nlohmann_json-9999"
 	"dev-libs/openssl-4.0.9999"
-	"dev-libs/openssl-3.6.9999"
 	"dev-libs/openssl-3.5.9999"
 	"net-misc/curl-9999"
 )
@@ -55,7 +54,7 @@ SLOT="${PROTOBUF_CPP_SLOT}/"$(ver_cut "1-2" "${PV}")
 KEYWORDS="~amd64 ~x86"
 IUSE+="
 test
-ebuild_revision_18
+ebuild_revision_19
 "
 # Tests need a GCP account
 RESTRICT="test"
