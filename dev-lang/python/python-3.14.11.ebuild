@@ -20,6 +20,7 @@ CHKL_TIMESTAMPS=(
 	"sys-apps/util-linux-9999"
 	"sys-libs/readline-9999"
 	"dev-db/sqlite-9999"
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 	"net-wireless/bluez-9999"
@@ -53,9 +54,10 @@ SLOT="${PYVER}"
 if [[ ${PV} != *_rc* ]]; then
 	KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~m68k ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
 fi
-IUSE="
+IUSE+="
 	bluetooth build debug +ensurepip examples gdbm libedit +ncurses pgo
 	+readline +sqlite +ssl tail-call-interp test tk valgrind
+	ebuild_revision_2
 "
 # PGO + fzero-call-used-regs=all causes illegal instruction in 3.14.
 REQUIRED_USE="
