@@ -27,6 +27,7 @@ LLVM_COMPAT=(
 )
 
 CHKL_TIMESTAMPS=(
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 )
@@ -67,10 +68,11 @@ HOMEPAGE="
 
 LICENSE="MPL-2.0"
 SLOT="0"
-IUSE="
+IUSE+="
 debug +examples -gnutls -mbedtls +openssl +media-transport -nettle -nice
 -system-json -system-juice -system-plog -system-srtp -system-usrsctp test
 +websocket
+ebuild_revision_2
 "
 REQUIRED_USE="
 	^^ (
