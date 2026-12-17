@@ -159,6 +159,7 @@ einfo "TIP:  The following can show ZWJ as 1 emoji instead of 2 emojis:"
 einfo
 einfo "gui-apps/contour"
 einfo "gui-terms/foot"
+einfo "gui-terms/ghostty"
 einfo "x11-terms/wezterm"
 einfo
 ewarn
