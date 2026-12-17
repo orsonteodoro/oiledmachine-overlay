@@ -34,6 +34,11 @@ CHKL_TIMESTAMPS=(
 )
 
 inherit cflags-hardened chkl flag-o-matic gnome.org libcxx-slot libstdcxx-slot meson python-any-r1 secure-version vala xdg
+GNOME_TARBALL_SUFFIX="gz"
+SRC_URI="
+https://github.com/GNOME/vte/archive/refs/tags/${PV}.tar.gz
+	-> ${GNOME_ORG_MODULE}-${GNOME_ORG_PV}.tar.${GNOME_TARBALL_SUFFIX}
+"
 
 DESCRIPTION="Library providing a virtual terminal emulator widget"
 HOMEPAGE="https://gitlab.gnome.org/GNOME/vte"
@@ -41,10 +46,11 @@ HOMEPAGE="https://gitlab.gnome.org/GNOME/vte"
 # Once SIXEL support ships (0.66 or later), might need xterm license (but code might be considered upgraded to LGPL-3+)
 LICENSE="LGPL-3+ GPL-3+"
 API_VERSION="2.91" # vte_api_version in meson.build
+RESTRICT="mirror" # Speed up download
 SLOT="${API_VERSION}"
 KEYWORDS="~amd64 ~arm ~arm64 ~loong ~ppc ~ppc64 ~riscv ~sparc ~x86"
 IUSE="
-X +crypt debug gtk-doc +icu +introspection systemd +vala wayland
+X +crypt debug gtk-doc +icu +introspection sixel sysprof systemd +vala wayland
 ebuild_revision_3
 "
 REQUIRED_USE="
@@ -65,6 +71,7 @@ DEPEND="
 	dev-cpp/fast_float:=
 	crypt?  ( >=net-libs/gnutls-${GNUTLS_PV}:= )
 	icu? ( >=dev-libs/icu-${ICU_PV}:= )
+	sysprof? ( dev-util/sysprof:= )
 	systemd? ( >=sys-apps/systemd-${SYSTEMD_PV}:= )
 	introspection? ( >=dev-libs/gobject-introspection-${GOBJECT_INTROSPECTION_PV}:= )
 "
@@ -142,6 +149,8 @@ src_configure() {
 		-Dgtk3=true
 		-Dgtk4=false
 		$(meson_use icu)
+		$(meson_use sixel)
+		$(meson_use sysprof)
 		$(meson_use systemd _systemd)
 		$(meson_use vala vapi)
 	)
