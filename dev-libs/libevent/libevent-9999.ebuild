@@ -6,6 +6,7 @@ EAPI=8
 CMAKE_REMOVE_MODULES_LIST=( FindMbedTLS )
 
 CHKL_TIMESTAMPS=(
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 )
@@ -42,8 +43,9 @@ LICENSE="BSD"
 SLOT="0/2.2.1-r2"
 KEYWORDS=""
 IUSE+="
-	+clock-gettime debug malloc-replacement mbedtls +ssl static-libs
-	test verbose-debug
++clock-gettime debug malloc-replacement mbedtls +ssl static-libs test
+verbose-debug
+ebuild_revision_2
 "
 # TODO: hangs
 RESTRICT="test"
