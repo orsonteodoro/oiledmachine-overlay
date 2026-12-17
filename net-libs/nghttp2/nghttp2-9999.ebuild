@@ -30,6 +30,7 @@ CHKL_TIMESTAMPS=(
 	"dev-libs/libxml2-9999"
 	"dev-libs/jansson-9999"
 	"dev-libs/jemalloc-9999"
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 	"net-dns/c-ares-9999"
@@ -130,7 +131,7 @@ SLOT="0/1.$((${SO_CURRENT} - ${SO_AGE}))"
 IUSE+="
 apparmor -bpf clang debug doc gcc -hpack-tools -http3 -mruby -neverbleed -jemalloc openrc quic
 -static-libs systemd test +threads -utils +xml
-ebuild_revision_30
+ebuild_revision_31
 "
 REQUIRED_USE="
 	|| (
