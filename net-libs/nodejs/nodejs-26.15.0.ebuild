@@ -44,6 +44,7 @@ CHKL_TIMESTAMPS=(
 	"app-arch/brotli-9999"
 	"dev-libs/icu-80.0.9999"
 	"dev-libs/libuv-9999"
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 	"net-dns/c-ares-9999"
@@ -153,7 +154,7 @@ IUSE+="
 ${_TRAINERS[@]/#/nodejs_trainers_}
 acorn +asm +corepack cpu_flags_x86_sse2 debug doc -drumbrake fips +icu inspector
 +npm mold pax-kernel pgo +snapshot +ssl system-icu +system-ssl test
-ebuild_revision_62
+ebuild_revision_63
 "
 
 gen_required_use_pgo() {
