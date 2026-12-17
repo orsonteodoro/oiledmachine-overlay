@@ -143,6 +143,7 @@ CHKL_TIMESTAMPS=(
 	"dev-libs/libevent-9999"
 	"dev-libs/libxml2-9999"
 	"dev-libs/libxslt-9999"
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 	"dev-libs/wayland-9999"
@@ -611,7 +612,7 @@ aqua +avif -bmalloc -cache-partitioning clang dash debug +doc elogind -eme
 +minibrowser mold +opengl openmp -seccomp +speech-synthesis -spell
 -system-malloc systemd test thunder +variation-fonts vulkan wayland +webassembly
 -webdriver +webgl webm-eme -webrtc webvtt -webxr +woff2 +X
-ebuild_revision_51
+ebuild_revision_52
 "
 
 gen_gst_plugins_duse() {
