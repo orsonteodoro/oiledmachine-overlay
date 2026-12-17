@@ -20,6 +20,9 @@ CFLAGS_HARDENED_VULNERABILITY_HISTORY="CE SO UAF"
 
 CHKL_TIMESTAMPS=(
 	"dev-libs/jemalloc-9999"
+	"dev-libs/openssl-4.1.9999"
+	"dev-libs/openssl-4.0.9999"
+	"dev-libs/openssl-3.5.9999"
 	"sys-apps/systemd-9999"
 )
 
@@ -52,7 +55,7 @@ SLOT="0/${SUBSLOT}"
 KEYWORDS="~amd64 ~arm ~arm64 ~hppa ~loong ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
 IUSE+="
 jemalloc selinux ssl systemd tcmalloc test
-ebuild_revision_1
+ebuild_revision_2
 "
 RESTRICT="!test? ( test )"
 
