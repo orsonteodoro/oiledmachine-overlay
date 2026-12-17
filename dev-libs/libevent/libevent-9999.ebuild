@@ -7,7 +7,6 @@ CMAKE_REMOVE_MODULES_LIST=( FindMbedTLS )
 
 CHKL_TIMESTAMPS=(
 	"dev-libs/openssl-4.0.9999"
-	"dev-libs/openssl-3.6.9999"
 	"dev-libs/openssl-3.5.9999"
 )
 
