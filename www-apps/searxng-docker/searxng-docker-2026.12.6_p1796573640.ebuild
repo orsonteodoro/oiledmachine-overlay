@@ -14,7 +14,13 @@ EAPI=8
 FALLBACK_COMMIT="41017942909eb759cf3f0ed820d7b8001582ef0a"
 FALLBACK_TAG="2026.12.6-410179429"
 
-inherit secure-version
+CHKL_TIMESTAMPS=(
+	"dev-libs/openssl-4.1.9999"
+	"dev-libs/openssl-4.0.9999"
+	"dev-libs/openssl-3.5.9999"
+)
+
+inherit chkl secure-version
 
 if [[ "${PV}" =~ "9999" ]] ; then
 	EGIT_REPO_URI="https://github.com/searxng/searxng.git"
@@ -41,6 +47,9 @@ HOMEPAGE="
 LICENSE="AGPL-3"
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64"
+IUSE+="
+ebuild_revision_2
+"
 RDEPEND="
 	acct-group/searxng:*
 	acct-group/searxng-valkey:*
@@ -72,6 +81,7 @@ src_prepare() {
 }
 
 src_configure() {
+	chkl_check_many_timestamps
 	cat "${FILESDIR}/searxng.env" > "${T}/searxng.env" || die
 	if in_iuse fallback-commit && use fallback-commit ; then
 		sed -i -e "s|@SEARXNG_VERSION@|${FALLBACK_TAG}|g" "${T}/searxng.env" || die
