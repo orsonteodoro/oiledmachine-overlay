@@ -43,6 +43,9 @@ LLVM_COMPAT=(
 )
 
 CHKL_TIMESTAMPS=(
+	"dev-libs/openssl-4.1.9999"
+	"dev-libs/openssl-4.0.9999"
+	"dev-libs/openssl-3.5.9999"
 	"net-dns/c-ares-9999"
 )
 
@@ -92,7 +95,7 @@ LSRT_IUSE=(
 IUSE+="
 ${LSRT_IUSE[@]/#/-}
 cxx doc examples test
-ebuild_revision_51
+ebuild_revision_52
 "
 REQUIRED_USE+="
 	python? (
