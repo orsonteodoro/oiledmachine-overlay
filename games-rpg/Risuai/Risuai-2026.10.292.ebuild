@@ -682,6 +682,9 @@ PNPM_INSTALL_ARGS=(
 CHKL_TIMESTAMPS=(
 	"app-accessibility/at-spi2-core-9999"
 	"dev-libs/glib-2.91.9999"
+	"dev-libs/openssl-4.1.9999"
+	"dev-libs/openssl-4.0.9999"
+	"dev-libs/openssl-3.5.9999"
 	"net-libs/libsoup-3.9999"
 	"x11-libs/cairo-9999"
 	"x11-libs/gdk-pixbuf-9999"
@@ -707,10 +710,10 @@ LICENSE="
 	Risuai-Terms-of-Service
 "
 SLOT="0/"$(ver_cut "1-2" "${PV}")
-IUSE="
+IUSE+="
 ${CPU_FLAGS_X86[@]}
 ollama server tray libappindicator libayatana-appindicator wayland X
-ebuild_revision_37
+ebuild_revision_38
 "
 RESTRICT="mirror" # Speed up downloads
 REQUIRED_USE="
