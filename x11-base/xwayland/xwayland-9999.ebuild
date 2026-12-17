@@ -7,6 +7,7 @@ CFLAGS_HARDENED_USE_CASES="security-critical sensitive-data untrusted-data"
 CFLAGS_HARDENED_VULNERABILITY_HISTORY="BO CRSH DP HO ID MC OOBW PE SO UAF"
 
 CHKL_TIMESTAMPS=(
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 	"dev-libs/wayland-9999"
@@ -41,7 +42,7 @@ SLOT="0"
 
 IUSE+="
 libei selinux systemd test unwind xcsecurity
-ebuild_revision_7
+ebuild_revision_8
 "
 RESTRICT="!test? ( test )"
 
