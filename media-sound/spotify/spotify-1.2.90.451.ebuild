@@ -157,6 +157,9 @@ CHKL_TIMESTAMPS=(
 	"dev-libs/expat-9999"
 	"dev-libs/glib-2.91.9999"
 	"dev-libs/nettle-9999"
+	"dev-libs/openssl-4.1.9999"
+	"dev-libs/openssl-4.0.9999"
+	"dev-libs/openssl-3.5.9999"
 	"media-libs/alsa-lib-9999"
 	"media-libs/freetype-9999"
 	"media-libs/harfbuzz-9999"
@@ -212,7 +215,7 @@ RESTRICT="binchecks mirror strip"
 SLOT="0/${DEFAULT_CONFIGURATION}"
 IUSE+="
 clang emoji ffmpeg gcc firejail libnotify wayland +X
-ebuild_revision_9
+ebuild_revision_10
 "
 if [[ "${PV}" =~ "9999" ]] ; then
 	IUSE+="
