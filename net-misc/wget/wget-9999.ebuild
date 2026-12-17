@@ -20,6 +20,9 @@ VERIFY_SIG_OPENPGP_KEY_PATH="/usr/share/openpgp-keys/wget.asc"
 CHKL_TIMESTAMPS=(
 	"app-arch/xz-utils-9999"
 	"dev-libs/libpcre2-9999"
+	"dev-libs/openssl-4.1.9999"
+	"dev-libs/openssl-4.0.9999"
+	"dev-libs/openssl-3.5.9999"
 	"net-libs/gnutls-3.8.9999"
 )
 
@@ -50,7 +53,7 @@ x86 ~arm64-macos ~x64-macos ~x64-solaris
 IUSE+="
 cookie-check debug gnutls idn libproxy metalink nls ntlm pcre +ssl static
 test uuid zlib
-ebuild_revision_26
+ebuild_revision_27
 "
 REQUIRED_USE="
 	ntlm? (
@@ -89,7 +92,7 @@ LIB_DEPEND="
 	)
 	ssl? (
 		!gnutls? (
-			$(secure-version_gen_openssl_depends '3.0-4.0' '[static-libs(+)]')
+			$(secure-version_gen_openssl_depends '3.0-' '[static-libs(+)]')
 		)
 		gnutls? (
 			>=net-libs/gnutls-${GNUTLS_PV}:=[static-libs(+)]
