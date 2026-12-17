@@ -323,12 +323,15 @@ ZEN_KV="6.1.0"
 # KCFI merged in 6.1
 
 CHKL_TIMESTAMPS=(
-	"app-shells/bash-9999"
-	"sys-apps/util-linux-9999"
-	"sys-devel/binutils-9999"
-	"dev-libs/glib-2.91.9999"
 	"app-arch/lz4-9999"
 	"app-arch/xz-utils-9999"
+	"app-shells/bash-9999"
+	"dev-libs/glib-2.91.9999"
+	"dev-libs/openssl-4.1.9999"
+	"dev-libs/openssl-4.0.9999"
+	"dev-libs/openssl-3.5.9999"
+	"sys-apps/util-linux-9999"
+	"sys-devel/binutils-9999"
 )
 
 inherit chkl ot-kernel libcxx-slot libstdcxx-slot
