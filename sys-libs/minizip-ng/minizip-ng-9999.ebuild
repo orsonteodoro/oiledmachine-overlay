@@ -11,7 +11,6 @@ CHKL_TIMESTAMPS=(
 	"app-arch/xz-utils-9999"
 	"app-arch/zstd-9999"
 	"dev-libs/openssl-4.0.9999"
-	"dev-libs/openssl-3.6.9999"
 	"dev-libs/openssl-3.5.9999"
 )
 
