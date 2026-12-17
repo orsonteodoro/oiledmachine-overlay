@@ -19,6 +19,7 @@ CHKL_TIMESTAMPS=(
 	"dev-libs/jemalloc-9999"
 	"dev-libs/libfmt-9999"
 	"dev-libs/libxml2-9999"
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 	"dev-libs/libpcre2-9999"
@@ -48,12 +49,12 @@ S="${WORKDIR}/mysql"
 LICENSE="GPL-2 LGPL-2.1+"
 SLOT="$(ver_cut 1-2)/${SUBSLOT:-0}"
 KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~ppc ~ppc64 ~riscv ~s390 ~x86"
-IUSE="aws-km +backup bindist columnstore cracklib debug extraengine galera innodb-lz4
+IUSE+=" aws-km +backup bindist columnstore cracklib debug extraengine galera innodb-lz4
 	innodb-lzo innodb-snappy jdbc jemalloc kerberos latin1 mroonga
 	numa odbc oqgraph pam +perl profiling rocksdb selinux +server sphinx
 	sst-rsync sst-mariabackup static systemd systemtap s3 tcmalloc
 	test xml yassl
-	ebuild_revision_5
+	ebuild_revision_6
 "
 
 RESTRICT="!bindist? ( bindist ) !test? ( test )"

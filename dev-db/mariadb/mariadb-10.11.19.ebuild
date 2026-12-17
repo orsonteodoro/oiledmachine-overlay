@@ -19,6 +19,7 @@ CHKL_TIMESTAMPS=(
 	"dev-libs/jemalloc-9999"
 	"dev-libs/libfmt-9999"
 	"dev-libs/libxml2-9999"
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 	"dev-libs/libpcre2-9999"
@@ -53,7 +54,7 @@ IUSE+=" +backup bindist columnstore cracklib debug extraengine galera innodb-lz4
 	numa odbc oqgraph pam +perl profiling rocksdb selinux +server sphinx
 	sst-rsync sst-mariabackup static systemd systemtap s3 tcmalloc
 	test xml yassl
-	ebuild_revision_5
+	ebuild_revision_6
 "
 
 RESTRICT="!bindist? ( bindist ) !test? ( test )"
