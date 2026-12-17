@@ -7,6 +7,7 @@ CFLAGS_HARDENED_USE_CASES="security-critical sensitive-data untrusted-data"
 CFLAGS_HARDENED_VULNERABILITY_HISTORY="CRSH DOS"
 
 CHKL_TIMESTAMPS=(
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 )
@@ -33,7 +34,10 @@ LICENSE="BSD"
 PV_MAJOR="3"
 SOVER="1"
 SLOT="${PV_MAJOR}/${SOVER}"
-IUSE+=" debug doc mbedtls nss +openssl static-libs test"
+IUSE+="
+debug doc mbedtls nss +openssl static-libs test
+ebuild_revision_2
+"
 RESTRICT="!test? ( test )"
 
 REQUIRED_USE="?? ( mbedtls nss openssl )"
