@@ -15,7 +15,6 @@ FALLBACK_COMMIT="f6839e1d9bef466caf75ff0d9c57a8c9e162771b"
 
 CHKL_TIMESTAMPS=(
 	"dev-libs/openssl-4.0.9999"
-	"dev-libs/openssl-3.6.9999"
 	"dev-libs/openssl-3.5.9999"
 	"media-libs/libglvnd-9999"
 	"media-libs/mesa-9999"
@@ -45,7 +44,7 @@ fi
 IUSE_SERVERS="xephyr xnest xorg xvfb"
 IUSE+="
 ${IUSE_SERVERS} debug +elogind minimal pciaccess selinux suid systemd test +udev unwind xcsecurity
-ebuild_revision_14
+ebuild_revision_15
 "
 RESTRICT="!test? ( test )"
 
