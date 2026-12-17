@@ -10,10 +10,28 @@ CHROMIUM_LANGS="af am ar bg bn ca cs da de el en-GB es es-419 et fa fi fil fr gu
 	hi hr hu id it ja kn ko lt lv ml mr ms nb nl pl pt-BR pt-PT ro ru sk sl sr
 	sv sw ta te th tr uk ur vi zh-CN zh-TW"
 
-MITIGATION_DATE="Dec 15, 2026" # Official annoucement (blog)
-MITIGATION_LAST_UPDATE=1797289774 # From `date +%s -d "Mon, 14 Dec 2026 15:09:34 -0800"` From GitHub date
-MITIGATION_URI="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html"
+MITIGATION_DATE="Dec 17, 2026" # Official annoucement (blog)
+MITIGATION_LAST_UPDATE=1797456033 # From `date +%s -d "Wed, 16 Dec 2026 13:20:33 -0800"` From GitHub date
+MITIGATION_URI="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html"
 VULNERABILITIES_FIXED=(
+	# 159.0.8154.112
+	"CVE-2026-155242;UAF;"
+	"CVE-2026-155243;UAF;"
+	"CVE-2026-155244;IAPC;"
+	"CVE-2026-155245;UAF;"
+	"CVE-2026-155246;IAPC;"
+	"CVE-2026-155247;UAF;"
+	"CVE-2026-155248;UAF;"
+	"CVE-2026-155249;BO;"
+	"CVE-2026-155250;IV;"
+	"CVE-2026-155251;RC;"
+	"CVE-2026-155252;IO;"
+	"CVE-2026-155253;UAF;"
+	"CVE-2026-155254;UAF;"
+	"CVE-2026-155255;;"
+	"CVE-2026-155256;WPP2BWBUI, UI;"
+	"CVE-2026-155257;IAPC;"
+
 	# 159.0.8154.107
 	"CVE-2026-153134;UAF;"
 	"CVE-2026-153207;UAF;"
