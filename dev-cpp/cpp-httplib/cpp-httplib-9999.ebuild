@@ -10,6 +10,7 @@ PYTHON_COMPAT=( python3_{10..14} )
 
 CHKL_TIMESTAMPS=(
 	"app-arch/brotli-9999"
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 	"app-arch/zstd-9999"
@@ -44,7 +45,7 @@ LICENSE="MIT"
 
 IUSE+="
 brotli mbedtls ssl test zlib zstd
-ebuild_revision_14
+ebuild_revision_15
 "
 REQUIRED_USE="test? ( brotli zlib zstd )"
 RESTRICT="!test? ( test )"
