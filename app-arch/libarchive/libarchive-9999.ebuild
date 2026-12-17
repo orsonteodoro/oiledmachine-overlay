@@ -14,6 +14,9 @@ CHKL_TIMESTAMPS=(
 	"app-arch/xz-utils-9999"
 	"dev-libs/expat-9999"
 	"dev-libs/libxml2-9999"
+	"dev-libs/openssl-4.1.9999"
+	"dev-libs/openssl-4.0.9999"
+	"dev-libs/openssl-3.5.9999"
 	"dev-libs/nettle-9999"
 	"app-arch/zstd-9999"
 )
@@ -48,7 +51,7 @@ KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~m68k ~mips ppc ppc64 ~riscv ~s390
 IUSE+="
 	acl blake2 +bzip2 +e2fsprogs expat +iconv lz4 +lzma lzo nettle
 	static-libs test xattr +zstd
-	ebuild_revision_45
+	ebuild_revision_46
 "
 RESTRICT="!test? ( test )"
 
