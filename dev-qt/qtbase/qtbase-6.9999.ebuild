@@ -39,6 +39,7 @@ CHKL_TIMESTAMPS=(
 	"dev-libs/glib-2.91.9999"
 	"dev-libs/icu-80.0.9999"
 	"dev-libs/libpcre2-9999"
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 	"dev-libs/wayland-9999"
@@ -86,7 +87,7 @@ declare -gA QT6_IUSE=(
 )
 IUSE+="
 ${QT6_IUSE[*]}
-ebuild_revision_25
+ebuild_revision_26
 "
 REQUIRED_USE="
 	?? ( journald syslog )
