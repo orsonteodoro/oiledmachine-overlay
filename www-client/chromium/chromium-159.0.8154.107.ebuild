@@ -3666,9 +3666,16 @@ eerror "gn >= ${GN_MIN_VER} is required"
 	fi
 
 	if use system-rust ; then
-		mkdir -p "${S}/third_party/rust-toolchain"
+		mkdir -p "${S}/third_party/rust-toolchain/bin"
 		cat "${CHROMIUM_TOOLCHAIN_PREFIX}/rust/VERSION" > "${S}/third_party/rust-toolchain/VERSION" || die
 		cat "${CHROMIUM_TOOLCHAIN_PREFIX}/rust/INSTALLED_VERSION" > "${S}/third_party/rust-toolchain/INSTALLED_VERSION" || die
+		if has_version "~dev-lang/rust-${RUST_VER}" ; then
+			export RUSTC="${BROOT}/usr/lib/rust/${RUST_VER}/bin/rustc"
+			ln -s "${RUSTC}" "${S}/third_party/rust-toolchain/bin/rustc" || die
+		elif has_version "~dev-lang/rust-bin-${RUST_VER}" ; then
+			export RUSTC="${BROOT}/opt/rust-bin-${RUST_VER}/bin/rustc"
+			ln -s "${RUSTC}" "${S}/third_party/rust-toolchain/bin/rustc" || die
+		fi
 	else
 		rm -rf "${S}/third_party/rust-toolchain" || true
 		dep_prepare_cp "${CHROMIUM_TOOLCHAIN_PREFIX}/rust" "${S}/third_party/rust-toolchain" || die
