@@ -59,6 +59,9 @@ CHKL_TIMESTAMPS=(
 	"app-arch/lz4-9999"
 	"app-arch/snappy-9999"
 	"app-arch/zstd-9999"
+	"dev-libs/openssl-4.1.9999"
+	"dev-libs/openssl-4.0.9999"
+	"dev-libs/openssl-3.5.9999"
 	"dev-libs/rapidjson-9999"
 )
 
@@ -85,7 +88,7 @@ HOMEPAGE="
 "
 LICENSE="Apache-2.0"
 SLOT="0/$(ver_cut 1)"
-IUSE="
+IUSE+="
 ${CPU_FLAGS_ARM[@]}
 ${CPU_FLAGS_PPC[@]}
 ${CPU_FLAGS_X86[@]}
@@ -93,7 +96,7 @@ ${CPU_FLAGS_X86[@]}
 -bzip2 -compute -csv -cuda -filesystem -gandiva -dataset -gcs -hdfs +ipc
 -jemalloc -json -lz4 +mimalloc +parquet +re2 -s3 -snappy -tensorflow ssl test
 +threads +utf8proc -zlib -zstd
-ebuild_revision_5
+ebuild_revision_6
 "
 # oiledmachine-overlay has strict GPU version requirements, CUDA 11.7 not supported on distro.
 REQUIRED_USE="
