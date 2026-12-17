@@ -609,7 +609,7 @@ einfo "Detected compiler switch.  Disabling LTO."
 		cd "${WORKDIR}/clang" || die
 		echo \
 			"${VENDORED_CLANG_VER}" \
-			> \
+				> \
 			"cr_build_revision" \
 			|| die "Failed to set the Clang version."
 	fi
