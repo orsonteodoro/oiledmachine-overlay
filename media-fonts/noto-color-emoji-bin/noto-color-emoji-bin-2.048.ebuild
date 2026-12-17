@@ -154,4 +154,21 @@ ewarn "\`emerge noto-color-emoji-config\` from ebuild from oiledmachine-overlay"
 ewarn "to get noto color emojis to display properly on firefox, google-chrome,"
 ewarn "etc systemwide."
 ewarn
+einfo
+einfo "TIP:  The following can show ZWJ as 1 emoji instead of 2 emojis:"
+einfo
+einfo "gui-apps/contour"
+einfo "gui-terms/foot"
+einfo "x11-terms/wezterm"
+einfo
+ewarn
+ewarn "The following will show 2 emojis instead of 1 emoji for ZWJ:"
+ewarn
+ewarn "gui-terms/alacritty"
+ewarn "x11-terms/gnome-terminal"
+ewarn "x11-terms/kitty"
+ewarn "x11-terms/tilix"
+ewarn "x11-terms/xfce4-terminal"
+ewarn "x11-terms/xterm"
+ewarn
 }
