@@ -11,6 +11,7 @@ CHKL_TIMESTAMPS=(
 	"app-arch/bzip2-9999"
 	"app-arch/xz-utils-9999"
 	"dev-libs/libgcrypt-9999"
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 	"net-libs/gnutls-3.8.9999"
@@ -40,7 +41,7 @@ LICENSE="GPL-3+ LGPL-3+"
 SLOT="0/0" # subslot = libwget.so version
 IUSE+="
 brotli bzip2 doc +gnutls gpgme +http2 idn lzip lzma nls pcre psl +ssl test xattr zlib
-ebuild_revision_9
+ebuild_revision_10
 "
 
 RDEPEND="
