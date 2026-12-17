@@ -526,7 +526,6 @@ zstd-sys-2.2.0+zstd.1.6.0
 CHKL_TIMESTAMPS=(
 	"app-arch/zstd-9999"
 	"dev-libs/openssl-4.0.9999"
-	"dev-libs/openssl-3.6.9999"
 	"dev-libs/openssl-3.5.9999"
 )
 
