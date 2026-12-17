@@ -20,7 +20,6 @@ CHKL_TIMESTAMPS=(
 	"dev-libs/glib-2.91.9999"
 	"dev-libs/libpcre2-9999"
 	"dev-libs/openssl-4.0.9999"
-	"dev-libs/openssl-3.6.9999"
 	"dev-libs/openssl-3.5.9999"
 	"dev-vcs/subversion-9999"
 	"net-misc/curl-9999"
@@ -82,7 +81,7 @@ LICENSE="GPL-2"
 SLOT="0"
 IUSE="
 +curl cgi cvs doc keyring +gpg highlight +iconv +nls +pcre perforce +perl +rust +safe-directory selinux subversion test tk +webdav xinetd
-ebuild_revision_4
+ebuild_revision_5
 "
 
 # Common to both DEPEND and RDEPEND
