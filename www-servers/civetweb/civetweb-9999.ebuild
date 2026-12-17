@@ -56,6 +56,7 @@ LUA_COMPAT=( "lua5-"{1..4} )
 
 CHKL_TIMESTAMPS=(
 	"dev-db/sqlite-9999"
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 )
@@ -90,7 +91,7 @@ ${_CXX_STANDARD[@]}
 ${LUA_COMPAT[@]/#/lua_targets_}
 +asan +cgi -cxx +caching debug doc -duktape +ipv6 -lua -serve_no_files
 +server_executable -server_stats +ssl static-libs -test -websockets -zlib
-ebuild_revision_28
+ebuild_revision_29
 "
 REQUIRED_USE+="
 	lua? (
