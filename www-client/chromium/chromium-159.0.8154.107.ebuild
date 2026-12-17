@@ -3626,13 +3626,19 @@ einfo "Start time:  "$(date)
 
 	copy_sources_method_0() {
 	# Without progress indicator
-ewarn "This recursive copy will take ~35 minutes on HDD, ~10 minutes on SATA SSD, ~4 minutes on NVMe SSD."
+		if [[ "${DOWNLOAD_FLAVOR}" == "tarball-lite" ]] ; then
+ewarn "This recursive copy will take ~35 minutes on HDD, ~10 minutes on SATA SSD, ~4 minutes on NVMe SSD." # Dec 2026
+		fi
 		time cp -aT "${CHROMIUM_SOURCES_PREFIX}" "${S}" || die
 	}
 
 	copy_sources_method_1() {
 	# With progress percent, transfer speed, ETA (Estimated Time of Arrival)
-ewarn "This recursive copy will take ~23 minutes on HDD, ~4 minutes on SATA SSD, ~2 minutes on NVMe SSD."
+		if [[ "${DOWNLOAD_FLAVOR}" == "tarball-lite" ]] ; then
+ewarn "This recursive copy will take ~23 minutes on HDD, ~4 minutes on SATA SSD, ~2 minutes on NVMe SSD." # Dec 2026
+		elif [[ "${DOWNLOAD_FLAVOR}" == "tarball-full" ]] ; then
+ewarn "This recursive copy will take ~70 minutes on HDD, ~8 minutes on SATA SSD, ~4 minutes on NVMe SSD." # Dec 2026
+		fi
 		time rsync -a --info=progress2 --no-inc-recursive \
 			"${CHROMIUM_SOURCES_PREFIX}/" "${S}/" \
 			|| die
@@ -3665,7 +3671,6 @@ einfo "Removing some dirs to mimic lite tarball to reduce ebuild changes ..."
 		rm -rf "${S}/third_party/llvm-build-tools"
 		rm -rf "${S}/third_party/node/linux"
 		rm -rf "${S}/third_party/rust-src"
-		rm -rf "${S}/third_party/rust-toolchain"
 	fi
 
 	# Sanity checks for development convenience
@@ -3675,6 +3680,7 @@ eerror "gn >= ${GN_MIN_VER} is required"
 		die
 	fi
 
+	rm -rf "${S}/third_party/rust-toolchain"
 	if use system-rust ; then
 		mkdir -p "${S}/third_party/rust-toolchain/bin"
 		cat "${CHROMIUM_TOOLCHAIN_PREFIX}/rust/VERSION" > "${S}/third_party/rust-toolchain/VERSION" || die
@@ -3682,7 +3688,6 @@ eerror "gn >= ${GN_MIN_VER} is required"
 		"${RUSTC}" --version >/dev/null 2>&1 || die
 		ln -s "${RUSTC}" "${S}/third_party/rust-toolchain/bin/rustc" || die
 	else
-		rm -rf "${S}/third_party/rust-toolchain" || true
 		dep_prepare_cp "${CHROMIUM_TOOLCHAIN_PREFIX}/rust" "${S}/third_party/rust-toolchain" || die
 	fi
 
