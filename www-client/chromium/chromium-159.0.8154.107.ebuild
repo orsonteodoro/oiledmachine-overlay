@@ -1710,6 +1710,13 @@ LIBCXX_REQUIRED_USE=(
 #	!system-clang
 #	!system-rust
 #	!drumbrake
+
+if [[ "${DOWNLOAD_FLAVOR}" == "tarball-lite" ]] ; then
+	REQUIRED_USE+="
+		system-clang
+	"
+fi
+
 REQUIRED_USE+="
 	${PATENT_USE_FLAGS}
 	${PYTHON_REQUIRED_USE}
@@ -5831,7 +5838,8 @@ _configure_compiler_common() {
 	fi
 
 	# Not an issue with vendored Rust.
-	if [[ "${DOWNLOAD_FLAVOR}" =~ "tarball-lite" ]] ; then
+	# The tarball-lite may possibly work with only system-clang at this time.
+	if [[ "${DOWNLOAD_FLAVOR}" == "tarball-lite" ]] ; then
 ewarn
 ewarn "Detected tarball-lite ..."
 ewarn "Disabling alloc token removes use of -fsanitize=alloc-token which decreases security, removing mitigation for type confusion and heap grooming attacks."
