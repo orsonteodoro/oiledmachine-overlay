@@ -12,6 +12,7 @@ P_DIR=$(ver_cut 1-2)
 PYTHON_COMPAT=( python3_{10..14} )
 
 CHKL_TIMESTAMPS=(
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 )
@@ -40,7 +41,7 @@ SLOT="0"
 KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~mips ppc ppc64 ~riscv ~s390 ~sparc x86"
 IUSE+="
 cpu_flags_x86_aes doc +keyutils lmdb nls openldap +pkinit selinux test xinetd
-ebuild_revision_4
+ebuild_revision_5
 "
 
 RESTRICT="!test? ( test )"
