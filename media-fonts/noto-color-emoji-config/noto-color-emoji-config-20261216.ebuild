@@ -28,7 +28,7 @@ LICENSE="CC-PD"
 KEYWORDS="~amd64"
 IUSE="
 ${FONT_VARIANTS[@]}
-ebuild_revision_4
+ebuild_revision_6
 "
 REQUIRED_USE="
 	^^ (
@@ -76,7 +76,7 @@ SRC_URI=""
 S="${WORKDIR}/${PN}-${PV}"
 RESTRICT="nofetch"
 FONT_CONF=(
-	"${S}/61-noto.conf"
+	"${S}/45-noto.conf"
 )
 
 pkg_setup() {
@@ -85,7 +85,7 @@ pkg_setup() {
 
 src_unpack() {
 	mkdir -p "${S}" || die
-	cat "${FILESDIR}/61-noto-${MY_PV}.conf" > "${S}/61-noto.conf" || die
+	cat "${FILESDIR}/45-noto-${MY_PV}.conf" > "${S}/45-noto.conf" || die
 
 	local path="/usr/share/fonts/noto-color-emoji-bin"
 	local emoji_family="Noto Color Emoji"
@@ -107,7 +107,7 @@ einfo "Making ${emoji_family} the preferred variant, followed by high fidelity v
 	sed -i \
 		-e "s|@NOTO_COLOR_EMOJI_PATH@|${path}|g" \
 		-e "s|@EMOJI_FAMILY@|${emoji_family}|g" \
-		"${S}/61-noto.conf" \
+		"${S}/45-noto.conf" \
 		|| die
 }
 
@@ -121,17 +121,20 @@ src_install() {
 }
 
 pkg_postinst() {
-	eselect "fontconfig" "enable" "61-noto.conf"
+	eselect "fontconfig" "enable" "45-noto.conf"
 	font_pkg_postinst
 ewarn
 ewarn "To see emojis in your x11-term you need to switch to a utf8 locale."
-ewarn "Try manually running \`fc-cache -fv\` on the non-root user account and"
-ewarn "logging off all accounts to get X to work."
+ewarn
+ewarn "To finish the update:"
+ewarn
+ewarn "etc-update"
+ewarn "fc-cache -fv"
 ewarn
 }
 
 pkg_postrm() {
 einfo "Errors immediately below are okay."
-	eselect "fontconfig" "disable" "61-noto.conf"
+	eselect "fontconfig" "disable" "45-noto.conf"
 	font_pkg_postrm
 }
