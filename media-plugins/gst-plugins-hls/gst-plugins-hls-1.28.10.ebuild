@@ -10,7 +10,6 @@ CHKL_TIMESTAMPS=(
 	"dev-libs/libgcrypt-9999"
 	"dev-libs/nettle-9999"
 	"dev-libs/openssl-4.0.9999"
-	"dev-libs/openssl-3.6.9999"
 	"dev-libs/openssl-3.5.9999"
 )
 
@@ -21,7 +20,7 @@ KEYWORDS="~amd64 ~arm64 ~x86"
 DESCRIPTION="HTTP live streaming plugin for GStreamer"
 IUSE="
 libgcrypt nettle openssl
-ebuild_revision_24
+ebuild_revision_25
 "
 REQUIRED_USE="
 	|| (
