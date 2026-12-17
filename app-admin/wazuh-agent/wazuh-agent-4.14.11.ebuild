@@ -81,6 +81,7 @@ CHKL_TIMESTAMPS=(
 	"dev-libs/cJSON-9999"
 	"dev-libs/libffi-9999"
 	"dev-libs/libpcre2-9999"
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 	"net-misc/curl-9999"
@@ -102,9 +103,9 @@ HOMEPAGE="
 "
 LICENSE="GPL-2"
 SLOT="0"
-IUSE="
+IUSE+="
 -big-endian -geoip -inotify openrc selinux +sysc +syscat -system-libs systemd
-ebuild_revision_9
+ebuild_revision_10
 "
 REQUIRED_USE="
 	^^ (
