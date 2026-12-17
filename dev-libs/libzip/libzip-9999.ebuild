@@ -12,7 +12,6 @@ CHKL_TIMESTAMPS=(
 	"app-arch/zstd-9999"
 	"dev-libs/nettle-9999"
 	"dev-libs/openssl-4.0.9999"
-	"dev-libs/openssl-3.6.9999"
 	"dev-libs/openssl-3.5.9999"
 	"net-libs/gnutls-3.8.9999"
 )
