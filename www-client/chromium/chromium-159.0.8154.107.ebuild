@@ -5530,15 +5530,14 @@ einfo "Unbundling third party internal libraries and packages ..."
 	fi
 
 	# This section must go after remove_bundled_libraries.py.
-	if use system-clang ; then
 einfo "Fixing dev-python/clang bindings detection ..."
-		mkdir -p "${S}/third_party/llvm-libclang/bindings/python"
-		ln -s \
-			"/usr/lib/${EPYTHON}/site-packages/clang" \
-			"${S}/third_party/llvm-libclang/bindings/python/clang" \
-			|| die
-		ls -l "${S}/third_party/llvm-libclang/bindings/python/clang/cindex.py" || die
-
+	mkdir -p "${S}/third_party/llvm-libclang/bindings/python"
+	ln -s \
+		"/usr/lib/${EPYTHON}/site-packages/clang" \
+		"${S}/third_party/llvm-libclang/bindings/python/clang" \
+		|| die
+	ls -l "${S}/third_party/llvm-libclang/bindings/python/clang/cindex.py" || die
+	if use system-clang ; then
 einfo "Fixing libclang.so detection ..."
 		local libdir=$(get_libdir)
 		mkdir -p "${S}/third_party/llvm-libclang/lib"

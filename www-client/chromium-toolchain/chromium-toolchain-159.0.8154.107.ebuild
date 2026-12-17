@@ -264,6 +264,11 @@ REQUIRED_USE="
 
 RDEPEND+="
 	!<www-client/chromium-toolchain-${PV}
+	!system-clang? (
+		$(python_gen_cond_dep '
+			>=dev-python/clang-'${LLVM_VENDORED_SLOT}'[${PYTHON_USEDEP}]
+		')
+	)
 	!system-rust? (
 		>=net-misc/curl-${CURL_PV}[gnutls,ssl]
 		>=sys-devel/gcc-9.1.0[cxx]
