@@ -35,6 +35,7 @@ CHKL_TIMESTAMPS=(
 	"dev-libs/libxml2-9999"
 	"dev-libs/libxslt-9999"
 	"dev-libs/libzip-9999"
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 	"media-libs/freetype-9999"
@@ -81,7 +82,7 @@ IUSE="${IUSE} acl apparmor argon2 avif bcmath berkdb bzip2 calendar
 	+simplexml snmp soap sockets sodium spell sqlite ssl
 	sysvipc systemd test tidy tinycdb +tokenizer tokyocabinet truetype unicode
 	valgrind webp +xml xmlreader xmlwriter xpm xslt zip zlib
-	ebuild_revision_5
+	ebuild_revision_6
 "
 
 # Without USE=readline or libedit, the interactive "php -a" CLI will hang.
