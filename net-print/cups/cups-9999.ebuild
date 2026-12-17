@@ -7,6 +7,7 @@ CFLAGS_HARDENED_USE_CASES="network security-critical sensitive-data server untru
 CFLAGS_HARDENED_VULNERABILITY_HISTORY="BO CE DF DOS HO IO NPD PT UAF"
 
 CHKL_TIMESTAMPS=(
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 	"net-libs/gnutls-3.8.9999"
@@ -42,7 +43,7 @@ LICENSE="Apache-2.0"
 SLOT="0"
 IUSE+="
 acl dbus debug kerberos mdnsresponder-compat openssl pam selinux static-libs systemd test usb X xinetd zeroconf
-ebuild_revision_18
+ebuild_revision_19
 "
 REQUIRED_USE="
 	mdnsresponder-compat? (
