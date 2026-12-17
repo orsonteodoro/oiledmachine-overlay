@@ -4527,6 +4527,7 @@ einfo "Removing SupportedLaneCount"
 		"${FILESDIR}/extra-patches/${PN}-159.0.8154.58-zstd-missing-headers.patch"
 		$(use system-opus && echo "${FILESDIR}/extra-patches/${PN}-159.0.8154.58-include-system-opus.patch")
 		"${FILESDIR}/extra-patches/${PN}-159.0.8154.107-disable-version-assert-checks.patch"
+		$(use system-clang || echo "${FILESDIR}/extra-patches/${PN}-159.0.8154.107-vendored-clang-paths.patch")
 	)
 }
 
@@ -6016,6 +6017,10 @@ get_bindgen_libclang_path() {
 	if use system-clang ; then
 		echo "${BROOT}/usr/lib/llvm/${LLVM_SLOT}/$(get_libdir)"
 	else
+#aarch64-cros-linux-gnu   aarch64-unknown-linux-gnu    armv7-unknown-linux-gnueabihf  riscv64-unknown-linux-gnu  x86_64-unknown-fuchsia
+#aarch64-unknown-fuchsia  armv7a-cros-linux-gnueabihf  i386-unknown-linux-gnu         x86_64-cros-linux-gnu      x86_64-unknown-linux-gnu
+#/var/tmp/portage/www-client/chromium-159.0.8154.107/work/chromium-159.0.8154.107/third_party/llvm-build/Release+Asserts/lib/clang/24/lib/
+#third_party/llvm-build/Release+Asserts/lib/clang/24/lib/linux/libclang_rt.builtins-x86_64.a
 		echo "${BROOT}${CHROMIUM_TOOLCHAIN_PREFIX}/clang/lib/clang/${LLVM_VENDORED_SLOT}/lib"
 	fi
 }

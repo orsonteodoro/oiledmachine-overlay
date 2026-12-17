@@ -1,0 +1,28 @@
+--- a/build/config/clang/BUILD.gn.orig	2026-12-16 19:28:08.602251092 -0800
++++ b/build/config/clang/BUILD.gn	2026-12-16 20:37:55.179344281 -0800
+@@ -208,18 +208,19 @@ template("clang_lib") {
+         _dir = "darwin"
+       } else if (is_linux) {
+         _dir = "linux"
++        _suffix = ""
+         if (current_cpu == "x64") {
+-          _suffix = "-x86_64"
++          _dir = "x86_64-unknown-linux-gnu"
+         } else if (current_cpu == "x86") {
+-          _suffix = "-i386"
++          _dir = "i386-unknown-linux-gnu"
+         } else if (current_cpu == "arm64") {
+-          _suffix = "-aarch64"
++          _dir = "aarch64-unknown-linux-gnu"
+         } else if (current_cpu == "arm") {
+-          _suffix = "-armhf"
++          _dir = "armv7-unknown-linux-gnueabihf"
+         } else if (current_cpu == "ppc64") {
+-          _suffix = "-powerpc64le"
+         } else if (current_cpu == "loong64") {
+-          _suffix = "-loongarch64"
++        } else if (current_cpu == "riscv") {
++          _dir = "riscv64-unknown-linux-gnu"
+         } else {
+           assert(false)  # Unhandled cpu type
+         }
