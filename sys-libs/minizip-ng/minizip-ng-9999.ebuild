@@ -10,6 +10,7 @@ CHKL_TIMESTAMPS=(
 	"app-arch/bzip2-9999"
 	"app-arch/xz-utils-9999"
 	"app-arch/zstd-9999"
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 )
@@ -34,7 +35,10 @@ HOMEPAGE="https://github.com/zlib-ng/minizip-ng"
 LICENSE="ZLIB"
 SLOT="0/4"
 KEYWORDS="amd64 arm arm64 ~hppa ~loong ppc64 ~riscv x86"
-IUSE="compat lzma openssl test zstd"
+IUSE+="
+compat lzma openssl test zstd
+ebuild_revision_2
+"
 RESTRICT="!test? ( test ) mirror" # Speed up downloads
 
 # Automagically prefers sys-libs/zlib-ng if installed, so let's
