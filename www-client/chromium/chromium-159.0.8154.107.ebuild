@@ -1565,7 +1565,7 @@ ${SYSTEM_USE[@]}
 -gtk3 -gtk4 -gwp-asan -hangouts -headless +hidpi +jit +js-type-check +kerberos
 +miracleptr mold +mpris -official +partitionalloc pax-kernel +pdf pic +pgo
 +plugins +pulseaudio +reporting-api -qt6 +rar +screencast
-selinux -system-clang -system-rust systemd test +v8-snapshot +wayland
+selinux -system-clang -system-go -system-rust systemd test +v8-snapshot +wayland
 +webassembly -widevine +X
 ebuild_revision_42
 "
@@ -1946,6 +1946,7 @@ REQUIRED_USE+="
 		!hangouts
 		!mold
 		!system-clang
+		!system-go
 		!system-rust
 		!gtk4
 		accessibility
@@ -2416,7 +2417,6 @@ BDEPEND+="
 	')
 	$(secure-version_gen_perl_depends)
 	>=app-arch/gzip-${GZIP_PV}
-	>=dev-lang/go-${GO_PV}:=
 	>=dev-lang/typescript-${TYPESCRIPT_PV}:7.0=
 	>=dev-util/gperf-3.2[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
 	>=dev-util/pkgconf-1.3.7[${MULTILIB_USEDEP},pkg-config(+)]
@@ -2435,6 +2435,9 @@ BDEPEND+="
 	x11-misc/xdg-utils
 	mold? (
 		>=sys-devel/mold-${MOLD_PV}[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
+	)
+	system-go? (
+		>=dev-lang/go-${GO_PV}:=
 	)
 	system-rust? (
 		>=dev-util/bindgen-0.72.1
@@ -3667,11 +3670,13 @@ eerror "${ARCH} is not supported.  Missing Go support for Dawn used for WebGPU."
 einfo "Removing some dirs to mimic tarball-lite to reduce ebuild changes ..."
 		rm -rf "${S}/build/linux/debian_bullseye_amd64-sysroot"
 		rm -rf "${S}/build/linux/debian_bullseye_i386-sysroot"
-		rm -rf "${S}/third_party/dawn/tools/golang"
 		if use system-clang ; then
 			rm -rf "${S}/third_party/llvm"
 			rm -rf "${S}/third_party/llvm-build"
 			rm -rf "${S}/third_party/llvm-build-tools"
+		fi
+		if use system-go ; then
+			rm -rf "${S}/third_party/dawn/tools/golang"
 		fi
 		if use system-rust ; then
 			rm -rf "${S}/third_party/node/linux"
@@ -3718,8 +3723,11 @@ einfo "Downloading Crubit cargo packages ..."
 		edo cargo fetch --locked --target "host-tuple"
 	popd >/dev/null 2>&1 || die
 
-	mkdir -p "${S}/third_party/dawn/tools/golang/linux-${golang_arch}/bin" || die
-	ln -s "/usr/bin/go" "${S}/third_party/dawn/tools/golang/linux-${golang_arch}/bin/go" || die
+	if use system-go ; then
+		rm -rf "${S}/third_party/dawn/tools/golang"
+		mkdir -p "${S}/third_party/dawn/tools/golang/linux-${golang_arch}/bin" || die
+		ln -s "/usr/bin/go" "${S}/third_party/dawn/tools/golang/linux-${golang_arch}/bin/go" || die
+	fi
 
 	if use test ; then
 	# This just contains a bunch of font files that need to be unpacked (or
