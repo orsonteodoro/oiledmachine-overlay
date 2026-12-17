@@ -115,7 +115,10 @@ SLOT="${GRPC_SLOT}/"$(ver_cut "1-2" "${PV}")
 RDEPEND+="
 	>=dev-cpp/abseil-cpp-20220623.0:${ABSEIL_CPP_SLOT}=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP},${MULTILIB_USEDEP},cxx_standard_cxx14?,cxx_standard_cxx17?]
 	$(secure-version_gen_openssl_depends '' '[-bindist(-),${MULTILIB_USEDEP}]')
-	dev-libs/protobuf:${PROTOBUF_CPP_SLOT}/3.21=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP},${MULTILIB_USEDEP},cxx_standard_cxx14?,cxx_standard_cxx17?]
+	dev-libs/protobuf:=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP},${MULTILIB_USEDEP},cxx_standard_cxx14?,cxx_standard_cxx17?]
+	|| (
+		dev-libs/protobuf:${PROTOBUF_CPP_SLOT}/3.21[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP},${MULTILIB_USEDEP},cxx_standard_cxx14?,cxx_standard_cxx17?]
+	)
 	>=dev-libs/re2-0.2022.04.01:${RE2_SLOT}=[${MULTILIB_USEDEP}]
 	>=net-dns/c-ares-${C_ARES_PV}:=[${MULTILIB_USEDEP}]
 	>=virtual/zlib-${ZLIB_PV}:=[${MULTILIB_USEDEP}]
