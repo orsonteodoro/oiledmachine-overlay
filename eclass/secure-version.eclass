@@ -537,7 +537,7 @@ OPENLDAP_PV=${OPENLDAP_PV:-"9999"}
 OPENRC_PV=${OPENRC_PV:-"0.64.1"}
 OPENSSL_PV_4_1_PV=${OPENSSL_PV_4_1_PV:-"4.1.9999"}
 OPENSSL_PV_4_0_PV=${OPENSSL_PV_4_0_PV:-"4.0.9999"}
-OPENSSL_PV_3_6_PV=${OPENSSL_PV_3_6_PV:-"3.6.9999"}
+OPENSSL_PV_3_6_PV=${OPENSSL_PV_3_6_PV:-"3.6.9999"} # EOL
 OPENSSL_PV_3_5_PV=${OPENSSL_PV_3_5_PV:-"3.5.9999"}
 OPUS_PV=${OPUS_PV:-"9999"}
 OPENH264_PV=${OPENH264_PV:-"9999"}
@@ -750,6 +750,7 @@ secure-version_gen_openssl_depends() {
 	local t=""
 	t+="
 		!<dev-libs/openssl-3.5
+		!=dev-libs/openssl-3.6*
 		dev-libs/openssl:=${usedep}
 		|| (
 	"
@@ -792,7 +793,6 @@ secure-version_gen_openssl_depends() {
 	fi
 	local L=(
 		"4.0"
-		"3.6"
 		"3.5"
 	)
 	local x
