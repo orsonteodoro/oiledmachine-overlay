@@ -9,7 +9,6 @@ GST_ORG_MODULE="gst-plugins-bad"
 
 CHKL_TIMESTAMPS=(
 	"dev-libs/openssl-4.0.9999"
-	"dev-libs/openssl-3.6.9999"
 	"dev-libs/openssl-3.5.9999"
 )
 
@@ -19,7 +18,7 @@ KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~ppc ~ppc64 ~sparc ~x86"
 
 DESCRIPTION="AES encryption/decryption plugin for GStreamer"
 IUSE="
-ebuild_revision_25
+ebuild_revision_26
 "
 RDEPEND="
 	$(secure-version_gen_openssl_depends '' '[${MULTILIB_USEDEP}]')
