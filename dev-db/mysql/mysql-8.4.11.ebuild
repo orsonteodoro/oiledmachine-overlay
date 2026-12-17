@@ -25,6 +25,9 @@ CHKL_TIMESTAMPS=(
 	"app-arch/zstd-9999"
 	"dev-libs/icu-80.0.9999"
 	"dev-libs/jemalloc-9999"
+	"dev-libs/openssl-4.1.9999"
+	"dev-libs/openssl-4.0.9999"
+	"dev-libs/openssl-3.5.9999"
 	"sys-process/numactl-9999"
 	"sys-process/procps-9999"
 )
@@ -72,7 +75,7 @@ SLOT="$(ver_cut 1-2)"
 KEYWORDS="~amd64 -arm ~arm64 -hppa -mips -ppc ~ppc64 ~riscv ~s390 ~sparc -x86 ~x64-macos ~x64-solaris"
 IUSE+="
 cjk cracklib debug jemalloc numa +perl profiling router selinux +server tcmalloc test test-install
-ebuild_revision_2
+ebuild_revision_3
 "
 RESTRICT="!test? ( test )"
 
