@@ -8,6 +8,7 @@ CFLAGS_HARDENED_VULNERABILITY_HISTORY="DOS ID IO OOBA OOBR OOBW"
 
 CHKL_TIMESTAMPS=(
 	"dev-libs/libgcrypt-9999"
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 )
@@ -34,7 +35,7 @@ SLOT="0"
 KEYWORDS=""
 IUSE+="
 gcrypt mbedtls test zlib
-ebuild_revision_29
+ebuild_revision_30
 "
 REQUIRED_USE="
 	!mbedtls
