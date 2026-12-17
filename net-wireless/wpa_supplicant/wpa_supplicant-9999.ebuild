@@ -10,6 +10,9 @@ CFLAGS_HARDENED_USE_CASES="security-critical sensitive-data untrusted-data"
 CFLAGS_HARDENED_VULNERABILITY_HISTORY="AB CRSH DOS CE HO IA IL IO IU IV ML NPD OOBR PE"
 
 CHKL_TIMESTAMPS=(
+	"dev-libs/openssl-4.1.9999"
+	"dev-libs/openssl-4.0.9999"
+	"dev-libs/openssl-3.5.9999"
 	"dev-qt/qtbase-6.9999"
 	"dev-qt/qtsvg-6.9999"
 	"sys-apps/dbus-9999"
@@ -38,7 +41,7 @@ fi
 SLOT="0"
 IUSE+="
 +ap broadcom-sta dbus eap-sim eapol-test +fils gui macsec +mbo +mesh networkmanager p2p privsep readline selinux smartcard tkip uncommon-eap-types wep wps
-ebuild_revision_6
+ebuild_revision_7
 "
 
 # CONFIG_PRIVSEP=y does not have sufficient support for the new driver
