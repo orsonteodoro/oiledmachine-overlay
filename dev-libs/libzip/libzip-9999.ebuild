@@ -11,6 +11,7 @@ CHKL_TIMESTAMPS=(
 	"app-arch/xz-utils-9999"
 	"app-arch/zstd-9999"
 	"dev-libs/nettle-9999"
+	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
 	"net-libs/gnutls-3.8.9999"
@@ -37,7 +38,10 @@ HOMEPAGE="https://nih.at/libzip/"
 LICENSE="BSD"
 SOVER="5"
 SLOT="0/${SOVER}"
-IUSE+=" bzip2 gnutls lzma ssl test tools zstd"
+IUSE+="
+bzip2 gnutls lzma ssl test tools zstd
+ebuild_revision_2
+"
 REQUIRED_USE="test? ( ssl tools )"
 RESTRICT="!test? ( test )"
 
