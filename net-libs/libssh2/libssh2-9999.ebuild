@@ -16,7 +16,7 @@ CHKL_TIMESTAMPS=(
 inherit cflags-hardened chkl cmake-multilib secure-version
 
 if [[ "${PV}" =~ "9999" ]] ; then
-	FALLBACK_COMMIT="e9289599844fac422b8bfa36634737019cf71741"
+	FALLBACK_COMMIT="6c8a243a775799956d7c2aba4f60d25f838bec16"
 	EGIT_BRANCH="master"
 	EGIT_REPO_URI="https://github.com/libssh2/libssh2"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -35,7 +35,7 @@ SLOT="0"
 KEYWORDS=""
 IUSE+="
 gcrypt mbedtls test zlib
-ebuild_revision_30
+ebuild_revision_31
 "
 REQUIRED_USE="
 	!mbedtls
