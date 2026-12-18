@@ -123,7 +123,7 @@ IUSE+="
 -benchmark +cairo +chafa debug doc -experimental -fatlto -fontations +glib +gpu
 +graphite -harfrust +icu +kbts +png +raster +ragel +subset -system-icu -system-ragel
 +introspection test -thinlto +truetype +utilities +vector +zlib
-ebuild_revision_17
+ebuild_revision_18
 "
 # fatlto and thinlto need llvm_slot_20
 RESTRICT="
@@ -357,6 +357,8 @@ src_prepare() {
 }
 
 multilib_src_configure() {
+	chkl_check_many_timestamps
+
 	local ptr_size=$(tc-get-ptr-size)
 	if is_rust && (( ${ptr_size} == 4 )) ; then
 		ewarn "USE=harfrust or USE=fontations only works for 64-bit"
@@ -364,9 +366,18 @@ multilib_src_configure() {
 
 	export CARGO_TERM_VERBOSE="true"
 
+	if has_version "~dev-lang/rust-${RUST_PV}" ; then
+		local base_path="${BROOT}/usr/lib/rust/${RUST_PV}"
+		export PATH="${base_path}/bin:${PATH}"
+		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
+	elif has_version "~dev-lang/rust-bin-${RUST_PV}" ; then
+		local base_path="${BROOT}/opt/rust-bin-${RUST_PV}"
+		export PATH="${base_path}/bin:${PATH}"
+		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
+	fi
+
 	cflags-hardened_append
 	rustflags-hardened_append
-	chkl_check_many_timestamps
 
 	local lto="none"
 	use thinlto && lto="thin"
