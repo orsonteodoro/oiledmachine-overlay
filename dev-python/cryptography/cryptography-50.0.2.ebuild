@@ -17,6 +17,7 @@ inherit secure-version
 
 RUST_MAX_VER="${RUST_LLVM_LIVE_PV}"
 RUST_MIN_VER="${RUST_LLVM_LIVE_PV}"
+RUST_PV="${RUST_MAX_VER}"
 
 # Misnomer
 DISABLED_CRATES="
@@ -108,7 +109,7 @@ LICENSE+="
 RESTRICT="mirror" # Speed up and prevent snooping
 SLOT="0"
 KEYWORDS="~amd64 ~arm ~arm64 ~loong ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
-IUSE+=" ebuild_revision_6"
+IUSE+=" ebuild_revision_7"
 RDEPEND="
 	$(python_gen_cond_dep '
 		>=dev-python/cffi-'${PYTHON_CFFI_PV}':=[${PYTHON_USEDEP}]
@@ -224,23 +225,20 @@ src_prepare() {
 
 python_configure_all() {
 	chkl_check_many_timestamps
+
+	if has_version "~dev-lang/rust-${RUST_PV}" ; then
+		local base_path="${BROOT}/usr/lib/rust/${RUST_PV}"
+		export PATH="${base_path}/bin:${PATH}"
+		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
+	elif has_version "~dev-lang/rust-bin-${RUST_PV}" ; then
+		local base_path="${BROOT}/opt/rust-bin-${RUST_PV}"
+		export PATH="${base_path}/bin:${PATH}"
+		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
+	fi
+
 	cflags-hardened_append		# For *-sys crates
 	rustflags-hardened_append
 	filter-lto # bug #903908
-
-	if has_version "~dev-lang/rust-${RUST_VER}" ; then
-		export PATH="${BROOT}/usr/lib/rust/${RUST_VER}/bin:${PATH}"
-		export RUSTC="${BROOT}/usr/lib/rust/${RUST_VER}/bin/rustc"
-		export RUST_TYPE="source"
-		export RUST_SLOT="${RUST_VER}"
-		export LD_LIBRARY_PATH="${BROOT}/usr/lib/rust/${RUST_VER}/lib:${LD_LIBRARY_PATH}"
-	elif has_version "~dev-lang/rust-bin-${RUST_VER}" ; then
-		export PATH="${BROOT}/opt/rust-bin-${RUST_VER}/bin:${PATH}"
-		export RUSTC="${BROOT}/opt/rust-bin-${RUST_VER}/bin/rustc"
-		export RUST_TYPE="binary"
-		export RUST_SLOT="${RUST_VER}"
-		export LD_LIBRARY_PATH="${BROOT}/opt/rust-bin-${RUST_VER}/lib:${LD_LIBRARY_PATH}"
-	fi
 }
 
 python_test() {
