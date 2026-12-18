@@ -227,6 +227,20 @@ python_configure_all() {
 	cflags-hardened_append		# For *-sys crates
 	rustflags-hardened_append
 	filter-lto # bug #903908
+
+	if has_version "~dev-lang/rust-${RUST_VER}" ; then
+		export PATH="${BROOT}/usr/lib/rust/${RUST_VER}/bin:${PATH}"
+		export RUSTC="${BROOT}/usr/lib/rust/${RUST_VER}/bin/rustc"
+		export RUST_TYPE="source"
+		export RUST_SLOT="${RUST_VER}"
+		export LD_LIBRARY_PATH="${BROOT}/usr/lib/rust/${RUST_VER}/lib:${LD_LIBRARY_PATH}"
+	elif has_version "~dev-lang/rust-bin-${RUST_VER}" ; then
+		export PATH="${BROOT}/opt/rust-bin-${RUST_VER}/bin:${PATH}"
+		export RUSTC="${BROOT}/opt/rust-bin-${RUST_VER}/bin/rustc"
+		export RUST_TYPE="binary"
+		export RUST_SLOT="${RUST_VER}"
+		export LD_LIBRARY_PATH="${BROOT}/opt/rust-bin-${RUST_VER}/lib:${LD_LIBRARY_PATH}"
+	fi
 }
 
 python_test() {
