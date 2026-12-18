@@ -767,16 +767,6 @@ src_configure() {
 
 	unset LD
 
-	if has_version "~dev-lang/rust-${RUST_PV}" ; then
-		local base_path="${BROOT}/usr/lib/rust/${RUST_PV}"
-		export PATH="${base_path}/bin:${PATH}"
-		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
-	elif has_version "~dev-lang/rust-bin-${RUST_PV}" ; then
-		local base_path="${BROOT}/opt/rust-bin-${RUST_PV}"
-		export PATH="${base_path}/bin:${PATH}"
-		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
-	fi
-
 	fix_mb_len_max			# For Clang built aws-lc-sys
 	cflags-hardened_append		# For aws-lc-sys, *-sys crates
 	rustflags-hardened_append

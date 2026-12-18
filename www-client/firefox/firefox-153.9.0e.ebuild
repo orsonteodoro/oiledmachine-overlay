@@ -2213,16 +2213,6 @@ _src_configure() {
 	local s=$(_get_s)
 	cd "${s}" || die
 
-	if has_version "~dev-lang/rust-${RUST_PV}" ; then
-		local base_path="${BROOT}/usr/lib/rust/${RUST_PV}"
-		export PATH="${base_path}/bin:${PATH}"
-		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
-	elif has_version "~dev-lang/rust-bin-${RUST_PV}" ; then
-		local base_path="${BROOT}/opt/rust-bin-${RUST_PV}"
-		export PATH="${base_path}/bin:${PATH}"
-		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
-	fi
-
 	if ! has_version "dev-util/sccache" ; then
 einfo "Didn't detect sccache.  Removing sccache environment variables."
 		unset RUSTC_WRAPPER

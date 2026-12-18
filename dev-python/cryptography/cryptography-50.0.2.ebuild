@@ -226,16 +226,6 @@ src_prepare() {
 python_configure_all() {
 	chkl_check_many_timestamps
 
-	if has_version "~dev-lang/rust-${RUST_PV}" ; then
-		local base_path="${BROOT}/usr/lib/rust/${RUST_PV}"
-		export PATH="${base_path}/bin:${PATH}"
-		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
-	elif has_version "~dev-lang/rust-bin-${RUST_PV}" ; then
-		local base_path="${BROOT}/opt/rust-bin-${RUST_PV}"
-		export PATH="${base_path}/bin:${PATH}"
-		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
-	fi
-
 	cflags-hardened_append		# For *-sys crates
 	rustflags-hardened_append
 	filter-lto # bug #903908

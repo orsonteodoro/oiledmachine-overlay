@@ -366,16 +366,6 @@ multilib_src_configure() {
 
 	export CARGO_TERM_VERBOSE="true"
 
-	if has_version "~dev-lang/rust-${RUST_PV}" ; then
-		local base_path="${BROOT}/usr/lib/rust/${RUST_PV}"
-		export PATH="${base_path}/bin:${PATH}"
-		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
-	elif has_version "~dev-lang/rust-bin-${RUST_PV}" ; then
-		local base_path="${BROOT}/opt/rust-bin-${RUST_PV}"
-		export PATH="${base_path}/bin:${PATH}"
-		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
-	fi
-
 	cflags-hardened_append
 	rustflags-hardened_append
 
