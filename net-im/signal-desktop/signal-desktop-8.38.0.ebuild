@@ -62,14 +62,9 @@ PNPM_AUDIT_FIX_ARG="override" # Avoid [ELIFECYCLE] Command failed.
 PNPM_SLOT="9" # Upstream CI/CD uses pnpm 11.24.0:9
 NODE_SLOT="24" # Upstream uses 24.14.0 from .nvmrc
 NODE_ENV="development"
-RUST_MAX_VER="${RUST_LLVM_LIVE_PV}" # Inclusive
-RUST_MIN_VER="${RUST_LLVM_LIVE_PV}" # llvm-23.1.  Rust is required to build @swc/core@1.16.22 from source but not required to build signal-desktop.
-# https://github.com/rust-lang/rust/commits/main/src/version		# nightly-2026-04-10
-# https://github.com/swc-project/swc/blob/v1.16.22/rust-toolchain	# Find committer-date:2026-04-10 or committer-date:<=2026-04-10 in rust repo
 SECURE_VERSION_NODE_EBUILD_UPDATE=1797310727
 VIRTUALX_REQUIRED="manual"
 
-RUST_PV="${RUST_MIN_VER}"
 #export CI="true" # Avoid error during `pnpm install -P`
 
 PNPM_INSTALL_ARGS=(
@@ -116,7 +111,7 @@ CHKL_TIMESTAMPS=(
 	"sys-apps/firejail-9999"
 )
 
-inherit chkl edo electron-app lcnr pax-utils pnpm npm rust unpacker virtualx xdg
+inherit chkl edo electron-app lcnr pax-utils pnpm npm unpacker virtualx xdg
 
 S="${WORKDIR}/${MY_PN}-${PV}"
 SRC_URI="
@@ -176,10 +171,6 @@ BDEPEND+="
 		~sys-apps/npm-${NODE_NPM_12_PV}:3
 		~sys-apps/npm-${NODE_NPM_11_PV}:3
 	)
-	|| (
-		dev-lang/rust:${RUST_PV}
-		dev-lang/rust-bin:${RUST_PV}
-	)
 	X? (
 		${VIRTUALX_DEPEND}
 	)
@@ -221,15 +212,6 @@ pkg_setup() {
 	secure-version-node_check_update
 	pnpm_pkg_setup
 	npm_pkg_setup
-	rust_pkg_setup
-	if has_version "dev-lang/rust-bin:${RUST_PV}" ; then
-		rust_prepend_path "${RUST_PV}" "binary"
-	elif has_version "dev-lang/rust:${RUST_PV}" ; then
-		rust_prepend_path "${RUST_PV}" "source"
-	else
-eerror "Rust ${RUST_PV} required for @swc/core"
-		die
-	fi
 	electron-app_pkg_setup
 
 	# Prevent error when doing `pnpm audit --fix=update`
