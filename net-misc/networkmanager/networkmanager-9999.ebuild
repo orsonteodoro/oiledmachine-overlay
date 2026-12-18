@@ -432,9 +432,7 @@ einfo "See metadata.xml to set NM_CAPS to further reduce attacker capabilities"
 
 		# configuration plugins
 		-Dconfig_plugins_default=keyfile
-		-Difcfg_rh=false
 		-Difupdown=false
-		-Dconfig_migrate_ifcfg_rh_default=false
 
 		# handlers for resolv.conf
 		$(meson_nm_native_program resolvconf "" /sbin/resolvconf)
