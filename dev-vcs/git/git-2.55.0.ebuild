@@ -3,6 +3,8 @@
 
 EAPI=8
 
+# For the latest tagged release, see https://github.com/git/git/tags
+
 # Live ebuilds or git modules with no https (MITM attack) are assumed untrusted.
 # Added retpoline for passwords.
 CFLAGS_HARDENED_ASSEMBLERS="gas inline"
