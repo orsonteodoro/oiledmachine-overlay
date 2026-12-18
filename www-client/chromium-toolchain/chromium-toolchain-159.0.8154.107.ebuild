@@ -243,7 +243,7 @@ SLOT="0"
 IUSE+="
 ${LLVM_COMPAT[@]/#/llvm_slot_}
 +cfi +pgo -system-clang -system-rust
-ebuild_revision_39
+ebuild_revision_40
 "
 REQUIRED_USE="
 	${PYTHON_REQUIRED_USE}
