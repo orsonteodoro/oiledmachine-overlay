@@ -1,3 +1,4 @@
+# This patch contains AI suggested changes.
 diff '--color=auto' -urp networkmanager-9999.orig/src/libnmc-base/nm-client-utils.c networkmanager-9999/src/libnmc-base/nm-client-utils.c
 --- networkmanager-9999.orig/src/libnmc-base/nm-client-utils.c	2026-09-22 17:19:31.291111517 -0700
 +++ networkmanager-9999/src/libnmc-base/nm-client-utils.c	2026-09-22 17:20:17.242676667 -0700

@@ -1,3 +1,4 @@
+# This patch contains AI suggested changes.
 diff '--color=auto' -urp networkmanager-9999.orig/src/libnmt-newt/nmt-newt-utils.c networkmanager-9999/src/libnmt-newt/nmt-newt-utils.c
 --- networkmanager-9999.orig/src/libnmt-newt/nmt-newt-utils.c	2026-09-22 20:10:04.803825702 -0700
 +++ networkmanager-9999/src/libnmt-newt/nmt-newt-utils.c	2026-09-22 20:11:17.577232799 -0700

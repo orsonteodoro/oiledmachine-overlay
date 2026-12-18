@@ -37,7 +37,7 @@ inherit cflags-hardened chkl linux-info meson-multilib fcaps flag-o-matic python
 	readme.gentoo-r1 secure-version systemd toolchain-funcs udev vala virtualx
 
 if [[ "${PV}" =~ "9999" ]] ; then
-	FALLBACK_COMMIT="4c877cc1b8b96bd4294c8133f198288b0821fbd2"
+	FALLBACK_COMMIT="bea61bce10d9e08517c5c72963af0665be6daed6"
 	EGIT_BRANCH="main"
 	EGIT_REPO_URI="https://gitlab.freedesktop.org/NetworkManager/NetworkManager.git"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -65,7 +65,7 @@ arping audit bluetooth clat +concheck connection-sharing debug dhcpcd doc elogin
 gnutls iputils +introspection iptables iwd libedit +modemmanager nbft +nss
 nftables ofono ovs policykit +ppp psl resolvconf selinux syslog systemd teamd
 test +tools vala +wpa_supplicant +wext +wifi
-ebuild_revision_15
+ebuild_revision_16
 "
 RESTRICT="!test? ( test )"
 
@@ -202,10 +202,10 @@ BDEPEND="
 	)
 "
 PATCHES=(
-	"${FILESDIR}/${PN}-4c877cc-add-band-speed-in-nmtui.patch"
+	"${FILESDIR}/${PN}-bea61bc-add-band-speed-in-nmtui.patch"
 	"${FILESDIR}/${PN}-4c877cc-replace-lock-emoji-with-text-in-nmtui.patch"
 	"${FILESDIR}/${PN}-4c877cc-fix-borders-in-nmtui.patch"
-	"${FILESDIR}/${PN}-4c877cc-widen-window-in-nmtui.patch"
+	"${FILESDIR}/${PN}-bea61bc-widen-window-in-nmtui.patch"
 )
 
 python_check_deps() {

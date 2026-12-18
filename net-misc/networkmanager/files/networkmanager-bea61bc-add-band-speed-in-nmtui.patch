@@ -1,0 +1,2195 @@
+# This patch contains AI suggested changes.
+diff '--color=auto' -urpN networkmanager-9999.orig/src/libnmc-base/nm-client-utils.c networkmanager-9999/src/libnmc-base/nm-client-utils.c
+--- networkmanager-9999.orig/src/libnmc-base/nm-client-utils.c	2026-12-18 06:44:54.264900632 -0800
++++ networkmanager-9999/src/libnmc-base/nm-client-utils.c	2026-12-18 06:49:18.532211578 -0800
+@@ -684,6 +684,21 @@ nmc_wifi_security_icon(gboolean is_prote
+     return can_show_graphics() ? /* 🔒 */ "\360\237\224\222" : "[+]";
+ }
+ 
++const char *
++nmc_wifi_speed_emoji(guint32 freq)
++{
++    if (freq == 0)
++        return ""; // not NULL - prevents (null)
++
++    if (freq >= 5945)
++        return "6G";
++    if (freq >= 5000)
++        return "5G";
++    if (freq > 0)
++        return "2.4G";
++    return "";
++}
++
+ /**
+  * nmc_utils_password_subst_char:
+  *
+diff '--color=auto' -urpN networkmanager-9999.orig/src/libnmc-base/nm-client-utils.c.orig networkmanager-9999/src/libnmc-base/nm-client-utils.c.orig
+--- networkmanager-9999.orig/src/libnmc-base/nm-client-utils.c.orig	1969-12-31 16:00:00.000000000 -0800
++++ networkmanager-9999/src/libnmc-base/nm-client-utils.c.orig	2026-12-18 06:44:54.264900632 -0800
+@@ -0,0 +1,1081 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++/*
++ * Copyright (C) 2010 - 2017 Red Hat, Inc.
++ */
++
++#include "libnm-client-aux-extern/nm-default-client.h"
++
++#include "nm-client-utils.h"
++
++#include "libnm-glib-aux/nm-secret-utils.h"
++#include "libnm-glib-aux/nm-io-utils.h"
++#include "nm-utils.h"
++#include "nm-device-bond.h"
++#include "nm-device-bridge.h"
++#include "nm-device-team.h"
++
++/*****************************************************************************/
++
++static int
++_nmc_objects_sort_by_path_cmp(gconstpointer pa, gconstpointer pb, gpointer user_data)
++{
++    NMObject *a = *((NMObject **) pa);
++    NMObject *b = *((NMObject **) pb);
++
++    NM_CMP_SELF(a, b);
++    NM_CMP_RETURN(nm_utils_dbus_path_cmp(nm_object_get_path(a), nm_object_get_path(b)));
++    return 0;
++}
++
++const NMObject **
++nmc_objects_sort_by_path(const NMObject *const *objs, gssize len)
++{
++    const NMObject **arr;
++    gsize            i, l;
++
++    if (len < 0)
++        l = NM_PTRARRAY_LEN(objs);
++    else
++        l = len;
++
++    arr = g_new(const NMObject *, l + 1);
++    for (i = 0; i < l; i++)
++        arr[i] = objs[i];
++    arr[l] = NULL;
++
++    if (l > 1) {
++        g_qsort_with_data(arr, l, sizeof(gpointer), _nmc_objects_sort_by_path_cmp, NULL);
++    }
++    return arr;
++}
++
++/*****************************************************************************/
++/*
++ * Convert string to unsigned integer.
++ * If required, the resulting number is checked to be in the <min,max> range.
++ */
++static gboolean
++nmc_string_to_uint_base(const char        *str,
++                        int                base,
++                        gboolean           range_check,
++                        unsigned long int  min,
++                        unsigned long int  max,
++                        unsigned long int *value)
++{
++    char             *end;
++    unsigned long int tmp;
++
++    if (!str || !str[0])
++        return FALSE;
++
++    /* FIXME: don't use this function, replace by _nm_utils_ascii_str_to_int64() */
++    errno = 0;
++    tmp   = strtoul(str, &end, base);
++    if (errno || *end != '\0' || (range_check && (tmp < min || tmp > max))) {
++        return FALSE;
++    }
++    *value = tmp;
++    return TRUE;
++}
++
++gboolean
++nmc_string_to_uint(const char        *str,
++                   gboolean           range_check,
++                   unsigned long int  min,
++                   unsigned long int  max,
++                   unsigned long int *value)
++{
++    return nmc_string_to_uint_base(str, 10, range_check, min, max, value);
++}
++
++gboolean
++nmc_string_to_bool(const char *str, gboolean *val_bool, GError **error)
++{
++    gs_free char *str_to_free = NULL;
++    int           i;
++
++    nm_assert(!error || !*error);
++    nm_assert(val_bool);
++
++    str = nm_strstrip_avoid_copy_a(300, str, &str_to_free);
++
++    if (nm_streq0(str, "o")) {
++        nm_utils_error_set(error,
++                           NM_UTILS_ERROR_UNKNOWN,
++                           /* TRANSLATORS: the first %s is the partial value entered by
++                            * the user, the second %s a list of compatible values.
++                            */
++                           _("'%s' is ambiguous (%s)"),
++                           str,
++                           "on, off");
++        return FALSE;
++    }
++
++    if (nmc_string_is_valid(str, NM_MAKE_STRV("true", "yes", "on"), NULL))
++        *val_bool = TRUE;
++    else if (nmc_string_is_valid(str, NM_MAKE_STRV("false", "no", "off"), NULL))
++        *val_bool = FALSE;
++    else if ((i = _nm_utils_ascii_str_to_int64(str, 0, 0, 1, -1)) >= 0) {
++        *val_bool = !!i;
++    } else {
++        nm_utils_error_set(error,
++                           NM_UTILS_ERROR_UNKNOWN,
++                           _("'%s' is not valid; use [%s] or [%s]"),
++                           str,
++                           "true, yes, on",
++                           "false, no, off");
++        return FALSE;
++    }
++    return TRUE;
++}
++
++gboolean
++nmc_string_to_ternary_full(const char             *str,
++                           NMCStringToTernaryFlags flags,
++                           NMTernary              *val,
++                           GError                **error)
++{
++    gs_free char *str_to_free = NULL;
++    int           i;
++
++    nm_assert(!error || !*error);
++    nm_assert(val);
++
++    str = nm_strstrip_avoid_copy_a(300, str, &str_to_free);
++
++    if (nm_streq0(str, "o")) {
++        nm_utils_error_set(error,
++                           NM_UTILS_ERROR_UNKNOWN,
++                           /* TRANSLATORS: the first %s is the partial value entered by
++                            * the user, the second %s a list of compatible values.
++                            */
++                           _("'%s' is ambiguous (%s)"),
++                           str,
++                           "on, off");
++        return FALSE;
++    }
++
++    if (nmc_string_is_valid(str, NM_MAKE_STRV("true", "yes", "on"), NULL))
++        *val = NM_TERNARY_TRUE;
++    else if (nmc_string_is_valid(str, NM_MAKE_STRV("false", "no", "off"), NULL))
++        *val = NM_TERNARY_FALSE;
++    else if (nmc_string_is_valid(
++                 str,
++                 NM_MAKE_STRV("unknown",
++                              "default",
++                              NM_FLAGS_HAS(flags, NMC_STRING_TO_TERNARY_FLAGS_IGNORE_FOR_DEFAULT)
++                                  ? "ignore"
++                                  : NULL),
++                 NULL))
++        *val = NM_TERNARY_DEFAULT;
++    else if ((i = _nm_utils_ascii_str_to_int64(str, 0, -1, 1, -2)) != -2)
++        *val = (NMTernary) i;
++    else {
++        nm_utils_error_set(error,
++                           NM_UTILS_ERROR_UNKNOWN,
++                           _("'%s' is not valid; use [%s], [%s] or [%s]"),
++                           str,
++                           "true, yes, on",
++                           "false, no, off",
++                           "unknown");
++        return FALSE;
++    }
++    return TRUE;
++}
++
++/*
++ * Check whether 'input' is contained in 'allowed' array. It performs case
++ * insensitive comparison and supports shortcut strings if they are unique.
++ * Returns: a pointer to found string in allowed array on success or NULL.
++ * On failure: error->code : 0 - string not found; 1 - string is ambiguous
++ */
++const char *
++_nmc_string_is_valid(const char *input, const char *const *allowed, GError **error)
++{
++    const char *const *p;
++    size_t             input_ln, p_len;
++    const char        *partial_match = NULL;
++    gboolean           ambiguous     = FALSE;
++
++    g_return_val_if_fail(!error || !*error, NULL);
++
++    if (!input || !*input)
++        goto finish;
++
++    input_ln = strlen(input);
++    for (p = allowed; p && *p; p++) {
++        p_len = strlen(*p);
++        if (g_ascii_strncasecmp(input, *p, input_ln) == 0) {
++            if (input_ln == p_len)
++                return *p;
++            if (!partial_match)
++                partial_match = *p;
++            else
++                ambiguous = TRUE;
++        }
++    }
++
++    if (ambiguous) {
++        GString *candidates = g_string_new("");
++
++        for (p = allowed; *p; p++) {
++            if (g_ascii_strncasecmp(input, *p, input_ln) == 0) {
++                if (candidates->len > 0)
++                    g_string_append(candidates, ", ");
++                g_string_append(candidates, *p);
++            }
++        }
++        nm_utils_error_set(error,
++                           NM_UTILS_ERROR_AMBIGUOUS,
++                           _("'%s' is ambiguous: %s"),
++                           input,
++                           candidates->str);
++        g_string_free(candidates, TRUE);
++        return NULL;
++    }
++finish:
++    if (!partial_match) {
++        char *valid_vals = g_strjoinv(", ", (char **) allowed);
++
++        if (!input || !*input)
++            nm_utils_error_set(error,
++                               NM_UTILS_ERROR_UNKNOWN,
++                               _("missing name, try one of [%s]"),
++                               valid_vals);
++        else
++            nm_utils_error_set(error,
++                               NM_UTILS_ERROR_UNKNOWN,
++                               _("'%s' not among [%s]"),
++                               input,
++                               valid_vals);
++
++        g_free(valid_vals);
++    }
++
++    return partial_match;
++}
++
++gboolean
++matches(const char *cmd, const char *pattern)
++{
++    size_t len = strlen(cmd);
++    if (!len || len > strlen(pattern))
++        return FALSE;
++    return memcmp(pattern, cmd, len) == 0;
++}
++
++const char *
++nmc_bond_validate_mode(const char *mode, GError **error)
++{
++    unsigned long      mode_int;
++    static const char *valid_modes[] = {"balance-rr",
++                                        "active-backup",
++                                        "balance-xor",
++                                        "broadcast",
++                                        "802.3ad",
++                                        "balance-tlb",
++                                        "balance-alb",
++                                        NULL};
++    if (nmc_string_to_uint(mode, TRUE, 0, 6, &mode_int)) {
++        /* Translate bonding mode numbers to mode names:
++         * https://www.kernel.org/doc/Documentation/networking/bonding.txt
++         */
++        return valid_modes[mode_int];
++    } else
++        return nmc_string_is_valid(mode, valid_modes, error);
++}
++
++NM_UTILS_LOOKUP_STR_DEFINE(
++    nmc_device_state_to_string,
++    NMDeviceState,
++    NM_UTILS_LOOKUP_DEFAULT(N_("unknown")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_UNMANAGED, N_("unmanaged")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_UNAVAILABLE, N_("unavailable")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_DISCONNECTED, N_("disconnected")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_PREPARE, N_("connecting (prepare)")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_CONFIG, N_("connecting (configuring)")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_NEED_AUTH, N_("connecting (need authentication)")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_IP_CONFIG, N_("connecting (getting IP configuration)")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_IP_CHECK, N_("connecting (checking IP connectivity)")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_SECONDARIES,
++                         N_("connecting (starting secondary connections)")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_ACTIVATED, N_("connected")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_DEACTIVATING, N_("deactivating")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_FAILED, N_("connection failed")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_UNKNOWN, N_("unknown")), );
++
++static NM_UTILS_LOOKUP_STR_DEFINE(
++    _device_state_externally_to_string,
++    NMDeviceState,
++    NM_UTILS_LOOKUP_DEFAULT(NULL),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_PREPARE, N_("connecting (externally)")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_CONFIG, N_("connecting (externally)")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_NEED_AUTH, N_("connecting (externally)")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_IP_CONFIG, N_("connecting (externally)")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_IP_CHECK, N_("connecting (externally)")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_SECONDARIES, N_("connecting (externally)")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_ACTIVATED, N_("connected (externally)")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_DEACTIVATING, N_("deactivating (externally)")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_FAILED, N_("deactivating (externally)")),
++    NM_UTILS_LOOKUP_ITEM_IGNORE_OTHER(), );
++
++const char *
++nmc_device_state_to_string_with_external(NMDevice *device)
++{
++    NMActiveConnection *ac;
++    NMDeviceState       state;
++    const char         *s;
++
++    state = nm_device_get_state(device);
++
++    if ((ac = nm_device_get_active_connection(device))
++        && NM_FLAGS_HAS(nm_active_connection_get_state_flags(ac), NM_ACTIVATION_STATE_FLAG_EXTERNAL)
++        && (s = _device_state_externally_to_string(state)))
++        return s;
++
++    return nmc_device_state_to_string(state);
++}
++
++NM_UTILS_LOOKUP_STR_DEFINE(nmc_device_metered_to_string,
++                           NMMetered,
++                           NM_UTILS_LOOKUP_DEFAULT(N_("unknown")),
++                           NM_UTILS_LOOKUP_ITEM(NM_METERED_YES, N_("yes")),
++                           NM_UTILS_LOOKUP_ITEM(NM_METERED_NO, N_("no")),
++                           NM_UTILS_LOOKUP_ITEM(NM_METERED_GUESS_YES, N_("yes (guessed)")),
++                           NM_UTILS_LOOKUP_ITEM(NM_METERED_GUESS_NO, N_("no (guessed)")),
++                           NM_UTILS_LOOKUP_ITEM(NM_METERED_UNKNOWN, N_("unknown")), );
++
++NM_UTILS_LOOKUP_STR_DEFINE(
++    nmc_device_reason_to_string,
++    NMDeviceStateReason,
++    /* TRANSLATORS: Unknown reason for a device state change (NMDeviceStateReason) */
++    NM_UTILS_LOOKUP_DEFAULT(N_("Unknown")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_NONE, N_("No reason given")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_UNKNOWN, N_("Unknown error")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_NOW_MANAGED, N_("Device is now managed")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_NOW_UNMANAGED, N_("Device is now unmanaged")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_CONFIG_FAILED,
++                         N_("The device could not be readied for configuration")),
++    NM_UTILS_LOOKUP_ITEM(
++        NM_DEVICE_STATE_REASON_IP_CONFIG_UNAVAILABLE,
++        N_("IP configuration could not be reserved (no available address, timeout, etc.)")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_IP_CONFIG_EXPIRED,
++                         N_("The IP configuration is no longer valid")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_NO_SECRETS,
++                         N_("Secrets were required, but not provided")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_SUPPLICANT_DISCONNECT,
++                         N_("802.1X supplicant disconnected")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_SUPPLICANT_CONFIG_FAILED,
++                         N_("802.1X supplicant configuration failed")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_SUPPLICANT_FAILED, N_("802.1X supplicant failed")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_SUPPLICANT_TIMEOUT,
++                         N_("802.1X supplicant took too long to authenticate")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_PPP_START_FAILED,
++                         N_("PPP service failed to start")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_PPP_DISCONNECT, N_("PPP service disconnected")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_PPP_FAILED, N_("PPP failed")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_DHCP_START_FAILED,
++                         N_("DHCP client failed to start")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_DHCP_ERROR, N_("DHCP client error")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_DHCP_FAILED, N_("DHCP client failed")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_SHARED_START_FAILED,
++                         N_("Shared connection service failed to start")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_SHARED_FAILED,
++                         N_("Shared connection service failed")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_AUTOIP_START_FAILED,
++                         N_("AutoIP service failed to start")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_AUTOIP_ERROR, N_("AutoIP service error")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_AUTOIP_FAILED, N_("AutoIP service failed")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_MODEM_BUSY, N_("The line is busy")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_MODEM_NO_DIAL_TONE, N_("No dial tone")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_MODEM_NO_CARRIER,
++                         N_("No carrier could be established")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_MODEM_DIAL_TIMEOUT,
++                         N_("The dialing request timed out")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_MODEM_DIAL_FAILED,
++                         N_("The dialing attempt failed")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_MODEM_INIT_FAILED,
++                         N_("Modem initialization failed")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_GSM_APN_FAILED,
++                         N_("Failed to select the specified APN")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_GSM_REGISTRATION_NOT_SEARCHING,
++                         N_("Not searching for networks")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_GSM_REGISTRATION_DENIED,
++                         N_("Network registration denied")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_GSM_REGISTRATION_TIMEOUT,
++                         N_("Network registration timed out")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_GSM_REGISTRATION_FAILED,
++                         N_("Failed to register with the requested network")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_GSM_PIN_CHECK_FAILED, N_("PIN check failed")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_FIRMWARE_MISSING,
++                         N_("Necessary firmware for the device may be missing")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_REMOVED, N_("The device was removed")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_SLEEPING, N_("NetworkManager went to sleep")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_CONNECTION_REMOVED,
++                         N_("The device's active connection disappeared")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_USER_REQUESTED,
++                         N_("Device disconnected by user or client")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_CARRIER, N_("Carrier/link changed")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_CONNECTION_ASSUMED,
++                         N_("The device's existing connection was assumed")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_SUPPLICANT_AVAILABLE,
++                         N_("The supplicant is now available")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_MODEM_NOT_FOUND,
++                         N_("The modem could not be found")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_BT_FAILED,
++                         N_("The Bluetooth connection failed or timed out")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_GSM_SIM_NOT_INSERTED,
++                         N_("GSM Modem's SIM card not inserted")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_GSM_SIM_PIN_REQUIRED,
++                         N_("GSM Modem's SIM PIN required")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_GSM_SIM_PUK_REQUIRED,
++                         N_("GSM Modem's SIM PUK required")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_GSM_SIM_WRONG, N_("GSM Modem's SIM wrong")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_INFINIBAND_MODE,
++                         N_("InfiniBand device does not support connected mode")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_DEPENDENCY_FAILED,
++                         N_("A dependency of the connection failed")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_BR2684_FAILED,
++                         N_("A problem with the RFC 2684 Ethernet over ADSL bridge")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_MODEM_MANAGER_UNAVAILABLE,
++                         N_("ModemManager is unavailable")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_SSID_NOT_FOUND,
++                         N_("The Wi-Fi network could not be found")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_SECONDARY_CONNECTION_FAILED,
++                         N_("A secondary connection of the base connection failed")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_DCB_FCOE_FAILED, N_("DCB or FCoE setup failed")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_TEAMD_CONTROL_FAILED, N_("teamd control failed")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_MODEM_FAILED,
++                         N_("Modem failed or no longer available")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_MODEM_AVAILABLE,
++                         N_("Modem now ready and available")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_SIM_PIN_INCORRECT, N_("SIM PIN was incorrect")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_NEW_ACTIVATION,
++                         N_("New connection activation was enqueued")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_PARENT_CHANGED, N_("The device's parent changed")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_PARENT_MANAGED_CHANGED,
++                         N_("The device parent's management changed")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_OVSDB_FAILED,
++                         N_("Open vSwitch database connection failed")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_IP_ADDRESS_DUPLICATE,
++                         N_("A duplicate IP address was detected")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_IP_METHOD_UNSUPPORTED,
++                         N_("The selected IP method is not supported")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_SRIOV_CONFIGURATION_FAILED,
++                         N_("Failed to configure SR-IOV parameters")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_PEER_NOT_FOUND,
++                         N_("The Wi-Fi P2P peer could not be found")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_DEVICE_HANDLER_FAILED,
++                         N_("The device handler dispatcher returned an error")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_UNMANAGED_MANAGER_DISABLED,
++                         N_("The device is unmanaged because networking is disabled "
++                            "or the system is suspended")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_UNMANAGED_QUITTING,
++                         N_("The device is unmanaged because NetworkManager is quitting")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_UNMANAGED_LINK_NOT_INIT,
++                         N_("The device is unmanaged because the link is not initialized by udev")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_UNMANAGED_USER_EXPLICIT,
++                         N_("The device is unmanaged by explicit user decision (e.g. 'nmcli device "
++                            "set $DEV managed no')")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_UNMANAGED_USER_SETTINGS,
++                         N_("The device is unmanaged by user decision via settings plugin "
++                            "(\"unmanaged-devices\" for keyfile)")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_UNMANAGED_USER_CONF,
++                         N_("The device is unmanaged by user decision in NetworkManager.conf "
++                            "('unmanaged' in a [device*] section)")),
++    NM_UTILS_LOOKUP_ITEM(
++        NM_DEVICE_STATE_REASON_UNMANAGED_BY_DEFAULT,
++        N_("The device is unmanaged because the device type is unmanaged by default")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_UNMANAGED_USER_UDEV,
++                         N_("The device is unmanaged via udev rule")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_UNMANAGED_EXTERNAL_DOWN,
++                         N_("The device is unmanaged because it is an external device and is "
++                            "unconfigured (down or without addresses)")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_NETWORKING_OFF, N_("Networking was disabled")),
++    NM_UTILS_LOOKUP_ITEM(NM_DEVICE_STATE_REASON_MODEM_NO_OPERATOR_CODE,
++                         N_("The modem didn't have an operator code")),
++
++);
++
++NM_UTILS_LOOKUP_STR_DEFINE(
++    nm_active_connection_state_reason_to_string,
++    NMActiveConnectionStateReason,
++    /* TRANSLATORS: Unknown reason for a connection state change (NMActiveConnectionStateReason) */
++    NM_UTILS_LOOKUP_DEFAULT(N_("Unknown")),
++    NM_UTILS_LOOKUP_ITEM(NM_ACTIVE_CONNECTION_STATE_REASON_UNKNOWN, N_("Unknown reason")),
++    NM_UTILS_LOOKUP_ITEM(NM_ACTIVE_CONNECTION_STATE_REASON_NONE,
++                         N_("The connection was disconnected")),
++    NM_UTILS_LOOKUP_ITEM(NM_ACTIVE_CONNECTION_STATE_REASON_USER_DISCONNECTED,
++                         N_("Disconnected by user")),
++    NM_UTILS_LOOKUP_ITEM(NM_ACTIVE_CONNECTION_STATE_REASON_DEVICE_DISCONNECTED,
++                         N_("The base network connection was interrupted")),
++    NM_UTILS_LOOKUP_ITEM(NM_ACTIVE_CONNECTION_STATE_REASON_SERVICE_STOPPED,
++                         N_("The VPN service stopped unexpectedly")),
++    NM_UTILS_LOOKUP_ITEM(NM_ACTIVE_CONNECTION_STATE_REASON_IP_CONFIG_INVALID,
++                         N_("The VPN service returned invalid configuration")),
++    NM_UTILS_LOOKUP_ITEM(NM_ACTIVE_CONNECTION_STATE_REASON_CONNECT_TIMEOUT,
++                         N_("The connection attempt timed out")),
++    NM_UTILS_LOOKUP_ITEM(NM_ACTIVE_CONNECTION_STATE_REASON_SERVICE_START_TIMEOUT,
++                         N_("The VPN service did not start in time")),
++    NM_UTILS_LOOKUP_ITEM(NM_ACTIVE_CONNECTION_STATE_REASON_SERVICE_START_FAILED,
++                         N_("The VPN service failed to start")),
++    NM_UTILS_LOOKUP_ITEM(NM_ACTIVE_CONNECTION_STATE_REASON_NO_SECRETS, N_("No valid secrets")),
++    NM_UTILS_LOOKUP_ITEM(NM_ACTIVE_CONNECTION_STATE_REASON_LOGIN_FAILED, N_("Invalid secrets")),
++    NM_UTILS_LOOKUP_ITEM(NM_ACTIVE_CONNECTION_STATE_REASON_CONNECTION_REMOVED,
++                         N_("The connection was removed")),
++    NM_UTILS_LOOKUP_ITEM(NM_ACTIVE_CONNECTION_STATE_REASON_DEPENDENCY_FAILED,
++                         N_("Master connection failed")),
++    NM_UTILS_LOOKUP_ITEM(NM_ACTIVE_CONNECTION_STATE_REASON_DEVICE_REALIZE_FAILED,
++                         N_("Could not create a software link")),
++    NM_UTILS_LOOKUP_ITEM(NM_ACTIVE_CONNECTION_STATE_REASON_DEVICE_REMOVED,
++                         N_("The device disappeared")), );
++
++NMActiveConnectionState
++nmc_activation_get_effective_state(NMActiveConnection *active,
++                                   NMDevice           *device,
++                                   const char        **reason)
++{
++    NMActiveConnectionState       ac_state;
++    NMActiveConnectionStateReason ac_reason;
++    NMDeviceState                 dev_state  = NM_DEVICE_STATE_UNKNOWN;
++    NMDeviceStateReason           dev_reason = NM_DEVICE_STATE_REASON_UNKNOWN;
++
++    g_return_val_if_fail(active, NM_ACTIVE_CONNECTION_STATE_UNKNOWN);
++    g_return_val_if_fail(reason, NM_ACTIVE_CONNECTION_STATE_UNKNOWN);
++
++    *reason   = NULL;
++    ac_reason = nm_active_connection_get_state_reason(active);
++
++    if (device) {
++        dev_state  = nm_device_get_state(device);
++        dev_reason = nm_device_get_state_reason(device);
++    }
++
++    ac_state = nm_active_connection_get_state(active);
++    switch (ac_state) {
++    case NM_ACTIVE_CONNECTION_STATE_DEACTIVATED:
++        if (!device || ac_reason != NM_ACTIVE_CONNECTION_STATE_REASON_DEVICE_DISCONNECTED
++            || nm_device_get_active_connection(device) != active) {
++            /* (1)
++             * - we have no device,
++             * - or, @ac_reason is specific
++             * - or, @device no longer references the current @active
++             * >> we complete with @ac_reason. */
++            *reason = gettext(nm_active_connection_state_reason_to_string(ac_reason));
++        } else if (dev_state <= NM_DEVICE_STATE_DISCONNECTED
++                   || dev_state >= NM_DEVICE_STATE_FAILED) {
++            /* (2)
++             * - not (1)
++             * - and, the device is no longer in an activated state,
++             * >> we complete with @dev_reason. */
++            *reason = gettext(nmc_device_reason_to_string(dev_reason));
++        } else {
++            /* (3)
++             * we wait for the device go disconnect. We will get a better
++             * failure reason from the device (2). */
++            return NM_ACTIVE_CONNECTION_STATE_UNKNOWN;
++        }
++        break;
++    case NM_ACTIVE_CONNECTION_STATE_ACTIVATING:
++        /* activating controller connection does not automatically activate any ports, so their
++         * active connection state will not progress beyond ACTIVATING state.
++         * Monitor the device instead. */
++        if (device
++            && (NM_IS_DEVICE_BOND(device) || NM_IS_DEVICE_TEAM(device)
++                || NM_IS_DEVICE_BRIDGE(device))
++            && dev_state >= NM_DEVICE_STATE_IP_CONFIG && dev_state <= NM_DEVICE_STATE_ACTIVATED) {
++            *reason = "controller waiting for ports";
++            return NM_ACTIVE_CONNECTION_STATE_ACTIVATED;
++        }
++        break;
++    default:
++        break;
++    }
++
++    return ac_state;
++}
++
++static gboolean
++can_show_utf8(void)
++{
++    static gboolean can_show_utf8_set = FALSE;
++    static gboolean can_show_utf8     = TRUE;
++    char           *locale_str;
++
++    if (G_LIKELY(can_show_utf8_set))
++        return can_show_utf8;
++
++    if (!g_get_charset(NULL)) {
++        /* Non-UTF-8 locale */
++        locale_str = g_locale_from_utf8("\342\226\202\342\226\204\342\226\206\342\226\210",
++                                        -1,
++                                        NULL,
++                                        NULL,
++                                        NULL);
++        if (locale_str)
++            g_free(locale_str);
++        else
++            can_show_utf8 = FALSE;
++    }
++
++    return can_show_utf8;
++}
++
++static gboolean
++can_show_graphics(void)
++{
++    static gboolean can_show_graphics_set = FALSE;
++    static gboolean can_show_graphics     = TRUE;
++
++    if (G_LIKELY(can_show_graphics_set))
++        return can_show_graphics;
++
++    can_show_graphics = can_show_utf8();
++
++    /* The linux console font typically doesn't have characters we need */
++    if (g_strcmp0(g_getenv("TERM"), "linux") == 0)
++        can_show_graphics = FALSE;
++
++    return can_show_graphics;
++}
++
++/**
++ * nmc_wifi_strength_bars:
++ * @strength: the access point strength, from 0 to 100
++ *
++ * Converts @strength into a 4-character-wide graphical representation of
++ * strength suitable for printing to stdout. If the current locale and terminal
++ * support it, this will use unicode graphics characters to represent
++ * "bars". Otherwise, it will use 0 to 4 asterisks.
++ *
++ * Returns: the graphical representation of the access point strength
++ */
++const char *
++nmc_wifi_strength_bars(guint8 strength)
++{
++    if (!can_show_graphics())
++        return nm_utils_wifi_strength_bars(strength);
++
++    if (strength > 80)
++        return /* ▂▄▆█ */ "\342\226\202\342\226\204\342\226\206\342\226\210";
++    else if (strength > 55)
++        return /* ▂▄▆_ */ "\342\226\202\342\226\204\342\226\206_";
++    else if (strength > 30)
++        return /* ▂▄__ */ "\342\226\202\342\226\204__";
++    else if (strength > 5)
++        return /* ▂___ */ "\342\226\202___";
++    else
++        return /* ____ */ "____";
++}
++
++/**
++ * nmc_wifi_security_icon:
++ * @is_protected: whether the network requires a passphrase or credentials
++ *
++ * Returns an indicator for protected Wi-Fi networks: a padlock when the
++ * terminal can render it, otherwise "[+]". Returns %NULL for open networks so
++ * they read as unmarked.
++ */
++const char *
++nmc_wifi_security_icon(gboolean is_protected)
++{
++    if (!is_protected)
++        return NULL;
++    return can_show_graphics() ? /* 🔒 */ "\360\237\224\222" : "[+]";
++}
++
++/**
++ * nmc_utils_password_subst_char:
++ *
++ * Returns: the string substituted when hiding actual password glyphs
++ */
++const char *
++nmc_password_subst_char(void)
++{
++    if (can_show_graphics())
++        return "\u2022"; /* Bullet */
++    else
++        return "*";
++}
++
++/*
++ * We actually use a small part of qrcodegen.c, but we'd prefer to keep it
++ * intact. Include it instead of linking to it to give the compiler a
++ * chance to optimize bits we don't need away.
++ */
++
++#pragma GCC visibility push(hidden)
++NM_PRAGMA_WARNING_DISABLE("-Wdeclaration-after-statement")
++#undef NDEBUG
++#define NDEBUG
++#include "qrcodegen.c"
++NM_PRAGMA_WARNING_REENABLE
++#pragma GCC visibility pop
++
++/* Encode @str into @qrcode (sized qrcodegen_BUFFER_LEN_FOR_VERSION(VERSION_MAX)).
++ * Returns the QR side length in modules, or -1 if @str is too long to encode. */
++static int
++_qr_encode(const char *str, uint8_t *qrcode)
++{
++    uint8_t tempBuffer[qrcodegen_BUFFER_LEN_FOR_VERSION(qrcodegen_VERSION_MAX)];
++
++    if (!qrcodegen_encodeText(str,
++                              tempBuffer,
++                              qrcode,
++                              qrcodegen_Ecc_LOW,
++                              qrcodegen_VERSION_MIN,
++                              qrcodegen_VERSION_MAX,
++                              qrcodegen_Mask_AUTO,
++                              FALSE))
++        return -1;
++
++    return qrcodegen_getSize(qrcode);
++}
++
++void
++nmc_print_qrcode(const char *str)
++{
++    uint8_t  qrcode[qrcodegen_BUFFER_LEN_FOR_VERSION(qrcodegen_VERSION_MAX)];
++    gboolean term_linux;
++    int      size;
++    int      x;
++    int      y;
++
++    term_linux = g_strcmp0(g_getenv("TERM"), "linux") == 0;
++    if (!term_linux && !can_show_graphics())
++        return;
++
++    size = _qr_encode(str, qrcode);
++    if (size < 0)
++        return;
++
++    g_print("\n");
++
++    if (term_linux) {
++        /* G1 alternate character set on Linux console. */
++        for (y = -1; y < size + 1; y += 1) {
++            g_print("  \033[37;40;1m\016");
++            for (x = -1; x < size + 1; x++) {
++                g_print(qrcodegen_getModule(qrcode, x, y) ? "  " : "\060\060");
++            }
++            g_print("\017\033[0m\n");
++        }
++    } else {
++        /* UTF-8 */
++        for (y = -2; y < size + 2; y += 2) {
++            g_print("  \033[37;40m");
++            for (x = -2; x < size + 2; x++) {
++                bool top    = qrcodegen_getModule(qrcode, x, y);
++                bool bottom = qrcodegen_getModule(qrcode, x, y + 1);
++                if (top) {
++                    g_print(bottom ? " " : "\u2584");
++                } else if (y > size) {
++                    /* Print the last line (the bottom QR border) in light gray, no bg color */
++                    g_print("\033[0;37m\u2580");
++                } else {
++                    g_print(bottom ? "\u2580" : "\u2588");
++                }
++            }
++            g_print("\033[0m\n");
++        }
++    }
++}
++
++static void
++_qr_append_mecard(GString *string, const char *tag, const char *text)
++{
++    const char *p;
++
++    if (!text)
++        return;
++
++    g_string_append(string, tag);
++
++    for (p = text; *p; p++) {
++        if (strchr("\\\":;,", *p))
++            g_string_append_c(string, '\\');
++        g_string_append_c(string, *p);
++    }
++
++    g_string_append_c(string, ';');
++}
++
++/**
++ * nmc_wifi_qr_uri_new:
++ * @ssid: the network SSID (UTF-8)
++ * @key_mgmt: the wireless security key management, or %NULL for an open network
++ * @psk: the pre-shared key, or %NULL
++ * @hidden: whether the network is hidden
++ *
++ * Builds a "WIFI:" provisioning URI (the format encoded in Wi-Fi QR codes).
++ *
++ * Returns: (transfer full): a newly-allocated URI string.
++ */
++char *
++nmc_wifi_qr_uri_new(const char *ssid, const char *key_mgmt, const char *psk, gboolean hidden)
++{
++    GString    *string;
++    const char *type = NULL;
++
++    string = g_string_sized_new(64);
++    g_string_append(string, "WIFI:");
++
++    if (key_mgmt == NULL)
++        type = "nopass";
++    else if (NM_IN_STRSET(key_mgmt, "none", "ieee8021x"))
++        type = "WEP";
++    else if (NM_IN_STRSET(key_mgmt, "wpa-none", "wpa-psk", "sae"))
++        type = "WPA";
++    else if (nm_streq(key_mgmt, "owe"))
++        type = "nopass";
++
++    _qr_append_mecard(string, "T:", type);
++    _qr_append_mecard(string, "S:", ssid);
++    _qr_append_mecard(string, "P:", psk);
++
++    if (hidden)
++        g_string_append(string, "H:true;");
++
++    g_string_append_c(string, ';');
++
++    return g_string_free(string, FALSE);
++}
++
++/**
++ * nmc_wifi_qr_render_string:
++ * @str: the text to encode
++ *
++ * Encodes @str as a QR code and renders it into a newline-joined string of
++ * Unicode half-block glyphs. Dark modules are drawn as foreground glyphs and
++ * light modules as spaces, so the result is scannable on a black-on-white
++ * surface (unlike nmc_print_qrcode(), which prints ANSI-colored output to a
++ * terminal). Two module rows are packed per character row.
++ *
++ * Returns: (transfer full): the rendered string, or %NULL if @str is too long
++ *   to encode.
++ */
++char *
++nmc_wifi_qr_render_string(const char *str)
++{
++    uint8_t  qrcode[qrcodegen_BUFFER_LEN_FOR_VERSION(qrcodegen_VERSION_MAX)];
++    GString *gstr;
++    int      size;
++    int      x;
++    int      y;
++
++    size = _qr_encode(str, qrcode);
++    if (size < 0)
++        return NULL;
++
++    gstr = g_string_sized_new(2048);
++
++    for (y = -2; y < size + 2; y += 2) {
++        for (x = -2; x < size + 2; x++) {
++            bool top    = qrcodegen_getModule(qrcode, x, y);
++            bool bottom = qrcodegen_getModule(qrcode, x, y + 1);
++
++            if (top && bottom)
++                g_string_append(gstr, "█");
++            else if (top)
++                g_string_append(gstr, "▀");
++            else if (bottom)
++                g_string_append(gstr, "▄");
++            else
++                g_string_append_c(gstr, ' ');
++        }
++        if (y + 2 < size + 2)
++            g_string_append_c(gstr, '\n');
++    }
++
++    return g_string_free(gstr, FALSE);
++}
++
++/**
++ * nmc_utils_read_passwd_file:
++ * @passwd_file: file with passwords to parse
++ * @out_error_line: returns in case of a syntax error in the file, the line
++ *   on which it occurred.
++ * @error: location to store error, or %NULL
++ *
++ * Parse passwords given in @passwd_file and insert them into a hash table.
++ * Example of @passwd_file contents:
++ *   wifi.psk:tajne heslo
++ *   802-1x.password:krakonos
++ *   802-11-wireless-security.leap-password:my leap password
++ *
++ * Returns: (transfer full): hash table with parsed passwords, or %NULL on an error
++ */
++GHashTable *
++nmc_utils_read_passwd_file(const char *passwd_file, gssize *out_error_line, GError **error)
++{
++    nm_auto_clear_secret_ptr NMSecretPtr contents = {0};
++
++    NM_SET_OUT(out_error_line, -1);
++
++    if (!passwd_file)
++        return g_hash_table_new_full(nm_str_hash,
++                                     g_str_equal,
++                                     g_free,
++                                     (GDestroyNotify) nm_free_secret);
++
++    if (!nm_utils_file_get_contents(-1,
++                                    passwd_file,
++                                    1024 * 1024,
++                                    NM_UTILS_FILE_GET_CONTENTS_FLAG_SECRET,
++                                    &contents.str,
++                                    &contents.len,
++                                    NULL,
++                                    error))
++        return NULL;
++
++    return nmc_utils_parse_passwd_file(contents.str, out_error_line, error);
++}
++
++GHashTable *
++nmc_utils_parse_passwd_file(char    *contents /* will be modified */,
++                            gssize  *out_error_line,
++                            GError **error)
++{
++    gs_unref_hashtable GHashTable *pwds_hash = NULL;
++    const char                    *contents_str;
++    gsize                          contents_line;
++
++    pwds_hash =
++        g_hash_table_new_full(nm_str_hash, g_str_equal, g_free, (GDestroyNotify) nm_free_secret);
++
++    NM_SET_OUT(out_error_line, -1);
++
++    contents_str  = contents;
++    contents_line = 0;
++    while (contents_str[0]) {
++        nm_auto_free_secret char *l_hash_key = NULL;
++        nm_auto_free_secret char *l_hash_val = NULL;
++        const char               *l_content_line;
++        const char               *l_setting;
++        const char               *l_prop;
++        const char               *l_val;
++        const char               *s;
++        gsize                     l_hash_val_len;
++
++        /* consume first line. As line delimiters we accept "\r\n", "\n", and "\r". */
++        l_content_line = contents_str;
++        s              = l_content_line;
++        while (!NM_IN_SET(s[0], '\0', '\r', '\n'))
++            s++;
++        if (s[0] != '\0') {
++            if (s[0] == '\r' && s[1] == '\n') {
++                ((char *) s)[0] = '\0';
++                s += 2;
++            } else {
++                ((char *) s)[0] = '\0';
++                s += 1;
++            }
++        }
++        contents_str = s;
++        contents_line++;
++
++        l_content_line = nm_str_skip_leading_spaces(l_content_line);
++        if (NM_IN_SET(l_content_line[0], '\0', '#')) {
++            /* a comment or empty line. Ignore. */
++            continue;
++        }
++
++        l_setting = l_content_line;
++
++        s = l_setting;
++        while (!NM_IN_SET(s[0], '\0', ':', '='))
++            s++;
++        if (s[0] == '\0') {
++            NM_SET_OUT(out_error_line, contents_line);
++            nm_utils_error_set(error,
++                               NM_UTILS_ERROR_UNKNOWN,
++                               _("missing colon for \"<setting>.<property>:<secret>\" format"));
++            return NULL;
++        }
++        ((char *) s)[0] = '\0';
++        s++;
++
++        l_val = s;
++
++        g_strchomp((char *) l_setting);
++
++        nm_assert(nm_str_is_stripped(l_setting));
++
++        s = strchr(l_setting, '.');
++        if (!s) {
++            NM_SET_OUT(out_error_line, contents_line);
++            nm_utils_error_set(error,
++                               NM_UTILS_ERROR_UNKNOWN,
++                               _("missing dot for \"<setting>.<property>:<secret>\" format"));
++            return NULL;
++        } else if (s == l_setting) {
++            NM_SET_OUT(out_error_line, contents_line);
++            nm_utils_error_set(error,
++                               NM_UTILS_ERROR_UNKNOWN,
++                               _("missing setting for \"<setting>.<property>:<secret>\" format"));
++            return NULL;
++        }
++        ((char *) s)[0] = '\0';
++        s++;
++
++        l_prop = s;
++        if (l_prop[0] == '\0') {
++            NM_SET_OUT(out_error_line, contents_line);
++            nm_utils_error_set(error,
++                               NM_UTILS_ERROR_UNKNOWN,
++                               _("missing property for \"<setting>.<property>:<secret>\" format"));
++            return NULL;
++        }
++
++        /* Accept wifi-sec or wifi instead of cumbersome '802-11-wireless-security' */
++        if (NM_IN_STRSET(l_setting, "wifi-sec", "wifi"))
++            l_setting = NM_SETTING_WIRELESS_SECURITY_SETTING_NAME;
++
++        if (nm_setting_lookup_type(l_setting) == G_TYPE_INVALID) {
++            NM_SET_OUT(out_error_line, contents_line);
++            nm_utils_error_set(error, NM_UTILS_ERROR_UNKNOWN, _("invalid setting name"));
++            return NULL;
++        }
++
++        if (nm_streq(l_setting, "vpn") && NM_STR_HAS_PREFIX(l_prop, "secret.")) {
++            /* in 1.12.0, we wrongly required the VPN secrets to be named
++             * "vpn.secret". It should be "vpn.secrets". Work around it
++             * (rh#1628833). */
++            l_hash_key = g_strdup_printf("vpn.secrets.%s", &l_prop[NM_STRLEN("secret.")]);
++        } else
++            l_hash_key = g_strdup_printf("%s.%s", l_setting, l_prop);
++
++        if (!g_utf8_validate(l_hash_key, -1, NULL)) {
++            NM_SET_OUT(out_error_line, contents_line);
++            nm_utils_error_set(error, NM_UTILS_ERROR_UNKNOWN, _("property name is not UTF-8"));
++            return NULL;
++        }
++
++        /* Support backslash escaping in the secret value. We strip non-escaped leading/trailing whitespaces. */
++        s = nm_utils_buf_utf8safe_unescape(l_val,
++                                           NM_UTILS_STR_UTF8_SAFE_UNESCAPE_STRIP_SPACES,
++                                           &l_hash_val_len,
++                                           (gpointer *) &l_hash_val);
++        if (!l_hash_val)
++            l_hash_val = g_strdup(s);
++
++        if (!g_utf8_validate(l_hash_val, -1, NULL)) {
++            /* In some cases it might make sense to support binary secrets (like the WPA-PSK which has no
++             * defined encoding. However, all API that follows can only handle UTF-8, and no mechanism
++             * to escape the secrets. Reject non-UTF-8 early. */
++            NM_SET_OUT(out_error_line, contents_line);
++            nm_utils_error_set(error, NM_UTILS_ERROR_UNKNOWN, _("secret is not UTF-8"));
++            return NULL;
++        }
++
++        if (strlen(l_hash_val) != l_hash_val_len) {
++            NM_SET_OUT(out_error_line, contents_line);
++            nm_utils_error_set(error, NM_UTILS_ERROR_UNKNOWN, _("secret is not UTF-8"));
++            return NULL;
++        }
++
++        g_hash_table_insert(pwds_hash, g_steal_pointer(&l_hash_key), g_steal_pointer(&l_hash_val));
++    }
++
++    return g_steal_pointer(&pwds_hash);
++}
+diff '--color=auto' -urpN networkmanager-9999.orig/src/libnmc-base/nm-client-utils.h networkmanager-9999/src/libnmc-base/nm-client-utils.h
+--- networkmanager-9999.orig/src/libnmc-base/nm-client-utils.h	2026-12-18 06:44:54.264900632 -0800
++++ networkmanager-9999/src/libnmc-base/nm-client-utils.h	2026-12-18 06:49:18.556211021 -0800
+@@ -59,6 +59,7 @@ NMActiveConnectionState nmc_activation_g
+ const char *nmc_wifi_strength_bars(guint8 strength);
+ 
+ const char *nmc_wifi_security_icon(gboolean is_protected);
++const char *nmc_wifi_speed_emoji (guint32 freq_mhz);
+ 
+ const char *nmc_password_subst_char(void);
+ 
+diff '--color=auto' -urpN networkmanager-9999.orig/src/nmtui/nmt-connect-connection-list.c networkmanager-9999/src/nmtui/nmt-connect-connection-list.c
+--- networkmanager-9999.orig/src/nmtui/nmt-connect-connection-list.c	2026-12-18 06:44:54.578350998 -0800
++++ networkmanager-9999/src/nmtui/nmt-connect-connection-list.c	2026-12-18 06:53:10.652273675 -0800
+@@ -19,6 +19,7 @@
+ #include "nmt-connect-connection-list.h"
+ #include "nmt-utils.h"
+ #include "libnmc-base/nm-client-utils.h"
++#include <sys/ioctl.h>
+ 
+ G_DEFINE_TYPE(NmtConnectConnectionList, nmt_connect_connection_list, NMT_TYPE_NEWT_LISTBOX)
+ 
+@@ -505,13 +506,30 @@ append_section_header(NmtNewtListbox *li
+ 
+ #define NMT_CONNECT_ROW_RESERVE 36
+ 
++static int
++get_max_name_disp(void)
++{
++    struct winsize ws;
++    int cols = 80;
++    if (ioctl(STDOUT_FILENO, TIOCGWINSZ, &ws) == 0 && ws.ws_col > 0)
++        cols = ws.ws_col;
++
++    // overhead: " * " + " [WPA2 5G] " ~ 20 chars
++    // 80 col vga -> 80-8-20=52
++    // 236 col kms -> 236-8-20=208
++    int max = cols - 28;
++    if (max < 18) max = 18;
++    if (max > 192) max = 192;
++    return max;
++}
++
+ static void
+ nmt_connect_connection_list_rebuild(NmtConnectConnectionList *list)
+ {
+     NmtConnectConnectionListPrivate *priv    = NMT_CONNECT_CONNECTION_LIST_GET_PRIVATE(list);
+     NmtNewtListbox                  *listbox = NMT_NEWT_LISTBOX(list);
+     const GPtrArray                 *devices, *acs, *connections;
+-    int                              max_width;
++    int                              max_width = 0;
+     int                              screen_width, screen_height;
+     char                           **names, *row, active_col;
+     const char                      *strength_col, *security_col;
+@@ -520,6 +538,7 @@ nmt_connect_connection_list_rebuild(NmtC
+     NmtConnectConnection            *nmtconn;
+     gboolean                         did_group;
+     int                              n_matches = 0;
++    const char *speed_col = NULL;
+ 
+     g_slist_free_full(priv->nmt_devices, (GDestroyNotify) nmt_connect_device_free);
+     priv->nmt_devices = NULL;
+@@ -540,16 +559,6 @@ nmt_connect_connection_list_rebuild(NmtC
+ 
+     nmt_devices = g_slist_sort(nmt_devices, sort_nmt_devices);
+ 
+-    max_width = 0;
+-    for (diter = nmt_devices; diter; diter = diter->next) {
+-        nmtdev = diter->data;
+-        for (citer = nmtdev->conns; citer; citer = citer->next) {
+-            nmtconn = citer->data;
+-
+-            max_width = NM_MAX(max_width, nmt_newt_text_width(nmtconn->name));
+-        }
+-    }
+-
+     newtGetScreenSize(&screen_width, &screen_height);
+     max_width = NM_MIN(max_width, NM_MAX(screen_width - NMT_CONNECT_ROW_RESERVE, 16));
+ 
+@@ -611,26 +620,43 @@ nmt_connect_connection_list_rebuild(NmtC
+                 active_col = ' ';
+ 
+             if (nmtconn->ap) {
+-                guint8 strength = nm_access_point_get_strength(nmtconn->ap);
+-
+-                strength_col = nmc_wifi_strength_bars(strength);
++                strength_col = nmc_wifi_strength_bars(nm_access_point_get_strength(nmtconn->ap));
+                 security_col = nmc_wifi_security_icon(nmtconn_ap_is_protected(nmtconn->ap));
++                guint32 freq = nm_access_point_get_frequency(nmtconn->ap);
++                speed_col = nmc_wifi_speed_emoji(freq); // never NULL now
+             } else {
+-                strength_col = NULL;
+-                security_col = NULL;
++                strength_col = "";
++                security_col = "";
++                speed_col = "";
++            }
++
++            int max_name_disp = get_max_name_disp();
++            char *name_print = nmtconn->name;
++            int name_disp = nmt_newt_text_width(nmtconn->name);
++            if (name_disp > max_name_disp) {
++                char *q = nmtconn->name;
++                int w=0;
++                while (*q && w < max_name_disp) {
++                    gunichar ch = g_utf8_get_char(q);
++                    w += g_unichar_iswide(ch) ? 2 : 1;
++                    if (w > max_name_disp) break;
++                    q = g_utf8_next_char(q);
++                }
++                name_print = g_strndup(nmtconn->name, q - nmtconn->name);
++                name_disp = max_name_disp;
+             }
+ 
+             name = nmt_newt_text_truncate(nmtconn->name, max_width);
+ 
+-            row = g_strdup_printf("%c %s%-*s%s%s%s%s",
++            row = g_strdup_printf("%c %-*.*s %s %s %s",
+                                   active_col,
+-                                  name,
+-                                  (int) (max_width - nmt_newt_text_width(name)),
+-                                  "",
+-                                  strength_col ? " " : "",
+-                                  strength_col ?: "",
+-                                  security_col ? " " : "",
+-                                  security_col ?: "");
++                                  max_name_disp, max_name_disp, name_print,
++                                  strength_col,
++                                  security_col,
++                                  speed_col); // no ?: needed, never NULL
++
++            if (name_print != nmtconn->name) g_free(name_print);
++            // DO NOT g_strchomp - that kills the 40
+ 
+             nmt_newt_listbox_append(listbox, row, nmtconn);
+             g_free(row);
+diff '--color=auto' -urpN networkmanager-9999.orig/src/nmtui/nmt-connect-connection-list.c.orig networkmanager-9999/src/nmtui/nmt-connect-connection-list.c.orig
+--- networkmanager-9999.orig/src/nmtui/nmt-connect-connection-list.c.orig	1969-12-31 16:00:00.000000000 -0800
++++ networkmanager-9999/src/nmtui/nmt-connect-connection-list.c.orig	2026-12-18 06:44:54.578350998 -0800
+@@ -0,0 +1,832 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++/*
++ * Copyright (C) 2013 - 2017 Red Hat, Inc.
++ */
++
++/**
++ * SECTION:nmt-connect-connection-list
++ * @short_description: Connection list for "nmtui connect"
++ *
++ * #NmtConnectConnectionList is the list of devices, connections, and
++ * access points displayed by "nmtui connect".
++ */
++
++#include "libnm-client-aux-extern/nm-default-client.h"
++
++#include <stdlib.h>
++
++#include "nmtui.h"
++#include "nmt-connect-connection-list.h"
++#include "nmt-utils.h"
++#include "libnmc-base/nm-client-utils.h"
++
++G_DEFINE_TYPE(NmtConnectConnectionList, nmt_connect_connection_list, NMT_TYPE_NEWT_LISTBOX)
++
++#define NMT_CONNECT_CONNECTION_LIST_GET_PRIVATE(o)                 \
++    (G_TYPE_INSTANCE_GET_PRIVATE((o),                              \
++                                 NMT_TYPE_CONNECT_CONNECTION_LIST, \
++                                 NmtConnectConnectionListPrivate))
++
++typedef struct {
++    char     *name;
++    NMDevice *device;
++
++    int sort_order;
++
++    GSList *conns;
++} NmtConnectDevice;
++
++typedef struct {
++    const char *name;
++    char       *ssid;
++
++    NMConnection       *conn;
++    NMAccessPoint      *ap;
++    NMDevice           *device;
++    NMActiveConnection *active;
++} NmtConnectConnection;
++
++typedef struct {
++    GSList *nmt_devices;
++    char   *filter_text;
++    int     match_count;
++} NmtConnectConnectionListPrivate;
++
++/**
++ * nmt_connect_connection_list_new:
++ *
++ * Creates a new #NmtConnectConnectionList
++ *
++ * Returns: a new #NmtConnectConnectionList
++ */
++NmtNewtWidget *
++nmt_connect_connection_list_new(void)
++{
++    return g_object_new(NMT_TYPE_CONNECT_CONNECTION_LIST,
++                        "flags",
++                        NMT_NEWT_LISTBOX_SCROLL | NMT_NEWT_LISTBOX_BORDER,
++                        "skip-null-keys",
++                        TRUE,
++                        NULL);
++}
++
++static void nmt_connect_connection_list_rebuild(NmtConnectConnectionList *list);
++
++static void
++rebuild_on_screen_resize(gpointer user_data)
++{
++    nmt_connect_connection_list_rebuild(user_data);
++}
++
++static void
++nmt_connect_connection_list_init(NmtConnectConnectionList *list)
++{
++    nmt_newt_form_add_resize_callback(rebuild_on_screen_resize, list);
++}
++
++static void
++nmt_connect_connection_free(NmtConnectConnection *nmtconn)
++{
++    g_clear_object(&nmtconn->conn);
++    g_clear_object(&nmtconn->ap);
++    g_clear_object(&nmtconn->active);
++    g_free(nmtconn->ssid);
++    g_slice_free(NmtConnectConnection, nmtconn);
++}
++
++static void
++nmt_connect_device_free(NmtConnectDevice *nmtdev)
++{
++    nm_clear_g_free(&nmtdev->name);
++    g_clear_object(&nmtdev->device);
++
++    g_slist_free_full(nmtdev->conns, (GDestroyNotify) nmt_connect_connection_free);
++    g_slice_free(NmtConnectDevice, nmtdev);
++}
++
++static const char *device_sort_order[]   = {"NMDeviceEthernet",
++                                            "NMDeviceVeth",
++                                            "NMDeviceInfiniband",
++                                            "NMDeviceWifi",
++                                            "NMDeviceLoopback",
++                                            NM_SETTING_VLAN_SETTING_NAME,
++                                            NM_SETTING_VETH_SETTING_NAME,
++                                            NM_SETTING_BOND_SETTING_NAME,
++                                            NM_SETTING_TEAM_SETTING_NAME,
++                                            NM_SETTING_BRIDGE_SETTING_NAME,
++                                            NM_SETTING_IP_TUNNEL_SETTING_NAME,
++                                            NM_SETTING_MACSEC_SETTING_NAME,
++                                            NM_SETTING_WIREGUARD_SETTING_NAME,
++                                            NM_SETTING_TUN_SETTING_NAME,
++                                            "NMDeviceModem",
++                                            "NMDeviceBt"};
++static const int   device_sort_order_len = G_N_ELEMENTS(device_sort_order);
++
++static int
++get_sort_order_for_device(NMDevice *device)
++{
++    const char *type;
++    int         i;
++
++    type = G_OBJECT_TYPE_NAME(device);
++    for (i = 0; i < device_sort_order_len; i++) {
++        if (!strcmp(type, device_sort_order[i]))
++            return i;
++    }
++
++    return -1;
++}
++
++static int
++get_sort_order_for_connection(NMConnection *conn)
++{
++    NMSettingConnection *s_con;
++    const char          *type;
++    int                  i;
++
++    s_con = nm_connection_get_setting_connection(conn);
++    type  = nm_setting_connection_get_connection_type(s_con);
++
++    for (i = 0; i < device_sort_order_len; i++) {
++        if (!strcmp(type, device_sort_order[i]))
++            return i;
++    }
++
++    return -1;
++}
++
++static int
++sort_connections(gconstpointer a, gconstpointer b)
++{
++    NmtConnectConnection *nmta = (NmtConnectConnection *) a;
++    NmtConnectConnection *nmtb = (NmtConnectConnection *) b;
++
++    /* If nmta and nmtb both have NMConnections, sort them by timestamp */
++    if (nmta->conn && nmtb->conn) {
++        NMSettingConnection *s_con_a, *s_con_b;
++        guint64              time_a, time_b;
++
++        s_con_a = nm_connection_get_setting_connection(nmta->conn);
++        s_con_b = nm_connection_get_setting_connection(nmtb->conn);
++
++        time_a = nm_setting_connection_get_timestamp(s_con_a);
++        time_b = nm_setting_connection_get_timestamp(s_con_b);
++
++        return (int) (time_b - time_a);
++    }
++
++    /* If one is an NMConnection and the other is an NMAccessPoint, the
++     * connection comes first.
++     */
++    if (nmta->conn)
++        return -1;
++    else if (nmtb->conn)
++        return 1;
++
++    g_return_val_if_fail(nmta->ap && nmtb->ap, 0);
++
++    /* If both are access points, then sort by strength */
++    return nm_access_point_get_strength(nmtb->ap) - nm_access_point_get_strength(nmta->ap);
++}
++
++static void
++add_connections_for_device(NmtConnectDevice *nmtdev, const GPtrArray *connections)
++{
++    int i;
++
++    for (i = 0; i < connections->len; i++) {
++        NMConnection        *conn = connections->pdata[i];
++        NMSettingConnection *s_con;
++
++        s_con = nm_connection_get_setting_connection(conn);
++        if (nm_setting_connection_get_controller(s_con))
++            continue;
++
++        if (nm_device_connection_valid(nmtdev->device, conn)) {
++            NmtConnectConnection *nmtconn = g_slice_new0(NmtConnectConnection);
++
++            nmtconn->name   = nm_connection_get_id(conn);
++            nmtconn->device = nmtdev->device;
++            nmtconn->conn   = g_object_ref(conn);
++            nmtdev->conns   = g_slist_prepend(nmtdev->conns, nmtconn);
++        }
++    }
++}
++
++/* stolen from nm-applet */
++static char *
++hash_ap(NMAccessPoint *ap)
++{
++    unsigned char input[66];
++    GBytes       *ssid;
++    NM80211Mode   mode;
++    guint32       flags;
++    guint32       wpa_flags;
++    guint32       rsn_flags;
++
++    memset(&input[0], 0, sizeof(input));
++
++    ssid = nm_access_point_get_ssid(ap);
++    if (ssid)
++        memcpy(input, g_bytes_get_data(ssid, NULL), g_bytes_get_size(ssid));
++
++    mode = nm_access_point_get_mode(ap);
++    if (mode == NM_802_11_MODE_INFRA)
++        input[32] |= (1 << 0);
++    else if (mode == NM_802_11_MODE_ADHOC)
++        input[32] |= (1 << 1);
++    else
++        input[32] |= (1 << 2);
++
++    /* Separate out no encryption, WEP-only, and WPA-capable */
++    flags     = nm_access_point_get_flags(ap);
++    wpa_flags = nm_access_point_get_wpa_flags(ap);
++    rsn_flags = nm_access_point_get_rsn_flags(ap);
++    if (!(flags & NM_802_11_AP_FLAGS_PRIVACY) && (wpa_flags == NM_802_11_AP_SEC_NONE)
++        && (rsn_flags == NM_802_11_AP_SEC_NONE))
++        input[32] |= (1 << 3);
++    else if ((flags & NM_802_11_AP_FLAGS_PRIVACY) && (wpa_flags == NM_802_11_AP_SEC_NONE)
++             && (rsn_flags == NM_802_11_AP_SEC_NONE))
++        input[32] |= (1 << 4);
++    else if (!(flags & NM_802_11_AP_FLAGS_PRIVACY) && (wpa_flags != NM_802_11_AP_SEC_NONE)
++             && (rsn_flags != NM_802_11_AP_SEC_NONE))
++        input[32] |= (1 << 5);
++    else
++        input[32] |= (1 << 6);
++
++    /* duplicate it */
++    memcpy(&input[33], &input[0], 32);
++    return g_compute_checksum_for_data(G_CHECKSUM_MD5, input, sizeof(input));
++}
++
++static void
++add_connections_for_aps(NmtConnectDevice *nmtdev, const GPtrArray *connections)
++{
++    NmtConnectConnection *nmtconn;
++    NMConnection         *conn;
++    NMAccessPoint        *ap;
++    const GPtrArray      *aps;
++    GHashTable           *seen_ssids;
++    GBytes               *ssid;
++    char                 *ap_hash;
++    int                   i, c;
++
++    aps = nm_device_wifi_get_access_points(NM_DEVICE_WIFI(nmtdev->device));
++    if (!aps->len)
++        return;
++
++    seen_ssids = g_hash_table_new_full(nm_str_hash, g_str_equal, g_free, NULL);
++
++    for (i = 0; i < aps->len; i++) {
++        ap = aps->pdata[i];
++
++        if (!nm_access_point_get_ssid(ap))
++            continue;
++
++        ap_hash = hash_ap(ap);
++        if (g_hash_table_contains(seen_ssids, ap_hash)) {
++            g_free(ap_hash);
++            continue;
++        }
++        g_hash_table_add(seen_ssids, ap_hash);
++
++        nmtconn         = g_slice_new0(NmtConnectConnection);
++        nmtconn->device = nmtdev->device;
++        nmtconn->ap     = g_object_ref(ap);
++        ssid            = nm_access_point_get_ssid(ap);
++        if (ssid)
++            nmtconn->ssid =
++                nm_utils_ssid_to_utf8(g_bytes_get_data(ssid, NULL), g_bytes_get_size(ssid));
++
++        for (c = 0; c < connections->len; c++) {
++            conn = connections->pdata[c];
++            if (nm_device_connection_valid(nmtdev->device, conn)
++                && nm_access_point_connection_valid(ap, conn)) {
++                nmtconn->name = nm_connection_get_id(conn);
++                nmtconn->conn = g_object_ref(conn);
++                break;
++            }
++        }
++
++        if (!nmtconn->name)
++            nmtconn->name = nmtconn->ssid ?: "<unknown>";
++
++        nmtdev->conns = g_slist_prepend(nmtdev->conns, nmtconn);
++    }
++
++    g_hash_table_unref(seen_ssids);
++}
++
++static GSList *
++append_nmt_devices_for_devices(GSList          *nmt_devices,
++                               const GPtrArray *devices,
++                               char           **names,
++                               const GPtrArray *connections)
++{
++    NmtConnectDevice *nmtdev;
++    NMDevice         *device;
++    int               i, sort_order;
++
++    for (i = 0; i < devices->len; i++) {
++        device = devices->pdata[i];
++
++        sort_order = get_sort_order_for_device(device);
++        if (sort_order == -1)
++            continue;
++
++        nmtdev             = g_slice_new0(NmtConnectDevice);
++        nmtdev->name       = g_strdup(names[i]);
++        nmtdev->device     = g_object_ref(device);
++        nmtdev->sort_order = sort_order;
++
++        if (NM_IS_DEVICE_WIFI(device))
++            add_connections_for_aps(nmtdev, connections);
++        else
++            add_connections_for_device(nmtdev, connections);
++        nmtdev->conns = g_slist_sort(nmtdev->conns, sort_connections);
++
++        nmt_devices = g_slist_prepend(nmt_devices, nmtdev);
++    }
++
++    return nmt_devices;
++}
++
++static GSList *
++append_nmt_devices_for_virtual_devices(GSList *nmt_devices, const GPtrArray *connections)
++{
++    NmtConnectDevice     *nmtdev = NULL;
++    int                   i;
++    GHashTable           *devices_by_name;
++    char                 *name;
++    NMConnection         *conn;
++    NmtConnectConnection *nmtconn;
++    int                   sort_order;
++
++    devices_by_name = g_hash_table_new(nm_str_hash, g_str_equal);
++
++    for (i = 0; i < connections->len; i++) {
++        conn       = connections->pdata[i];
++        sort_order = get_sort_order_for_connection(conn);
++        if (sort_order == -1)
++            continue;
++
++        name = nm_connection_get_virtual_device_description(conn);
++        if (name)
++            nmtdev = g_hash_table_lookup(devices_by_name, name);
++        if (nmtdev)
++            g_free(name);
++        else {
++            nmtdev             = g_slice_new0(NmtConnectDevice);
++            nmtdev->name       = name ?: g_strdup("Unknown");
++            nmtdev->sort_order = sort_order;
++
++            g_hash_table_insert(devices_by_name, nmtdev->name, nmtdev);
++            nmt_devices = g_slist_prepend(nmt_devices, nmtdev);
++        }
++
++        nmtconn       = g_slice_new0(NmtConnectConnection);
++        nmtconn->name = nm_connection_get_id(conn);
++        nmtconn->conn = g_object_ref(conn);
++
++        nmtdev->conns = g_slist_insert_sorted(nmtdev->conns, nmtconn, sort_connections);
++    }
++
++    g_hash_table_destroy(devices_by_name);
++    return nmt_devices;
++}
++
++static GSList *
++append_nmt_devices_for_vpns(GSList *nmt_devices, const GPtrArray *connections)
++{
++    NmtConnectDevice     *nmtdev;
++    int                   i;
++    NMConnection         *conn;
++    NmtConnectConnection *nmtconn;
++
++    nmtdev             = g_slice_new0(NmtConnectDevice);
++    nmtdev->name       = g_strdup(_("VPN"));
++    nmtdev->sort_order = 100;
++
++    for (i = 0; i < connections->len; i++) {
++        conn = connections->pdata[i];
++        if (!nm_connection_is_type(conn, NM_SETTING_VPN_SETTING_NAME))
++            continue;
++
++        nmtconn       = g_slice_new0(NmtConnectConnection);
++        nmtconn->name = nm_connection_get_id(conn);
++        nmtconn->conn = g_object_ref(conn);
++
++        nmtdev->conns = g_slist_insert_sorted(nmtdev->conns, nmtconn, sort_connections);
++    }
++
++    if (nmtdev->conns)
++        nmt_devices = g_slist_prepend(nmt_devices, nmtdev);
++    else
++        nmt_connect_device_free(nmtdev);
++
++    return nmt_devices;
++}
++
++static int
++sort_nmt_devices(gconstpointer a, gconstpointer b)
++{
++    NmtConnectDevice *nmta = (NmtConnectDevice *) a;
++    NmtConnectDevice *nmtb = (NmtConnectDevice *) b;
++
++    if (nmta->sort_order != nmtb->sort_order)
++        return nmta->sort_order - nmtb->sort_order;
++
++    return strcmp(nmta->name, nmtb->name);
++}
++
++static NMActiveConnection *
++connection_find_ac(NMConnection *conn, const GPtrArray *acs)
++{
++    NMActiveConnection *ac;
++    NMRemoteConnection *ac_conn;
++    int                 i;
++
++    for (i = 0; i < acs->len; i++) {
++        ac      = acs->pdata[i];
++        ac_conn = nm_active_connection_get_connection(ac);
++
++        if (conn == NM_CONNECTION(ac_conn))
++            return ac;
++    }
++
++    return NULL;
++}
++
++static gboolean
++connection_matches(NmtConnectConnection *nmtconn, const char *needle)
++{
++    return nmt_utils_filter_match(nmtconn->name, needle)
++           || nmt_utils_filter_match(nmtconn->ssid, needle);
++}
++
++/* A network counts as "known" only if its profile has been activated
++ * successfully at least once (non-zero timestamp). A profile that only ever
++ * failed to connect still exists but is not treated as known. */
++static gboolean
++nmtconn_is_known(NmtConnectConnection *nmtconn)
++{
++    NMSettingConnection *s_con;
++
++    if (!nmtconn->conn)
++        return FALSE;
++
++    s_con = nm_connection_get_setting_connection(nmtconn->conn);
++    return s_con && nm_setting_connection_get_timestamp(s_con) > 0;
++}
++
++/* Whether joining this AP needs a passphrase or credentials. OWE ("enhanced
++ * open") encrypts without a secret, so it is treated as open. */
++static gboolean
++nmtconn_ap_is_protected(NMAccessPoint *ap)
++{
++    guint32 flags     = nm_access_point_get_flags(ap);
++    guint32 wpa_flags = nm_access_point_get_wpa_flags(ap);
++    guint32 rsn_flags = nm_access_point_get_rsn_flags(ap);
++    guint32 owe       = NM_802_11_AP_SEC_KEY_MGMT_OWE | NM_802_11_AP_SEC_KEY_MGMT_OWE_TM;
++
++    if ((wpa_flags & ~owe) || (rsn_flags & ~owe))
++        return TRUE;
++    /* WEP advertises only the privacy bit; OWE sets it too but is passwordless. */
++    return (flags & NM_802_11_AP_FLAGS_PRIVACY) && !(rsn_flags & owe);
++}
++
++static void
++append_section_header(NmtNewtListbox *listbox, const char *label)
++{
++    gs_free char *header = g_strdup_printf("  == %s ==", label);
++
++    nmt_newt_listbox_append(listbox, header, NULL);
++}
++
++#define NMT_CONNECT_ROW_RESERVE 36
++
++static void
++nmt_connect_connection_list_rebuild(NmtConnectConnectionList *list)
++{
++    NmtConnectConnectionListPrivate *priv    = NMT_CONNECT_CONNECTION_LIST_GET_PRIVATE(list);
++    NmtNewtListbox                  *listbox = NMT_NEWT_LISTBOX(list);
++    const GPtrArray                 *devices, *acs, *connections;
++    int                              max_width;
++    int                              screen_width, screen_height;
++    char                           **names, *row, active_col;
++    const char                      *strength_col, *security_col;
++    GSList                          *nmt_devices, *diter, *citer;
++    NmtConnectDevice                *nmtdev;
++    NmtConnectConnection            *nmtconn;
++    gboolean                         did_group;
++    int                              n_matches = 0;
++
++    g_slist_free_full(priv->nmt_devices, (GDestroyNotify) nmt_connect_device_free);
++    priv->nmt_devices = NULL;
++    nmt_newt_listbox_clear(listbox);
++
++    devices     = nm_client_get_devices(nm_client);
++    acs         = nm_client_get_active_connections(nm_client);
++    connections = nm_client_get_connections(nm_client);
++
++    nmt_devices = NULL;
++
++    names       = nm_device_disambiguate_names((NMDevice **) devices->pdata, devices->len);
++    nmt_devices = append_nmt_devices_for_devices(nmt_devices, devices, names, connections);
++    g_strfreev(names);
++
++    nmt_devices = append_nmt_devices_for_virtual_devices(nmt_devices, connections);
++    nmt_devices = append_nmt_devices_for_vpns(nmt_devices, connections);
++
++    nmt_devices = g_slist_sort(nmt_devices, sort_nmt_devices);
++
++    max_width = 0;
++    for (diter = nmt_devices; diter; diter = diter->next) {
++        nmtdev = diter->data;
++        for (citer = nmtdev->conns; citer; citer = citer->next) {
++            nmtconn = citer->data;
++
++            max_width = NM_MAX(max_width, nmt_newt_text_width(nmtconn->name));
++        }
++    }
++
++    newtGetScreenSize(&screen_width, &screen_height);
++    max_width = NM_MIN(max_width, NM_MAX(screen_width - NMT_CONNECT_ROW_RESERVE, 16));
++
++    did_group = FALSE;
++    for (diter = nmt_devices; diter; diter = diter->next) {
++        gboolean show_split;
++        gboolean known_header_done = FALSE;
++        gboolean other_header_done = FALSE;
++        gboolean dev_matches       = FALSE;
++
++        nmtdev = diter->data;
++
++        for (citer = nmtdev->conns; citer; citer = citer->next) {
++            if (connection_matches(citer->data, priv->filter_text)) {
++                dev_matches = TRUE;
++                break;
++            }
++        }
++        if (!dev_matches)
++            continue;
++
++        /* Label the sections on Wi-Fi devices even when only one kind is
++         * present, so it is always clear whether a network is known. */
++        show_split = nmtdev->device && NM_IS_DEVICE_WIFI(nmtdev->device);
++
++        if (did_group)
++            nmt_newt_listbox_append(listbox, "", NULL);
++        nmt_newt_listbox_append(listbox, nmtdev->name, NULL);
++        did_group = TRUE;
++
++        for (citer = nmtdev->conns; citer; citer = citer->next) {
++            gs_free char *name = NULL;
++
++            nmtconn = citer->data;
++
++            if (!connection_matches(nmtconn, priv->filter_text))
++                continue;
++
++            /* sort_connections() keeps known connections (timestamp descending)
++             * ahead of never-activated ones and access points, so each section is
++             * contiguous and its header can be emitted lazily on first sight. */
++            if (show_split && !known_header_done && nmtconn_is_known(nmtconn)) {
++                append_section_header(listbox, _("Known networks"));
++                known_header_done = TRUE;
++            }
++            if (show_split && !other_header_done && !nmtconn_is_known(nmtconn)) {
++                if (known_header_done)
++                    nmt_newt_listbox_append(listbox, "", NULL);
++                append_section_header(listbox, _("Other networks"));
++                other_header_done = TRUE;
++            }
++
++            if (nmtconn->conn)
++                nmtconn->active = connection_find_ac(nmtconn->conn, acs);
++            if (nmtconn->active) {
++                g_object_ref(nmtconn->active);
++                active_col = '*';
++            } else
++                active_col = ' ';
++
++            if (nmtconn->ap) {
++                guint8 strength = nm_access_point_get_strength(nmtconn->ap);
++
++                strength_col = nmc_wifi_strength_bars(strength);
++                security_col = nmc_wifi_security_icon(nmtconn_ap_is_protected(nmtconn->ap));
++            } else {
++                strength_col = NULL;
++                security_col = NULL;
++            }
++
++            name = nmt_newt_text_truncate(nmtconn->name, max_width);
++
++            row = g_strdup_printf("%c %s%-*s%s%s%s%s",
++                                  active_col,
++                                  name,
++                                  (int) (max_width - nmt_newt_text_width(name)),
++                                  "",
++                                  strength_col ? " " : "",
++                                  strength_col ?: "",
++                                  security_col ? " " : "",
++                                  security_col ?: "");
++
++            nmt_newt_listbox_append(listbox, row, nmtconn);
++            g_free(row);
++            n_matches++;
++        }
++    }
++
++    priv->nmt_devices = nmt_devices;
++    priv->match_count = n_matches;
++
++    g_object_notify(G_OBJECT(listbox), "active");
++    g_object_notify(G_OBJECT(listbox), "active-key");
++}
++
++void
++nmt_connect_connection_list_set_filter_text(NmtConnectConnectionList *list, const char *text)
++{
++    NmtConnectConnectionListPrivate *priv = NMT_CONNECT_CONNECTION_LIST_GET_PRIVATE(list);
++
++    if (nm_streq0(text, priv->filter_text))
++        return;
++
++    g_free(priv->filter_text);
++    priv->filter_text = g_strdup(text);
++    nmt_connect_connection_list_rebuild(list);
++}
++
++int
++nmt_connect_connection_list_get_match_count(NmtConnectConnectionList *list)
++{
++    return NMT_CONNECT_CONNECTION_LIST_GET_PRIVATE(list)->match_count;
++}
++
++static void
++rebuild_on_property_changed(GObject *object, GParamSpec *spec, gpointer list)
++{
++    nmt_connect_connection_list_rebuild(list);
++}
++
++static void
++nmt_connect_connection_list_constructed(GObject *object)
++{
++    NmtConnectConnectionList *list = NMT_CONNECT_CONNECTION_LIST(object);
++
++    g_signal_connect(nm_client,
++                     "notify::" NM_CLIENT_ACTIVE_CONNECTIONS,
++                     G_CALLBACK(rebuild_on_property_changed),
++                     list);
++    g_signal_connect(nm_client,
++                     "notify::" NM_CLIENT_CONNECTIONS,
++                     G_CALLBACK(rebuild_on_property_changed),
++                     list);
++    g_signal_connect(nm_client,
++                     "notify::" NM_CLIENT_DEVICES,
++                     G_CALLBACK(rebuild_on_property_changed),
++                     list);
++
++    nmt_connect_connection_list_rebuild(list);
++
++    G_OBJECT_CLASS(nmt_connect_connection_list_parent_class)->constructed(object);
++}
++
++static void
++nmt_connect_connection_list_finalize(GObject *object)
++{
++    NmtConnectConnectionListPrivate *priv = NMT_CONNECT_CONNECTION_LIST_GET_PRIVATE(object);
++
++    nmt_newt_form_remove_resize_callback(rebuild_on_screen_resize, object);
++
++    g_slist_free_full(priv->nmt_devices, (GDestroyNotify) nmt_connect_device_free);
++    nm_clear_g_free(&priv->filter_text);
++
++    g_signal_handlers_disconnect_by_func(nm_client,
++                                         G_CALLBACK(rebuild_on_property_changed),
++                                         object);
++
++    G_OBJECT_CLASS(nmt_connect_connection_list_parent_class)->finalize(object);
++}
++
++static void
++nmt_connect_connection_list_class_init(NmtConnectConnectionListClass *list_class)
++{
++    GObjectClass *object_class = G_OBJECT_CLASS(list_class);
++
++    g_type_class_add_private(list_class, sizeof(NmtConnectConnectionListPrivate));
++
++    /* virtual methods */
++    object_class->constructed = nmt_connect_connection_list_constructed;
++    object_class->finalize    = nmt_connect_connection_list_finalize;
++}
++
++/**
++ * nmt_connect_connection_list_get_connection:
++ * @list: an #NmtConnectConnectionList
++ * @identifier: a connection ID or UUID, or device name
++ * @connection: (out) (transfer none): the #NMConnection to be activated
++ * @device: (out) (transfer none): the #NMDevice to activate @connection on
++ * @specific_object: (out) (transfer none): the "specific object" to connect to
++ * @active: (out) (transfer none): the #NMActiveConnection corresponding
++ *   to the selection, if any.
++ *
++ * Gets information about the indicated connection.
++ *
++ * Returns: %TRUE if there was a match, %FALSE if not.
++ */
++gboolean
++nmt_connect_connection_list_get_connection(NmtConnectConnectionList *list,
++                                           const char               *identifier,
++                                           NMConnection            **connection,
++                                           NMDevice                **device,
++                                           NMObject                **specific_object,
++                                           NMActiveConnection      **active)
++{
++    NmtConnectConnectionListPrivate *priv = NMT_CONNECT_CONNECTION_LIST_GET_PRIVATE(list);
++    GSList                          *diter, *citer;
++    NmtConnectDevice                *nmtdev;
++    NmtConnectConnection            *nmtconn = NULL;
++    NMConnection                    *conn    = NULL;
++
++    g_return_val_if_fail(identifier, FALSE);
++
++    if (nm_utils_is_uuid(identifier))
++        conn = NM_CONNECTION(nm_client_get_connection_by_uuid(nm_client, identifier));
++    if (!conn)
++        conn = NM_CONNECTION(nm_client_get_connection_by_id(nm_client, identifier));
++
++    for (diter = priv->nmt_devices; diter; diter = diter->next) {
++        nmtdev = diter->data;
++        if (!nmtdev->conns)
++            continue;
++
++        for (citer = nmtdev->conns; citer; citer = citer->next) {
++            nmtconn = citer->data;
++            if (conn) {
++                if (conn == nmtconn->conn)
++                    goto found;
++            } else if (nm_streq0(identifier, nmtconn->ssid))
++                goto found;
++        }
++
++        if (!conn && nmtdev->device
++            && nm_streq0(identifier, nm_device_get_ip_iface(nmtdev->device))) {
++            nmtconn = nmtdev->conns->data;
++            goto found;
++        }
++    }
++
++    return FALSE;
++
++found:
++    if (connection)
++        *connection = nmtconn->conn;
++    if (device)
++        *device = nmtconn->device;
++    if (specific_object)
++        *specific_object = NM_OBJECT(nmtconn->ap);
++    if (active)
++        *active = nmtconn->active;
++
++    return TRUE;
++}
++
++/**
++ * nmt_connect_connection_list_get_selection:
++ * @list: an #NmtConnectConnectionList
++ * @connection: (out) (transfer none): the #NMConnection to be activated
++ * @device: (out) (transfer none): the #NMDevice to activate @connection on
++ * @specific_object: (out) (transfer none): the "specific object" to connect to
++ * @active: (out) (transfer none): the #NMActiveConnection corresponding
++ *   to the selection, if any.
++ *
++ * Gets information about the selected row.
++ *
++ * Returns: %TRUE if there is a selection, %FALSE if not.
++ */
++gboolean
++nmt_connect_connection_list_get_selection(NmtConnectConnectionList *list,
++                                          NMConnection            **connection,
++                                          NMDevice                **device,
++                                          NMObject                **specific_object,
++                                          NMActiveConnection      **active)
++{
++    NmtConnectConnection *nmtconn;
++
++    nmtconn = nmt_newt_listbox_get_active_key(NMT_NEWT_LISTBOX(list));
++    if (!nmtconn)
++        return FALSE;
++
++    if (connection)
++        *connection = nmtconn->conn;
++    if (device)
++        *device = nmtconn->device;
++    if (specific_object)
++        *specific_object = NM_OBJECT(nmtconn->ap);
++    if (active)
++        *active = nmtconn->active;
++
++    return TRUE;
++}
+diff '--color=auto' -urpN networkmanager-9999.orig/src/nmtui/nmt-connect-connection-list.c.rej networkmanager-9999/src/nmtui/nmt-connect-connection-list.c.rej
+--- networkmanager-9999.orig/src/nmtui/nmt-connect-connection-list.c.rej	1969-12-31 16:00:00.000000000 -0800
++++ networkmanager-9999/src/nmtui/nmt-connect-connection-list.c.rej	2026-12-18 06:49:18.619243993 -0800
+@@ -0,0 +1,108 @@
++--- src/nmtui/nmt-connect-connection-list.c	2026-09-22 17:19:31.393702586 -0700
+++++ src/nmtui/nmt-connect-connection-list.c	2026-09-22 17:22:48.854143446 -0700
++@@ -494,13 +495,30 @@ append_section_header(NmtNewtListbox *li
++     nmt_newt_listbox_append(listbox, header, NULL);
++ }
++ 
+++static int
+++get_max_name_disp(void)
+++{
+++    struct winsize ws;
+++    int cols = 80;
+++    if (ioctl(STDOUT_FILENO, TIOCGWINSZ, &ws) == 0 && ws.ws_col > 0)
+++        cols = ws.ws_col;
+++
+++    // overhead: " * " + " [WPA2 5G] " ~ 20 chars
+++    // 80 col vga -> 80-8-20=52
+++    // 236 col kms -> 236-8-20=208
+++    int max = cols - 28;
+++    if (max < 18) max = 18;
+++    if (max > 192) max = 192;
+++    return max;
+++}
+++
++ static void
++ nmt_connect_connection_list_rebuild(NmtConnectConnectionList *list)
++ {
++     NmtConnectConnectionListPrivate *priv    = NMT_CONNECT_CONNECTION_LIST_GET_PRIVATE(list);
++     NmtNewtListbox                  *listbox = NMT_NEWT_LISTBOX(list);
++     const GPtrArray                 *devices, *acs, *connections;
++-    int                              max_width;
+++    int                              max_width = 0;
++     char                           **names, *row, active_col;
++     const char                      *strength_col, *security_col;
++     GSList                          *nmt_devices, *diter, *citer;
++@@ -529,16 +548,6 @@ nmt_connect_connection_list_rebuild(NmtC
++ 
++     nmt_devices = g_slist_sort(nmt_devices, sort_nmt_devices);
++ 
++-    max_width = 0;
++-    for (diter = nmt_devices; diter; diter = diter->next) {
++-        nmtdev = diter->data;
++-        for (citer = nmtdev->conns; citer; citer = citer->next) {
++-            nmtconn = citer->data;
++-
++-            max_width = NM_MAX(max_width, nmt_newt_text_width(nmtconn->name));
++-        }
++-    }
++-
++     did_group = FALSE;
++     for (diter = nmt_devices; diter; diter = diter->next) {
++         gboolean show_split;
++@@ -594,25 +603,43 @@ nmt_connect_connection_list_rebuild(NmtC
++             } else
++                 active_col = ' ';
++ 
++-            if (nmtconn->ap) {
++-                guint8 strength = nm_access_point_get_strength(nmtconn->ap);
++ 
++-                strength_col = nmc_wifi_strength_bars(strength);
+++            if (nmtconn->ap) {
+++                strength_col = nmc_wifi_strength_bars(nm_access_point_get_strength(nmtconn->ap));
++                 security_col = nmc_wifi_security_icon(nmtconn_ap_is_protected(nmtconn->ap));
+++                guint32 freq = nm_access_point_get_frequency(nmtconn->ap);
+++                speed_col = nmc_wifi_speed_emoji(freq); // never NULL now
++             } else {
++-                strength_col = NULL;
++-                security_col = NULL;
+++                strength_col = "";
+++                security_col = "";
+++                speed_col = "";
+++            }
+++
+++            int max_name_disp = get_max_name_disp();
+++            char *name_print = nmtconn->name;
+++            int name_disp = nmt_newt_text_width(nmtconn->name);
+++            if (name_disp > max_name_disp) {
+++                char *q = nmtconn->name;
+++                int w=0;
+++                while (*q && w < max_name_disp) {
+++                    gunichar ch = g_utf8_get_char(q);
+++                    w += g_unichar_iswide(ch) ? 2 : 1;
+++                    if (w > max_name_disp) break;
+++                    q = g_utf8_next_char(q);
+++                }
+++                name_print = g_strndup(nmtconn->name, q - nmtconn->name);
+++                name_disp = max_name_disp;
++             }
++ 
++-            row = g_strdup_printf("%c %s%-*s%s%s%s%s",
+++            row = g_strdup_printf("%c %-*.*s %s %s %s",
++                                   active_col,
++-                                  nmtconn->name,
++-                                  (int) (max_width - nmt_newt_text_width(nmtconn->name)),
++-                                  "",
++-                                  strength_col ? " " : "",
++-                                  strength_col ?: "",
++-                                  security_col ? " " : "",
++-                                  security_col ?: "");
+++                                  max_name_disp, max_name_disp, name_print,
+++                                  strength_col,
+++                                  security_col,
+++                                  speed_col); // no ?: needed, never NULL
+++
+++            if (name_print != nmtconn->name) g_free(name_print);
+++            // DO NOT g_strchomp - that kills the 40
++ 
++             nmt_newt_listbox_append(listbox, row, nmtconn);
++             g_free(row);
