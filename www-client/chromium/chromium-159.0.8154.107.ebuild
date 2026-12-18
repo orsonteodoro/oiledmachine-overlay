@@ -2857,9 +2857,11 @@ einfo "PATH:  ${PATH} (After)"
 }
 
 setup_vendored_rust_paths_pre() {
-	export RUSTC="/usr/share/chromium/${PV}/toolchain/rust/bin/rustc"
+	local base_path="/usr/share/chromium/${PV}/toolchain/rust"
+	export RUSTC="${base_path}/bin/rustc"
 	export RUST_TYPE="vendored"
 	export RUST_SLOT="${RUST_SLOT_VENDORED}" # Check every bump
+	export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
 
 	# Sanitize/isolate before adding
 	PATH=$(echo "${PATH}" | tr ":" $'\n' | sed -e "/rust-toolchain/d" | tr $'\n' ":")
@@ -2867,15 +2869,17 @@ setup_vendored_rust_paths_pre() {
 	PATH=$(echo "${PATH}" | tr ":" $'\n' | sed -e "/rust-bin/d" | tr $'\n' ":")
 
 einfo "PATH:  ${PATH} (Before)"
-	export PATH="${BROOT}${CHROMIUM_TOOLCHAIN_PREFIX}/rust/bin:${PATH}"
+	export PATH="${base_path}/bin:${PATH}"
 	export PATH=$(echo "${PATH}" | sed -E -e "s|[:]+|:|g" -e "s|[:]$||g" -e "s|^[:]||g") # Sanitize
 einfo "PATH:  ${PATH} (After)"
 }
 
 setup_vendored_rust_paths() {
-	export RUSTC="${S}/third_party/rust-toolchain/bin/rustc"
+	local base_path="${S}/third_party/rust-toolchain"
+	export RUSTC="${base_path}/bin/rustc"
 	export RUST_TYPE="vendored"
 	export RUST_SLOT="${RUST_SLOT_VENDORED}" # Check every bump
+	export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
 
 	# Sanitize/isolate before adding
 	PATH=$(echo "${PATH}" | tr ":" $'\n' | sed -e "/rust-toolchain/d" | tr $'\n' ":")
@@ -2883,7 +2887,7 @@ setup_vendored_rust_paths() {
 	PATH=$(echo "${PATH}" | tr ":" $'\n' | sed -e "/rust-bin/d" | tr $'\n' ":")
 
 einfo "PATH:  ${PATH} (Before)"
-	export PATH="${S}/third_party/rust-toolchain/bin:${PATH}"
+	export PATH="${base_path}/bin:${PATH}"
 	export PATH=$(echo "${PATH}" | sed -E -e "s|[:]+|:|g" -e "s|[:]$||g" -e "s|^[:]||g") # Sanitize
 einfo "PATH:  ${PATH} (After)"
 }
@@ -2967,15 +2971,19 @@ eerror "Missing rustc-dev for vendored rust"
 setup_system_rust_paths() {
 einfo "RUST_VER:  ${RUST_VER}"
 	if has_version "~dev-lang/rust-${RUST_VER}" ; then
-		export PATH="${BROOT}/usr/lib/rust/${RUST_VER}/bin:${PATH}"
-		export RUSTC="${BROOT}/usr/lib/rust/${RUST_VER}/bin/rustc"
+		local base_path="${BROOT}/usr/lib/rust/${RUST_VER}"
+		export PATH="${base_path}/bin:${PATH}"
+		export RUSTC="${base_path}/bin/rustc"
 		export RUST_TYPE="source"
 		export RUST_SLOT="${RUST_VER}"
+		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
 	elif has_version "~dev-lang/rust-bin-${RUST_VER}" ; then
-		export PATH="${BROOT}/opt/rust-bin-${RUST_VER}/bin:${PATH}"
-		export RUSTC="${BROOT}/opt/rust-bin-${RUST_VER}/bin/rustc"
+		local base_path="${BROOT}/opt/rust-bin-${RUST_VER}"
+		export PATH="${base_path}/bin:${PATH}"
+		export RUSTC="${base_path}/bin/rustc"
 		export RUST_TYPE="binary"
 		export RUST_SLOT="${RUST_VER}"
+		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
 	fi
 	if use system-rust && [[ -z "${RUSTC}" ]] ; then
 eerror
@@ -6019,7 +6027,7 @@ eerror
 
 # This function replaces get_rust_prefix().
 # Do not use the rust.eclass to avoid *DEPENDs issues.
-get_rust_sysroot_absolute() {
+get_rust_base_path() {
 	[[ -z "${RUST_SLOT}" ]] && die "QA:  RUST_SLOT is not initalized."
 	if [[ "${RUST_TYPE}" == "binary" ]] ; then
 		echo "${BROOT}/opt/rust-bin-${RUST_SLOT}"
@@ -6165,7 +6173,7 @@ eerror "QA:  Update LLVM_SLOT in setup_system_clang_paths()"
 		"clang_base_path=\"${EPREFIX}/usr/\""
 		"custom_toolchain=\"//build/toolchain/linux/unbundle:default\""
 		"rust_bindgen_root=\"${EPREFIX}/usr/\""
-		"rust_sysroot_absolute=\"$(get_rust_sysroot_absolute)\""
+		"rust_sysroot_absolute=\"$(get_rust_base_path)\""
 		"rustc_version=\"${RUST_SLOT}\""
 
 	# Silenced
@@ -9210,18 +9218,17 @@ einfo "Building Crubit"
 		export CARGO_TARGET_DIR=target
 		export RUSTC_BOOTSTRAP=1
 
-		local prefix=""
+		local base_path=""
 		if use system-rust && has_version "~dev-lang/rust-${RUST_VER}" ; then
-			prefix="${BROOT}/usr/lib/rust/${RUST_VER}"
+			base_path="${BROOT}/usr/lib/rust/${RUST_VER}"
 		elif use system-rust && has_version "~dev-lang/rust-bin-${RUST_VER}" ; then
-			prefix="${BROOT}/opt/rust-bin-${RUST_VER}"
+			base_path="${BROOT}/opt/rust-bin-${RUST_VER}"
 		else
-			prefix="${BROOT}/usr/share/chromium/${PV}/toolchain/rust"
+			base_path="${BROOT}/usr/share/chromium/${PV}/toolchain/rust"
 		fi
 
-		export LD_LIBRARY_PATH="${prefix}/lib:${LD_LIBRARY_PATH}"
-		RUSTFLAGS+=" -L native=${prefix}/lib"
-		RUSTFLAGS+=" -C link-arg=-Wl,-rpath,${prefix}/lib"
+		RUSTFLAGS+=" -L native=${base_path}/lib"
+		RUSTFLAGS+=" -C link-arg=-Wl,-rpath,${base_path}/lib"
 		RUSTFLAGS+=" -C link-args=-Wl,-z,origin"
 		RUSTFLAGS+=" -C link-args=-Wl,-rpath,${rustc_libs}"
 		export RUSTFLAGS
