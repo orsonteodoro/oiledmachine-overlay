@@ -11,7 +11,7 @@ inherit secure-version
 CFLAGS_HARDENED_USE_CASES="security-critical untrusted-data sensitive-data"
 RUST_MAX_VER="${RUST_LLVM_LIVE_PV}"
 RUST_MIN_VER="${RUST_LLVM_LIVE_PV}"
-RUST_VER="${RUST_MAX_VER}"
+RUST_PV="${RUST_MAX_VER}"
 RUSTFLAGS_HARDENED_USE_CASES="security-critical untrusted-data sensitive-data"
 
 DISABLED_CRATES="
@@ -563,7 +563,7 @@ SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~loong ~ppc64"
 IUSE+="
 azure dist-client dist-server gcs memcached redis s3 webdav
-ebuild_revision_2
+ebuild_revision_3
 "
 
 BDEPEND="virtual/pkgconfig"
@@ -647,22 +647,19 @@ src_unpack() {
 
 src_configure() {
 	chkl_check_many_timestamps
+
+	if has_version "~dev-lang/rust-${RUST_PV}" ; then
+		local base_path="${BROOT}/usr/lib/rust/${RUST_PV}"
+		export PATH="${base_path}/bin:${PATH}"
+		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
+	elif has_version "~dev-lang/rust-bin-${RUST_PV}" ; then
+		local base_path="${BROOT}/opt/rust-bin-${RUST_PV}"
+		export PATH="${base_path}/bin:${PATH}"
+		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
+	fi
+
 	cflags-hardened_append		# For *-sys crates
 	rustflags-hardened_append	# For retpoline/cet, int overflow mitigation
-
-	if has_version "~dev-lang/rust-${RUST_VER}" ; then
-		export PATH="${BROOT}/usr/lib/rust/${RUST_VER}/bin:${PATH}"
-		export RUSTC="${BROOT}/usr/lib/rust/${RUST_VER}/bin/rustc"
-		export RUST_TYPE="source"
-		export RUST_SLOT="${RUST_VER}"
-		export LD_LIBRARY_PATH="${BROOT}/usr/lib/rust/${RUST_VER}/lib:${LD_LIBRARY_PATH}"
-	elif has_version "~dev-lang/rust-bin-${RUST_VER}" ; then
-		export PATH="${BROOT}/opt/rust-bin-${RUST_VER}/bin:${PATH}"
-		export RUSTC="${BROOT}/opt/rust-bin-${RUST_VER}/bin/rustc"
-		export RUST_TYPE="binary"
-		export RUST_SLOT="${RUST_VER}"
-		export LD_LIBRARY_PATH="${BROOT}/opt/rust-bin-${RUST_VER}/lib:${LD_LIBRARY_PATH}"
-	fi
 
 	local myfeatures=(
 		$(usev azure)
