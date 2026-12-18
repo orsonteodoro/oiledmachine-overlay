@@ -3,7 +3,10 @@
 
 EAPI=8
 
-# For the latest tagged release, see https://github.com/git/git/tags
+# For the latest tagged release, see
+# https://gitlab.com/git-scm/git/-/tags
+# https://github.com/git/git/tags
+# https://git-scm.com/				# For latest official release version
 
 # Live ebuilds or git modules with no https (MITM attack) are assumed untrusted.
 # Added retpoline for passwords.
@@ -29,7 +32,7 @@ CHKL_TIMESTAMPS=(
 )
 
 # bug #329479: git-remote-testgit is not multiple-version aware
-PYTHON_COMPAT=( python3_{10..14} )
+PYTHON_COMPAT=( python3_{11..14} )
 CARGO_OPTIONAL=1
 inherit cargo cflags-hardened chkl flag-o-matic toolchain-funcs perl-module shell-completion
 inherit optfeature plocale python-single-r1 secure-version systemd meson
