@@ -106,6 +106,9 @@ Compilers and interpreters used in this overlay
 | Node.js 22                        | Available                             | F43 (22.22.1), F45 (22.23.1), Nunstable (22.23.5), U26 (22.22.1)                       | 1w ago                      |
 | Node.js 24 [D]                    | Fully supported                       | F43 (24.14.1), F44 (24.18.0), F45 (24.18.0), Nunstable (24.22.2)                       | 1w ago                      |
 | Node.js 26                        | Available                             | Nunstable (26.13.1)                                                                    | 1w ago                      |
+| Perl 5.44.0 [D]                   | Fully supported                       | F45 (5.44.0)                                                                           | 5m ago                      |
+| Perl 5.42.3                       | Not supported                         | F43 (5.42.3), F44 (5.42.3), Nunstable (5.42.3)                                         | 5m ago                      |
+| Perl 5.40.5                       | Not supported                         | D13 (5.40.1), U26 (5.40.1)                                                             | 5m ago                      |
 | PyPy:2.7                          | Not supported                         | F43 (7.3.23), F44 (7.3.23), F45 (7.3.23), G (8.0.1), Nunstable (7.3.19)                | 1m ago                      |
 | PyPy:3.9                          | Not supported                         | D12 (7.3.11)                                                                           | 2y ago                      |
 | PyPy:3.10                         | Not supported                         | Nunstable (7.3.19)                                                                     | 1y ago                      |
