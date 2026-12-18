@@ -70,7 +70,7 @@ LICENSE="
 	Vercel-Legal
 	Vercel-Privacy-Policy
 "
-IUSE+=" ebuild_revision_11"
+IUSE+=" ebuild_revision_12"
 SLOT="0"
 DEPEND+="
 "
@@ -167,6 +167,17 @@ src_configure() {
 	filter-flags "-fuse-ld=*"
 
 	append-flags "-fuse-ld=lld"
+
+# TODO
+#	if has_version "~dev-lang/rust-${RUST_PV}" ; then
+#		local base_path="${BROOT}/usr/lib/rust/${RUST_PV}"
+#		export PATH="${base_path}/bin:${PATH}"
+#		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
+#	elif has_version "~dev-lang/rust-bin-${RUST_PV}" ; then
+#		local base_path="${BROOT}/opt/rust-bin-${RUST_PV}"
+#		export PATH="${base_path}/bin:${PATH}"
+#		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
+#	fi
 
 	RUSTFLAGS+=" -L "$(realpath "${HOME}/.rustup/toolchains/${RUST_PV}-"*"-unknown-linux-gnu/lib/rustlib/wasm32-wasip2/lib")
 
