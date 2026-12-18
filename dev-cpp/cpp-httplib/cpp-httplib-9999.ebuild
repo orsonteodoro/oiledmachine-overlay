@@ -22,10 +22,10 @@ DESCRIPTION="C++ HTTP/HTTPS server and client library"
 HOMEPAGE="https://github.com/yhirose/cpp-httplib/"
 
 if [[ "${PV}" == *9999* ]] ; then
-	INTERNAL_VERSION="0.70.0" # See httplib.h
+	INTERNAL_VERSION="0.71.0" # See httplib.h
 	SUBSLOT=$(ver_cut "1-2" "${INTERNAL_VERSION}")
 	SLOT="0/${SUBSLOT}"
-	FALLBACK_COMMIT="379e0f96abf0631c00df4e1675f7ae95015cdbcf"
+	FALLBACK_COMMIT="82d0e2ba0960a0dca6c419d5ca532247c0ce5c07"
 	EGIT_REPO_URI="https://github.com/yhirose/${PN}.git"
 	EGIT_BRANCH="master"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -45,7 +45,7 @@ LICENSE="MIT"
 
 IUSE+="
 brotli mbedtls ssl test zlib zstd
-ebuild_revision_15
+ebuild_revision_16
 "
 REQUIRED_USE="test? ( brotli zlib zstd )"
 RESTRICT="!test? ( test )"
