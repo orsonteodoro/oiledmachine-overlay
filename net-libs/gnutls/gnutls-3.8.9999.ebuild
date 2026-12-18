@@ -29,8 +29,8 @@ DESCRIPTION="Secure communications library implementing the SSL, TLS and DTLS pr
 HOMEPAGE="https://www.gnutls.org/"
 
 if [[ "${PV}" =~ "9999" ]] ; then
-	INTERNAL_PV="3.8.13"
-	FALLBACK_COMMIT="b70f2f47d3bf3d57a4fdcf5fc42c73b8228438f0"
+	INTERNAL_PV="3.8.14" # See configure.ac
+	FALLBACK_COMMIT="09b0893e9c4c459168a6b05f926e4fc00280311d"
 	EGIT_BRANCH="master"
 	EGIT_REPO_URI="https://gitlab.com/gnutls/gnutls.git"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
