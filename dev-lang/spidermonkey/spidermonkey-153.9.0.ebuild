@@ -27,8 +27,11 @@ VULNERABILITIES_FIXED=(
 FIREFOX_PATCHSET="firefox-${PV%%.*}esr-patches-08.tar.xz"
 SPIDERMONKEY_PATCHSET="spidermonkey-153-patches-01.tar.xz"
 
+inherit secure-version
+
 RUST_MAX_VER="${RUST_LLVM_LIVE_PV}"
 RUST_MIN_VER="${RUST_LLVM_LIVE_PV}"
+RUST_PV="${RUST_MAX_VER}"
 RUST_NEEDS_LLVM=1 # Prune rustc for unused LLVM slots
 
 PYTHON_COMPAT=( "python3_"{11..14} )
@@ -109,7 +112,10 @@ LICENSE="
 SLOT="$(ver_cut 1)/${PV}"
 KEYWORDS="~amd64 ~arm ~arm64 ~loong ~ppc ~ppc64 ~riscv ~x86"
 
-IUSE="clang cpu_flags_arm_neon debug +jit test"
+IUSE="
+clang cpu_flags_arm_neon debug +jit test
+ebuild_revision_2
+"
 
 #RESTRICT="test"
 RESTRICT="
@@ -425,6 +431,16 @@ src_configure() {
 	if check-compiler-switch_is_flavor_slot_changed ; then
 einfo "Detected compiler switch.  Disabling LTO."
 		filter-lto
+	fi
+
+	if has_version "~dev-lang/rust-${RUST_PV}" ; then
+		local base_path="${BROOT}/usr/lib/rust/${RUST_PV}"
+		export PATH="${base_path}/bin:${PATH}"
+		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
+	elif has_version "~dev-lang/rust-bin-${RUST_PV}" ; then
+		local base_path="${BROOT}/opt/rust-bin-${RUST_PV}"
+		export PATH="${base_path}/bin:${PATH}"
+		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
 	fi
 
 	chkl_check_many_timestamps
