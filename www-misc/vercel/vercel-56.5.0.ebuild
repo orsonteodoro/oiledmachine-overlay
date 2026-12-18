@@ -27,7 +27,8 @@ PNPM_SLOT="9"
 PNPM_TARBALL="${MY_P}.tar.gz"
 RUST_MAX_VER="${RUST_LLVM_LIVE_PV}"
 RUST_MIN_VER="${RUST_LLVM_LIVE_PV}" # See https://github.com/vercel/vercel/blob/vercel%4056.5.0/.github/workflows/release.yml#L48
-RUST_PV="${RUST_LLVM_LIVE_INTERNAL_VERSION}"
+RUST_VER="${RUST_MAX_VER}" # 9999
+RUST_PV="${RUST_LLVM_LIVE_INTERNAL_VERSION}" # 1.102.0
 RUST_EXPECTED_TIMESTAMP=${RUST_LLVM_LIVE_UNIX_TIMESTAMP}
 
 LLVM_SLOT=${RUST_LLVM_LIVE_SLOT}
@@ -87,8 +88,8 @@ BDEPEND+="
 	llvm-core/lld:${LLVM_SLOT}
 	sys-apps/pnpm:${PNPM_SLOT}
 	|| (
-		dev-lang/rust-bin:${RUST_PV}
-		dev-lang/rust:${RUST_PV}
+		dev-lang/rust-bin:${RUST_VER}
+		dev-lang/rust:${RUST_VER}
 	)
 "
 RESTRICT="mirror"
@@ -132,6 +133,8 @@ src_unpack() {
 	edo rustup override set ${RUST_PV}
 	edo rustup install ${RUST_PV}
 	edo rustup target add wasm32-wasip2
+
+	# We are using the Rust from the path below, not the system's Rust.
 	export PATH=$(realpath "${HOME}/.rustup/toolchains/${RUST_PV}-"*"-unknown-linux-gnu/bin")":${PATH}"
 
 echo # Insert new line
@@ -167,17 +170,6 @@ src_configure() {
 	filter-flags "-fuse-ld=*"
 
 	append-flags "-fuse-ld=lld"
-
-# TODO
-#	if has_version "~dev-lang/rust-${RUST_PV}" ; then
-#		local base_path="${BROOT}/usr/lib/rust/${RUST_PV}"
-#		export PATH="${base_path}/bin:${PATH}"
-#		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
-#	elif has_version "~dev-lang/rust-bin-${RUST_PV}" ; then
-#		local base_path="${BROOT}/opt/rust-bin-${RUST_PV}"
-#		export PATH="${base_path}/bin:${PATH}"
-#		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
-#	fi
 
 	RUSTFLAGS+=" -L "$(realpath "${HOME}/.rustup/toolchains/${RUST_PV}-"*"-unknown-linux-gnu/lib/rustlib/wasm32-wasip2/lib")
 
