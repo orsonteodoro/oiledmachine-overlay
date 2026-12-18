@@ -28,7 +28,7 @@ inherit cflags-hardened check-compiler-switch chkl edo flag-o-matic multilib mul
 # On version updates, make sure to read the forum (https://sqlite.org/forum/forum)
 # for hints regarding test failures, backports, etc.
 if [[ "${PV}" == "9999" && "${VCS}" == "git" ]] ; then
-	FALLBACK_COMMIT="453b6dfb15ca949c0105d961cedc39eb39686142"
+	FALLBACK_COMMIT="37a65cefd854017aac2270e681cf04cc83a5d4ac"
 	EGIT_BRANCH="master"
 	EGIT_CHECKOUT_DIR="${WORKDIR}/${PN}"
 	EGIT_REPO_URI="https://github.com/sqlite/sqlite.git"
@@ -66,7 +66,7 @@ RESTRICT="
 SLOT="3"
 IUSE+="
 debug doc icu +readline static-libs tcl test test-full tools
-ebuild_revision_34
+ebuild_revision_36
 "
 REQUIRED_USE="
 	pgo? (
