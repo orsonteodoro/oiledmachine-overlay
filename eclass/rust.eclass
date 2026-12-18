@@ -48,6 +48,8 @@ case ${EAPI} in
 	*) die "${ECLASS}: EAPI ${EAPI:-0} not supported" ;;
 esac
 
+# This file contains AI suggested changes.
+
 if [[ -z ${_RUST_ECLASS} ]]; then
 _RUST_ECLASS=1
 
@@ -633,6 +635,16 @@ rust_pkg_setup() {
 		RUSTC="${prefix}bin/rustc"
 		export CARGO RUSTC
 		einfo "Using Rust ${RUST_SLOT} (${RUST_TYPE})"
+
+	# AI suggested change:
+	# Prevent:
+	# failed to run rustc: /opt/rust-bin-1.100.1/bin/rustc: error while loading shared libraries: libLLVM.so.23.1-rust-1.100.1-stable: cannot open shared object file: No such file or directory
+		if [[ -n "${RUSTC}" ]]; then
+			local rust_prefix="${RUSTC%/bin/rustc}"
+			if [[ -d "${rust_prefix}/lib" ]]; then
+				export LD_LIBRARY_PATH="${rust_prefix}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+			fi
+		fi
 	fi
 }
 
