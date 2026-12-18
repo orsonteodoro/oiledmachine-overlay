@@ -141,8 +141,9 @@ Compilers and interpreters used in this overlay
 [3a] The oldest slot is typically LTS and the newest slot is typically rolling.
 
 [3b] For compilers in general, slots are only supported if a tagged released was
-made within 6 months and not EOL for security reasons.  6 months was chosen
-primarily to barely meet AI stack support.
+made within 6 months and not EOL for security reasons against the accumulation
+of miscompilation vulnerabilities.  6 months was chosen primarily to barely meet
+AI stack support.
 
 Trade-offs for compiler slot retention:
 
