@@ -14,6 +14,7 @@ CXX_STANDARD=20
 RUSTFLAGS_HARDENED_USE_CASES="security-critical sensitive-data untrusted-data"
 RUST_MAX_VER="${RUST_LLVM_LIVE_PV}"
 RUST_MIN_VER="${RUST_LLVM_LIVE_PV}"
+RUST_PV="${RUST_MAX_VER}"
 RUSTFLAGS_HARDENED_USE_CASES="untrusted-data"
 
 inherit libstdcxx-compat
@@ -648,7 +649,7 @@ RESTRICT="mirror"
 SLOT="0/"$(ver_cut "1-2" "${PV}")
 IUSE+="
 bluez doc networkmanager pipewire-pulse power-profiles-daemon upower wireplumber
-ebuild_revision_8
+ebuild_revision_9
 "
 REQUIRED_USE="
 	^^ (
@@ -765,6 +766,16 @@ src_configure() {
 	export CPP="${CC} -E"
 
 	unset LD
+
+	if has_version "~dev-lang/rust-${RUST_PV}" ; then
+		local base_path="${BROOT}/usr/lib/rust/${RUST_PV}"
+		export PATH="${base_path}/bin:${PATH}"
+		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
+	elif has_version "~dev-lang/rust-bin-${RUST_PV}" ; then
+		local base_path="${BROOT}/opt/rust-bin-${RUST_PV}"
+		export PATH="${base_path}/bin:${PATH}"
+		export LD_LIBRARY_PATH="${base_path}/lib:${LD_LIBRARY_PATH}"
+	fi
 
 	fix_mb_len_max			# For Clang built aws-lc-sys
 	cflags-hardened_append		# For aws-lc-sys, *-sys crates
