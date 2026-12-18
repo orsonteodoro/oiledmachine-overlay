@@ -5,10 +5,13 @@
 
 EAPI=8
 
+inherit secure-version
+
 # https://github.com/mozilla/sccache?tab=readme-ov-file#build-requirements
 CFLAGS_HARDENED_USE_CASES="security-critical untrusted-data sensitive-data"
 RUST_MAX_VER="${RUST_LLVM_LIVE_PV}"
 RUST_MIN_VER="${RUST_LLVM_LIVE_PV}"
+RUST_VER="${RUST_MAX_VER}"
 RUSTFLAGS_HARDENED_USE_CASES="security-critical untrusted-data sensitive-data"
 
 DISABLED_CRATES="
@@ -646,6 +649,21 @@ src_configure() {
 	chkl_check_many_timestamps
 	cflags-hardened_append		# For *-sys crates
 	rustflags-hardened_append	# For retpoline/cet, int overflow mitigation
+
+	if has_version "~dev-lang/rust-${RUST_VER}" ; then
+		export PATH="${BROOT}/usr/lib/rust/${RUST_VER}/bin:${PATH}"
+		export RUSTC="${BROOT}/usr/lib/rust/${RUST_VER}/bin/rustc"
+		export RUST_TYPE="source"
+		export RUST_SLOT="${RUST_VER}"
+		export LD_LIBRARY_PATH="${BROOT}/usr/lib/rust/${RUST_VER}/lib:${LD_LIBRARY_PATH}"
+	elif has_version "~dev-lang/rust-bin-${RUST_VER}" ; then
+		export PATH="${BROOT}/opt/rust-bin-${RUST_VER}/bin:${PATH}"
+		export RUSTC="${BROOT}/opt/rust-bin-${RUST_VER}/bin/rustc"
+		export RUST_TYPE="binary"
+		export RUST_SLOT="${RUST_VER}"
+		export LD_LIBRARY_PATH="${BROOT}/opt/rust-bin-${RUST_VER}/lib:${LD_LIBRARY_PATH}"
+	fi
+
 	local myfeatures=(
 		$(usev azure)
 		$(usev dist-client)
