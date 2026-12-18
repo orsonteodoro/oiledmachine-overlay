@@ -1106,7 +1106,7 @@ src_configure() {
 	chkl_check_many_timestamps
 
 	cflags-hardened_append		# For *-sys crates
-	rustflags-hardened_append	# For int overflow mitigation
+	rustflags-hardened_append	# For Retpoline/CET, int overflow mitigation
 
 	export CARGO_TERM_VERBOSE="true"
 
