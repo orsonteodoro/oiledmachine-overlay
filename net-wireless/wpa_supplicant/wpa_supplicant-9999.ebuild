@@ -26,7 +26,7 @@ HOMEPAGE="https://w1.fi/wpa_supplicant/"
 LICENSE="|| ( GPL-2 BSD )"
 
 if [ "${PV}" = "9999" ]; then
-	FALLBACK_COMMIT="74718c75f668f3436b95122bb99bfc71f40e63ce"
+	FALLBACK_COMMIT="0c4d1511cd249a69b014b09d231fd88449dd6a27"
 	EGIT_BRANCH="main"
 	EGIT_REPO_URI="https://w1.fi/hostap.git"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -41,7 +41,7 @@ fi
 SLOT="0"
 IUSE+="
 +ap broadcom-sta dbus eap-sim eapol-test +fils gui macsec +mbo +mesh networkmanager p2p privsep readline selinux smartcard tkip uncommon-eap-types wep wps
-ebuild_revision_7
+ebuild_revision_8
 "
 
 # CONFIG_PRIVSEP=y does not have sufficient support for the new driver
