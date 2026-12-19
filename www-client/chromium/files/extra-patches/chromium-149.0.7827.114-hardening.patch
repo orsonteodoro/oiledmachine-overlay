@@ -247,7 +247,7 @@
          }
        }
      }
-@@ -1052,6 +1271,113 @@ config("compiler") {
+@@ -1052,6 +1271,116 @@ config("compiler") {
      }
    }
  
@@ -260,15 +260,18 @@
 +    ]
 +  } else if (use_rust_stack_protector_level == "basic") {
 +    rustflags += [
-+      "-Zstack-protector=basic"
++      "-Zstack-protector=basic",
++      "-Zallow-partial-mitigations=stack-protector",
 +    ]
 +  } else if (use_rust_stack_protector_level == "strong") {
 +    rustflags += [
 +      "-Zstack-protector=strong"
++      "-Zallow-partial-mitigations=stack-protector",
 +    ]
 +  } else if (use_rust_stack_protector_level == "all") {
 +    rustflags += [
 +      "-Zstack-protector=all"
++      "-Zallow-partial-mitigations=stack-protector",
 +    ]
 +  }
 +  if (use_rust_overflow_checks) {
