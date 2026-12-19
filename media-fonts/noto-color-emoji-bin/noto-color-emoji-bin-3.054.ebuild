@@ -170,8 +170,8 @@ ewarn "to get noto color emojis to display properly on firefox, google-chrome,"
 ewarn "etc systemwide."
 ewarn
 einfo
-einfo "TIP:  The following can show 1 ZWJ emoji instead of the incorrectly"
-einfo "rendered 2 emojis:"
+einfo "TIP:  The following can correctly show 1 ZWJ emoji instead of the"
+einfo "incorrectly rendered 2 emojis:"
 einfo
 einfo "gui-apps/contour"
 einfo "gui-terms/foot"
@@ -180,11 +180,14 @@ einfo "x11-terms/rio"
 einfo "x11-terms/wezterm"
 einfo
 ewarn
-ewarn "The following will incorrectly render 2 emojis instead of 1 ZWJ emoji:"
+ewarn "The following may incorrectly render 2 emojis instead of 1 ZWJ emoji:"
 ewarn
 ewarn "gui-terms/alacritty"
+ewarn "kde-apps/konsole"
 ewarn "x11-terms/gnome-terminal"
+ewarn "x11-terms/guake"
 ewarn "x11-terms/kitty"
+ewarn "x11-terms/st"
 ewarn "x11-terms/tilix"
 ewarn "x11-terms/xfce4-terminal"
 ewarn "x11-terms/xterm"
