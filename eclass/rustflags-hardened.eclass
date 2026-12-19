@@ -1402,10 +1402,6 @@ ewarn "-O flag was not set.  Using -C opt-level=2 used instead."
 	has_stack_protector=$(( $? ? 0 : 1 ))
 einfo "has_stack_protector:  ${has_stack_protector}"
 
-	"${RUSTC}" -Z help 2>/dev/null | grep -q -e "allow-partial-mitigations"
-	has_allow_partial_mitigations=$(( $? ? 0 : 1 ))
-einfo "has_allow_partial_mitigations:  ${has_allow_partial_mitigations}"
-
 	local stack_mitigations=1
 	if [[ "${ARCH}" =~ "hppa" ]] ; then
 		stack_mitigations=0
@@ -1430,7 +1426,6 @@ einfo "has_allow_partial_mitigations:  ${has_allow_partial_mitigations}"
 		; then
 	# ZC, CE, EP
 			RUSTFLAGS+=" -Z stack-protector=all"
-			(( ${has_allow_partial_mitigations} == 1 )) && RUSTFLAGS+=" -Z allow-partial-mitigations=stack-protector" # For alloc, compiler_builtins, core, libc, std
 		elif \
 			[[ "${RUSTFLAGS_HARDENED_SSP_LEVEL}" == "1" ]] \
 				&& \
@@ -1440,7 +1435,6 @@ einfo "has_allow_partial_mitigations:  ${has_allow_partial_mitigations}"
 		; then
 	# ZC, CE, EP
 			RUSTFLAGS+=" -Z stack-protector=basic"
-			(( ${has_allow_partial_mitigations} == 1 )) && RUSTFLAGS+=" -Z allow-partial-mitigations=stack-protector" # For alloc, compiler_builtins, core, libc, std
 		elif \
 			[[ "${RUSTFLAGS_HARDENED_SSP_LEVEL}" == "2" ]] \
 				&& \
@@ -1450,7 +1444,6 @@ einfo "has_allow_partial_mitigations:  ${has_allow_partial_mitigations}"
 		; then
 	# ZC, CE, EP
 			RUSTFLAGS+=" -Z stack-protector=strong"
-			(( ${has_allow_partial_mitigations} == 1 )) && RUSTFLAGS+=" -Z allow-partial-mitigations=stack-protector" # For alloc, compiler_builtins, core, libc, std
 		fi
 	fi
 
