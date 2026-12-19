@@ -698,18 +698,31 @@ LICENSE="
 SLOT="0"
 KEYWORDS="~amd64"
 IUSE+="
-+emoji +wayland +X
++emoji noto-emoji twemoji +wayland +X
 ebuild_revision_1
 "
-REQUIRED_USE="|| ( wayland X )"
+REQUIRED_USE="
+	emoji? (
+		|| (
+			noto-emoji
+			twemoji
+		)
+	)
+	|| (
+		wayland
+		X
+	)
+"
 
 DEPEND="
 	>=media-libs/fontconfig-${FONTCONFIG_PV}:=
 	>=media-libs/freetype-${FREETYPE_PV}:=
 	>=sys-libs/ncurses-${NCURSES_PV}:=
 	emoji? (
-		|| (
+		noto-emoji? (
 			media-fonts/noto-emoji:=
+		)
+		twemoji? (
 			media-fonts/twemoji:=
 		)
 	)
