@@ -1739,9 +1739,13 @@ if [[ "${DOWNLOAD_FLAVOR}" == "tarball-lite" ]] ; then
 	"
 fi
 
+# Vendored rust required at this time (Dec 2026) for building Crubit and to pass
+# the third_party/rust-toolchain/lib/rustlib/src/rust/library/alloc/src/byte_str.rs
+# build script check.
 REQUIRED_USE+="
 	${PATENT_USE_FLAGS}
 	${PYTHON_REQUIRED_USE}
+	!system-rust
 	!headless (
 		extensions
 		pdf
@@ -3728,6 +3732,9 @@ eerror "gn >= ${GN_MIN_VER} is required"
 		local base_path=$(get_rust_base_path)
 		ln -s "${base_path}/bin" "${S}/third_party/rust-toolchain/bin" || die
 		ln -s "${base_path}/lib" "${S}/third_party/rust-toolchain/lib" || die
+
+	# Rust >= 1.101.0 < 1.102.0 required at this time (Dec 2026)
+		ls "${S}/third_party/rust-toolchain/lib/rustlib/src/rust/library/alloc/src/byte_str.rs" || die "Fails the build script check"
 	else
 		dep_prepare_cp "${CHROMIUM_TOOLCHAIN_PREFIX}/rust" "${S}/third_party/rust-toolchain" || die
 	fi
