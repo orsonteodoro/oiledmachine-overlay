@@ -570,7 +570,9 @@ _cflags-hardened_compiler_arch() {
 # @DESCRIPTION:
 # Print the name of the clang compiler flavor
 _cflags-hardened_clang_flavor() {
-	if ${CC} --version | grep -q -e "AOCC" ; then
+	if [[ "${CFLAGS_HARDENED_USE_VENDORED_CHROMIUM_CLANG:-0}" == "1" ]] ; then
+		echo "chromium"
+	elif ${CC} --version | grep -q -e "AOCC" ; then
 		echo "aocc"
 	elif ${CC} --version | grep -q -e "/opt/rocm" ; then
 		echo "rocm"
@@ -586,7 +588,9 @@ _cflags-hardened_clang_flavor() {
 # Print the slot of the clang compiler
 _cflags-hardened_clang_flavor_slot() {
 	local flavor=$(_cflags-hardened_clang_flavor)
-	if [[ "${flavor}" == "aocc" ]] ; then
+	if [[ "${CFLAGS_HARDENED_USE_VENDORED_CHROMIUM_CLANG:-0}" == "1" ]] ; then
+		echo "${LLVM_VENDORED_SLOT}"
+	elif [[ "${flavor}" == "aocc" ]] ; then
 		local pv=$(${CC} --version | head -n 1 | cut -f 4 -d " ")
 		echo "${pv%%.*}"
 	elif [[ "${flavor}" == "rocm" ]] ; then
@@ -1104,6 +1108,7 @@ ewarn
 # @DESCRIPTION:
 # Print LLVM CFI requirements
 _cflags-hardened_print_cfi_requires_clang() {
+	[[ "${CFLAGS_HARDENED_USE_VENDORED_CHROMIUM_CLANG:-0}" == "1" ]] && return
 eerror "CFI requires Clang.  Do the following:"
 eerror "emerge -1vuDN llvm-core/llvm:${LLVM_SLOT}"
 eerror "emerge -vuDN llvm-core/clang:${LLVM_SLOT}"
@@ -1218,7 +1223,9 @@ _cflags-hardened_has_llvm_cfi() {
 		return 1
 	else
 		local flavor=$(_cflags-hardened_clang_flavor)
-		if [[ "${flavor}" == "aocc" ]] ; then
+		if [[ "${flavor}" == "chromium" ]] ; then
+			return 0
+		elif [[ "${flavor}" == "aocc" ]] ; then
 	# Stable versioning
 			return 1
 		elif [[ "${flavor}" == "rocm" ]] ; then
@@ -1468,7 +1475,9 @@ einfo "CC:  ${CC}"
 		need_clang=1
 	fi
 
-	if (( ${need_clang} == 1 )) && [[ "${CFLAGS_HARDENED_NO_COMPILER_SWITCH:-0}" != "1" ]] ; then
+	if [[ "${CFLAGS_HARDENED_USE_VENDORED_CHROMIUM_CLANG:-0}" == "1" ]] ; then
+		# Skip already set
+	elif (( ${need_clang} == 1 )) && [[ "${CFLAGS_HARDENED_NO_COMPILER_SWITCH:-0}" != "1" ]] ; then
 	# Get the slot
 		export CC="${CHOST}-clang"
 		export CXX="${CHOST}-clang++"
@@ -2970,7 +2979,10 @@ ewarn "Skipping custom sanitizer -fsanitize=${x} for CC=${CC}"
 			fi
 			local slowdown=${SLOWDOWN[${module}]}
 
-			if [[ "${CFLAGS_HARDENED_IGNORE_SANITIZER_CHECK:-0}" == "1" ]] ; then
+			if [[ "${CFLAGS_HARDENED_USE_VENDORED_CHROMIUM_CLANG:-0}" == "1" ]] ; then
+	# It already has sanitizers ON by default.
+				:
+			elif [[ "${CFLAGS_HARDENED_IGNORE_SANITIZER_CHECK:-0}" == "1" ]] ; then
 				:
 			elif \
 				tc-is-gcc \
