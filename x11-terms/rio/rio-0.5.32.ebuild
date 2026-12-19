@@ -882,6 +882,7 @@ einfo 'themes-dir = "themes-16/rio"'
 einfo 'hook = "mkdir -p ~/.config/rio/themes && cp -f %f ~/.config/rio/themes/tinty.toml && touch ~/.config/rio/config.toml"'
 einfo 'supported-systems = ["base16", "base24"]'
 einfo
+einfo
 einfo 'Verified working tinty config for ~/.config/rio/config.toml:'
 einfo
 einfo 'theme = "tinty"'
