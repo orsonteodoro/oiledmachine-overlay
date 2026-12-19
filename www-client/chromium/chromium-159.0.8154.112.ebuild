@@ -228,7 +228,7 @@ TC_COUNT_EXPECTED_CLANG=423
 TC_COUNT_EXPECTED_GN=1340
 TC_COUNT_EXPECTED_RUST=7442
 #SOURCES_COUNT_EXPECTED=547182 # tarball-lite.  Update with DOWNLOAD_FLAVOR change
-SOURCES_COUNT_EXPECTED=1200128 # tarball-full.  lite Update with DOWNLOAD_FLAVOR change
+SOURCES_COUNT_EXPECTED=1200131 # tarball-full.  lite Update with DOWNLOAD_FLAVOR change
 MAINTENANCE_MODE=0 # Also set GEN_LICENSE_FILE
 GEN_LICENSE_FILE=0
 
@@ -311,7 +311,7 @@ inherit multilib-build
 ALPINE_PATCHSET_BRANCH="master"
 ALPINE_PATCHSET_COMMIT="c2733471f3354b7b16ba2bdf352f5c04fcafa399"
 ALPINE_PATCHSET_PV="159.0.8154.58"
-ARCH_PATCHSET_PV="159.0.8154.107"
+ARCH_PATCHSET_PV="159.0.8154.112"
 ARCH_PATCHSET_REV="1"
 COPIUM_PV="159.3"
 CROMITE_PV="153.0.8010.37"
@@ -320,8 +320,8 @@ DEBIAN_PATCHSET_PV="156.0.8078.149"
 DEBIAN_PATCHSET_REV="1"
 DEBIAN_PATCHSET_TAG="" # It can be "" for (sid/unstable), "_deb13u1", "_deb12u1"	# Use the version closest for latest glibc, gcc, llvm with G23.
 FEDORA_PATCHSET_BRANCH="rawhide"							# Use only the version with similar versions for glibc, GCC, LLVM, Rust with G23
-FEDORA_PATCHSET_PV="159.0.8154.58"
-FEDORA_PATCHSET_COMMIT="2c0d0569088387b756b75e7ec8bdb5ee6188479e"
+FEDORA_PATCHSET_PV="159.0.8154.107"
+FEDORA_PATCHSET_COMMIT="efb43388a0a24f614b1d35243c1e9f2888fdc5eb"
 GCC_PV="10.2.1" # Minimum
 MJ_PATCHSET_PV="151"
 MJ_PATCHSET_REV="3"
@@ -340,7 +340,7 @@ QT6_PV="${QTBASE_6_PV}"
 # disable the V8 sandbox, or pointer compression and DrumBrake.  Before it was \
 # possible to use all 3.  The 13.7 series fixes contains the 5c595ad commit \
 # to fix a compile error when DrumBrake is enabled. \
-V8_PV="15.9.128.52" # Nov 30, 2026.  From v8/include/v8-version.h.  The V8
+V8_PV="15.9.128.73" # From v8/include/v8-version.h.  The V8
 # current version for 159.  tools/builtins-pgo/profiles/ folder contains the PGO
 # profile for V8.  The AI said no version guarantees for V8 compatibility.
 
@@ -632,10 +632,28 @@ IUSE_CODECS=(
 	"+vpx"
 )
 
-MITIGATION_DATE="Dec 15, 2026" # Official annoucement (blog)
-MITIGATION_LAST_UPDATE=1797289774 # From `date +%s -d "Mon, 14 Dec 2026 15:09:34 -0800"` From GitHub date
-MITIGATION_URI="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html"
+MITIGATION_DATE="Dec 17, 2026" # Official annoucement (blog)
+MITIGATION_LAST_UPDATE=1797456033 # From `date +%s -d "Wed, 16 Dec 2026 13:20:33 -0800"` From GitHub date
+MITIGATION_URI="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html"
 VULNERABILITIES_FIXED=(
+	# 159.0.8154.112
+	"CVE-2026-155242;UAF;"
+	"CVE-2026-155243;UAF;"
+	"CVE-2026-155244;IAPC;"
+	"CVE-2026-155245;UAF;"
+	"CVE-2026-155246;IAPC;"
+	"CVE-2026-155247;UAF;"
+	"CVE-2026-155248;UAF;"
+	"CVE-2026-155249;BO;"
+	"CVE-2026-155250;IV;"
+	"CVE-2026-155251;RC;"
+	"CVE-2026-155252;IO;"
+	"CVE-2026-155253;UAF;"
+	"CVE-2026-155254;UAF;"
+	"CVE-2026-155255;;"
+	"CVE-2026-155256;WPP2BWBUI, UI;"
+	"CVE-2026-155257;IAPC;"
+
 	# 159.0.8154.107
 	"CVE-2026-153134;UAF;"
 	"CVE-2026-153207;UAF;"
@@ -3872,25 +3890,24 @@ einfo "Applying the Arch patchset ..."
 
 # See PKGBUILD for patch order.
 
-
-"${base_path}/use-oauth2-client-switches-as-default.patch"				# Enabled like MJ patchset
 #"${base_path}/chromium-138-nodejs-version-check.patch"
-#"${base_path}/compiler-rt-adjust-paths.patch"
-#"${base_path}/increase-fortify-level.patch"
-"${base_path}/chromium-145-fix-SYS_SECCOMP.patch"					# Enabled like MJ patchset
 #"${base_path}/chromium-147-rust-1.95-bytemuck.patch"
-#"${base_path}/enable-widevine-arm64.patch"
-#"${base_path}/glibc-2.42-baud-rate-fix.patch"
-#"${base_path}/chromium-150-revert-avx-flag-change.patch"
 #"${base_path}/chromium-152-unbundle-minizip-undo-unicode.patch"
 #"${base_path}/chromium-152-unbundle-opus-devtools.patch"
-#"${base_path}/chromium-153-hermetic-python.patch"
-#"${base_path}/chromium-153-iamf-tools-unbundled-opus.patch"
 #"${base_path}/chromium-155-use-system-esbuild.patch"
 "${base_path}/chromium-158-isolatedDeclarations.patch"					# For fixing build errors
-"${base_path}/chromium-157-typescript.patch"						# Unvendor, use system's tsc
 "${base_path}/chromium-158-revert-gn-check-includes.patch"				# For pre-build step ; patching issues
 #"${base_path}/chromium-159-libdrm-includes.patch"
+#"${base_path}/enable-widevine-arm64.patch"
+"${base_path}/chromium-145-fix-SYS_SECCOMP.patch"					# Enabled like MJ patchset
+#"${base_path}/chromium-150-revert-avx-flag-change.patch"
+#"${base_path}/chromium-153-hermetic-python.patch"
+#"${base_path}/chromium-153-iamf-tools-unbundled-opus.patch"
+"${base_path}/chromium-157-typescript.patch"						# Unvendor, use system's tsc
+#"${base_path}/compiler-rt-adjust-paths.patch"
+#"${base_path}/increase-fortify-level.patch"
+"${base_path}/use-oauth2-client-switches-as-default.patch"				# Enabled like MJ patchset
+#"${base_path}/glibc-2.42-baud-rate-fix.patch"
 	)
 }
 
