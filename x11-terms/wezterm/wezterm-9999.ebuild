@@ -1182,7 +1182,28 @@ einfo 'local config = wezterm.config_builder()'
 einfo 'config.font_size = 10'
 einfo 'return config'
 einfo
-
+einfo
+einfo "To disable Copy Mode (Ctrl+Shift+X) which may interfere with GNU Nano,"
+einfo "edit ~/.config/wezterm/wezterm.lua as follows:"
+einfo
+einfo "local wezterm = require 'wezterm'"
+einfo "local config = wezterm.config_builder()"
+einfo "config.keys = {"
+einfo "  -- Pass Ctrl+X directly to terminal apps like nano"
+einfo "  {"
+einfo "    key = 'x',"
+einfo "    mods = 'CTRL',"
+einfo "    action = wezterm.action.DisableDefaultAssignment,"
+einfo "  },"
+einfo "  -- Optional: Also disable Ctrl+Shift+X if you accidentally trigger Copy Mode"
+einfo "  {"
+einfo "    key = 'X',"
+einfo "    mods = 'CTRL|SHIFT',"
+einfo "    action = wezterm.action.DisableDefaultAssignment,"
+einfo "  },"
+einfo "}"
+einfo "return config"
+einfo
 	optfeature_header "Install optional packages:"
 	optfeature "additional color schemes" "x11-themes/tinty"
 einfo
