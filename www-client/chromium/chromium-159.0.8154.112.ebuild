@@ -2091,7 +2091,6 @@ if is_ungoogle_chromium_compatible ; then
 			!hangouts
 			!pgo
 			!reporting-api
-			system-clang
 		)
 		official? (
 			!ungoogled-chromium
@@ -4723,6 +4722,7 @@ einfo "Removing ${x} from ungoogled-chromium"
 	# Don't touch the cached toolchain or required files to build
 		sed -i \
 			-e "\|llvm-build|d" \
+			-e "\|llvm-libclang|d" \
 			-e "\|rust-toolchain|d" \
 			-e "\|node/linux|d" \
 			"utils/prune_binaries.py" \
@@ -5341,7 +5341,6 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/libdrm"
 		"third_party/libgav1"
 		"third_party/libjingle"
-		#$(_keeplibs_usex system-clang '' 'third_party/llvm-libclang')					# Allow vendored prebuilt libclang.so for vendored-clang.
 		$(_keeplibs_usex system-libjpeg-turbo '' 'third_party/libjpeg_turbo')
 		"third_party/libpfm4"
 		"third_party/libphonenumber"
@@ -5367,6 +5366,7 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/lit"
 		"third_party/llvm-libc"
 		"third_party/llvm-libc/src/shared/"
+		$(_keeplibs_usex system-clang '' 'third_party/llvm-libclang')					# Allow vendored prebuilt libclang.so for vendored-clang.
 		"third_party/lottie"
 		"third_party/lss"
 		"third_party/lzma_sdk"
@@ -5895,13 +5895,7 @@ _configure_compiler_common() {
 	# Not an issue with vendored Rust.
 	# The tarball-lite may possibly work with only system-clang at this time.
 	# Using alloc token may require vendored clang.
-	if in_iuse "ungoogled-chromium" && use ungoogled-chromium ; then
-ewarn "Detected ungoogled-chromium ..."
-ewarn "Disabling alloc token which decreases security, removing mitigation for type confusion and heap grooming attacks."
-		myconf_gn+=(
-			"use_alloc_token=false"
-		)
-	elif [[ "${DOWNLOAD_FLAVOR}" == "tarball-lite" ]] || ( in_iuse "ungoogled-chromium" && use ungoogled-chromium ) ; then
+	if [[ "${DOWNLOAD_FLAVOR}" == "tarball-lite" ]] ; then
 ewarn "Detected tarball-lite ..."
 ewarn "Disabling alloc token which decreases security, removing mitigation for type confusion and heap grooming attacks."
 		myconf_gn+=(
