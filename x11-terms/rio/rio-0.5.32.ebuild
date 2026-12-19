@@ -666,7 +666,7 @@ CHKL_TIMESTAMPS=(
 	"x11-libs/libxkbcommon-9999"
 )
 
-inherit cargo cflags-hardened chkl desktop lcnr rustflags-hardened xdg
+inherit cargo cflags-hardened chkl desktop lcnr optfeature rustflags-hardened xdg
 
 DESCRIPTION="A hardware-accelerated GPU terminal emulator powered by WebGPU"
 HOMEPAGE="
@@ -811,9 +811,9 @@ src_install() {
 pkg_postinst() {
 	xdg_pkg_postinst
 einfo
-einfo "You must define symbol-map explicitly for emoji support."
+einfo "You must define symbol-map explicitly for emoji support.  Edit"
+einfo "~/.config/rio/config.toml as follows:"
 einfo
-einfo "Sample ~/.config/rio/config.toml:"
 einfo "[fonts]"
 einfo "symbol-map = ["
 einfo "  # Miscellaneous Symbols and Pictographs, Emoticons, Transport, Supplemental Symbols"
@@ -822,6 +822,26 @@ einfo "  # Dingbats & Misc Symbols (checkmarks, stars, weather, etc.)"
 einfo "  { start = \"2600\", end = \"27BF\", font-family = \"Noto Color Emoji\" }"
 einfo "]"
 einfo
+einfo
+einfo "To use tinty theme, use tinty as theme name instead and edit ~/.config/rio/config.toml:"
+einfo
+einfo "theme = \"tinty\""
+einfo
+einfo
+einfo "To see directory colors, edit ~/.config/rio/config.toml:"
+einfo
+einfo "env-vars = [\"TERM=xterm-256color\", \"COLORTERM=truecolor\"]"
+einfo
+einfo
+einfo "To change the font, edit ~/.config/rio/config.toml:"
+einfo
+einfo "[fonts]"
+einfo "size = 12"
+einfo "family = \"JetBrains Mono\""
+einfo
+
+	optfeature_header "Install optional packages:"
+	optfeature "additional color schemes" "x11-themes/tinty"
 }
 
 # OILEDMACHINE-OVERLAY-TEST:  PASSED 0.5.32 (20261218)

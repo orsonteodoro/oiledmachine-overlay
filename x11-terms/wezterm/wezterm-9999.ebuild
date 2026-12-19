@@ -899,7 +899,7 @@ CHKL_TIMESTAMPS=(
 	"x11-libs/libxkbcommon-9999"
 )
 
-inherit cargo cflags-hardened chkl dep-prepare desktop lcnr rustflags-hardened shell-completion xdg-utils
+inherit cargo cflags-hardened chkl dep-prepare desktop lcnr optfeature rustflags-hardened shell-completion xdg-utils
 
 submodule_uris() {
 	for line in "${SUBMODULES[@]}"; do
@@ -1148,11 +1148,12 @@ src_install() {
 }
 
 pkg_postinst() {
-	xdg_icon_cache_update
+	xdg_pkg_postinst
 einfo
 einfo "It may be necessary to configure wezterm to use a cursor theme, see:"
 einfo
 einfo "  https://wezfurlong.org/wezterm/faq.html?highlight=xcursor_theme#i-use-x11-or-wayland-and-my-mouse-cursor-theme-doesnt-seem-to-work"
+einfo
 einfo
 einfo "It may be necessary to set the environment variable XCURSOR_PATH to the directory containing"
 einfo "the cursor icons, for example do"
@@ -1163,16 +1164,31 @@ einfo "before starting the wayland or X11 window compositor to avoid this the fo
 einfo
 einfo "  ERROR  window::os::wayland::frame > Unable to set cursor to left_ptr: cursor not found"
 einfo
-einfo "Sample for changing the cursor theme in ~/.wezterm.lua:"
 einfo
-einfo "return {"
-einfo "  xcursor_theme = \"whiteglass\""
-einfo "}"
+einfo "To change the cursor theme, edit ~/.config/wezterm/wezterm.lua as follows:"
 einfo
+einfo "local wezterm = require 'wezterm'"
+einfo "local config = wezterm.config_builder()"
+einfo "-- Replace with the exact folder name of your cursor theme"
+einfo "config.xcursor_theme = 'Bibata-Modern-Classic'"
+einfo "config.xcursor_size = 24"
+einfo "return config"
+einfo
+einfo
+einfo "To change the font size, edit ~/.config/wezterm/wezterm.lua as follows:"
+einfo
+einfo "local wezterm = require 'wezterm'"
+einfo "local config = wezterm.config_builder()"
+einfo "config.font_size = 10"
+einfo "return config"
+einfo
+
+	optfeature_header "Install optional packages:"
+	optfeature "additional color schemes" "x11-themes/tinty"
 }
 
 pkg_postrm() {
-	xdg_icon_cache_update
+	xdg_pkg_postrm
 }
 
 # OILEMACHINE-OVERLAY-TEST:  PASSED e832d45 (Dec 18, 2026)
