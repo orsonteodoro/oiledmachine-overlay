@@ -827,6 +827,7 @@ einfo
 einfo "You must define symbol-map explicitly for emoji support.  Edit"
 einfo "~/.config/rio/config.toml as follows:"
 einfo
+	if use noto-emoji ; then
 einfo "[fonts]"
 einfo "symbol-map = ["
 einfo "  # Miscellaneous Symbols and Pictographs, Emoticons, Transport, Supplemental Symbols"
@@ -834,6 +835,20 @@ einfo "  { start = \"1F300\", end = \"1FAFF\", font-family = \"Noto Color Emoji\
 einfo "  # Dingbats & Misc Symbols (checkmarks, stars, weather, etc.)"
 einfo "  { start = \"2600\", end = \"27BF\", font-family = \"Noto Color Emoji\" }"
 einfo "]"
+	else
+einfo "[fonts]"
+einfo "symbol-map = ["
+einfo "  # Miscellaneous Symbols and Pictographs, Emoticons, Transport, Supplemental Symbols"
+einfo "  { start = \"1F300\", end = \"1FAFF\", font-family = \"Twemoji\" },"
+einfo "  # Dingbats & Misc Symbols (checkmarks, stars, weather, etc.)"
+einfo "  { start = \"2600\", end = \"27BF\", font-family = \"Twemoji\" }"
+einfo "]"
+	fi
+	if use noto-emoji ; then
+einfo
+einfo "Only bitmap based CBDT Noto Color Emojis are supported."
+einfo
+	fi
 einfo
 einfo
 einfo "To use tinty theme, use tinty as theme name instead and edit ~/.config/rio/config.toml:"
