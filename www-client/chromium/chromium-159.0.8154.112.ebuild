@@ -2085,7 +2085,6 @@ if is_ungoogle_chromium_compatible ; then
 	# compilers to prevent the possibility of a trojanized compiler
 	# injecting user fingerprinting code.
 	#
-	# The utils/prune_binaries.py overprunes third_party/llvm-libclang
 	REQUIRED_USE+="
 		ungoogled-chromium? (
 			!hangouts
@@ -3722,11 +3721,13 @@ eerror "gn >= ${GN_MIN_VER} is required"
 
 	rm -rf "${S}/third_party/rust-toolchain"
 	if use system-rust ; then
-		mkdir -p "${S}/third_party/rust-toolchain/bin"
+		mkdir -p "${S}/third_party/rust-toolchain"
 		cat "${CHROMIUM_TOOLCHAIN_PREFIX}/rust/VERSION" > "${S}/third_party/rust-toolchain/VERSION" || die
 		cat "${CHROMIUM_TOOLCHAIN_PREFIX}/rust/INSTALLED_VERSION" > "${S}/third_party/rust-toolchain/INSTALLED_VERSION" || die
 		"${RUSTC}" --version >/dev/null 2>&1 || die
-		ln -s "${RUSTC}" "${S}/third_party/rust-toolchain/bin/rustc" || die
+		local base_path=$(get_rust_base_path)
+		ln -s "${base_path}/bin" "${S}/third_party/rust-toolchain/bin" || die
+		ln -s "${base_path}/lib" "${S}/third_party/rust-toolchain/lib" || die
 	else
 		dep_prepare_cp "${CHROMIUM_TOOLCHAIN_PREFIX}/rust" "${S}/third_party/rust-toolchain" || die
 	fi
@@ -4721,23 +4722,23 @@ einfo "Removing ${x} from ungoogled-chromium"
 
 	# Don't touch the cached toolchain or required files to build
 		sed -i \
-			-e "\|llvm-build|d" \
-			-e "\|llvm-libclang|d" \
-			-e "\|rust-toolchain|d" \
-			-e "\|node/linux|d" \
+			-e "\|'third_party/llvm-build/'|d" \
+			-e "\|'third_party/llvm-libclang/'|d" \
+			-e "\|'third_party/rust-toolchain/'|d" \
+			-e "\|'third_party/node/linux/'|d" \
 			"utils/prune_binaries.py" \
 			|| die
 
 	# Required to build
 		sed -i \
-			-e "\|third_party/devtools-frontend/src/third_party/esbuild|d" \
+			-e "\|'third_party/devtools-frontend/src/third_party/esbuild/'|d" \
 			"utils/prune_binaries.py" \
 			|| die
 
 	# Allow the user to decide since it is allowed.
 		sed -i \
 			-e "\|enable_widevine|d" \
-			"utils/prune_binaries.py" \
+			"flags.gn" \
 			|| die
 
 		edo "utils/prune_binaries.py" \
