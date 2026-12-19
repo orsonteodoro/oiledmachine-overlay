@@ -5,6 +5,8 @@ EAPI=8
 
 inherit secure-version
 
+# This ebuild contains AI suggested changes.
+
 CARGO_LOCK_CHECKSUM="0796dae978cadba397c8538627ce841fa2105540edefe80490fc017b69464813ca528d9138303517c9668155f8935e63fa1a76c2e695ce5b852dc36dc4f4547c"
 CFLAGS_HARDENED_USE_CASES="security-critical sensitive-data untrusted-data"
 RUSTFLAGS_HARDENED_USE_CASES="security-critical sensitive-data untrusted-data"
@@ -828,21 +830,21 @@ einfo "You must define symbol-map explicitly for emoji support.  Edit"
 einfo "~/.config/rio/config.toml as follows:"
 einfo
 	if use noto-emoji ; then
-einfo "[fonts]"
-einfo "symbol-map = ["
-einfo "  # Miscellaneous Symbols and Pictographs, Emoticons, Transport, Supplemental Symbols"
-einfo "  { start = \"1F300\", end = \"1FAFF\", font-family = \"Noto Color Emoji\" },"
-einfo "  # Dingbats & Misc Symbols (checkmarks, stars, weather, etc.)"
-einfo "  { start = \"2600\", end = \"27BF\", font-family = \"Noto Color Emoji\" }"
-einfo "]"
+einfo '[fonts]'
+einfo 'symbol-map = ['
+einfo '  # Miscellaneous Symbols and Pictographs, Emoticons, Transport, Supplemental Symbols'
+einfo '  { start = "1F300", end = "1FAFF", font-family = "Noto Color Emoji" },'
+einfo '  # Dingbats & Misc Symbols (checkmarks, stars, weather, etc.)'
+einfo '  { start = "2600", end = "27BF", font-family = "Noto Color Emoji" }'
+einfo ']'
 	else
-einfo "[fonts]"
-einfo "symbol-map = ["
-einfo "  # Miscellaneous Symbols and Pictographs, Emoticons, Transport, Supplemental Symbols"
-einfo "  { start = \"1F300\", end = \"1FAFF\", font-family = \"Twemoji\" },"
-einfo "  # Dingbats & Misc Symbols (checkmarks, stars, weather, etc.)"
-einfo "  { start = \"2600\", end = \"27BF\", font-family = \"Twemoji\" }"
-einfo "]"
+einfo '[fonts]'
+einfo 'symbol-map = ['
+einfo '  # Miscellaneous Symbols and Pictographs, Emoticons, Transport, Supplemental Symbols'
+einfo '  { start = "1F300", end = "1FAFF", font-family = "Twemoji" },'
+einfo '  # Dingbats & Misc Symbols (checkmarks, stars, weather, etc.)'
+einfo '  { start = "2600", end = "27BF", font-family = "Twemoji" }'
+einfo ']'
 	fi
 	if use noto-emoji ; then
 einfo
@@ -850,26 +852,47 @@ einfo "Only bitmap based CBDT Noto Color Emojis are supported."
 einfo
 	fi
 einfo
-einfo
-einfo "To use tinty theme, use tinty as theme name instead and edit ~/.config/rio/config.toml:"
-einfo
-einfo "theme = \"tinty\""
-einfo
-einfo
 einfo "To see directory colors, edit ~/.config/rio/config.toml:"
 einfo
-einfo "env-vars = [\"TERM=xterm-256color\", \"COLORTERM=truecolor\"]"
+einfo 'env-vars = ["TERM=xterm-256color", "COLORTERM=truecolor"]'
 einfo
 einfo
 einfo "To change the font, edit ~/.config/rio/config.toml:"
 einfo
-einfo "[fonts]"
-einfo "size = 12"
-einfo "family = \"JetBrains Mono\""
+einfo '[fonts]'
+einfo 'size = 12'
+einfo 'family = "JetBrains Mono"'
 einfo
 
 	optfeature_header "Install optional packages:"
 	optfeature "additional color schemes" "x11-themes/tinty"
+# The upstream instructions don't work.
+einfo
+einfo "The original Tinty configuration details can be found at https://github.com/tinted-theming/tinted-terminal#rio."
+einfo
+einfo
+einfo "Verified working tinty config for ~/.config/tinted-theming/tinty/config.toml:"
+einfo
+einfo 'default-scheme = "base16-moonlight"'
+einfo
+einfo '[[items]]'
+einfo 'path = "https://github.com/tinted-theming/tinted-terminal"'
+einfo 'name = "tinted-terminal"'
+einfo 'themes-dir = "themes-16/rio"'
+einfo 'hook = "mkdir -p ~/.config/rio/themes && cp -f %f ~/.config/rio/themes/tinty.toml && touch ~/.config/rio/config.toml"'
+einfo 'supported-systems = ["base16", "base24"]'
+einfo
+einfo 'Verified working tinty config for ~/.config/rio/config.toml:'
+einfo
+einfo 'theme = "tinty"'
+einfo
+einfo
+einfo 'After setting the config, in the command line, do:'
+einfo
+einfo 'tinty install'
+einfo 'tinty update'
+einfo 'tinty sync'
+einfo
 }
 
 # OILEDMACHINE-OVERLAY-TEST:  PASSED 0.5.32 (20261218)

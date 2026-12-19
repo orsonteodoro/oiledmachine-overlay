@@ -1158,7 +1158,7 @@ einfo
 einfo "It may be necessary to set the environment variable XCURSOR_PATH to the directory containing"
 einfo "the cursor icons, for example do"
 einfo
-einfo "  export XCURSOR_PATH=\"/usr/share/icons\""
+einfo '  export XCURSOR_PATH="/usr/share/icons"'
 einfo
 einfo "before starting the wayland or X11 window compositor to avoid this the following error:"
 einfo
@@ -1168,23 +1168,74 @@ einfo
 einfo "To change the cursor theme, edit ~/.config/wezterm/wezterm.lua as follows:"
 einfo
 einfo "local wezterm = require 'wezterm'"
-einfo "local config = wezterm.config_builder()"
-einfo "-- Replace with the exact folder name of your cursor theme"
+einfo 'local config = wezterm.config_builder()'
+einfo '-- Replace with the exact folder name of your cursor theme'
 einfo "config.xcursor_theme = 'Bibata-Modern-Classic'"
-einfo "config.xcursor_size = 24"
-einfo "return config"
+einfo 'config.xcursor_size = 24'
+einfo 'return config'
 einfo
 einfo
 einfo "To change the font size, edit ~/.config/wezterm/wezterm.lua as follows:"
 einfo
 einfo "local wezterm = require 'wezterm'"
-einfo "local config = wezterm.config_builder()"
-einfo "config.font_size = 10"
-einfo "return config"
+einfo 'local config = wezterm.config_builder()'
+einfo 'config.font_size = 10'
+einfo 'return config'
 einfo
 
 	optfeature_header "Install optional packages:"
 	optfeature "additional color schemes" "x11-themes/tinty"
+einfo
+einfo "The original Tinty configuration details can be found at https://github.com/tinted-theming/tinted-terminal#wezterm."
+einfo
+einfo
+einfo 'Verified working tinty config for ~/.config/tinted-theming/tinty/config.toml:'
+einfo
+einfo 'default-scheme = "base16-moonlight"'
+einfo
+einfo '[[items]]'
+einfo 'path = "https://github.com/tinted-theming/tinted-terminal"'
+einfo 'name = "tinted-wezterm"'
+einfo 'themes-dir = "themes/wezterm"'
+einfo 'supported-systems = ["base16", "base24"]'
+einfo '# Touch wezterm.lua to trigger config auto-reload.'
+einfo 'hook = """'
+einfo 'SRC=$HOME/.local/share/tinted-theming/tinty/repos/tinted-wezterm/themes/wezterm'
+einfo 'WEZTERM_DIR="$HOME/.config/wezterm"'
+einfo 'if [ -d "$SRC" ]; then'
+einfo '    mkdir -p "$WEZTERM_DIR"'
+einfo '    ln -sfn "$SRC" "$WEZTERM_DIR/colors"'
+einfo '    touch -c "$WEZTERM_DIR/wezterm.lua"'
+einfo 'fi'
+einfo '"""'
+einfo
+einfo
+einfo 'Verified working tinty config for ~/.config/wezterm/wezterm.lua:'
+einfo
+einfo "local wezterm = require 'wezterm'"
+einfo 'local config = wezterm.config_builder()'
+einfo
+einfo 'local function read_file(path)'
+einfo '  local f = io.open(path, "r")'
+einfo '  if not f then return nil end'
+einfo '  local s = f:read("*l")'
+einfo '  f:close()'
+einfo '  return s'
+einfo 'end'
+einfo
+einfo 'local scheme = read_file(os.getenv("HOME") .. "/.local/share/tinted-theming/tinty/artifacts/current_scheme")'
+einfo '-- The config for wezterm'
+einfo 'config.color_scheme = scheme or "base16-moonlight"'
+einfo
+einfo 'return config'
+einfo
+einfo
+einfo "After configuring, in the terminal, do:"
+einfo
+einfo 'tinty install'
+einfo 'tinty update'
+einfo 'tinty sync'
+einfo
 }
 
 pkg_postrm() {
