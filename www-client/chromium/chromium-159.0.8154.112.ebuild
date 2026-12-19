@@ -2085,11 +2085,13 @@ if is_ungoogle_chromium_compatible ; then
 	# compilers to prevent the possibility of a trojanized compiler
 	# injecting user fingerprinting code.
 	#
+	# The utils/prune_binaries.py overprunes third_party/llvm-libclang
 	REQUIRED_USE+="
 		ungoogled-chromium? (
 			!hangouts
 			!pgo
 			!reporting-api
+			system-clang
 		)
 		official? (
 			!ungoogled-chromium
@@ -5339,7 +5341,7 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/libdrm"
 		"third_party/libgav1"
 		"third_party/libjingle"
-		$(_keeplibs_usex system-clang '' 'third_party/llvm-libclang')					# Allow vendored prebuilt libclang.so for vendored-clang.
+		#$(_keeplibs_usex system-clang '' 'third_party/llvm-libclang')					# Allow vendored prebuilt libclang.so for vendored-clang.
 		$(_keeplibs_usex system-libjpeg-turbo '' 'third_party/libjpeg_turbo')
 		"third_party/libpfm4"
 		"third_party/libphonenumber"
@@ -5892,11 +5894,16 @@ _configure_compiler_common() {
 
 	# Not an issue with vendored Rust.
 	# The tarball-lite may possibly work with only system-clang at this time.
-	if [[ "${DOWNLOAD_FLAVOR}" == "tarball-lite" ]] ; then
-ewarn
+	# Using alloc token may require vendored clang.
+	if in_iuse "ungoogled-chromium" && use ungoogled-chromium ; then
+ewarn "Detected ungoogled-chromium ..."
+ewarn "Disabling alloc token which decreases security, removing mitigation for type confusion and heap grooming attacks."
+		myconf_gn+=(
+			"use_alloc_token=false"
+		)
+	elif [[ "${DOWNLOAD_FLAVOR}" == "tarball-lite" ]] || ( in_iuse "ungoogled-chromium" && use ungoogled-chromium ) ; then
 ewarn "Detected tarball-lite ..."
-ewarn "Disabling alloc token removes use of -fsanitize=alloc-token which decreases security, removing mitigation for type confusion and heap grooming attacks."
-ewarn
+ewarn "Disabling alloc token which decreases security, removing mitigation for type confusion and heap grooming attacks."
 		myconf_gn+=(
 			"use_alloc_token=false"
 		)
