@@ -1586,7 +1586,7 @@ ${SYSTEM_USE[@]}
 +plugins +pulseaudio +reporting-api -qt6 +rar +screencast
 selinux -system-clang -system-go -system-rust systemd test +v8-snapshot +wayland
 +webassembly -widevine +X
-ebuild_revision_42
+ebuild_revision_43
 "
 # What is considered a proprietary codec can be found at:
 #
