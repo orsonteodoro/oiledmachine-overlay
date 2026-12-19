@@ -1363,6 +1363,8 @@ einfo "RUSTC:  ${RUSTC}"
 	local is_rust_nightly=$(( $? ? 0 : 1 ))
 einfo "is_rust_nightly:  ${is_rust_nightly}"
 
+	(( ${is_rust_nightly} == 0 )) && export RUSTC_BOOTSTRAP=1
+
 	local rust_pv=$("${RUSTC}" --version \
 		| cut -f 2 -d " " \
 		| sed -e "s|-nightly||g")
@@ -1399,8 +1401,6 @@ ewarn "-O flag was not set.  Using -C opt-level=2 used instead."
 	"${RUSTC}" -Z help 2>/dev/null | grep -q -e "stack-protector"
 	has_stack_protector=$(( $? ? 0 : 1 ))
 einfo "has_stack_protector:  ${has_stack_protector}"
-
-	(( ${is_rust_nightly} == 0 )) && export RUSTC_BOOTSTRAP=1
 
 	"${RUSTC}" -Z help 2>/dev/null | grep -q -e "allow-partial-mitigations"
 	has_allow_partial_mitigations=$(( $? ? 0 : 1 ))
