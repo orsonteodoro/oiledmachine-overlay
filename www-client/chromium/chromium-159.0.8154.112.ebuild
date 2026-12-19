@@ -6380,6 +6380,9 @@ einfo "Rust version:  ${rust_pv}"
 		CFLAGS_HARDENED_IGNORE_SANITIZER_CHECK=1
 		CFLAGS_HARDENED_NO_COMPILER_SWITCH=1
 	fi
+	use system-clang || CFLAGS_HARDENED_USE_VENDORED_CHROMIUM_CLANG=1
+	use system-clang || RUSTFLAGS_HARDENED_USE_VENDORED_CHROMIUM_CLANG=1
+	use system-rust || RUSTFLAGS_HARDENED_USE_VENDORED_CHROMIUM_RUST=1
 	cflags-hardened_append
 	rustflags-hardened_append
 
