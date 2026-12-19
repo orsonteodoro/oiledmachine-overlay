@@ -1236,6 +1236,7 @@ einfo "CC:  ${CC}"
 
 	if [[ "${RUSTFLAGS_HARDENED_USE_VENDORED_CHROMIUM_CLANG:-0}" == "1" ]] ; then
 		# Skip already set
+		:
 	elif (( ${need_clang} == 1 )) && [[ "${RUSTFLAGS_HARDENED_NO_COMPILER_SWITCH:-0}" != "1" ]] ; then
 	# Get the slot
 		export CC="${CHOST}-clang"
