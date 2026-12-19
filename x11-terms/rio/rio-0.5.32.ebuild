@@ -698,7 +698,7 @@ LICENSE="
 SLOT="0"
 KEYWORDS="~amd64"
 IUSE+="
-+wayland +X
++emoji +wayland +X
 ebuild_revision_1
 "
 REQUIRED_USE="|| ( wayland X )"
@@ -707,7 +707,12 @@ DEPEND="
 	>=media-libs/fontconfig-${FONTCONFIG_PV}:=
 	>=media-libs/freetype-${FREETYPE_PV}:=
 	>=sys-libs/ncurses-${NCURSES_PV}:=
-	media-fonts/twemoji:=
+	emoji? (
+		|| (
+			media-fonts/noto-emoji:=
+			media-fonts/twemoji:=
+		)
+	)
 	wayland? ( >=dev-libs/wayland-${WAYLAND_PV}:= )
 	wayland? ( >=x11-libs/libxkbcommon-${LIBXKBCOMMON_PV}:=[wayland] )
 	X? ( >=x11-libs/libxkbcommon-${LIBXKBCOMMON_PV}:=[X] )
@@ -801,6 +806,22 @@ src_install() {
         LCNR_SOURCE="${WORKDIR}/cargo_home/gentoo"
         LCNR_TAG="third_party"
 	lcnr_install_files
+}
+
+pkg_postinst() {
+	xdg_pkg_postinst
+einfo
+einfo "You must define symbol-map explicitly for emoji support."
+einfo
+einfo "Sample ~/.config/rio/config.toml:"
+einfo "[fonts]"
+einfo "symbol-map = ["
+einfo "  # Miscellaneous Symbols and Pictographs, Emoticons, Transport, Supplemental Symbols"
+einfo "  { start = \"1F300\", end = \"1FAFF\", font-family = \"Noto Color Emoji\" },"
+einfo "  # Dingbats & Misc Symbols (checkmarks, stars, weather, etc.)"
+einfo "  { start = \"2600\", end = \"27BF\", font-family = \"Noto Color Emoji\" }"
+einfo "]"
+einfo
 }
 
 # OILEDMACHINE-OVERLAY-TEST:  PASSED 0.5.32 (20261218)
