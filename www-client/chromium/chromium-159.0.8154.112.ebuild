@@ -291,6 +291,7 @@ RUST_NEEDS_LLVM="yes please"
 RUST_REQ_USE="rustfmt" # Upstream run rustfmt on bindgen output, so we need it to be available.
 RUST_SLOT_VENDORED="1.101.0" # Check every major version bump
 RUST_OPTIONAL="yes" # Not actually optional, but we don't need system Rust (or LLVM) with USE=-system-clang
+RUSTFLAGS_HARDENED_USE_CASES="copy-paste-password jit network scripting security-critical sensitive-data untrusted-data web-browser"
 SHADOW_CALL_STACK=0 # Global variable
 WEB_KERNEL_CONFIG_CHECK_LANDLOCK=1
 WEB_KERNEL_CONFIG_CHECK_YAMA=1
@@ -1323,10 +1324,12 @@ SYSTEM_USE=(
 # C++ needs LLVM 23.
 # Rust needs LLVM 22, but LLVM 23 is not allowed in rust.eclass
 # We avoid inheriting llvm and rust because the custom rust eclass mod breaks with LLVM 23 present in LLVM_COMPAT.
-inherit abseil-cpp cflags-depends cflags-hardened check-compiler-switch check-linker check-reqs chkl chromium-2 dhms
-inherit dep-prepare desktop edo flag-o-matic flag-o-matic-om git-r3 lcnr libcxx-slot libstdcxx-slot linux-info
-inherit multilib-minimal multiprocessing ninja-utils node pax-utils python-single-r1
-inherit re2 readme.gentoo-r1 sandbox-changes systemd toolchain-funcs vf web-kernel-config xdg-utils
+inherit abseil-cpp cflags-depends cflags-hardened check-compiler-switch
+inherit check-linker check-reqs chkl chromium-2 dhms dep-prepare desktop edo
+inherit flag-o-matic flag-o-matic-om git-r3 lcnr libcxx-slot libstdcxx-slot
+inherit linux-info multilib-minimal multiprocessing ninja-utils node pax-utils
+inherit python-single-r1 re2 readme.gentoo-r1 rustflags-hardened sandbox-changes
+inherit systemd toolchain-funcs vf web-kernel-config xdg-utils
 
 is_cromite_compatible() {
 	local c4_min=$(ver_cut "4" "${PV}")
@@ -6378,6 +6381,7 @@ einfo "Rust version:  ${rust_pv}"
 		CFLAGS_HARDENED_NO_COMPILER_SWITCH=1
 	fi
 	cflags-hardened_append
+	rustflags-hardened_append
 
 	local wants_fc_protection=0
 	if \
