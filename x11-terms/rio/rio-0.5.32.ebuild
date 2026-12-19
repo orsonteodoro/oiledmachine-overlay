@@ -863,7 +863,10 @@ einfo '[fonts]'
 einfo 'size = 12'
 einfo 'family = "JetBrains Mono"'
 einfo
-
+einfo
+einfo "To create a tab:  CTRL+SHIFT+T"
+einfo "To close a tab:  CTRL+SHIFT+W"
+einfo
 	optfeature_header "Install optional packages:"
 	optfeature "additional color schemes" "x11-themes/tinty"
 # The upstream instructions don't work.
