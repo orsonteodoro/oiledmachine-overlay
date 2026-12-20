@@ -175,6 +175,10 @@ gen_wrappers() {
 	fperms +x "/opt/${PN}/${PV}/built/local/tsgo"
 }
 
+src_configure() {
+	chkl_check_many_timestamps
+}
+
 src_compile() {
 	npm_hydrate
 	gen_git_tag "${S}" "typescript/v${PV}"
