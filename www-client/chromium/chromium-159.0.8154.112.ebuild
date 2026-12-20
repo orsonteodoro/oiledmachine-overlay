@@ -5147,7 +5147,7 @@ src_prepare() {
 einfo "Node version:  ${node_pv}"
 
 	if use system-typescript ; then
-		# The version is messed up for the npm version.
+	# The version is messed up for the npm version.
 		local typescript_pv=$("/opt/typescript/${TYPESCRIPT_PV}/bin/tsc" --version)
 einfo "TypeScript version:  ${typescript_pv}"
 
