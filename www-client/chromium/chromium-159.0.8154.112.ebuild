@@ -4985,7 +4985,7 @@ _get_typescript_os_arch() {
 	elif use amd64 && use kernel_Darwin ; then
 		echo "mac-amd64"
 	elif use arm64 && use kernel_Darwin ; then
-		echo "mac-amd64"
+		echo "mac-arm64"
 	else
 eerror "The OS=${KERNEL} and ARCH=${ARCH} combo is not supported."
 		die
@@ -5001,7 +5001,7 @@ _get_golang_os_arch() {
 	elif use amd64 && use kernel_Darwin ; then
 		echo "mac-amd64"
 	elif use arm64 && use kernel_Darwin ; then
-		echo "mac-amd64"
+		echo "mac-arm64"
 	else
 eerror "The OS=${KERNEL} and ARCH=${ARCH} combo is not supported."
 		die
@@ -5143,14 +5143,7 @@ src_prepare() {
 
 	default
 
-	local node_pv=$(node --version | sed -e "s|^v||g")
-einfo "Node version:  ${node_pv}"
-
 	if use system-typescript ; then
-	# The version is messed up for the npm version.
-		local typescript_pv=$("/opt/typescript/${TYPESCRIPT_PV}/bin/tsc" --version)
-einfo "TypeScript version:  ${typescript_pv}"
-
 einfo "Changing hardcoded TypeScript path to slotted path ..."
 		sed -i \
 			-e "s|/usr/bin/tsc|/opt/typescript/${TYPESCRIPT_PV}/bin/tsc|g" \
@@ -5891,6 +5884,9 @@ src_configure() {
 }
 
 _configure_compiler_common() {
+	local node_pv=$(node --version | sed -e "s|^v||g")
+einfo "Node version:  ${node_pv}"
+
 	# Sanity check esbuild version before we start removing files.
 	# We _could_ patch the version check out - in theory esbuild upstream are being super conservative after
 	# arch(AUR) packaged an `esbuild` binary and set ESBUILD_BINARY_PATH=/usr/bin/esbuild, causing much breakage,
@@ -5906,6 +5902,15 @@ eerror "Expected ebuild PV:  ${expected_pv}"
 			die
 		fi
 	fi
+
+	if use system-typescript ; then
+	# The version is messed up for the npm version.
+		local typescript_pv=$("/opt/typescript/${TYPESCRIPT_PV}/bin/tsc" --version)
+	else
+		local os_arch=$(_get_typescript_os_arch)
+		local typescript_pv=$("${S}/third_party/typescript/${os_arch}/src/lib/tsc" --version | cut -f 2 -d " ")
+	fi
+einfo "TypeScript version:  ${typescript_pv}"
 
 	if use system-clang ; then
 		_configure_system_toolchain
