@@ -5294,7 +5294,7 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/devtools-frontend/src/front_end/third_party/wasmparser"
 		"third_party/devtools-frontend/src/front_end/third_party/web-vitals"
 		"third_party/devtools-frontend/src/third_party"
-		$(in_iuse "ungoogled-chromium" && _keeplibs_usex ungoogled-chromium 'third_party/devtools-frontend/src/third_party/esbuild' '')
+		'third_party/devtools-frontend/src/third_party/esbuild'
 		"third_party/dragonbox"
 		"third_party/eigen3"
 		"third_party/emoji-segmenter"
