@@ -188,6 +188,7 @@ src_install() {
 	insinto "/opt/typescript/${PV}"
 	doins "LICENSE" "NOTICE.txt"
 	dodoc "README.md"
+	# Pruned the seed stage 0 compiler for security.
 
 	# Move wrappers
 	dodir "/opt/${PN}/${PV}/.bin"
