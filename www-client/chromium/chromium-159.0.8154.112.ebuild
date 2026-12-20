@@ -1410,7 +1410,7 @@ fi
 #
 # For V8 CFI fix, module-sysroot, cross-compile, LLVM < 23, ppc64le, Rust, toolchain,
 # mold support, cross compile, unbundling (system-zlib, system-icu, system-go,
-# system-nodejs)
+# system-node)
 #
 # oiledmachine-overlay plans:  We delete/dedupe most of patches except for
 # multislot and G23 system deps compatibility then move patches to files dir,
@@ -1587,7 +1587,7 @@ ${SYSTEM_USE[@]}
 -gtk3 -gtk4 -gwp-asan -hangouts -headless +hidpi +jit +js-type-check +kerberos
 +miracleptr mold +mpris -official +partitionalloc pax-kernel +pdf pic +pgo
 +plugins +pulseaudio +reporting-api -qt6 +rar +screencast
-selinux -system-clang -system-go -system-rust systemd test +v8-snapshot +wayland
+selinux -system-clang -system-go -system-node -system-rust systemd test +v8-snapshot +wayland
 +webassembly -widevine +X
 ebuild_revision_43
 "
@@ -2446,7 +2446,6 @@ BDEPEND+="
 	>=dev-lang/typescript-${TYPESCRIPT_PV}:7.0=
 	>=dev-util/gperf-3.2[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
 	>=dev-util/pkgconf-1.3.7[${MULTILIB_USEDEP},pkg-config(+)]
-	>=net-libs/nodejs-${NODEJS_24_PV}:${NODE_SLOT}=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},inspector]
 	>=sys-devel/bison-2.4.3
 	app-alternatives/ninja
 	app-alternatives/lex
@@ -2464,6 +2463,9 @@ BDEPEND+="
 	)
 	system-go? (
 		>=dev-lang/go-${GO_PV}:=
+	)
+	system-node? (
+		>=net-libs/nodejs-${NODEJS_24_PV}:${NODE_SLOT}=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},inspector]
 	)
 	system-rust? (
 		>=dev-util/bindgen-0.72.1
@@ -3712,8 +3714,10 @@ einfo "Removing some dirs to mimic tarball-lite to reduce ebuild changes ..."
 		if use system-go ; then
 			rm -rf "${S}/third_party/dawn/tools/golang"
 		fi
-		if use system-rust ; then
+		if use system-node ; then
 			rm -rf "${S}/third_party/node/linux"
+		fi
+		if use system-rust ; then
 			rm -rf "${S}/third_party/rust-src"
 			rm -rf "${S}/third_party/rust-toolchain"
 		fi
@@ -3735,12 +3739,12 @@ eerror "gn >= ${GN_MIN_VER} is required"
 		local base_path=$(get_rust_base_path)
 		ln -s "${base_path}/bin" "${S}/third_party/rust-toolchain/bin" || die
 		ln -s "${base_path}/lib" "${S}/third_party/rust-toolchain/lib" || die
-
-	# Rust >= 1.101.0 < 1.102.0 required at this time (Dec 2026)
-		ls "${S}/third_party/rust-toolchain/lib/rustlib/src/rust/library/alloc/src/byte_str.rs" || die "Fails the build script check"
 	else
 		dep_prepare_cp "${CHROMIUM_TOOLCHAIN_PREFIX}/rust" "${S}/third_party/rust-toolchain" || die
 	fi
+
+	# Rust >= 1.101.0 < 1.102.0 required at this time (Dec 2026)
+	ls "${S}/third_party/rust-toolchain/lib/rustlib/src/rust/library/alloc/src/byte_str.rs" || die "Fails the build script check"
 
 	if ! use system-clang ; then
 		rm -rf "${S}/third_party/llvm-build/Release+Asserts" || true
@@ -4732,13 +4736,25 @@ einfo "Removing ${x} from ungoogled-chromium"
 		fi
 
 	# Don't touch the cached toolchain or required files to build
-		sed -i \
-			-e "\|'third_party/llvm-build/'|d" \
-			-e "\|'third_party/llvm-libclang/'|d" \
-			-e "\|'third_party/rust-toolchain/'|d" \
-			-e "\|'third_party/node/linux/'|d" \
-			"utils/prune_binaries.py" \
-			|| die
+		if ! use system-clang ; then
+			sed -i \
+				-e "\|'third_party/llvm-build/'|d" \
+				-e "\|'third_party/llvm-libclang/'|d" \
+				"utils/prune_binaries.py" \
+				|| die
+		fi
+		if ! use system-node ; then
+			sed -i \
+				-e "\|'third_party/node/linux/'|d" \
+				"utils/prune_binaries.py" \
+				|| die
+		fi
+		if ! use system-rust ; then
+			sed -i \
+				-e "\|'third_party/rust-toolchain/'|d" \
+				"utils/prune_binaries.py" \
+				|| die
+		fi
 
 	# Required to build
 		sed -i \
@@ -5114,37 +5130,28 @@ eerror "Expected ebuild PV:  ${expected_pv}"
 		die
 	fi
 
-	# And now we restore any that we actually need, from the host system
-	local esbuild_path="${S}/third_party/devtools-frontend/src/third_party/esbuild"
-	local -A restore_list=(
-		["/usr/bin/esbuild-${ESBUILD_PV}"]="${esbuild_path}/esbuild"
-		["/usr/bin/gperf"]="${S}/third_party/gperf/cipd/bin/gperf"
-		["/usr/lib/node/${NODE_SLOT}/bin/node"]="${S}/third_party/node/linux/node-linux-x64/bin/node"
-	)
+einfo "Symlinking for portability ..."
 
-	local src
-	for src in "${!restore_list[@]}"; do
-		local dst="${restore_list[${src}]}"
-		if [[ -f "${src}" ]]; then
-einfo "Symlinking ${src} ..."
-	# Make sure the parent dir exists; some tarballs don't include (e.g.)
-	# node's bindir
-			mkdir -p $(dirname "${dst}") \
-				|| die "Failed to create directory for ${dst}"
-			rm -f "${dst}" || true
-			ln -s \
-				"${src}" \
-				"${dst}" \
-				|| die "Failed to symlink ${dst} from ${src}"
-			if [[ ! -L "${dst}" || "$(readlink -f "${dst}")" != "${src}" ]]; then
-				die "Symlink verification failed for ${dst} -> ${src}"
-			fi
-		else
-eerror "Expected to find ${src} to restore ${dst}, but it does not exist."
-			die
-		fi
-	done
-	unset restore_list
+einfo "Symlinking from system's esbuild ..."
+	local esbuild_path="${S}/third_party/devtools-frontend/src/third_party/esbuild"
+	rm -f "${esbuild_path}/esbuild" || true
+	ln -s "/usr/bin/esbuild-${ESBUILD_PV}" "${esbuild_path}/esbuild" || die
+
+einfo "Symlinking from system's gperf ..."
+	rm -f "${S}/third_party/gperf/cipd/bin" || true
+	ln -s "/usr/bin/gperf" "${S}/third_party/gperf/cipd/bin/gperf" || die
+
+	if use system-node ; then
+einfo "Symlinking from system's node ..."
+		rm -rf "${S}/third_party/node/linux/node-linux-x64/bin" || true
+		rm -rf "${S}/third_party/node/linux/node-linux-x64/lib" || true
+		rm -rf "${S}/third_party/node/linux/node-linux-x64/include" || true
+		mkdir -p "${S}/third_party/node/linux/node-linux-x64/bin" || die
+		mkdir -p "${S}/third_party/node/linux/node-linux-x64/lib/node_modules" || die
+		mkdir -p "${S}/third_party/node/linux/node-linux-x64/include" || die
+		ln -s "/usr/lib/node/${NODE_SLOT}/bin/node" "${S}/third_party/node/linux/node-linux-x64/bin/node" || die
+		cp -aT "/usr/lib/node/${NODE_SLOT}/include" "${S}/third_party/node/linux/node-linux-x64/include" || die
+	fi
 
 	local allow_prune=1
 	if in_iuse "ungoogled-chromium" && ! use ungoogled-chromium ; then
