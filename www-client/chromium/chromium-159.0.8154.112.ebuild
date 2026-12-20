@@ -3705,21 +3705,21 @@ eerror "${ARCH} is not supported.  Missing Go support for Dawn used for WebGPU."
 	if [[ "${DOWNLOAD_FLAVOR}" =~ "depot_tools" ]] ; then
 	# See purge_directories in https://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipes/publish_tarball.py;l=416
 einfo "Removing some dirs to mimic tarball-lite to reduce ebuild changes ..."
-		rm -rf "${S}/build/linux/debian_bullseye_amd64-sysroot"
-		rm -rf "${S}/build/linux/debian_bullseye_i386-sysroot"
+		rm -rf "${S}/build/linux/debian_bullseye_amd64-sysroot" || true
+		rm -rf "${S}/build/linux/debian_bullseye_i386-sysroot" || true
 		if use system-clang ; then
-			rm -rf "${S}/third_party/llvm"
-			rm -rf "${S}/third_party/llvm-build"
-			rm -rf "${S}/third_party/llvm-build-tools"
+			rm -rf "${S}/third_party/llvm" || true
+			rm -rf "${S}/third_party/llvm-build" || true
+			rm -rf "${S}/third_party/llvm-build-tools" || true
 		fi
 		if use system-go ; then
-			rm -rf "${S}/third_party/dawn/tools/golang"
+			rm -rf "${S}/third_party/dawn/tools/golang" || true
 		fi
 		if use system-node ; then
-			rm -rf "${S}/third_party/node/linux"
+			rm -rf "${S}/third_party/node/linux" || true
 		fi
 		if use system-rust ; then
-			rm -rf "${S}/third_party/rust-toolchain"
+			rm -rf "${S}/third_party/rust-toolchain" || true
 		fi
 	fi
 
@@ -3767,7 +3767,7 @@ einfo "Downloading Crubit cargo packages ..."
 	popd >/dev/null 2>&1 || die
 
 	if use system-go ; then
-		rm -rf "${S}/third_party/dawn/tools/golang"
+		rm -rf "${S}/third_party/dawn/tools/golang" || true
 		mkdir -p "${S}/third_party/dawn/tools/golang/linux-${golang_arch}/bin" || die
 		ln -s "/usr/bin/go" "${S}/third_party/dawn/tools/golang/linux-${golang_arch}/bin/go" || die
 	fi
