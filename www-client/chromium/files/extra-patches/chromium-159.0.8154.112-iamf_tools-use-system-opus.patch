@@ -1,0 +1,109 @@
+diff '--color=auto' -urp a/third_party/iamf_tools/BUILD.gn b/third_party/iamf_tools/BUILD.gn
+--- a/third_party/iamf_tools/BUILD.gn	2026-12-16 13:20:33.000000000 -0800
++++ b/third_party/iamf_tools/BUILD.gn	2026-12-19 17:27:09.509667410 -0800
+@@ -1,5 +1,10 @@
+ import("//build_overrides/build.gni")
+ import("//testing/test.gni")
++
++declare_args() {
++  use_system_opus = false
++}
++
+ iamf_tools_sources = [
+   ## api sources
+   # api/conversion sources
+@@ -278,6 +283,11 @@ static_library("iamf_tools_lib") {
+     "IAMF_TOOLS_DISABLE_FLAC_DECODER",
+     "IAMF_TOOLS_DISABLE_BINAURAL_RENDERING",
+   ]
++  if (use_system_opus) {
++    defines += [
++      "USE_SYSTEM_OPUS"
++    ]
++  }
+   if (!is_debug) {
+     configs += [ ":strip_errors_config" ]
+   }
+diff '--color=auto' -urp a/third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.cc b/third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.cc
+--- a/third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.cc	2026-12-19 17:21:36.114277450 -0800
++++ b/third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.cc	2026-12-19 17:25:14.825066593 -0800
+@@ -30,8 +30,13 @@
+ #include "iamf/obu/decoder_config/opus_decoder_config.h"
+ #include "iamf/obu/substream_channel_count.h"
+ #include "iamf/obu/types.h"
++#ifdef USE_SYSTEM_OPUS
++#include <opus/opus.h>
++#include <opus/opus_types.h>
++#else
+ #include "include/opus.h"
+ #include "include/opus_types.h"
++#endif
+ 
+ namespace iamf_tools {
+ 
+diff '--color=auto' -urp a/third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.h b/third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.h
+--- a/third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.h	2026-12-19 17:21:36.098918338 -0800
++++ b/third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.h	2026-12-19 17:25:13.689059400 -0800
+@@ -23,7 +23,11 @@
+ #include "iamf/cli/codec/decoder_base.h"
+ #include "iamf/obu/decoder_config/opus_decoder_config.h"
+ #include "iamf/obu/substream_channel_count.h"
++#ifdef USE_SYSTEM_OPUS
++#include <opus/opus.h>
++#else
+ #include "include/opus.h"
++#endif
+ 
+ namespace iamf_tools {
+ 
+diff '--color=auto' -urp a/third_party/iamf_tools/src/iamf/cli/codec/opus_encoder.cc b/third_party/iamf_tools/src/iamf/cli/codec/opus_encoder.cc
+--- a/third_party/iamf_tools/src/iamf/cli/codec/opus_encoder.cc	2026-12-19 17:21:36.114676503 -0800
++++ b/third_party/iamf_tools/src/iamf/cli/codec/opus_encoder.cc	2026-12-19 17:25:17.208993720 -0800
+@@ -32,9 +32,15 @@
+ #include "iamf/common/utils/validation_utils.h"
+ #include "iamf/obu/decoder_config/opus_decoder_config.h"
+ #include "iamf/obu/substream_channel_count.h"
++#ifdef USE_SYSTEM_OPUS
++#include <opus/opus.h>
++#include <opus/opus_defines.h>
++#include <opus/opus_types.h>
++#else
+ #include "include/opus.h"
+ #include "include/opus_defines.h"
+ #include "include/opus_types.h"
++#endif
+ 
+ namespace iamf_tools {
+ 
+diff '--color=auto' -urp a/third_party/iamf_tools/src/iamf/cli/codec/opus_encoder.h b/third_party/iamf_tools/src/iamf/cli/codec/opus_encoder.h
+--- a/third_party/iamf_tools/src/iamf/cli/codec/opus_encoder.h	2026-12-19 17:21:36.115076033 -0800
++++ b/third_party/iamf_tools/src/iamf/cli/codec/opus_encoder.h	2026-12-19 17:25:18.392894980 -0800
+@@ -22,8 +22,13 @@
+ #include "iamf/obu/codec_config.h"
+ #include "iamf/obu/decoder_config/opus_decoder_config.h"
+ #include "iamf/obu/substream_channel_count.h"
++#ifdef USE_SYSTEM_OPUS
++#include <opus/opus.h>
++#include <opus/opus_defines.h>
++#else
+ #include "include/opus.h"
+ #include "include/opus_defines.h"
++#endif
+ 
+ namespace iamf_tools {
+ 
+diff '--color=auto' -urp a/third_party/iamf_tools/src/iamf/cli/codec/opus_utils.cc b/third_party/iamf_tools/src/iamf/cli/codec/opus_utils.cc
+--- a/third_party/iamf_tools/src/iamf/cli/codec/opus_utils.cc	2026-12-19 17:21:36.115455601 -0800
++++ b/third_party/iamf_tools/src/iamf/cli/codec/opus_utils.cc	2026-12-19 17:25:15.992985836 -0800
+@@ -14,7 +14,11 @@
+ #include "absl/status/status.h"
+ #include "absl/strings/str_cat.h"
+ #include "absl/strings/string_view.h"
++#ifdef USE_SYSTEM_OPUS
++#include <opus/opus_defines.h>
++#else
+ #include "include/opus_defines.h"
++#endif
+ 
+ namespace iamf_tools {
+ 

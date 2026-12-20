@@ -4593,9 +4593,10 @@ einfo "Removing SupportedLaneCount"
 		"${FILESDIR}/extra-patches/${PN}-158.0.8127.107-fix-unbundle.patch"
 		#"${FILESDIR}/extra-patches/${PN}-158.0.8127.107-simdutf-binary_to_base64.patch" # File removed
 		"${FILESDIR}/extra-patches/${PN}-159.0.8154.58-zstd-missing-headers.patch"
-		$(use system-opus && echo "${FILESDIR}/extra-patches/${PN}-159.0.8154.58-include-system-opus.patch")
+		"${FILESDIR}/extra-patches/${PN}-59.0.8154.112-iamf_tools-use-system-opus.patch"
 		"${FILESDIR}/extra-patches/${PN}-159.0.8154.107-disable-version-assert-checks.patch"
 		$(use system-clang || echo "${FILESDIR}/extra-patches/${PN}-159.0.8154.107-vendored-clang-paths.patch")
+		"${FILESDIR}/extra-patches/${PN}-159.0.8154.112-webrtc-use-system-libs.patch"
 	)
 }
 
@@ -8895,8 +8896,10 @@ ewarn "The system-re2 USE flag is experimental with multislot re2.  Consider dis
 		"use_system_libopenjpeg2=$(usex system-libopenjpeg true false)"		# For pdfium
 		"use_system_libpng=$(usex system-libpng true false)"			# For pdfium, skia, unbundle
 		"use_system_libtiff=$(usex system-libtiff true false)"			# For pdfium
+		"use_system_libvpx=$(usex system-libvpx true false)"			# For webrtc
+		"use_system_libyuv=$(usex system-libyuv true false)"			# For webrtc
 #		"use_system_minigbm=$(usex system-minigbm true false)"			# For minigbm, false is production setting on linux which default in build scripts, third_party/minigbm/BUILD.gn
-		"use_system_opus=$(usex system-opus true false)"			# For opus
+		"use_system_opus=$(usex system-opus true false)"			# For iamf_tools, opus
 #		"use_system_re2=$(usex system-re2 true false)"				# For unbundle, missing gn* reference, triggers failure build/linux/unbundle/re2.gn
 		"use_system_zlib=$(usex system-zlib true false)"			# For pdfium, perfetto, skia, unbundle
 
