@@ -5146,7 +5146,7 @@ src_prepare() {
 	if use system-typescript ; then
 einfo "Changing hardcoded TypeScript path to slotted path ..."
 		sed -i \
-			-e "s|/usr/bin/tsc|/opt/typescript/${TYPESCRIPT_PV}/bin/tsc|g" \
+			-e "s|/usr/bin/tsc|/opt/typescript/${TYPESCRIPT_PV}/.bin/tsc|g" \
 			"${S}/third_party/devtools-frontend/src/scripts/build/typescript/typescript_vars.gni" \
 			"${S}/third_party/devtools-frontend/src/third_party/typescript/typescript.py" \
 			|| die
@@ -5905,7 +5905,7 @@ eerror "Expected ebuild PV:  ${expected_pv}"
 
 	if use system-typescript ; then
 	# The version is messed up for the npm version.
-		local typescript_pv=$("/opt/typescript/${TYPESCRIPT_PV}/bin/tsc" --version)
+		local typescript_pv=$("/opt/typescript/${TYPESCRIPT_PV}/.bin/tsc" --version | cut -f 2 -d " ")
 	else
 		local os_arch=$(_get_typescript_os_arch)
 		local typescript_pv=$("${S}/third_party/typescript/${os_arch}/src/lib/tsc" --version | cut -f 2 -d " ")
