@@ -79,7 +79,7 @@ RESTRICT="mirror"
 SLOT=$(ver_cut "1-2" "${PV}")"/${PV}"
 IUSE+="
 test
-ebuild_revision_29
+ebuild_revision_30
 "
 RDEPEND+="
 	>=net-libs/nodejs-${NODE_SLOT}:${NODE_SLOT}
@@ -201,9 +201,12 @@ gen_wrappers() {
 			> \
 		"${ED}/opt/${PN}/${PV}/.bin/tsserver" \
 		|| die
-	fperms +x "/opt/${PN}/${PV}/node_modules/@typescript/bundled-typescript/bin/tsc"
+
+	# TypeScript (stage 0) is used to build TypeScript (stage final).
+	# The old stage 0 compiler is rejected once the stage final compiler is built.
+	#fperms +x "/opt/${PN}/${PV}/node_modules/@typescript/bundled-typescript/bin/tsc"	# Seed compiler (stage 0), toss into the trash
 	fperms +x "/opt/${PN}/${PV}/node_modules/typescript/bin/tsserver"
-	fperms +x "/opt/${PN}/${PV}/node_modules/@typescript/typescript-${platform}/lib/tsc"
+	fperms +x "/opt/${PN}/${PV}/node_modules/@typescript/typescript-${platform}/lib/tsc"	# tsgo, final compiler
 	fperms +x "/opt/${PN}/${PV}/.bin/tsc"
 	fperms +x "/opt/${PN}/${PV}/.bin/tsserver"
 }
