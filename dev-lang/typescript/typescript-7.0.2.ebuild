@@ -6,6 +6,9 @@ EAPI=8
 
 MY_PN="typescript-go-typescript"
 
+# For this release, the https://github.com/microsoft/TypeScript had no tsgo bootstrap to TS7 but instead reported TS6.
+# This is why https://github.com/microsoft/typescript-go is used instead.
+
 # To update lockfile
 # PATH=$(realpath "../../scripts")":${PATH}"
 # NPM_UPDATER_VERSIONS="7.0.2" npm_updater_update_locks.sh
