@@ -5146,7 +5146,7 @@ src_prepare() {
 	if use system-typescript ; then
 einfo "Changing hardcoded TypeScript path to slotted path ..."
 		sed -i \
-			-e "s|/usr/bin/tsc|/opt/typescript/${TYPESCRIPT_PV}/.bin/tsc|g" \
+			-e "s|/usr/bin/tsc|/opt/typescript/${TYPESCRIPT_PV}/.bin/tsgo|g" \
 			"${S}/third_party/devtools-frontend/src/scripts/build/typescript/typescript_vars.gni" \
 			"${S}/third_party/devtools-frontend/src/third_party/typescript/typescript.py" \
 			|| die
