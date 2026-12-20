@@ -186,6 +186,7 @@ src_compile() {
 }
 
 src_install() {
+	# You can verify tsc with file and it will say Go.
 	insinto "/opt/typescript/${PV}/built"
 	doins -r "${S}/built/local/"
 	insinto "/opt/typescript/${PV}"

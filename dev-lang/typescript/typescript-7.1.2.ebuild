@@ -79,7 +79,7 @@ RESTRICT="mirror"
 SLOT=$(ver_cut "1-2" "${PV}")"/${PV}"
 IUSE+="
 test
-ebuild_revision_32
+ebuild_revision_33
 "
 RDEPEND+="
 	>=net-libs/nodejs-${NODE_SLOT}:${NODE_SLOT}
@@ -188,7 +188,7 @@ gen_wrappers() {
 	sed \
 		-e "s|@PV@|${PV}|g" \
 		-e "s|@NODE_SLOT@|${NODE_SLOT}|g" \
-		-e "s|@TSC_PATH@|node_modules/@typescript/typescript-${platform}/lib/tsc|g" \
+		-e "s|@TSC_PATH@|built/local/tsc|g" \
 		"${FILESDIR}/wrappers/tsc" \
 			> \
 		"${ED}/opt/${PN}/${PV}/.bin/tsc" \
@@ -196,9 +196,10 @@ gen_wrappers() {
 
 	# TypeScript (stage 0) is used to build TypeScript (stage final).
 	# The old stage 0 compiler is rejected once the stage final compiler is built.
-	#fperms +x "/opt/${PN}/${PV}/node_modules/@typescript/bundled-typescript/bin/tsc"	# Seed compiler (stage 0), toss into the trash
+	#fperms +x "/opt/${PN}/${PV}/node_modules/@typescript/bundled-typescript/bin/tsc"	# The frontend to a possible seed compiler (stage 0), toss into the trash
+												# The backend is maybe node_modules/@typescript/typescript-linux-x64/lib/tsc
 	#fperms +x "/opt/${PN}/${PV}/node_modules/typescript/bin/tsserver"			# Part of stage 0, toss into the trash.  tsgo uses --lsp instead.
-	fperms +x "/opt/${PN}/${PV}/node_modules/@typescript/typescript-${platform}/lib/tsc"	# tsgo, final compiler
+	fperms +x "/opt/${PN}/${PV}/built/local/tsc"						# tsgo, final compiler
 	fperms +x "/opt/${PN}/${PV}/.bin/tsc"
 }
 
@@ -216,11 +217,11 @@ src_compile() {
 }
 
 src_install() {
-	local platform=$(get_platform)
-	insinto "/opt/typescript/${PV}/node_modules/@typescript/typescript-${platform}"
-	doins -r "/opt/${PN}/${PV}/node_modules/@typescript/typescript-${platform}/lib/"
+	# You can verify tsc with file and it will say Go.
+	insinto "/opt/typescript/${PV}/built"
+	doins -r "${S}/built/local/"
 	insinto "/opt/typescript/${PV}"
-	doins "LICENSE" "NOTICE.txt"
+	doins "LICENSE.txt" "NOTICE.txt"
 	dodoc "README.md"
 	# Pruned the seed stage 0 compiler for security.
 
