@@ -80,7 +80,7 @@ RESTRICT="mirror"
 SLOT=$(ver_cut "1-2" "${PV}")"/${PV}"
 IUSE+="
 test
-ebuild_revision_28
+ebuild_revision_29
 "
 RDEPEND+="
 	>=net-libs/nodejs-${NODE_SLOT}:${NODE_SLOT}
@@ -153,18 +153,10 @@ gen_wrappers() {
 	sed \
 		-e "s|@PV@|${PV}|g" \
 		-e "s|@NODE_SLOT@|${NODE_SLOT}|g" \
-		-e "s|@TSC_PATH@|node_modules/.bin/tsc|g" \
+		-e "s|@TSC_PATH@|built/local/tsgo|g" \
 		"${FILESDIR}/wrappers/tsc" \
 			> \
 		"${ED}/opt/${PN}/${PV}/.bin/tsc" \
-		|| die
-	sed \
-		-e "s|@PV@|${PV}|g" \
-		-e "s|@NODE_SLOT@|${NODE_SLOT}|g" \
-		-e "s|@TSGO_PATH@|built/local/tsgo|g" \
-		"${FILESDIR}/wrappers/tsgo" \
-			> \
-		"${ED}/opt/${PN}/${PV}/.bin/tsgo" \
 		|| die
 	sed \
 		-e "s|@PV@|${PV}|g" \
@@ -179,7 +171,6 @@ gen_wrappers() {
 	fperms +x "/opt/${PN}/${PV}/built/local/tsgo"
 	fperms +x "/opt/${PN}/${PV}/.bin/tsc"
 	fperms +x "/opt/${PN}/${PV}/.bin/tsserver"
-	fperms +x "/opt/${PN}/${PV}/.bin/tsgo"
 }
 
 src_configure() {

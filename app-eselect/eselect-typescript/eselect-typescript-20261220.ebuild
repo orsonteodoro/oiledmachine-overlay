@@ -13,7 +13,7 @@ KEYWORDS="~amd64 ~arm64"
 RESTRICT="fetch"
 SLOT="0"
 IUSE+="
-ebuild_revision_3
+ebuild_revision_4
 "
 
 src_unpack() {
