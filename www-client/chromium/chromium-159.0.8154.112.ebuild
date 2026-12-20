@@ -1975,6 +1975,7 @@ REQUIRED_USE+="
 		!system-go
 		!system-node
 		!system-rust
+		!system-typescript
 		!gtk4
 		accessibility
 		css-hyphen
