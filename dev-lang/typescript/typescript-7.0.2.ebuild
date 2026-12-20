@@ -36,7 +36,14 @@ NPM_INSTALL_ARGS=(
 	"--prefer-offline"
 )
 
-inherit secure-version secure-version-node sandbox-changes npm
+CHKL_TIMESTAMPS=(
+	"dev-vcs/git-9999"	# maint
+	"dev-vcs/git-9999-r1"	# master
+	"dev-vcs/git-9999-r2"	# next
+	"dev-vcs/git-9999-r3"	# seen
+)
+
+inherit chkl secure-version secure-version-node sandbox-changes npm
 
 KEYWORDS="~amd64 ~arm64"
 S="${WORKDIR}/${MY_PN}-v${PV}"
@@ -70,7 +77,7 @@ RESTRICT="mirror"
 SLOT=$(ver_cut "1-2" "${PV}")"/${PV}"
 IUSE+="
 test
-ebuild_revision_25
+ebuild_revision_26
 "
 RDEPEND+="
 	>=net-libs/nodejs-${NODE_SLOT}:${NODE_SLOT}
@@ -80,7 +87,8 @@ DEPEND+="
 	${RDEPEND}
 "
 BDEPEND+="
-	>=net-libs/nodejs-${NODE_SLOT}[npm]
+	>=dev-vcs/git-${GIT_PV}
+	>=net-libs/nodejs-${NODE_SLOT}:${NODE_SLOT}[npm]
 "
 
 pkg_setup() {
