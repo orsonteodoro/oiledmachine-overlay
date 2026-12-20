@@ -1587,8 +1587,8 @@ ${SYSTEM_USE[@]}
 -gwp-asan -hangouts -headless +hidpi +jit +js-type-check +kerberos +miracleptr
 mold +mpris -official +partitionalloc pax-kernel +pdf pic +pgo +plugins
 +pulseaudio +reporting-api -qt6 +rar +screencast selinux -system-clang
--system-go -system-node -system-rust -system-typescript systemd test
-+v8-snapshot +wayland +webassembly -widevine +X
+-system-esbuild -system-go -system-node -system-rust -system-typescript systemd
+test +v8-snapshot +wayland +webassembly -widevine +X
 ebuild_revision_43
 "
 # What is considered a proprietary codec can be found at:
@@ -1972,6 +1972,7 @@ REQUIRED_USE+="
 		!hangouts
 		!mold
 		!system-clang
+		!system-esbuild
 		!system-go
 		!system-node
 		!system-rust
@@ -2450,7 +2451,6 @@ BDEPEND+="
 	>=sys-devel/bison-2.4.3
 	app-alternatives/ninja
 	app-alternatives/lex
-	dev-util/esbuild:${ESBUILD_PV}
 	dev-util/patchutils
 	dev-vcs/git
 	sys-apps/hwdata
@@ -2461,6 +2461,9 @@ BDEPEND+="
 	x11-misc/xdg-utils
 	mold? (
 		>=sys-devel/mold-${MOLD_PV}[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
+	)
+	system-esbuild? (
+		dev-util/esbuild:${ESBUILD_PV}
 	)
 	system-go? (
 		>=dev-lang/go-${GO_PV}:=
@@ -5015,10 +5018,12 @@ einfo "Symlinking from vendor's Clang for reproducible builds and security ..."
 		ln -s "${CHROMIUM_TOOLCHAIN_PREFIX}/clang" "${S}/third_party/llvm-build/Release+Asserts" || die
 	fi
 
+	if ! use system-esbuild ; then
 einfo "Symlinking from system's esbuild for portability ..."
-	local esbuild_path="${S}/third_party/devtools-frontend/src/third_party/esbuild"
-	rm -f "${esbuild_path}/esbuild" || true
-	ln -s "/usr/bin/esbuild-${ESBUILD_PV}" "${esbuild_path}/esbuild" || die
+		local esbuild_path="${S}/third_party/devtools-frontend/src/third_party/esbuild"
+		rm -f "${esbuild_path}/esbuild" || true
+		ln -s "/usr/bin/esbuild-${ESBUILD_PV}" "${esbuild_path}/esbuild" || die
+	fi
 
 einfo "Symlinking from system's gperf for portability ..."
 	rm -f "${S}/third_party/gperf/cipd/bin" || true
