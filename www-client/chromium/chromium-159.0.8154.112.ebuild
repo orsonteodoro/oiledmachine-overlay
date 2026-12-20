@@ -1582,12 +1582,12 @@ ${IUSE_CODECS[@]}
 ${LLVM_COMPAT[@]/#/llvm_slot_}
 ${PATENT_STATUS[@]}
 ${SYSTEM_USE[@]}
-+accessibility bindist bluetooth +cfi -cet +cups +css-hyphen
--debug -drumbrake +encode +extensions ffmpeg-chromium firejail -force-unbundler
--gtk3 -gtk4 -gwp-asan -hangouts -headless +hidpi +jit +js-type-check +kerberos
-+miracleptr mold +mpris -official +partitionalloc pax-kernel +pdf pic +pgo
-+plugins +pulseaudio +reporting-api -qt6 +rar +screencast
-selinux -system-clang -system-go -system-node -system-rust systemd test +v8-snapshot +wayland
++accessibility bindist bluetooth +cfi -cet +cups +css-hyphen -debug -drumbrake
++encode +extensions ffmpeg-chromium firejail -force-unbundler -gtk3 -gtk4
+-gwp-asan -hangouts -headless +hidpi +jit +js-type-check +kerberos +miracleptr
+mold +mpris -official +partitionalloc pax-kernel +pdf pic +pgo +plugins
++pulseaudio +reporting-api -qt6 +rar +screencast selinux -system-clang
+-system-go -system-node -system-rust systemd test +v8-snapshot +wayland
 +webassembly -widevine +X
 ebuild_revision_43
 "
