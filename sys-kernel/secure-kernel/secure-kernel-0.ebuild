@@ -117,7 +117,7 @@ VIDEO_CARDS=(
 )
 IUSE+="
 ${VIDEO_CARDS[@]}
-ebuild_revision_23
+ebuild_revision_24
 "
 
 RDEPEND="

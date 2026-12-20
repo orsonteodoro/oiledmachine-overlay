@@ -9,14 +9,14 @@ EAPI=8
 # See also https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/
 
 GENPATCHES_FALLBACK_COMMIT="d4fa92430e875432c3a61bb3abd9b6e68ea9fcbd" # 2026-06-04 18:26:32 -0400
-LINUX_SOURCES_FALLBACK_COMMIT="0c2bc7e77f8a46125d6da37a048612fe7dd4be24" # 2026-12-13 14:02:06 -0800 @ Linux 7.4-rc7
+LINUX_SOURCES_FALLBACK_COMMIT="d36794e015336c3d3a3778e05a34d58dc3a0ebf6" # 2026-12-19 15:23:08 -0800 @ nospec: hide the resulting array index mask from the compiler too
 RC_PV="" # See https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Makefile#n5
 
 # See
 # https://gitweb.gentoo.org/proj/linux-patches.git/log/?h=7.4
 # https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
 
-EBUILD_REV="ebuild_revision_77"
+EBUILD_REV="ebuild_revision_78"
 GENPATCHES_VER="9999" # can be live only when 9999
 PATCH_PROJC_VER="7.3-r0"
 PATCH_RT_VER="7.3-rt2"
