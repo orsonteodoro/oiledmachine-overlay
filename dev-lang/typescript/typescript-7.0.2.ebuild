@@ -36,7 +36,7 @@ NPM_INSTALL_ARGS=(
 	"--prefer-offline"
 )
 
-inherit secure-version secure-version-node npm
+inherit secure-version secure-version-node sandbox-changes npm
 
 KEYWORDS="~amd64 ~arm64"
 S="${WORKDIR}/${MY_PN}-v${PV}"
@@ -82,6 +82,11 @@ DEPEND+="
 BDEPEND+="
 	>=net-libs/nodejs-${NODE_SLOT}[npm]
 "
+
+pkg_setup() {
+	npm_pkg_setup
+	sandbox-changes_no_network_sandbox "To download tsgo dependencies"
+}
 
 gen_git_tag() {
 	local path="${1}"
