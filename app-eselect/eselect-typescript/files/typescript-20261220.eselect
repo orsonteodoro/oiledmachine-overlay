@@ -38,12 +38,12 @@ set_symlink() {
     [[ -z ${target} || ! -e ${EROOT}/opt/${PN}/${target}/.bin/tsc ]] \
         && die -q "Target \"$1\" doesn't appear to be valid!"
 
-    ln -s "${EROOT}/opt/${PN}/${target}/.bin/tsc" \
+    ln -sf "${EROOT}/opt/${PN}/${target}/.bin/tsc" \
         "${EROOT}/usr/bin/tsc"
-    ln -s "${EROOT}/opt/${PN}/${target}/.bin/tsserver" \
+    ln -sf "${EROOT}/opt/${PN}/${target}/.bin/tsserver" \
         "${EROOT}/usr/bin/tsserver"
     if [[ -e "${EROOT}/opt/${PN}/${target}/.bin/tsgo" ]] ; then
-        ln -s "${EROOT}/opt/${PN}/${target}/.bin/tsgo" \
+        ln -sf "${EROOT}/opt/${PN}/${target}/.bin/tsgo" \
             "${EROOT}/usr/bin/tsgo"
     fi
 }
