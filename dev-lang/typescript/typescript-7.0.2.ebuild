@@ -80,7 +80,7 @@ RESTRICT="mirror"
 SLOT=$(ver_cut "1-2" "${PV}")"/${PV}"
 IUSE+="
 test
-ebuild_revision_31
+ebuild_revision_32
 "
 RDEPEND+="
 	>=net-libs/nodejs-${NODE_SLOT}:${NODE_SLOT}
@@ -183,7 +183,11 @@ src_compile() {
 }
 
 src_install() {
-	npm_src_install
+	insinto "/opt/typescript/${PV}/built"
+	doins -r "${S}/built/local/"
+	insinto "/opt/typescript/${PV}"
+	doins "LICENSE" "NOTICE.txt"
+	dodoc "README.md"
 
 	# Move wrappers
 	dodir "/opt/${PN}/${PV}/.bin"
