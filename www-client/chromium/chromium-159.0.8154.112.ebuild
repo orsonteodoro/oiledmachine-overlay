@@ -5045,6 +5045,8 @@ einfo "Symlinking from system's node for portability ..."
 	fi
 }
 
+# This function is used to fix any overpruning or missing path issues issues
+# from remove_bundled_libraries.py.
 prepare_symlinks_post() {
 einfo "Restoring symlinks after pruning ..."
 
