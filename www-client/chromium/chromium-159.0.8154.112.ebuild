@@ -3723,27 +3723,17 @@ einfo "Removing some dirs to mimic tarball-lite to reduce ebuild changes ..."
 		fi
 	fi
 
-	# Sanity checks for development convenience
+einfo "Verifying gn minimum requirements ..."
 	local gn_pv=$(gn --version || die)
 	if ver_test "${gn_pv}" "-lt" "${GN_PV}" ; then
 eerror "gn >= ${GN_MIN_VER} is required"
 		die
 	fi
 
-	if ! use system-clang ; then
-		rm -rf "${S}/third_party/llvm-build/Release+Asserts" || true
-		mkdir -p "${S}/third_party/llvm-build"
-		ln -s "${CHROMIUM_TOOLCHAIN_PREFIX}/clang" "${S}/third_party/llvm-build/Release+Asserts" || die
-	fi
-
-	if use system-go ; then
-		rm -rf "${S}/third_party/dawn/tools/golang" || true
-		mkdir -p "${S}/third_party/dawn/tools/golang/linux-${golang_arch}/bin" || die
-		ln -s "/usr/bin/go" "${S}/third_party/dawn/tools/golang/linux-${golang_arch}/bin/go" || die
-	fi
-
+einfo "Preparing Rust now to download Crubit in unpack phase ..."
 	rm -rf "${S}/third_party/rust-toolchain"
 	if use system-rust ; then
+einfo "Symlinking system's Rust for portability ..."
 		mkdir -p "${S}/third_party/rust-toolchain"
 		cat "${CHROMIUM_TOOLCHAIN_PREFIX}/rust/VERSION" > "${S}/third_party/rust-toolchain/VERSION" || die
 		cat "${CHROMIUM_TOOLCHAIN_PREFIX}/rust/INSTALLED_VERSION" > "${S}/third_party/rust-toolchain/INSTALLED_VERSION" || die
@@ -3752,10 +3742,12 @@ eerror "gn >= ${GN_MIN_VER} is required"
 		ln -s "${base_path}/bin" "${S}/third_party/rust-toolchain/bin" || die
 		ln -s "${base_path}/lib" "${S}/third_party/rust-toolchain/lib" || die
 	else
+einfo "Copying vendored Rust for reproducible builds and security ..."
 		dep_prepare_cp "${CHROMIUM_TOOLCHAIN_PREFIX}/rust" "${S}/third_party/rust-toolchain" || die
 	fi
 
 	# Rust >= 1.101.0 < 1.102.0 required at this time (Dec 2026)
+einfo "Verifying Rust path requirement ..."
 	ls "${S}/third_party/rust-toolchain/lib/rustlib/src/rust/library/alloc/src/byte_str.rs" || die "Fails the build script check for Rust"
 
 	# The tarball method doesn't work which is missing Cargo.toml.
@@ -5027,6 +5019,47 @@ eerror "The OS=${KERNEL} and ARCH=${ARCH} combo is not supported."
 	fi
 }
 
+prepare_symlinks() {
+einfo "Preparing symlinks ..."
+
+	if ! use system-clang ; then
+einfo "Symlinking from vendor's Clang for reproducible builds and security ..."
+		rm -rf "${S}/third_party/llvm-build/Release+Asserts" || true
+		mkdir -p "${S}/third_party/llvm-build"
+		ln -s "${CHROMIUM_TOOLCHAIN_PREFIX}/clang" "${S}/third_party/llvm-build/Release+Asserts" || die
+	fi
+
+	if use system-go ; then
+einfo "Symlinking from system's Go for portability ..."
+		rm -rf "${S}/third_party/dawn/tools/golang" || true
+		mkdir -p "${S}/third_party/dawn/tools/golang/linux-${golang_arch}/bin" || die
+		ln -s "/usr/bin/go" "${S}/third_party/dawn/tools/golang/linux-${golang_arch}/bin/go" || die
+	fi
+
+einfo "Symlinking from system's esbuild for portability ..."
+	local esbuild_path="${S}/third_party/devtools-frontend/src/third_party/esbuild"
+	rm -f "${esbuild_path}/esbuild" || true
+	ln -s "/usr/bin/esbuild-${ESBUILD_PV}" "${esbuild_path}/esbuild" || die
+
+einfo "Symlinking from system's gperf for portability ..."
+	rm -f "${S}/third_party/gperf/cipd/bin" || true
+	ln -s "/usr/bin/gperf" "${S}/third_party/gperf/cipd/bin/gperf" || die
+
+	if use system-node ; then
+einfo "Symlinking from system's node for portability ..."
+		local base_dir_dest="${S}/third_party/node/linux/node-linux-x64"
+		local base_dir_src="/usr/lib/node/${NODE_SLOT}"
+		rm -rf "${base_dir_dest}/bin" || true
+		rm -rf "${base_dir_dest}/lib" || true
+		rm -rf "${base_dir_dest}/include" || true
+		mkdir -p "${base_dir_dest}/bin" || die
+		mkdir -p "${base_dir_dest}/lib/node_modules" || die
+		mkdir -p "${base_dir_dest}/include" || die
+		ln -s "${base_dir_src}/bin/node" "${base_dir_dest}/bin/node" || die
+		cp -aT "${base_dir_src}/include" "${base_dir_dest}/include" || die
+	fi
+}
+
 src_prepare() {
 	# 974899: sometimes people try to build with a non-Unicode locale and python gets very upset
 	python_export_utf8_locale || die "Chromium builds require a UTF-8 locale."
@@ -5131,30 +5164,7 @@ eerror "Expected ebuild PV:  ${expected_pv}"
 		die
 	fi
 
-einfo "Symlinking for portability ..."
-
-einfo "Symlinking from system's esbuild ..."
-	local esbuild_path="${S}/third_party/devtools-frontend/src/third_party/esbuild"
-	rm -f "${esbuild_path}/esbuild" || true
-	ln -s "/usr/bin/esbuild-${ESBUILD_PV}" "${esbuild_path}/esbuild" || die
-
-einfo "Symlinking from system's gperf ..."
-	rm -f "${S}/third_party/gperf/cipd/bin" || true
-	ln -s "/usr/bin/gperf" "${S}/third_party/gperf/cipd/bin/gperf" || die
-
-	if use system-node ; then
-einfo "Symlinking from system's node ..."
-		local base_dir_dest="${S}/third_party/node/linux/node-linux-x64"
-		local base_dir_src="/usr/lib/node/${NODE_SLOT}"
-		rm -rf "${base_dir_dest}/bin" || true
-		rm -rf "${base_dir_dest}/lib" || true
-		rm -rf "${base_dir_dest}/include" || true
-		mkdir -p "${base_dir_dest}/bin" || die
-		mkdir -p "${base_dir_dest}/lib/node_modules" || die
-		mkdir -p "${base_dir_dest}/include" || die
-		ln -s "${base_dir_src}/bin/node" "${base_dir_dest}/bin/node" || die
-		cp -aT "${base_dir_src}/include" "${base_dir_dest}/include" || die
-	fi
+	prepare_symlinks
 
 	local allow_prune=1
 	if in_iuse "ungoogled-chromium" && ! use ungoogled-chromium ; then
