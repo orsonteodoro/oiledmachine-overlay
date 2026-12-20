@@ -5891,6 +5891,22 @@ src_configure() {
 }
 
 _configure_compiler_common() {
+	# Sanity check esbuild version before we start removing files.
+	# We _could_ patch the version check out - in theory esbuild upstream are being super conservative after
+	# arch(AUR) packaged an `esbuild` binary and set ESBUILD_BINARY_PATH=/usr/bin/esbuild, causing much breakage,
+	# but this is fine too and exactly matches what upstream are expecting.
+	# https://github.com/evanw/esbuild/issues/2894
+	if use system-esbuild ; then
+		local actual_pv=$(grep "version" "${S}/third_party/devtools-frontend/src/node_modules/esbuild/package.json" | cut -f 4 -d '"')
+		local expected_pv="${ESBUILD_PV}"
+		if ver_test "${actual_pv}" "-ne" "${expected_pv}" ; then
+eerror "QA:  Bump dev-util/esbuild ebuild and ESBUILD_PV to ${actual_pv}"
+eerror "Actual esbuild PV:  ${actual_pv}"
+eerror "Expected ebuild PV:  ${expected_pv}"
+			die
+		fi
+	fi
+
 	if use system-clang ; then
 		_configure_system_toolchain
 		myconf_gn+=(
@@ -6052,22 +6068,6 @@ eerror
 
 	if [[ "${FEATURES}" =~ ("distcc"|"icecream") ]] ; then
 		export DISTRIBUTED_BUILD=1
-	fi
-
-	# Sanity check esbuild version before we start removing files.
-	# We _could_ patch the version check out - in theory esbuild upstream are being super conservative after
-	# arch(AUR) packaged an `esbuild` binary and set ESBUILD_BINARY_PATH=/usr/bin/esbuild, causing much breakage,
-	# but this is fine too and exactly matches what upstream are expecting.
-	# https://github.com/evanw/esbuild/issues/2894
-	if use system-esbuild ; then
-		local actual_pv=$(grep "version" "${S}/third_party/devtools-frontend/src/node_modules/esbuild/package.json" | cut -f 4 -d '"')
-		local expected_pv="${ESBUILD_PV}"
-		if ver_test "${actual_pv}" "-ne" "${expected_pv}" ; then
-eerror "QA:  Bump dev-util/esbuild ebuild and ESBUILD_PV to ${actual_pv}"
-eerror "Actual esbuild PV:  ${actual_pv}"
-eerror "Expected ebuild PV:  ${expected_pv}"
-			die
-		fi
 	fi
 }
 
