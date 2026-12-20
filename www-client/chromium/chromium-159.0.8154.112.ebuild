@@ -1973,6 +1973,7 @@ REQUIRED_USE+="
 		!mold
 		!system-clang
 		!system-go
+		!system-node
 		!system-rust
 		!gtk4
 		accessibility
