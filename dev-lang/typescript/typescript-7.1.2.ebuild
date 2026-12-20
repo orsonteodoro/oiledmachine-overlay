@@ -148,7 +148,42 @@ einfo "QA:  Remove node_modules/mocha/node_modules/serialize-javascript from ${S
 	fi
 }
 
+get_platform() {
+	# See https://github.com/microsoft/TypeScript/blob/v7.1.2/Herebyfile.mjs#L2401
+	# See /usr/portage/profiles/desc/kernel.desc
+	# See /usr/portage/profiles/arch.list
+	# Same as <nodeToGOOS>-<nodeToGOARCH>
+	if use amd64 && use kernel_linux ; then
+		echo "linux-x64"
+	elif use arm64 && use kernel_linux ; then
+		echo "linux-arm64"
+	elif use arm && use kernel_linux ; then
+		echo "linux-arm"
+	elif use loong && use kernel_linux ; then
+		echo "linux-loong64"
+	elif use ppc64 && use kernel_linux && [[ "${CHOST}" =~ "powerpc64le-" ]] ; then
+		echo "linux-ppc64le"
+	elif use mips && use kernel_linux && [[ "${CHOST}" =~ "mips64el-" ]] ; then
+		echo "linux-mips64el"
+	elif use riscv && use kernel_linux ; then
+		echo "linux-riscv64"
+	elif use s390 && use kernel_linux ; then
+		echo "linux-s390x"
+	elif use x86 && use kernel_linux ; then
+		echo "linux-386"
+	elif use amd64 && use kernel_Darwin ; then
+		echo "darwin-x64"
+	elif use arm64 && use kernel_Darwin ; then
+		echo "darwin-arm64"
+	else
+eerror "ARCH:  ${ARCH} is not supported"
+eerror "KERNEL:  ${KERNEL} is not supported"
+		die
+	fi
+}
+
 gen_wrappers() {
+	local platform=$(get_platform)
 	sed \
 		-e "s|@PV@|${PV}|g" \
 		-e "s|@NODE_SLOT@|${NODE_SLOT}|g" \
@@ -160,7 +195,7 @@ gen_wrappers() {
 	sed \
 		-e "s|@PV@|${PV}|g" \
 		-e "s|@NODE_SLOT@|${NODE_SLOT}|g" \
-		-e "s|@TSGO_PATH@|node_modules/@typescript/typescript-linux-x64/lib/tsc|g" \
+		-e "s|@TSGO_PATH@|node_modules/@typescript/typescript-${platform}/lib/tsc|g" \
 		"${FILESDIR}/wrappers/tsgo" \
 			> \
 		"${ED}/opt/${PN}/${PV}/.bin/tsgo" \
@@ -175,7 +210,7 @@ gen_wrappers() {
 		|| die
 	fperms +x "/opt/${PN}/${PV}/node_modules/@typescript/bundled-typescript/bin/tsc"
 	fperms +x "/opt/${PN}/${PV}/node_modules/typescript/bin/tsserver"
-	fperms +x "/opt/${PN}/${PV}/node_modules/@typescript/typescript-linux-x64/lib/tsc"
+	fperms +x "/opt/${PN}/${PV}/node_modules/@typescript/typescript-${platform}/lib/tsc"
 	fperms +x "/opt/${PN}/${PV}/.bin/tsc"
 	fperms +x "/opt/${PN}/${PV}/.bin/tsserver"
 	fperms +x "/opt/${PN}/${PV}/.bin/tsgo"
