@@ -860,7 +860,7 @@ www-client/chromium -abi_x86_64 -abi_x86_32 -abi_x86_x32 -abi_mips_n64 -abi_ppc_
       Build the SUID sandbox, which is only needed on CONFIG_USER_NS=n kernels
     </flag>
     <flag name="system-clang">
-      Use the system-clang instead of the vendored one.
+      Use the system's Clang instead of the vendored one.
 
       If enabled, it will mitigate against the possibility of using the prebuilt
       trojanized C/C++ compiler and build tools or against of the possibility
@@ -870,7 +870,7 @@ www-client/chromium -abi_x86_64 -abi_x86_32 -abi_x86_x32 -abi_mips_n64 -abi_ppc_
       If disabled, it will build with a prebuilt pre-stable build of Clang.
     </flag>
     <flag name="system-dav1d">
-      Use system dav1d instead of the vendored copy.
+      Use the system's dav1d instead of the vendored copy.
 
       No modifications or no patch files in vendored package.
 
@@ -878,7 +878,7 @@ www-client/chromium -abi_x86_64 -abi_x86_32 -abi_x86_x32 -abi_mips_n64 -abi_ppc_
       if missing hardening flags.
     </flag>
     <flag name="system-ffmpeg">
-      Use system ffmpeg instead of the vendored copy.
+      Use the system's FFmpeg instead of the vendored copy.
 
       The internal vendered version has additional codecs that are not
       removeable, but the system one may be able to remove them.
@@ -887,7 +887,7 @@ www-client/chromium -abi_x86_64 -abi_x86_32 -abi_x86_x32 -abi_mips_n64 -abi_ppc_
       if missing hardening flags.
     </flag>
     <flag name="system-flac">
-      Use system flac instead of the vendored copy.
+      Use the system's FLAC instead of the vendored copy.
 
       No modifications or no patch files in vendored package.
 
@@ -895,7 +895,7 @@ www-client/chromium -abi_x86_64 -abi_x86_32 -abi_x86_x32 -abi_mips_n64 -abi_ppc_
       if missing hardening flags.
     </flag>
     <flag name="system-fontconfig">
-      Use system fontconfig instead of the vendored copy.
+      Use the system's Fontconfig instead of the vendored copy.
 
       No modifications or no patch files in vendored package.
 
@@ -903,13 +903,16 @@ www-client/chromium -abi_x86_64 -abi_x86_32 -abi_x86_x32 -abi_mips_n64 -abi_ppc_
       if missing hardening flags.
     </flag>
     <flag name="system-freetype">
-      Use system freetype instead of the vendored copy.
+      Use the system's FreeType instead of the vendored copy.
 
       Enabling may decrease performance (w/o PGO) and increase vulnerabilities
       if missing hardening flags.
     </flag>
+    <flag name="system-go">
+      Use the system's Go instead of the vendored copy.
+    </flag>
     <flag name="system-harfbuzz">
-      Use system harfbuzz instead of the vendored copy.
+      Use the system's HarfBuzz instead of the vendored copy.
 
       No modifications or no patch files in vendored package.
 
@@ -917,7 +920,7 @@ www-client/chromium -abi_x86_64 -abi_x86_32 -abi_x86_x32 -abi_mips_n64 -abi_ppc_
       if missing hardening flags.
     </flag>
     <flag name="system-icu">
-      Use system icu instead of the vendored copy.
+      Use system's ICU instead of the vendored copy.
 
       The internal vendored version has bug fixes, size reduced, adds spell check
       support few languages, locale style changes related to
@@ -927,7 +930,7 @@ www-client/chromium -abi_x86_64 -abi_x86_32 -abi_x86_x32 -abi_mips_n64 -abi_ppc_
       if missing hardening flags.
     </flag>
     <flag name="system-libaom">
-      Use system libaom instead of the vendored copy.
+      Use the system's libaom instead of the vendored copy.
 
       No modifications or no patch files in vendored package.
 
@@ -935,7 +938,7 @@ www-client/chromium -abi_x86_64 -abi_x86_32 -abi_x86_x32 -abi_mips_n64 -abi_ppc_
       if missing hardening flags.
     </flag>
     <flag name="system-libjpeg-turbo">
-      Use system libjpeg-turbo instead of the vendored copy.
+      Use the system's libjpeg-turbo instead of the vendored copy.
 
       Vendored applies data de-duplication change and removes non-performant
       ARM NEON assembly.
@@ -944,7 +947,7 @@ www-client/chromium -abi_x86_64 -abi_x86_32 -abi_x86_x32 -abi_mips_n64 -abi_ppc_
       if missing hardening flags.
     </flag>
     <flag name="system-libpng">
-      Use system libpng instead of the vendored copy.
+      Use the system's libpng instead of the vendored copy.
 
       Vendored applies a patch to potentially prevent slow down or abuse.
 
@@ -952,7 +955,7 @@ www-client/chromium -abi_x86_64 -abi_x86_32 -abi_x86_x32 -abi_mips_n64 -abi_ppc_
       if missing hardening flags.
     </flag>
     <flag name="system-libwebp">
-      Use system libwebp instead of the vendored copy.
+      Use the system's libwebp instead of the vendored copy.
 
       No modifications or no patch files in vendored package.
 
@@ -960,7 +963,7 @@ www-client/chromium -abi_x86_64 -abi_x86_32 -abi_x86_x32 -abi_mips_n64 -abi_ppc_
       if missing hardening flags.
     </flag>
     <flag name="system-libxml">
-      Use system libxml instead of the vendored copy.
+      Use the system's libxml instead of the vendored copy.
 
       Applies a vulnerabilty fix.
 
@@ -968,21 +971,24 @@ www-client/chromium -abi_x86_64 -abi_x86_32 -abi_x86_x32 -abi_mips_n64 -abi_ppc_
       if missing hardening flags.
     </flag>
     <flag name="system-libxslt">
-      Use system libxslt instead of the vendored copy.
+      Use the system's libxslt instead of the vendored copy.
 
       Applies fixes for testing or built time failures.
 
       Enabling may decrease performance (w/o PGO) and increase vulnerabilities
       if missing hardening flags.
     </flag>
+    <flag name="system-node">
+      Use the system's Node.js instead of the vendored copy.
+    </flag>
     <flag name="system-openh264">
-      Use system openh264 instead of the vendored copy.
+      Use the system's OpenH264 instead of the vendored copy.
 
       Enabling may decrease performance (w/o PGO) and increase vulnerabilities
       if missing hardening flags.
     </flag>
     <flag name="system-opus">
-      Use system opus instead of the vendored copy.
+      Use the system's Opus instead of the vendored copy.
 
       Applies disablement to assertions or int overflow checks.
 
@@ -990,7 +996,7 @@ www-client/chromium -abi_x86_64 -abi_x86_32 -abi_x86_x32 -abi_mips_n64 -abi_ppc_
       if missing hardening flags.
     </flag>
     <flag name="system-re2">
-      Use system re2 instead of the vendored copy.
+      Use the system's RE2 instead of the vendored copy.
 
       No modifications announced.
 
@@ -998,16 +1004,16 @@ www-client/chromium -abi_x86_64 -abi_x86_32 -abi_x86_x32 -abi_mips_n64 -abi_ppc_
       if missing hardening flags.
     </flag>
     <flag name="system-rust">
-      Use the system-rust instead of the vendored copy.
+      Use the system's Rust instead of the vendored copy.
 
-      Use the system-rust to avoid using a prebuilt trojanized Rust compiler to
+      Use the system's Rust to avoid using a prebuilt trojanized Rust compiler to
       inject compromised code for backdoors, to easily DoS (Denial of Service),
       or add user fingerprinting.
 
       If disabled, it will build with a prebuilt post snapshot of Rust.
     </flag>
     <flag name="system-zlib">
-      Use system zlib instead of the vendored copy.
+      Use the system's zlib instead of the vendored copy.
 
       The internal vendored version is SIMD optimized but the vanilla zlib provided
       by the system is not.
@@ -1016,7 +1022,7 @@ www-client/chromium -abi_x86_64 -abi_x86_32 -abi_x86_x32 -abi_mips_n64 -abi_ppc_
       if missing hardening flags.
     </flag>
     <flag name="system-zstd">
-      Use system zstd instead of the vendored copy.
+      Use the system's Zstandard instead of the vendored copy.
 
       Enabling may decrease performance (w/o PGO) and increase vulnerabilities
       if missing hardening flags.
