@@ -25,7 +25,7 @@ remove_symlink() {
 # set the TypeScript symlinks
 set_symlink() {
     local target=$1
-    if [[ "${target}" =~ \. && -f "${EROOT}/opt/${PN}/${target}/bin/tsc" ]] ; then
+    if [[ "${target}" =~ \. && -f "${EROOT}/opt/${PN}/${target}/.bin/tsc" ]] ; then
         target="${target}"
     elif is_number "${target}" ; then
         local targets=( $(find_targets) )
