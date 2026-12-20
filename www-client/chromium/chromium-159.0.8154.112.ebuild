@@ -3715,13 +3715,6 @@ einfo "Removing some dirs to mimic tarball-lite to reduce ebuild changes ..."
 		fi
 	fi
 
-einfo "Verifying gn minimum requirements ..."
-	local gn_pv=$(gn --version || die)
-	if ver_test "${gn_pv}" "-lt" "${GN_PV}" ; then
-eerror "gn >= ${GN_MIN_VER} is required"
-		die
-	fi
-
 einfo "Preparing Rust now to download Crubit in unpack phase ..."
 	rm -rf "${S}/third_party/rust-toolchain"
 	if use system-rust ; then
@@ -9055,6 +9048,13 @@ einfo "Configuring Chromium ..."
 		| cut -f 2 -d ":" \
 		| sed -e "s| ||g")
 	local gn_processes=$(get_nproc)
+
+einfo "Verifying gn minimum requirements ..."
+	local gn_pv=$(gn --version || die)
+	if ver_test "${gn_pv}" "-lt" "${GN_PV}" ; then
+eerror "gn >= ${GN_MIN_VER} is required"
+		die
+	fi
 
 	set -- gn gen --threads=${gn_worker_threads} --args="${myconf_gn[*]}${EXTRA_GN:+ ${EXTRA_GN}}" "out/Release"
 
