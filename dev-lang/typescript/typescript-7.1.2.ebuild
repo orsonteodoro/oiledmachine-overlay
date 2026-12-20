@@ -224,3 +224,5 @@ pkg_postinst() {
 #
 #  94798 passing (24m)
 
+# OILEDMACHINE-OVERLAY-TEST:  PASSED (interactive) 7.0.2 (20261220)
+# OILEDMACHINE-OVERLAY-TEST:  PASSED (interactive) 7.1.2 (20261220)
