@@ -57,6 +57,7 @@ compiles to clean JavaScript output"
 HOMEPAGE="
 https://www.typescriptlang.org/
 https://github.com/microsoft/TypeScript
+https://github.com/microsoft/typescript-go
 "
 LICENSE="
 	(
