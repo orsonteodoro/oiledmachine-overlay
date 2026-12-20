@@ -176,8 +176,9 @@ get_platform() {
 	elif use arm64 && use kernel_Darwin ; then
 		echo "darwin-arm64"
 	else
-eerror "ARCH:  ${ARCH} is not supported"
-eerror "KERNEL:  ${KERNEL} is not supported"
+eerror "Platform combo is not supported"
+eerror "ARCH:  ${ARCH}"
+eerror "KERNEL:  ${KERNEL}"
 		die
 	fi
 }
