@@ -3719,7 +3719,6 @@ einfo "Removing some dirs to mimic tarball-lite to reduce ebuild changes ..."
 			rm -rf "${S}/third_party/node/linux"
 		fi
 		if use system-rust ; then
-			rm -rf "${S}/third_party/rust-src"
 			rm -rf "${S}/third_party/rust-toolchain"
 		fi
 	fi
