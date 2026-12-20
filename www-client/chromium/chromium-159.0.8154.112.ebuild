@@ -1587,8 +1587,8 @@ ${SYSTEM_USE[@]}
 -gwp-asan -hangouts -headless +hidpi +jit +js-type-check +kerberos +miracleptr
 mold +mpris -official +partitionalloc pax-kernel +pdf pic +pgo +plugins
 +pulseaudio +reporting-api -qt6 +rar +screencast selinux -system-clang
--system-go -system-node -system-rust systemd test +v8-snapshot +wayland
-+webassembly -widevine +X
+-system-go -system-node -system-rust -system-typescript systemd test
++v8-snapshot +wayland +webassembly -widevine +X
 ebuild_revision_43
 "
 # What is considered a proprietary codec can be found at:
@@ -2444,7 +2444,6 @@ BDEPEND+="
 	')
 	$(secure-version_gen_perl_depends)
 	>=app-arch/gzip-${GZIP_PV}
-	>=dev-lang/typescript-${TYPESCRIPT_PV}:7.0=
 	>=dev-util/gperf-3.2[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
 	>=dev-util/pkgconf-1.3.7[${MULTILIB_USEDEP},pkg-config(+)]
 	>=sys-devel/bison-2.4.3
@@ -2470,6 +2469,9 @@ BDEPEND+="
 	)
 	system-rust? (
 		>=dev-util/bindgen-0.72.1
+	)
+	system-typescript? (
+		>=dev-lang/typescript-${TYPESCRIPT_PV}:7.0=
 	)
 	vaapi? (
 		media-video/libva-utils
@@ -3692,16 +3694,6 @@ ewarn "This recursive copy will take ~70 minutes on HDD, ~8 minutes on SATA SSD,
 einfo "End time:  "$(date)
 	export PATH="${CHROMIUM_TOOLCHAIN_PREFIX}/gn/out:${PATH}" # Adds gn to PATH.
 
-	local golang_arch
-	if use arm64 ; then
-		golang_arch="arm64"
-	elif use amd64 ; then
-		golang_arch="amd64"
-	else
-eerror "${ARCH} is not supported.  Missing Go support for Dawn used for WebGPU."
-		die
-	fi
-
 	if [[ "${DOWNLOAD_FLAVOR}" =~ "depot_tools" ]] ; then
 	# See purge_directories in https://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipes/publish_tarball.py;l=416
 einfo "Removing some dirs to mimic tarball-lite to reduce ebuild changes ..."
@@ -3912,7 +3904,7 @@ einfo "Applying the Arch patchset ..."
 #"${base_path}/chromium-150-revert-avx-flag-change.patch"
 #"${base_path}/chromium-153-hermetic-python.patch"
 #"${base_path}/chromium-153-iamf-tools-unbundled-opus.patch"
-"${base_path}/chromium-157-typescript.patch"						# Unvendor, use system's tsc
+$(use system-typescript && echo "${base_path}/chromium-157-typescript.patch")		# Unvendor, use system's tsc for portability
 #"${base_path}/compiler-rt-adjust-paths.patch"
 #"${base_path}/increase-fortify-level.patch"
 "${base_path}/use-oauth2-client-switches-as-default.patch"				# Enabled like MJ patchset
@@ -5019,21 +5011,14 @@ eerror "The OS=${KERNEL} and ARCH=${ARCH} combo is not supported."
 	fi
 }
 
-prepare_symlinks() {
-einfo "Preparing symlinks ..."
+prepare_symlinks_pre() {
+einfo "Preparing symlinkings early ..."
 
 	if ! use system-clang ; then
 einfo "Symlinking from vendor's Clang for reproducible builds and security ..."
 		rm -rf "${S}/third_party/llvm-build/Release+Asserts" || true
 		mkdir -p "${S}/third_party/llvm-build"
 		ln -s "${CHROMIUM_TOOLCHAIN_PREFIX}/clang" "${S}/third_party/llvm-build/Release+Asserts" || die
-	fi
-
-	if use system-go ; then
-einfo "Symlinking from system's Go for portability ..."
-		rm -rf "${S}/third_party/dawn/tools/golang" || true
-		mkdir -p "${S}/third_party/dawn/tools/golang/linux-${golang_arch}/bin" || die
-		ln -s "/usr/bin/go" "${S}/third_party/dawn/tools/golang/linux-${golang_arch}/bin/go" || die
 	fi
 
 einfo "Symlinking from system's esbuild for portability ..."
@@ -5057,6 +5042,40 @@ einfo "Symlinking from system's node for portability ..."
 		mkdir -p "${base_dir_dest}/include" || die
 		ln -s "${base_dir_src}/bin/node" "${base_dir_dest}/bin/node" || die
 		cp -aT "${base_dir_src}/include" "${base_dir_dest}/include" || die
+	fi
+}
+
+prepare_symlinks_post() {
+einfo "Preparing symlinks after pruning ..."
+
+	# This section must go after remove_bundled_libraries.py.
+	if use system-clang ; then
+	# Uses the system's dev-python/clang instead of vendored in tarball-full.
+einfo "Fixing dev-python/clang bindings detection ..."
+		mkdir -p "${S}/third_party/llvm-libclang/bindings/python"
+		ln -s \
+			"/usr/lib/${EPYTHON}/site-packages/clang" \
+			"${S}/third_party/llvm-libclang/bindings/python/clang" \
+			|| die
+		ls -l "${S}/third_party/llvm-libclang/bindings/python/clang/cindex.py" || die
+
+	# Uses the system's libclang.so instead of vendored libclang.so.
+einfo "Fixing libclang.so detection ..."
+		local libdir=$(get_libdir)
+		mkdir -p "${S}/third_party/llvm-libclang/lib"
+		ln -sfn \
+			"/usr/lib/llvm/${LLVM_SYSTEM_SLOT}/${libdir}/libclang.so" \
+			"${S}/third_party/llvm-libclang/lib/libclang.so" || die
+		ls -l "${S}/third_party/llvm-libclang/lib/libclang.so" || die
+	fi
+
+	if use system-go ; then
+einfo "Symlinking from system's Go for portability ..."
+		local os_arch=$(_get_golang_os_arch)
+		rm -rf "${S}/third_party/dawn/tools/golang/${os_arch}/bin"
+		mkdir -p "${S}/third_party/dawn/tools/golang/${os_arch}/bin"
+		ln -sfn "/usr/bin/go" "${S}/third_party/dawn/tools/golang/${os_arch}/bin/go"
+		ln -sfn "/usr/bin/gofmt" "${S}/third_party/dawn/tools/golang/${os_arch}/bin/gofmt"
 	fi
 }
 
@@ -5126,15 +5145,18 @@ src_prepare() {
 	local node_pv=$(node --version | sed -e "s|^v||g")
 einfo "Node version:  ${node_pv}"
 
-	# The version is messed up for the npm version.
-	local typescript_pv=$("/opt/typescript/${TYPESCRIPT_PV}/bin/tsc" --version)
+	if use system-typescript ; then
+		# The version is messed up for the npm version.
+		local typescript_pv=$("/opt/typescript/${TYPESCRIPT_PV}/bin/tsc" --version)
 einfo "TypeScript version:  ${typescript_pv}"
 
-	sed -i \
-		-e "s|/usr/bin/tsc|/opt/typescript/${TYPESCRIPT_PV}/bin/tsc|g" \
-		"${S}/third_party/devtools-frontend/src/scripts/build/typescript/typescript_vars.gni" \
-		"${S}/third_party/devtools-frontend/src/third_party/typescript/typescript.py" \
-		|| die
+einfo "Changing hardcoded TypeScript path to slotted path ..."
+		sed -i \
+			-e "s|/usr/bin/tsc|/opt/typescript/${TYPESCRIPT_PV}/bin/tsc|g" \
+			"${S}/third_party/devtools-frontend/src/scripts/build/typescript/typescript_vars.gni" \
+			"${S}/third_party/devtools-frontend/src/third_party/typescript/typescript.py" \
+			|| die
+	fi
 
 	if [[ -e "${S}/tools/slice_string.py" ]] ; then
 		chmod +x "${S}/tools/slice_string.py" || die
@@ -5164,7 +5186,7 @@ eerror "Expected ebuild PV:  ${expected_pv}"
 		die
 	fi
 
-	prepare_symlinks
+	prepare_symlinks_pre
 
 	local allow_prune=1
 	if in_iuse "ungoogled-chromium" && ! use ungoogled-chromium ; then
@@ -5620,42 +5642,12 @@ einfo "Unbundling third party internal libraries and packages ..."
 			|| die
 	fi
 
-	# This section must go after remove_bundled_libraries.py.
-	if use system-clang ; then
-	# Uses the system's dev-python/clang instead of vendored in tarball-full.
-einfo "Fixing dev-python/clang bindings detection ..."
-		mkdir -p "${S}/third_party/llvm-libclang/bindings/python"
-		ln -s \
-			"/usr/lib/${EPYTHON}/site-packages/clang" \
-			"${S}/third_party/llvm-libclang/bindings/python/clang" \
-			|| die
-		ls -l "${S}/third_party/llvm-libclang/bindings/python/clang/cindex.py" || die
-
-	# Uses the system's libclang.so instead of vendored libclang.so.
-einfo "Fixing libclang.so detection ..."
-		local libdir=$(get_libdir)
-		mkdir -p "${S}/third_party/llvm-libclang/lib"
-		ln -sfn \
-			"/usr/lib/llvm/${LLVM_SYSTEM_SLOT}/${libdir}/libclang.so" \
-			"${S}/third_party/llvm-libclang/lib/libclang.so" || die
-		ls -l "${S}/third_party/llvm-libclang/lib/libclang.so" || die
-	fi
-
-einfo "Symlinking go ..."
-	local os_arch=$(_get_golang_os_arch)
-	mkdir -p "${S}/third_party/dawn/tools/golang/${os_arch}/bin"
-	ln -sfn "/usr/bin/go" "${S}/third_party/dawn/tools/golang/${os_arch}/bin/go"
-	ln -sfn "/usr/bin/gofmt" "${S}/third_party/dawn/tools/golang/${os_arch}/bin/gofmt"
-
-#einfo "Symlinking TypeScript ..."
-	# tsc is already absolute with chromium-157-typescript.patch from Arch patchset.
-	#local os_arch=$(_get_typescript_os_arch)
-	#mkir -p "${S}/third_party/typescript/${os_arch}/src/lib"
-	#ln -sfn "/usr/bin/tsc" "${S}/third_party/typescript/${os_arch}/src/lib/tsc"
+	prepare_symlinks_post
 
 	if ! is_generating_credits ; then
 	# Interferes with our bundled clang path; we don't want stripped binaries anyway.
-		sed -i -e 's|${clang_base_path}/bin/llvm-strip|/bin/true|g' \
+		sed -i \
+			-e 's|${clang_base_path}/bin/llvm-strip|/bin/true|g' \
 			-e 's|${clang_base_path}/bin/llvm-objcopy|/bin/true|g' \
 			"build/linux/strip_binary.gni" || die
 	fi
