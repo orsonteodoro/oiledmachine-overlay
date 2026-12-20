@@ -88,6 +88,7 @@ DEPEND+="
 	${RDEPEND}
 "
 BDEPEND+="
+	>=dev-lang/go-${GO_PV}:=
 	>=dev-vcs/git-${GIT_PV}
 	>=net-libs/nodejs-${NODE_SLOT}:${NODE_SLOT}[npm]
 "
@@ -188,6 +189,7 @@ src_compile() {
 	gen_git_tag "${S}" "typescript/v${PV}"
 
 	# Use this safer build command without heavy memory requirement.
+	# The release build has a memory leak or heavy IO, spawning 4 procs at about 2 GiB each.
 	enpm run build
 }
 
