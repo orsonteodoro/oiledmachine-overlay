@@ -12,6 +12,8 @@ MY_PN="typescript-go-typescript"
 
 # Same as package-lock but uses latest always latest.
 # See https://www.npmjs.com/package/@types/node
+CFLAGS_HARDENED_APPEND_GOFLAGS=1
+CFLAGS_HARDENED_USE_CASES="security-critical sensitive-data untrusted-data"
 NODE_SLOT="24" # Same as major version of NPM_SECAUDIT_AT_TYPES_NODE_PV
 NPM_AUDIT_FATAL=0
 NPM_INSTALL_PATH="/opt/${PN}/${PV}"
@@ -43,7 +45,7 @@ CHKL_TIMESTAMPS=(
 	"dev-vcs/git-9999-r3"	# seen
 )
 
-inherit chkl secure-version secure-version-node sandbox-changes npm
+inherit chkl cflags-hardened secure-version secure-version-node sandbox-changes npm
 
 KEYWORDS="~amd64 ~arm64"
 S="${WORKDIR}/${MY_PN}-v${PV}"
@@ -182,6 +184,8 @@ gen_wrappers() {
 
 src_configure() {
 	chkl_check_many_timestamps
+	export GOFLAGS="-x"		# Increase build verbosity with Go
+	cflags-hardened_append
 }
 
 src_compile() {
