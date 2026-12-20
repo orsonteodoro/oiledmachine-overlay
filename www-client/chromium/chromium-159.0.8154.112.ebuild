@@ -5046,12 +5046,12 @@ einfo "Symlinking from system's node for portability ..."
 }
 
 prepare_symlinks_post() {
-einfo "Preparing symlinks after pruning ..."
+einfo "Restoring symlinks after pruning ..."
 
 	# This section must go after remove_bundled_libraries.py.
 	if use system-clang ; then
 	# Uses the system's dev-python/clang instead of vendored in tarball-full.
-einfo "Fixing dev-python/clang bindings detection ..."
+einfo "Fixing system Clang's Python bindings detection ..."
 		mkdir -p "${S}/third_party/llvm-libclang/bindings/python"
 		ln -s \
 			"/usr/lib/${EPYTHON}/site-packages/clang" \
@@ -5060,7 +5060,7 @@ einfo "Fixing dev-python/clang bindings detection ..."
 		ls -l "${S}/third_party/llvm-libclang/bindings/python/clang/cindex.py" || die
 
 	# Uses the system's libclang.so instead of vendored libclang.so.
-einfo "Fixing libclang.so detection ..."
+einfo "Fixing system Clang's libclang.so detection ..."
 		local libdir=$(get_libdir)
 		mkdir -p "${S}/third_party/llvm-libclang/lib"
 		ln -sfn \
