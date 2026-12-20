@@ -40,8 +40,6 @@ set_symlink() {
 
     ln -sf "${EROOT}/opt/${PN}/${target}/.bin/tsc" \
         "${EROOT}/usr/bin/tsc"
-    ln -sf "${EROOT}/opt/${PN}/${target}/.bin/tsserver" \
-        "${EROOT}/usr/bin/tsserver"
 }
 
 ### show action ###
