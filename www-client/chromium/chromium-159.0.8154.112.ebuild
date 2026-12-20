@@ -3730,6 +3730,18 @@ eerror "gn >= ${GN_MIN_VER} is required"
 		die
 	fi
 
+	if ! use system-clang ; then
+		rm -rf "${S}/third_party/llvm-build/Release+Asserts" || true
+		mkdir -p "${S}/third_party/llvm-build"
+		ln -s "${CHROMIUM_TOOLCHAIN_PREFIX}/clang" "${S}/third_party/llvm-build/Release+Asserts" || die
+	fi
+
+	if use system-go ; then
+		rm -rf "${S}/third_party/dawn/tools/golang" || true
+		mkdir -p "${S}/third_party/dawn/tools/golang/linux-${golang_arch}/bin" || die
+		ln -s "/usr/bin/go" "${S}/third_party/dawn/tools/golang/linux-${golang_arch}/bin/go" || die
+	fi
+
 	rm -rf "${S}/third_party/rust-toolchain"
 	if use system-rust ; then
 		mkdir -p "${S}/third_party/rust-toolchain"
@@ -3744,16 +3756,11 @@ eerror "gn >= ${GN_MIN_VER} is required"
 	fi
 
 	# Rust >= 1.101.0 < 1.102.0 required at this time (Dec 2026)
-	ls "${S}/third_party/rust-toolchain/lib/rustlib/src/rust/library/alloc/src/byte_str.rs" || die "Fails the build script check"
-
-	if ! use system-clang ; then
-		rm -rf "${S}/third_party/llvm-build/Release+Asserts" || true
-		mkdir -p "${S}/third_party/llvm-build"
-		ln -s "${CHROMIUM_TOOLCHAIN_PREFIX}/clang" "${S}/third_party/llvm-build/Release+Asserts" || die
-	fi
+	ls "${S}/third_party/rust-toolchain/lib/rustlib/src/rust/library/alloc/src/byte_str.rs" || die "Fails the build script check for Rust"
 
 	# The tarball method doesn't work which is missing Cargo.toml.
 	# This must go after Chromium sources copy into ${S} and Rust setup.
+einfo "Downloading Crubit ..."
 	EGIT_BRANCH="main"
 	EGIT_CHECKOUT_DIR="${S}/third_party/rust-toolchain/crubit/lib/third_party/crubit"
 	EGIT_COMMIT="${CRUBIT_COMMIT}"
@@ -3765,12 +3772,6 @@ eerror "gn >= ${GN_MIN_VER} is required"
 einfo "Downloading Crubit cargo packages ..."
 		edo cargo fetch --locked --target "host-tuple"
 	popd >/dev/null 2>&1 || die
-
-	if use system-go ; then
-		rm -rf "${S}/third_party/dawn/tools/golang" || true
-		mkdir -p "${S}/third_party/dawn/tools/golang/linux-${golang_arch}/bin" || die
-		ln -s "/usr/bin/go" "${S}/third_party/dawn/tools/golang/linux-${golang_arch}/bin/go" || die
-	fi
 
 	if use test ; then
 	# This just contains a bunch of font files that need to be unpacked (or
