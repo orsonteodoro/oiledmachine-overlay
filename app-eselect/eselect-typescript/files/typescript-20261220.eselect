@@ -35,7 +35,7 @@ set_symlink() {
         return
     fi
 
-    [[ -z ${target} || ! -e ${EROOT}/opt/${PN}/${target}/bin/tsc ]] \
+    [[ -z ${target} || ! -e ${EROOT}/opt/${PN}/${target}/.bin/tsc ]] \
         && die -q "Target \"$1\" doesn't appear to be valid!"
 
     ln -s "${EROOT}/opt/${PN}/${target}/.bin/tsc" \

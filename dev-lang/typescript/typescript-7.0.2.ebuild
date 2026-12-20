@@ -77,7 +77,7 @@ RESTRICT="mirror"
 SLOT=$(ver_cut "1-2" "${PV}")"/${PV}"
 IUSE+="
 test
-ebuild_revision_26
+ebuild_revision_27
 "
 RDEPEND+="
 	>=net-libs/nodejs-${NODE_SLOT}:${NODE_SLOT}
@@ -173,6 +173,9 @@ gen_wrappers() {
 	fperms +x "/opt/${PN}/${PV}/node_modules/typescript/bin/tsc"
 	fperms +x "/opt/${PN}/${PV}/node_modules/typescript/bin/tsserver"
 	fperms +x "/opt/${PN}/${PV}/built/local/tsgo"
+	fperms +x "/opt/${PN}/${PV}/.bin/tsc"
+	fperms +x "/opt/${PN}/${PV}/.bin/tsserver"
+	fperms +x "/opt/${PN}/${PV}/.bin/tsgo"
 }
 
 src_configure() {
