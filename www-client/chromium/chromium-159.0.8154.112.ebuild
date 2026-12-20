@@ -5143,14 +5143,16 @@ einfo "Symlinking from system's gperf ..."
 
 	if use system-node ; then
 einfo "Symlinking from system's node ..."
-		rm -rf "${S}/third_party/node/linux/node-linux-x64/bin" || true
-		rm -rf "${S}/third_party/node/linux/node-linux-x64/lib" || true
-		rm -rf "${S}/third_party/node/linux/node-linux-x64/include" || true
-		mkdir -p "${S}/third_party/node/linux/node-linux-x64/bin" || die
-		mkdir -p "${S}/third_party/node/linux/node-linux-x64/lib/node_modules" || die
-		mkdir -p "${S}/third_party/node/linux/node-linux-x64/include" || die
-		ln -s "/usr/lib/node/${NODE_SLOT}/bin/node" "${S}/third_party/node/linux/node-linux-x64/bin/node" || die
-		cp -aT "/usr/lib/node/${NODE_SLOT}/include" "${S}/third_party/node/linux/node-linux-x64/include" || die
+		local base_dir_dest="${S}/third_party/node/linux/node-linux-x64"
+		local base_dir_src="/usr/lib/node/${NODE_SLOT}"
+		rm -rf "${base_dir_dest}/bin" || true
+		rm -rf "${base_dir_dest}/lib" || true
+		rm -rf "${base_dir_dest}/include" || true
+		mkdir -p "${base_dir_dest}/bin" || die
+		mkdir -p "${base_dir_dest}/lib/node_modules" || die
+		mkdir -p "${base_dir_dest}/include" || die
+		ln -s "${base_dir_src}/bin/node" "${base_dir_dest}/bin/node" || die
+		cp -aT "${base_dir_src}/include" "${base_dir_dest}/include" || die
 	fi
 
 	local allow_prune=1
