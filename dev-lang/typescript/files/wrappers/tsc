@@ -3,4 +3,4 @@ PATH="/opt/typescript/@PV@/bin:${PATH}"
 PATH="/usr/lib/node/@NODE_SLOT@/bin:${PATH}"
 export PATH
 cd "/opt/typescript/@PV@"
-"/opt/typescript/@PV@/bin/tsc" "${@}"
+"/opt/typescript/@PV@/@TSC_PATH@" "${@}"

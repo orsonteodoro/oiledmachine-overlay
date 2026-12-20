@@ -4,7 +4,7 @@
 
 EAPI=8
 
-MY_PN="TypeScript"
+MY_PN="typescript-go-typescript"
 
 # To update lockfile
 # PATH=$(realpath "../../scripts")":${PATH}"
@@ -15,8 +15,9 @@ MY_PN="TypeScript"
 NODE_SLOT="24" # Same as major version of NPM_SECAUDIT_AT_TYPES_NODE_PV
 NPM_AUDIT_FATAL=0
 NPM_INSTALL_PATH="/opt/${PN}/${PV}"
+NPM_TARBALL="${P}.typescript-go.tar.gz"
 
-NPM_SECAUDIT_AT_TYPES_NODE_PV="25.5.0"
+NPM_SECAUDIT_AT_TYPES_NODE_PV="26.0.1"
 
 NPM_EXE_LIST=(
 	"${NPM_INSTALL_PATH}/bin/tsc"
@@ -38,10 +39,10 @@ NPM_INSTALL_ARGS=(
 inherit secure-version secure-version-node npm
 
 KEYWORDS="~amd64 ~arm64"
-S="${WORKDIR}/${MY_PN}-${PV}"
+S="${WORKDIR}/${MY_PN}-v${PV}"
 SRC_URI="
-https://github.com/microsoft/TypeScript/archive/refs/tags/v${PV}.tar.gz
-	-> ${P}.tar.gz
+https://github.com/microsoft/typescript-go/archive/refs/tags/typescript/v${PV}.tar.gz
+	-> ${P}.typescript-go.tar.gz
 "
 
 DESCRIPTION="TypeScript is a statically typed superset of JavaScript that \
@@ -69,7 +70,7 @@ RESTRICT="mirror"
 SLOT=$(ver_cut "1-2" "${PV}")"/${PV}"
 IUSE+="
 test
-ebuild_revision_23
+ebuild_revision_25
 "
 RDEPEND+="
 	>=net-libs/nodejs-${NODE_SLOT}:${NODE_SLOT}
@@ -81,6 +82,21 @@ DEPEND+="
 BDEPEND+="
 	>=net-libs/nodejs-${NODE_SLOT}[npm]
 "
+
+gen_git_tag() {
+	local path="${1}"
+	local tag_name="${2}"
+einfo "Generating tag start for ${path}"
+	pushd "${path}" >/dev/null 2>&1 || die
+		git init || die
+		git config user.email "name@example.com" || die
+		git config user.name "John Doe" || die
+		git add -f * || die
+		git commit -m "Dummy" || die
+		git tag "${tag_name}" || die
+	popd >/dev/null 2>&1 || die
+einfo "Generating tag done"
+}
 
 npm_update_lock_install_pre() {
 	if [[ "${NPM_UPDATE_LOCK}" == "1" ]] ; then
@@ -99,16 +115,16 @@ einfo "QA:  Remove node_modules/mocha/node_modules/serialize-javascript from ${S
 			sed -i -e "s|\"serialize-javascript\": \"^6.0.2\"|\"serialize-javascript\": \"^${NODE_SERIALIZE_JAVASCRIPT_PV}\"|g" "package-lock.json" || die
 		}
 
-		patch_lockfiles
+		#patch_lockfiles
 
 		local L=(
 			"esbuild@^${NODE_ESBUILD_PV}"
 			"fast-xml-parser@^${NODE_FAST_XML_PARSER_5_PV}"
 			"serialize-javascript@^${NODE_SERIALIZE_JAVASCRIPT_PV}"
 		)
-		enpm install "${L[@]}" -D "${NPM_AUDIT_FIX_ARGS[@]}"
+		#enpm install "${L[@]}" -D "${NPM_AUDIT_FIX_ARGS[@]}"
 
-		patch_lockfiles
+		#patch_lockfiles
 
 		enpm dedupe
 
@@ -120,6 +136,7 @@ gen_wrappers() {
 	sed \
 		-e "s|@PV@|${PV}|g" \
 		-e "s|@NODE_SLOT@|${NODE_SLOT}|g" \
+		-e "s|@TSC_PATH@|node_modules/.bin/tsc|g" \
 		"${FILESDIR}/wrappers/tsc" \
 			> \
 		"${ED}/opt/${PN}/${PV}/.bin/tsc" \
@@ -127,12 +144,30 @@ gen_wrappers() {
 	sed \
 		-e "s|@PV@|${PV}|g" \
 		-e "s|@NODE_SLOT@|${NODE_SLOT}|g" \
+		-e "s|@TSGO_PATH@|built/local/tsgo|g" \
+		"${FILESDIR}/wrappers/tsgo" \
+			> \
+		"${ED}/opt/${PN}/${PV}/.bin/tsgo" \
+		|| die
+	sed \
+		-e "s|@PV@|${PV}|g" \
+		-e "s|@NODE_SLOT@|${NODE_SLOT}|g" \
+		-e "s|@TSSERVER_PATH@|node_modules/.bin/tsserver|g" \
 		"${FILESDIR}/wrappers/tsserver" \
 			> \
 		"${ED}/opt/${PN}/${PV}/.bin/tsserver" \
 		|| die
-	fperms +x "/opt/${PN}/${PV}/.bin/tsc"
-	fperms +x "/opt/${PN}/${PV}/.bin/tsserver"
+	fperms +x "/opt/${PN}/${PV}/node_modules/typescript/bin/tsc"
+	fperms +x "/opt/${PN}/${PV}/node_modules/typescript/bin/tsserver"
+	fperms +x "/opt/${PN}/${PV}/built/local/tsgo"
+}
+
+src_compile() {
+	npm_hydrate
+	gen_git_tag "${S}" "typescript/v${PV}"
+
+	# Use this safer build command without heavy memory requirement.
+	enpm run build
 }
 
 src_install() {
@@ -145,9 +180,9 @@ src_install() {
 	rm -rf "${ED}/usr/bin/tsserver"
 einfo "Removing npm-packages-offline-cache"
         rm -rf "${ED}/opt/${PN}/npm-packages-offline-cache"
-	dosym \
-		"/opt/typescript/${PV}/built/local" \
-		"/opt/typescript/${PV}/lib"
+	#dosym \
+	#	"/opt/typescript/${PV}/built/local" \
+	#	"/opt/typescript/${PV}/lib"
 }
 
 pkg_postinst() {
