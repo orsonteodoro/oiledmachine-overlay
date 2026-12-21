@@ -5911,7 +5911,7 @@ eerror "Expected ebuild PV:  ${expected_pv}"
 	local typescript_pv=""
 	if use system-typescript ; then
 	# The version is messed up for the npm version.
-		typescript_pv=$("/opt/typescript/${TYPESCRIPT_VER}/.bin/tsc" --version | cut -f 2 -d " ")
+		typescript_pv=$("/opt/chromium-typescript/${TYPESCRIPT_VER}/.bin/tsc" --version | cut -f 2 -d " ")
 	else
 		local os_arch=$(_get_typescript_os_arch)
 		typescript_pv=$("${S}/third_party/typescript/${os_arch}/src/lib/tsc" --version | cut -f 2 -d " ")
