@@ -4717,6 +4717,7 @@ einfo "Removing ${x} from ungoogled-chromium"
 			done
 		fi
 
+	# For list of dirs this patchset prunes, see https://github.com/ungoogled-software/ungoogled-chromium/blob/159.0.8154.112-1/utils/prune_binaries.py#L22
 	# Don't touch the cached toolchain or required files to build
 		if ! use system-clang ; then
 			sed -i \
@@ -5150,7 +5151,7 @@ src_prepare() {
 	if use system-typescript ; then
 einfo "Changing hardcoded TypeScript path to slotted path ..."
 		sed -i \
-			-e "s|/usr/bin/tsc|/opt/typescript/${TYPESCRIPT_VER}/.bin/tsc|g" \
+			-e "s|/usr/bin/tsc|/opt/typescript/${TYPESCRIPT_VER}/bin/tsc|g" \
 			"${S}/third_party/devtools-frontend/src/scripts/build/typescript/typescript_vars.gni" \
 			"${S}/third_party/devtools-frontend/src/third_party/typescript/typescript.py" \
 			|| die
