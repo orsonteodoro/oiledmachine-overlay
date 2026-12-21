@@ -311,37 +311,37 @@ inherit multilib-build
 
 ALPINE_PATCHSET_BRANCH="master"
 ALPINE_PATCHSET_COMMIT="c2733471f3354b7b16ba2bdf352f5c04fcafa399"
-ALPINE_PATCHSET_PV="159.0.8154.58"
-ARCH_PATCHSET_PV="159.0.8154.112"
+ALPINE_PATCHSET_VER="159.0.8154.58"
+ARCH_PATCHSET_VER="159.0.8154.112"
 ARCH_PATCHSET_REV="1"
-COPIUM_PV="159.3"
-CROMITE_PV="153.0.8010.37"
+COPIUM_VER="159.3"
+CROMITE_VER="153.0.8010.37"
 CROMITE_ID="11507ac1061b5ea227806f5e84db5a57df6ccf6a" # Not the same as the tagged commit but the ID from the commit message
-DEBIAN_PATCHSET_PV="156.0.8078.149"
+DEBIAN_PATCHSET_VER="156.0.8078.149"
 DEBIAN_PATCHSET_REV="1"
 DEBIAN_PATCHSET_TAG="" # It can be "" for (sid/unstable), "_deb13u1", "_deb12u1"	# Use the version closest for latest glibc, gcc, llvm with G23.
 FEDORA_PATCHSET_BRANCH="rawhide"							# Use only the version with similar versions for glibc, GCC, LLVM, Rust with G23
-FEDORA_PATCHSET_PV="159.0.8154.107"
+FEDORA_PATCHSET_VER="159.0.8154.107"
 FEDORA_PATCHSET_COMMIT="efb43388a0a24f614b1d35243c1e9f2888fdc5eb"
 GCC_PV="10.2.1" # Minimum
-MJ_PATCHSET_PV="151"
+MJ_PATCHSET_VER="151"
 MJ_PATCHSET_REV="3"
 OPENPOWER_PATCHES_COMMIT="fccedec8b13e2b874cda5746097065dac26286a2" # Same as latest for the chromium-156 branch
-UNGOOGLED_CHROMIUM_PV="159.0.8154.112-1"
+UNGOOGLED_CHROMIUM_VER="159.0.8154.112-1"
 
 CRUBIT_COMMIT="6cdbd6b427cbaf539e32c84d8df42a4830981304" # See https://github.com/chromium/chromium/blob/159.0.8154.112/tools/rust/update_rust.py#L48
-GN_PV="0.2616"
+GN_VER="0.2616"
 ESBUILD_VER="0.28.2" # third_party/devtools-frontend/src/node_modules/esbuild/package.json
-ROLLUP_WASM_NODE_PV="4.63.1" # third_party/chromium-bidi/node_modules/@rollup/wasm-node/package.json
+ROLLUP_WASM_NODE_VER="4.63.1" # third_party/chromium-bidi/node_modules/@rollup/wasm-node/package.json
 TEST_FONT="9c07d19d9c5ee1ff94f717e6fb17e0c8c354e6f9" # https://github.com/chromium/chromium/blob/159.0.8154.112/DEPS#L3151 at object_name row
-TYPESCRIPT_PV="7.0.2" # third_party/typescript/linux-amd64/src/package.json
-QT6_PV="${QTBASE_6_PV}"
+TYPESCRIPT_VER="7.0.2" # third_party/typescript/linux-amd64/src/package.json
+QT6_VER="${QTBASE_6_PV}"
 # Testing this V8 version to avoid breaking security.  The 13.6 series cause the \
 # mksnapshot "Return code is -11" error.  To fix it, it required to either \
 # disable the V8 sandbox, or pointer compression and DrumBrake.  Before it was \
 # possible to use all 3.  The 13.7 series fixes contains the 5c595ad commit \
 # to fix a compile error when DrumBrake is enabled. \
-V8_PV="15.9.128.73" # From v8/include/v8-version.h.  The V8
+V8_VER="15.9.128.73" # From v8/include/v8-version.h.  The V8
 # current version for 159.  tools/builtins-pgo/profiles/ folder contains the PGO
 # profile for V8.  The AI said no version guarantees for V8 compatibility.
 
@@ -1338,7 +1338,7 @@ is_cromite_compatible() {
 	c4_min=$(( ${c4_min} - ${tolerance} ))
 	c4_max=$(( ${c4_max} + ${tolerance} ))
 
-	if ver_test "${CROMITE_PV%%.*}" "-eq" "${PV%%.*}" && ver_test "${PV%.*}.${c4_min}" -le "${CROMITE_PV}" && ver_test "${CROMITE_PV}" -le "${PV%.*}.${c4_max}" ; then
+	if ver_test "${CROMITE_VER%%.*}" "-eq" "${PV%%.*}" && ver_test "${PV%.*}.${c4_min}" -le "${CROMITE_VER}" && ver_test "${CROMITE_VER}" -le "${PV%.*}.${c4_max}" ; then
 		return 0
 	else
 		return 1
@@ -1352,7 +1352,7 @@ is_ungoogle_chromium_compatible() {
 	c4_min=$(( ${c4_min} - ${tolerance} ))
 	c4_max=$(( ${c4_max} + ${tolerance} ))
 
-	if ver_test "${UNGOOGLED_CHROMIUM_PV%%.*}" "-eq" "${PV%%.*}" && ver_test "${PV%.*}.${c4_min}" -le "${UNGOOGLED_CHROMIUM_PV%-*}" && ver_test "${UNGOOGLED_CHROMIUM_PV%-*}" -le "${PV%.*}.${c4_max}" ; then
+	if ver_test "${UNGOOGLED_CHROMIUM_VER%%.*}" "-eq" "${PV%%.*}" && ver_test "${PV%.*}.${c4_min}" -le "${UNGOOGLED_CHROMIUM_VER%-*}" && ver_test "${UNGOOGLED_CHROMIUM_VER%-*}" -le "${PV%.*}.${c4_max}" ; then
 		return 0
 	else
 		return 1
@@ -1368,14 +1368,14 @@ else
 	KEYWORDS="~amd64"
 fi
 
-S_CROMITE="${WORKDIR}/cromite-${CROMITE_PV}-${CROMITE_ID}"
-S_UNGOOGLED_CHROMIUM="${WORKDIR}/ungoogled-chromium-${UNGOOGLED_CHROMIUM_PV}"
+S_CROMITE="${WORKDIR}/cromite-${CROMITE_VER}-${CROMITE_ID}"
+S_UNGOOGLED_CHROMIUM="${WORKDIR}/ungoogled-chromium-${UNGOOGLED_CHROMIUM_VER}"
 
 # For build files fixes
 if [[ "${ARCH_PATCHSET}" == "1" ]] ; then
 	ARCH_PATCHSET_URI="
-https://gitlab.archlinux.org/archlinux/packaging/packages/chromium/-/archive/${ARCH_PATCHSET_PV}-${ARCH_PATCHSET_REV}/chromium-${ARCH_PATCHSET_PV}-${ARCH_PATCHSET_REV}.tar.gz?ref_type=tags
-	-> chromium-arch-patchset-${ARCH_PATCHSET_PV}-${ARCH_PATCHSET_REV}.tar.gz
+https://gitlab.archlinux.org/archlinux/packaging/packages/chromium/-/archive/${ARCH_PATCHSET_VER}-${ARCH_PATCHSET_REV}/chromium-${ARCH_PATCHSET_VER}-${ARCH_PATCHSET_REV}.tar.gz?ref_type=tags
+	-> chromium-arch-patchset-${ARCH_PATCHSET_VER}-${ARCH_PATCHSET_REV}.tar.gz
 	"
 else
 	ARCH_PATCHSET_URI="
@@ -1385,8 +1385,8 @@ fi
 # For source code level fixes, musl fixes
 if [[ "${COPIUM_PATCHSET}" == "1" ]] ; then
 	COPIUM_PATCHSET_URI="
-https://codeberg.org/selfisekai/copium/archive/${COPIUM_PV}.tar.gz
-	-> copium-${COPIUM_PV}.tar.gz
+https://codeberg.org/selfisekai/copium/archive/${COPIUM_VER}.tar.gz
+	-> copium-${COPIUM_VER}.tar.gz
 	"
 else
 	COPIUM_PATCHSET_URI="
@@ -1396,8 +1396,8 @@ fi
 # For LoongArch, ppc64le, LLVM 19, LLVM 22, Rust 1.85, system deps support
 if [[ "${DEBIAN_PATCHSET}" == "1" ]] ; then
 	DEBIAN_PATCHSET_URI="
-https://salsa.debian.org/chromium-team/chromium/-/archive/debian/${DEBIAN_PATCHSET_PV}-${DEBIAN_PATCHSET_REV}${DEBIAN_PATCHSET_TAG}/chromium-debian-${DEBIAN_PATCHSET_PV}-${DEBIAN_PATCHSET_REV}${DEBIAN_PATCHSET_TAG}.tar.gz?ref_type=tags
-	-> chromium-debian-patchset-${DEBIAN_PATCHSET_PV}-${DEBIAN_PATCHSET_REV}${DEBIAN_PATCHSET_TAG}.tar.gz
+https://salsa.debian.org/chromium-team/chromium/-/archive/debian/${DEBIAN_PATCHSET_VER}-${DEBIAN_PATCHSET_REV}${DEBIAN_PATCHSET_TAG}/chromium-debian-${DEBIAN_PATCHSET_VER}-${DEBIAN_PATCHSET_REV}${DEBIAN_PATCHSET_TAG}.tar.gz?ref_type=tags
+	-> chromium-debian-patchset-${DEBIAN_PATCHSET_VER}-${DEBIAN_PATCHSET_REV}${DEBIAN_PATCHSET_TAG}.tar.gz
 	"
 else
 	DEBIAN_PATCHSET_URI="
@@ -1419,8 +1419,8 @@ fi
 #
 if [[ "${MJ_PATCHSET}" == "1" ]] ; then
 	MJ_PATCHSET_URI="
-https://gitlab.com/Matt.Jolly/chromium-patches/-/archive/${MJ_PATCHSET_PV}-${MJ_PATCHSET_REV}/chromium-patches-${MJ_PATCHSET_PV}-${MJ_PATCHSET_REV}.tar.gz
-	-> chromium-matt-jolly-patches-${MJ_PATCHSET_PV}-${MJ_PATCHSET_REV}.tar.gz
+https://gitlab.com/Matt.Jolly/chromium-patches/-/archive/${MJ_PATCHSET_VER}-${MJ_PATCHSET_REV}/chromium-patches-${MJ_PATCHSET_VER}-${MJ_PATCHSET_REV}.tar.gz
+	-> chromium-matt-jolly-patches-${MJ_PATCHSET_VER}-${MJ_PATCHSET_REV}.tar.gz
 	"
 else
 	MJ_PATCHSET_URI="
@@ -1439,8 +1439,8 @@ fi
 
 if [[ "${EXTERNAL_V8}" == "1" ]] ; then
 	V8_URI="
-https://github.com/v8/v8/archive/refs/tags/${V8_PV}.tar.gz
-	-> v8-${V8_PV}.tar.gz
+https://github.com/v8/v8/archive/refs/tags/${V8_VER}.tar.gz
+	-> v8-${V8_VER}.tar.gz
 	"
 else
 	V8_URI="
@@ -1468,8 +1468,8 @@ if is_cromite_compatible ; then
 	"
 	SRC_URI+="
 		cromite? (
-https://github.com/uazo/cromite/archive/refs/tags/v${CROMITE_PV}-${CROMITE_ID}.tar.gz
-	-> cromite-${CROMITE_PV}-${CROMITE_ID}.tar.gz
+https://github.com/uazo/cromite/archive/refs/tags/v${CROMITE_VER}-${CROMITE_ID}.tar.gz
+	-> cromite-${CROMITE_VER}-${CROMITE_ID}.tar.gz
 		)
 	"
 fi
@@ -1480,8 +1480,8 @@ if is_ungoogle_chromium_compatible ; then
 	"
 	SRC_URI+="
 		ungoogled-chromium? (
-https://github.com/ungoogled-software/ungoogled-chromium/archive/refs/tags/${UNGOOGLED_CHROMIUM_PV}.tar.gz
-	-> ungoogled-chromium-${UNGOOGLED_CHROMIUM_PV}.tar.gz
+https://github.com/ungoogled-software/ungoogled-chromium/archive/refs/tags/${UNGOOGLED_CHROMIUM_VER}.tar.gz
+	-> ungoogled-chromium-${UNGOOGLED_CHROMIUM_VER}.tar.gz
 		)
 	"
 fi
@@ -2336,7 +2336,7 @@ COMMON_DEPEND="
 			>=net-print/cups-${CUPS_PV}:=[${MULTILIB_USEDEP}]
 		)
 		qt6? (
-			>=dev-qt/qtbase-${QT6_PV}:6=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},widgets,X?]
+			>=dev-qt/qtbase-${QT6_VER}:6=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},widgets,X?]
 		)
 		X? (
 			${COMMON_X_DEPEND}
@@ -2390,10 +2390,10 @@ RDEPEND+="
 			>=gui-libs/gtk-${GTK4_PV}:4=[wayland?,X?]
 		)
 		qt6? (
-			>=dev-qt/qtbase-${QT6_PV}:6=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},gui,wayland?,X?]
+			>=dev-qt/qtbase-${QT6_VER}:6=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},gui,wayland?,X?]
 			wayland? (
-				>=dev-qt/qtdeclarative-${QT6_PV}:6=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},opengl]
-				>=dev-qt/qtwayland-${QT6_PV}:6=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
+				>=dev-qt/qtdeclarative-${QT6_VER}:6=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},opengl]
+				>=dev-qt/qtwayland-${QT6_VER}:6=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
 			)
 		)
 	)
@@ -2475,7 +2475,7 @@ BDEPEND+="
 		>=dev-util/bindgen-0.72.1
 	)
 	system-typescript? (
-		>=dev-lang/typescript-${TYPESCRIPT_PV}:7.0=
+		>=dev-lang/typescript-${TYPESCRIPT_VER}:7.0=
 	)
 	vaapi? (
 		media-video/libva-utils
@@ -3460,7 +3460,7 @@ ewarn
 	fi
 	strip-unsupported-flags
 
-	if [[ "${MJ_PATCHSET}" == "1" ]] && ver_test "${PV%%.*}" "-ne" "${MJ_PATCHSET_PV}" ; then # This line is always false, deadcode
+	if [[ "${MJ_PATCHSET}" == "1" ]] && ver_test "${PV%%.*}" "-ne" "${MJ_PATCHSET_VER}" ; then # This line is always false, deadcode
 		if tc-is-gcc ; then
 eerror
 eerror "GCC is disallowed.  Still waiting for the GCC patchset."
@@ -3472,7 +3472,7 @@ eerror "Using GCC will be allowed for this build when the minor version is"
 eerror "is exactly equal (==) as expected."
 eerror
 eerror "Current minor version:   ${PV##*.}"
-eerror "Expected minor version:  == ${MJ_PATCHSET_PV}"
+eerror "Expected minor version:  == ${MJ_PATCHSET_VER}"
 eerror
 			die
 		fi
@@ -3626,16 +3626,16 @@ src_unpack() {
 
 	# Unpack the patches first so we can know the implicit patch order and allow for manual patch review before patching.
 	if [[ "${ARCH_PATCHSET}" == "1" ]] ; then
-		unpack "chromium-arch-patchset-${ARCH_PATCHSET_PV}-${ARCH_PATCHSET_REV}.tar.gz"
+		unpack "chromium-arch-patchset-${ARCH_PATCHSET_VER}-${ARCH_PATCHSET_REV}.tar.gz"
 	fi
 	if [[ "${COPIUM_PATCHSET}" == "1" ]] ; then
-		unpack "copium-${COPIUM_PV}.tar.gz"
+		unpack "copium-${COPIUM_VER}.tar.gz"
 	fi
 	if [[ "${DEBIAN_PATCHSET}" == "1" ]] ; then
-		unpack "chromium-debian-patchset-${DEBIAN_PATCHSET_PV}-${DEBIAN_PATCHSET_REV}${DEBIAN_PATCHSET_TAG}.tar.gz"
+		unpack "chromium-debian-patchset-${DEBIAN_PATCHSET_VER}-${DEBIAN_PATCHSET_REV}${DEBIAN_PATCHSET_TAG}.tar.gz"
 	fi
 	if [[ "${MJ_PATCHSET}" == "1" ]] ; then # G23 patchset
-		unpack "chromium-matt-jolly-patches-${MJ_PATCHSET_PV}-${MJ_PATCHSET_REV}.tar.gz"
+		unpack "chromium-matt-jolly-patches-${MJ_PATCHSET_VER}-${MJ_PATCHSET_REV}.tar.gz"
 	fi
 	if [[ "${OPENPOWER_PATCHSET}" == "1" ]] ; then
 		unpack "chromium-openpower-patches-${OPENPOWER_PATCHES_COMMIT:0:7}.tar.gz"
@@ -3658,11 +3658,11 @@ src_unpack() {
 	fi
 
 	if in_iuse "cromite" && use cromite ; then
-		unpack "cromite-${CROMITE_PV}-${CROMITE_ID}.tar.gz"
+		unpack "cromite-${CROMITE_VER}-${CROMITE_ID}.tar.gz"
 	fi
 
 	if in_iuse "ungoogled-chromium" && use ungoogled-chromium ; then
-		unpack "ungoogled-chromium-${UNGOOGLED_CHROMIUM_PV}.tar.gz"
+		unpack "ungoogled-chromium-${UNGOOGLED_CHROMIUM_VER}.tar.gz"
 	fi
 
 	#die # For reviewing and updating patch sections.
@@ -3766,10 +3766,10 @@ einfo "Unpacking test fonts ..."
 
 	if [[ "${EXTERNAL_V8}" == "1" ]] ; then
 einfo "Replacing vendored V8 with external V8."
-einfo "V8 version:  ${V8_PV}"
-		unpack "v8-${V8_PV}.tar.gz"
+einfo "V8 version:  ${V8_VER}"
+		unpack "v8-${V8_VER}.tar.gz"
 		rm -rf "${S}/v8" || die
-		mv "${WORKDIR}/v8-${V8_PV}" "${S}/v8" || die
+		mv "${WORKDIR}/v8-${V8_VER}" "${S}/v8" || die
 	fi
 }
 
@@ -3835,7 +3835,7 @@ einfo "Applying the Alpine patchset ..."
 	local base_path="${WORKDIR}/alpine-patchset/community/chromium/"
 
 	local actual_version=""
-	local expected_version="${ALPINE_PATCHSET_PV}"
+	local expected_version="${ALPINE_PATCHSET_VER}"
 	if ! grep -E "pkgver=${expected_version}" "${base_path}/APKBUILD" >/dev/null 2>&1 ; then
 		actual_version=$(grep -E "pkgver=[0-9.]+" "${base_path}/APKBUILD" | cut -f 2 -d "=")
 eerror "Rejected the Alpine patchset.  Version out of range."
@@ -3880,7 +3880,7 @@ apply_arch_patchset() {
 	[[ "${ARCH_PATCHSET}" == "1" ]] || return
 einfo "Applying the Arch patchset ..."
 
-	local base_path="${WORKDIR}/chromium-${ARCH_PATCHSET_PV}-${ARCH_PATCHSET_REV}"
+	local base_path="${WORKDIR}/chromium-${ARCH_PATCHSET_VER}-${ARCH_PATCHSET_REV}"
 	PATCHES+=(
 
 # DO NOT ENABLE ALL PATCHES!
@@ -3916,7 +3916,7 @@ einfo "Applying the Debian patchset ..."
 # DO NOT ENABLE ALL PATCHES!
 # ENABLE ONLY MINIMAL REQUIRED TO BUILD.
 
-	local base_path="${WORKDIR}/chromium-debian-${DEBIAN_PATCHSET_PV}-${DEBIAN_PATCHSET_REV}${DEBIAN_PATCHSET_TAG}/debian/patches"
+	local base_path="${WORKDIR}/chromium-debian-${DEBIAN_PATCHSET_VER}-${DEBIAN_PATCHSET_REV}${DEBIAN_PATCHSET_TAG}/debian/patches"
 
 	PATCHES+=(
 # From `grep -r -e "^fixes/" /var/tmp/portage/www-client/chromium-159.0.8154.112/work/chromium-debian-156.0.8078.149-1/debian/patches/series`
@@ -4141,7 +4141,7 @@ apply_fedora_patchset() {
 	local base_path="${WORKDIR}/fedora-patchset"
 
 	local actual_version=""
-	local expected_version="${FEDORA_PATCHSET_PV}"
+	local expected_version="${FEDORA_PATCHSET_VER}"
 	if ! grep -E "Version: ${expected_version}" "${base_path}/chromium.spec" >/dev/null 2>&1 ; then
 		actual_version=$(grep -E "Version: [0-9.]+" "${base_path}/chromium.spec" | cut -f 2 -d " ")
 eerror "Rejected the Fedora patchset.  Version out of range."
@@ -4262,7 +4262,7 @@ apply_mj_patchset() {
 einfo "Applying the MJ patchset (Gentoo patchset) ..."
 
 	# Generated from:  find /var/tmp/portage/www-client/chromium-159.0.8154.112/work/chromium-patches-151-3/ -name "*.patch" | sort -V
-	local base_path="${WORKDIR}/chromium-patches-${MJ_PATCHSET_PV}-${MJ_PATCHSET_REV}"
+	local base_path="${WORKDIR}/chromium-patches-${MJ_PATCHSET_VER}-${MJ_PATCHSET_REV}"
 	PATCHES+=(
 $(use system-zlib && echo "${base_path}/common/cr109-system-zlib.patch")							# Unique patch
 #$(use system-icu && echo "${base_path}/common/cr131-unbundle-icu-target.patch")						# Unique patch, avoid declaring twice
@@ -4502,7 +4502,7 @@ einfo "V8 version:  ${v8_pv_c1}.${v8_pv_c2}.${v8_pv_c3}.${v8_pv_c4}"
 	fi
 
 	# For v8 13.6.233.8
-#	if ( use webassembly || use drumbrake ) && ( [[ -z "${V8_PV}" ]] || ver_test "${V8_PV}" -eq "13.6.233.8" ) ; then
+#	if ( use webassembly || use drumbrake ) && ( [[ -z "${V8_VER}" ]] || ver_test "${V8_VER}" -eq "13.6.233.8" ) ; then
 #		PATCHES+=(
 #			"${FILESDIR}/extra-patches/${PN}-136.0.7103.59-v8-5c595ad.patch"
 #		)
@@ -4787,7 +4787,7 @@ prepare_cromite_with_ungoogled_chromium() {
 	# Fixed patches
 	local L=(
 		# source;dest
-		"${FILESDIR}/ungoogled-chromium/129.0.6668.70-1/patches/core/inox-patchset/0001-fix-building-without-safebrowsing.patch;${WORKDIR}/ungoogled-chromium-${UNGOOGLED_CHROMIUM_PV}/patches/core/inox-patchset"
+		"${FILESDIR}/ungoogled-chromium/129.0.6668.70-1/patches/core/inox-patchset/0001-fix-building-without-safebrowsing.patch;${WORKDIR}/ungoogled-chromium-${UNGOOGLED_CHROMIUM_VER}/patches/core/inox-patchset"
 	)
 	local x
 	for x in "${L[@]}" ; do
@@ -5150,7 +5150,7 @@ src_prepare() {
 	if use system-typescript ; then
 einfo "Changing hardcoded TypeScript path to slotted path ..."
 		sed -i \
-			-e "s|/usr/bin/tsc|/opt/typescript/${TYPESCRIPT_PV}/.bin/tsc|g" \
+			-e "s|/usr/bin/tsc|/opt/typescript/${TYPESCRIPT_VER}/.bin/tsc|g" \
 			"${S}/third_party/devtools-frontend/src/scripts/build/typescript/typescript_vars.gni" \
 			"${S}/third_party/devtools-frontend/src/third_party/typescript/typescript.py" \
 			|| die
@@ -5910,7 +5910,7 @@ eerror "Expected ebuild PV:  ${expected_pv}"
 	local typescript_pv=""
 	if use system-typescript ; then
 	# The version is messed up for the npm version.
-		typescript_pv=$("/opt/typescript/${TYPESCRIPT_PV}/.bin/tsc" --version | cut -f 2 -d " ")
+		typescript_pv=$("/opt/typescript/${TYPESCRIPT_VER}/.bin/tsc" --version | cut -f 2 -d " ")
 	else
 		local os_arch=$(_get_typescript_os_arch)
 		typescript_pv=$("${S}/third_party/typescript/${os_arch}/src/lib/tsc" --version | cut -f 2 -d " ")
@@ -9069,7 +9069,7 @@ einfo "Configuring Chromium ..."
 
 einfo "Verifying gn minimum requirements ..."
 	local gn_pv=$(gn --version || die)
-	if ver_test "${gn_pv}" "-lt" "${GN_PV}" ; then
+	if ver_test "${gn_pv}" "-lt" "${GN_VER}" ; then
 eerror "gn >= ${GN_MIN_VER} is required"
 		die
 	fi
