@@ -163,9 +163,10 @@ src_compile() {
 
 src_install() {
 	# You can verify tsc with file and it will say Go.
-	insinto "/opt/typescript/${PV}/built"
+	local prefix="/opt/typescript/${PV}"
+	insinto "${prefix}/built"
 	doins -r "${S}/built/local/"
-	insinto "/opt/typescript/${PV}"
+	insinto "${prefix}"
 	doins "LICENSE.txt" "NOTICE.txt"
 	dodoc "README.md"
 	# Pruned the seed stage 0 compiler for security.
@@ -179,10 +180,10 @@ src_install() {
 	rm -rf "${ED}/usr/bin/tsc" || true
 	rm -rf "${ED}/usr/bin/tsserver" || true
 einfo "Removing npm-packages-offline-cache"
-        rm -rf "${ED}/opt/${PN}/npm-packages-offline-cache" || true
+        rm -rf "${ED}${prefix}/npm-packages-offline-cache" || true
 	dosym \
-		"/opt/typescript/${PV}/built/local/tsc" \
-		"/opt/typescript/${PV}/bin/tsc"
+		"${prefix}/built/local/tsc" \
+		"${prefix}/bin/tsc"
 }
 
 pkg_postinst() {

@@ -83,7 +83,7 @@ RESTRICT="mirror"
 SLOT=$(ver_cut "1-2" "${PV}")"/${PV}"
 IUSE+="
 test
-ebuild_revision_34
+ebuild_revision_35
 "
 RDEPEND+="
 	>=net-libs/nodejs-${NODE_SLOT}:${NODE_SLOT}
@@ -169,11 +169,12 @@ src_compile() {
 
 src_install() {
 	# You can verify tsc with file and it will say Go.
-	insinto "/opt/typescript/${PV}/built"
+	local prefix="/opt/typescript/${PV}"
+	insinto "${prefix}/built"
 	doins -r "${S}/built/local/"
-	insinto "/opt/typescript/${PV}"
+	insinto "${prefix}"
 	doins "LICENSE" "NOTICE.txt"
-	dodoc "README.md"
+	dodoc "CHANGES.md" "README.md"
 	# Pruned the seed stage 0 compiler for security.
 
 	# TypeScript (stage 0) is used to build TypeScript (stage final).
@@ -184,10 +185,10 @@ src_install() {
 	rm -rf "${ED}/usr/bin/tsc" || true
 	rm -rf "${ED}/usr/bin/tsserver" || true
 einfo "Removing npm-packages-offline-cache"
-        rm -rf "${ED}/opt/${PN}/npm-packages-offline-cache" || true
+        rm -rf "${ED}${prefix}/npm-packages-offline-cache" || true
 	dosym \
-		"/opt/typescript/${PV}/built/local/tsc" \
-		"/opt/typescript/${PV}/bin/tsc"
+		"${prefix}/built/local/tsgo" \
+		"${prefix}/bin/tsc"
 }
 
 pkg_postinst() {
