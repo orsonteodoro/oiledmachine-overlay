@@ -58,8 +58,7 @@ https://github.com/microsoft/typescript-go/archive/refs/tags/typescript/v${PV}.t
 	-> ${MY_P}.typescript-go.tar.gz
 "
 
-DESCRIPTION="TypeScript is a statically typed superset of JavaScript that \
-compiles to clean JavaScript output"
+DESCRIPTION="TypeScript with Chromium patches"
 HOMEPAGE="
 https://www.typescriptlang.org/
 https://github.com/microsoft/TypeScript
