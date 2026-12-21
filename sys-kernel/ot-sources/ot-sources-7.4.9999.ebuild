@@ -9,7 +9,7 @@ EAPI=8
 # See also https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/
 
 GENPATCHES_FALLBACK_COMMIT="d4fa92430e875432c3a61bb3abd9b6e68ea9fcbd" # 2026-06-04 18:26:32 -0400
-LINUX_SOURCES_FALLBACK_COMMIT="d36794e015336c3d3a3778e05a34d58dc3a0ebf6" # 2026-12-19 15:23:08 -0800 @ nospec: hide the resulting array index mask from the compiler too
+LINUX_SOURCES_FALLBACK_COMMIT="87b69755cfd30f028f8f8822a7f1ea88036f7d88" # Sun, 20 Dec 2026 12:38:16 -0800 @ [PATCH] Linux 7.4
 RC_PV="" # See https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Makefile#n5
 
 # See
