@@ -2475,7 +2475,7 @@ BDEPEND+="
 		>=dev-util/bindgen-0.72.1
 	)
 	system-typescript? (
-		>=dev-lang/typescript-${TYPESCRIPT_VER}:7.0=
+		>=dev-lang/chromium-typescript-${TYPESCRIPT_VER}:7.0=
 	)
 	vaapi? (
 		media-video/libva-utils
@@ -5151,7 +5151,7 @@ src_prepare() {
 	if use system-typescript ; then
 einfo "Changing hardcoded TypeScript path to slotted path ..."
 		sed -i \
-			-e "s|/usr/bin/tsc|/opt/typescript/${TYPESCRIPT_VER}/bin/tsc|g" \
+			-e "s|/usr/bin/tsc|/opt/chromium-typescript/${TYPESCRIPT_VER}/bin/tsc|g" \
 			"${S}/third_party/devtools-frontend/src/scripts/build/typescript/typescript_vars.gni" \
 			"${S}/third_party/devtools-frontend/src/third_party/typescript/typescript.py" \
 			|| die
