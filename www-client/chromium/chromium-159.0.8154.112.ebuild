@@ -9021,7 +9021,7 @@ ewarn "Actual GiB per core:  ${actual_gib_per_core} GiB"
 	local myconf_gn=()
 
 	_find_node_files
-	_configure_env
+	_configure_env			# After this point, all _PV environment variables will be wiped for gn.
 	_configure_compiler_common
 	_configure_build_system
 
