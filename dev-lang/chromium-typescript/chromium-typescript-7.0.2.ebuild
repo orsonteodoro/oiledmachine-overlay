@@ -168,6 +168,7 @@ src_compile() {
 
 	# Use this safer build command without heavy memory requirement.
 	# The release build has a memory leak or heavy IO, spawning 4 procs at about 2 GiB each.
+ewarn "This compilation may randomly fail since it requires network downloads.  Re-emerge if it fails."
 	enpm run build
 }
 

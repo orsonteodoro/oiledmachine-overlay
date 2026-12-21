@@ -158,6 +158,7 @@ src_compile() {
 	npm_hydrate
 	gen_git_tag "${S}" "v${PV}"
 
+ewarn "This compilation may randomly fail since it requires network downloads.  Re-emerge if it fails."
 	enpm run build
 }
 
