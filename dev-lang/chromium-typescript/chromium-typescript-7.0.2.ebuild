@@ -63,6 +63,8 @@ HOMEPAGE="
 https://www.typescriptlang.org/
 https://github.com/microsoft/TypeScript
 https://github.com/microsoft/typescript-go
+https://chromium.googlesource.com/chromium/src/+/refs/heads/main/third_party/typescript/
+https://github.com/chromium/chromium/tree/main/third_party/typescript
 "
 LICENSE="
 	(
