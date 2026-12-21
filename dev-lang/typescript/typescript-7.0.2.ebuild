@@ -83,7 +83,7 @@ RESTRICT="mirror"
 SLOT=$(ver_cut "1-2" "${PV}")"/${PV}"
 IUSE+="
 test
-ebuild_revision_32
+ebuild_revision_34
 "
 RDEPEND+="
 	>=net-libs/nodejs-${NODE_SLOT}:${NODE_SLOT}
@@ -152,24 +152,6 @@ einfo "QA:  Remove node_modules/mocha/node_modules/serialize-javascript from ${S
 	fi
 }
 
-gen_wrappers() {
-	sed \
-		-e "s|@PV@|${PV}|g" \
-		-e "s|@NODE_SLOT@|${NODE_SLOT}|g" \
-		-e "s|@TSC_PATH@|built/local/tsgo|g" \
-		"${FILESDIR}/wrappers/tsc" \
-			> \
-		"${ED}/opt/${PN}/${PV}/.bin/tsc" \
-		|| die
-
-	# TypeScript (stage 0) is used to build TypeScript (stage final).
-	# The old stage 0 compiler is rejected once the stage final compiler is built.
-	#fperms +x "/opt/${PN}/${PV}/node_modules/typescript/bin/tsc"		# Seed compiler (stage 0), toss into the trash
-	#fperms +x "/opt/${PN}/${PV}/node_modules/typescript/bin/tsserver"	# Part of stage 0, toss into the trash.  tsgo uses --lsp instead.
-	fperms +x "/opt/${PN}/${PV}/built/local/tsgo"				# tsgo, final compiler
-	fperms +x "/opt/${PN}/${PV}/.bin/tsc"
-}
-
 src_configure() {
 	chkl_check_many_timestamps
 	export GOFLAGS="-x"		# Increase build verbosity with Go
@@ -194,16 +176,18 @@ src_install() {
 	dodoc "README.md"
 	# Pruned the seed stage 0 compiler for security.
 
-	# Move wrappers
-	dodir "/opt/${PN}/${PV}/.bin"
-	gen_wrappers
-	rm -rf "${ED}/usr/bin/tsc"
-	rm -rf "${ED}/usr/bin/tsserver"
+	# TypeScript (stage 0) is used to build TypeScript (stage final).
+	# The old stage 0 compiler is rejected once the stage final compiler is built.
+
+	dodir "/opt/${PN}/${PV}/bin"
+	fperms +x "/opt/${PN}/${PV}/built/local/tsgo"			# tsgo, final compiler
+	rm -rf "${ED}/usr/bin/tsc" || true
+	rm -rf "${ED}/usr/bin/tsserver" || true
 einfo "Removing npm-packages-offline-cache"
-        rm -rf "${ED}/opt/${PN}/npm-packages-offline-cache"
-	#dosym \
-	#	"/opt/typescript/${PV}/built/local" \
-	#	"/opt/typescript/${PV}/lib"
+        rm -rf "${ED}/opt/${PN}/npm-packages-offline-cache" || true
+	dosym \
+		"/opt/typescript/${PV}/built/local/tsc" \
+		"/opt/typescript/${PV}/bin/tsc"
 }
 
 pkg_postinst() {
