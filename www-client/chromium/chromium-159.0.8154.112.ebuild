@@ -5013,34 +5013,38 @@ einfo "Preparing symlinkings early ..."
 
 	if ! use system-clang ; then
 einfo "Symlinking from vendor's Clang for reproducible builds and security ..."
-		rm -rf "${S}/third_party/llvm-build/Release+Asserts" || true
-		mkdir -p "${S}/third_party/llvm-build"
-		ln -s "${CHROMIUM_TOOLCHAIN_PREFIX}/clang" "${S}/third_party/llvm-build/Release+Asserts" || die
+		local llvm_build_prefix="${S}/third_party/llvm-build"
+		rm -rf "${llvm_build_prefix}/Release+Asserts" || true
+		mkdir -p "${llvm_build_prefix}" || true
+		ln -s "${CHROMIUM_TOOLCHAIN_PREFIX}/clang" "${llvm_build_prefix}/Release+Asserts" || die
 	fi
 
 	if ! use system-esbuild ; then
 einfo "Symlinking from system's esbuild for portability ..."
-		local esbuild_path="${S}/third_party/devtools-frontend/src/third_party/esbuild"
-		rm -f "${esbuild_path}/esbuild" || true
-		ln -s "/usr/bin/esbuild-${ESBUILD_PV}" "${esbuild_path}/esbuild" || die
+		local esbuild_dir_path="${S}/third_party/devtools-frontend/src/third_party/esbuild"
+		rm -f "${esbuild_dir_path}/esbuild" || true
+		mkdir -p "${esbuild_dir_path}" || true
+		ln -s "/usr/bin/esbuild-${ESBUILD_PV}" "${esbuild_dir_path}/esbuild" || die
 	fi
 
 einfo "Symlinking from system's gperf for portability ..."
-	rm -f "${S}/third_party/gperf/cipd/bin" || true
-	ln -s "/usr/bin/gperf" "${S}/third_party/gperf/cipd/bin/gperf" || die
+	local gperf_bin_path="${S}/third_party/gperf/cipd/bin"
+	rm -f "${gperf_bin_path}/gperf" || true
+	mkdir -p "${gperf_bin_path}" || true
+	ln -s "/usr/bin/gperf" "${gperf_bin_path}/gperf" || die
 
 	if use system-node ; then
 einfo "Symlinking from system's node for portability ..."
-		local base_dir_dest="${S}/third_party/node/linux/node-linux-x64"
-		local base_dir_src="/usr/lib/node/${NODE_SLOT}"
-		rm -rf "${base_dir_dest}/bin" || true
-		rm -rf "${base_dir_dest}/lib" || true
-		rm -rf "${base_dir_dest}/include" || true
-		mkdir -p "${base_dir_dest}/bin" || die
-		mkdir -p "${base_dir_dest}/lib/node_modules" || die
-		mkdir -p "${base_dir_dest}/include" || die
-		ln -s "${base_dir_src}/bin/node" "${base_dir_dest}/bin/node" || die
-		cp -aT "${base_dir_src}/include" "${base_dir_dest}/include" || die
+		local node_prefix_dest="${S}/third_party/node/linux/node-linux-x64"
+		local node_prefix_src="/usr/lib/node/${NODE_SLOT}"
+		rm -rf "${node_prefix_dest}/bin" || true
+		rm -rf "${node_prefix_dest}/lib" || true
+		rm -rf "${node_prefix_dest}/include" || true
+		mkdir -p "${node_prefix_dest}/bin" || die
+		mkdir -p "${node_prefix_dest}/lib/node_modules" || die
+		mkdir -p "${node_prefix_dest}/include" || die
+		ln -s "${node_prefix_src}/bin/node" "${node_prefix_dest}/bin/node" || die
+		cp -aT "${node_prefix_src}/include" "${node_prefix_dest}/include" || die
 	fi
 }
 
