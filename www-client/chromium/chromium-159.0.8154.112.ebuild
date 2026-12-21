@@ -8963,6 +8963,7 @@ ewarn "The system-re2 USE flag is experimental with multislot re2.  Consider dis
 }
 
 _configure_env() {
+	# This will remove all <PN>_PV environment variables.
 	# Prevent a possible source of high memory use for gn.
 	local L=(
 		$(compgen -A variable \
