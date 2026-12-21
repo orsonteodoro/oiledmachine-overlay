@@ -331,7 +331,7 @@ UNGOOGLED_CHROMIUM_PV="159.0.8154.112-1"
 
 CRUBIT_COMMIT="6cdbd6b427cbaf539e32c84d8df42a4830981304" # See https://github.com/chromium/chromium/blob/159.0.8154.112/tools/rust/update_rust.py#L48
 GN_PV="0.2616"
-ESBUILD_PV="0.28.2" # third_party/devtools-frontend/src/node_modules/esbuild/package.json
+ESBUILD_VER="0.28.2" # third_party/devtools-frontend/src/node_modules/esbuild/package.json
 ROLLUP_WASM_NODE_PV="4.63.1" # third_party/chromium-bidi/node_modules/@rollup/wasm-node/package.json
 TEST_FONT="9c07d19d9c5ee1ff94f717e6fb17e0c8c354e6f9" # https://github.com/chromium/chromium/blob/159.0.8154.112/DEPS#L3151 at object_name row
 TYPESCRIPT_PV="7.0.2" # third_party/typescript/linux-amd64/src/package.json
@@ -2463,7 +2463,7 @@ BDEPEND+="
 		>=sys-devel/mold-${MOLD_PV}[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
 	)
 	system-esbuild? (
-		dev-util/esbuild:${ESBUILD_PV}
+		dev-util/esbuild:${ESBUILD_VER}
 	)
 	system-go? (
 		>=dev-lang/go-${GO_PV}:=
@@ -5024,7 +5024,7 @@ einfo "Symlinking from system's esbuild for portability ..."
 		local esbuild_dir_path="${S}/third_party/devtools-frontend/src/third_party/esbuild"
 		rm -f "${esbuild_dir_path}/esbuild" || true
 		mkdir -p "${esbuild_dir_path}" || true
-		ln -s "/usr/bin/esbuild-${ESBUILD_PV}" "${esbuild_dir_path}/esbuild" || die
+		ln -s "/usr/bin/esbuild-${ESBUILD_VER}" "${esbuild_dir_path}/esbuild" || die
 	fi
 
 einfo "Symlinking from system's gperf for portability ..."
@@ -5898,9 +5898,9 @@ einfo "Node version:  ${node_pv}"
 	# https://github.com/evanw/esbuild/issues/2894
 	if use system-esbuild ; then
 		local actual_pv=$(grep "version" "${S}/third_party/devtools-frontend/src/node_modules/esbuild/package.json" | cut -f 4 -d '"')
-		local expected_pv="${ESBUILD_PV}"
+		local expected_pv="${ESBUILD_VER}"
 		if ver_test "${actual_pv}" "-ne" "${expected_pv}" ; then
-eerror "QA:  Bump dev-util/esbuild ebuild and ESBUILD_PV to ${actual_pv}"
+eerror "QA:  Bump dev-util/esbuild ebuild and ESBUILD_VER to ${actual_pv}"
 eerror "Actual esbuild PV:  ${actual_pv}"
 eerror "Expected ebuild PV:  ${expected_pv}"
 			die
