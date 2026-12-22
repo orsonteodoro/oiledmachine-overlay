@@ -506,7 +506,7 @@ if [[ "${MY_PV#9999}" == "${MY_PV}" ]] ; then
 	"
 fi
 if [[ "${MY_PV#9999}" != "${MY_PV}" ]] ; then
-	FALLBACK_COMMIT="c8df5bb00a2b307cfb594126ddbe8c6f3a1f6d52"
+	FALLBACK_COMMIT="cd228d5f72cef86e0a2991a0a4ec654af6308697"
 	EGIT_CHECKOUT_DIR="${WORKDIR}/${MY_P}"
 	EGIT_MIN_CLONE_TYPE="single"
 	EGIT_REPO_URI=(
@@ -962,7 +962,7 @@ RDEPEND+="
 			>=media-libs/libwebp-${LIBWEBP_PV}:=[${MULTILIB_USEDEP}]
 		)
 		x264? (
-			>=media-libs/x264-${X264_PV}:=[${MULTILIB_USEDEP}]
+			>=media-libs/x264-${X264_PV}:=[${MULTILIB_USEDEP},interlaced]
 		)
 		x265? (
 			>=media-libs/x265-${X265_PV}:=[${MULTILIB_USEDEP}]
@@ -1214,7 +1214,7 @@ if [[ -n "${FFMPEG_SOC_PATCH}" ]] ; then
 fi
 DEPEND+="
 	amf? (
-		>=media-libs/amf-headers-1.5.2:=
+		>=media-libs/amf-headers-1.5.3:=
 	)
 	cuda? (
 		virtual/cuda:=
@@ -1284,6 +1284,7 @@ PDEPEND+="
 "
 PATCHES=(
 	"${FILESDIR}/${PN}-6.1-opencl-parallel-gmake-fix.patch"
+	"${FILESDIR}/${PN}-9.1-vulkan-1.4.370.patch"
 	"${FILESDIR}/extra-patches/${PN}-c8df5bb-allow-7regs.patch"			# Added by oiledmachine-overlay
 	"${FILESDIR}/extra-patches/${PN}-5.1.2-configure-non-free-options.patch"	# Added by oiledmachine-overlay
 	"${FILESDIR}/extra-patches/${PN}-4.4.4-no-m32-or-m64-for-nvcc.patch"

@@ -4,6 +4,8 @@
 
 EAPI=8
 
+# F44, G23
+
 #
 # Since FFmpeg ships several libraries, subslot is kind of limited here.  Most
 # consumers will use those three libraries, if a "less used" library changes its
@@ -19,10 +21,7 @@ MY_PV="${PV/m/}"
 MY_P="${PN}-${MY_PV}"
 MY_PVR="${PVR/m/}"
 FFMPEG_REVISION="${MY_PV#*_p}"
-FFMPEG_SUBSLOT="61.63.63" # libavutil_major.libavcodec_major.libavformat_major
-# See https://github.com/FFmpeg/FFmpeg/blob/master/libavutil/version.h#L81
-# See https://github.com/FFmpeg/FFmpeg/blob/master/libavcodec/version_major.h
-# See https://github.com/FFmpeg/FFmpeg/blob/master/libavformat/version_major.h
+FFMPEG_SUBSLOT="60.62.62" # libavutil_major.libavcodec_major.libavformat_major
 
 CFLAGS_HARDENED_ASSEMBLERS="gas inline nasm yasm"
 CFLAGS_HARDENED_BUILDFILES_SANITIZERS="asan lsan msan tsan ubsan"
@@ -30,10 +29,10 @@ CFLAGS_HARDENED_LANGS="asm c-lang"
 CFLAGS_HARDENED_SSP_LEVEL=3 # SSP all is upstream default
 CFLAGS_HARDENED_USE_CASES="network security-critical sensitive-data untrusted-data"
 CFLAGS_HARDENED_VULNERABILITY_HISTORY="BO CE DF DOS HO IO MC NPD OOBR OOBW RC SO UAF"
-FFMPEG_SOC_PATCH=""
+FFMPEG_SOC_PATCH="ffmpeg-soc-8.1.patch"
 N_SAMPLES=1
 NV_CODEC_HEADERS_PV="9.1.23.1"
-PYTHON_COMPAT=( "python3_14" )
+PYTHON_COMPAT=( "python3_14" ) # F44, G23
 TRAIN_SANDBOX_EXCEPTION_VAAPI=1
 UOPTS_SUPPORT_EBOLT=1
 UOPTS_SUPPORT_EPGO=1
@@ -176,6 +175,7 @@ FFMPEG_FLAG_MAP=(
 	"frei0r"
 	"vmaf:libvmaf"
 	"fribidi:libfribidi"
+	"glslang:libglslang"
 	"fontconfig"
 	"ladspa"
 	"lcms:lcms2"
@@ -188,6 +188,7 @@ FFMPEG_FLAG_MAP=(
 	"truetype:libharfbuzz"
 	"vidstab:libvidstab"
 	"rubberband:librubberband"
+	"shaderc:libshaderc"
 	"whisper"
 	"zeromq:libzmq"
 	"zimg:libzimg"
@@ -330,6 +331,11 @@ PPC_CPU_REQUIRED_USE="
 	)
 "
 
+ARM64_CPU_FEATURES_RAW=(
+	"sme:sme"
+	"sme2:sme2"
+)
+
 X86_CPU_FEATURES_RAW=(
 	"aes:aesni"
 	"avx:avx"
@@ -444,6 +450,8 @@ CHKL_TIMESTAMPS=(
 	"dev-libs/openssl-4.1.9999"
 	"dev-libs/openssl-4.0.9999"
 	"dev-libs/openssl-3.5.9999"
+	"dev-util/glslang-9999"
+	"dev-util/spirv-tools-9999"
 	"gnome-base/librsvg-9999"
 	"media-libs/alsa-lib-9999"
 	"media-libs/chromaprint-9999"
@@ -502,14 +510,16 @@ if [[ "${MY_PV#9999}" == "${MY_PV}" ]] ; then
 	"
 fi
 if [[ "${MY_PV#9999}" != "${MY_PV}" ]] ; then
-	FALLBACK_COMMIT="9862dd83b1645b0c6e39b318aefb896138ffb08e"
+	#FALLBACK_COMMIT=""
 	EGIT_CHECKOUT_DIR="${WORKDIR}/${MY_P}"
 	EGIT_MIN_CLONE_TYPE="single"
 	EGIT_REPO_URI=(
 		https://git.ffmpeg.org/ffmpeg.git
 		https://github.com/FFmpeg/FFmpeg.git
 	)
-	IUSE+=" fallback-commit"
+	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
+		IUSE+=" fallback-commit"
+	fi
 	inherit git-r3
 elif [[ "${MY_PV%_p*}" != "${MY_PV}" ]] ; then # Snapshot
 	SRC_URI="mirror://gentoo/${MY_P}.tar.xz"
@@ -607,7 +617,7 @@ ${USE_LICENSES[@]}
 alsa -clear-config-first cuda cuda-filters doc dvdvideo +encode gdbm
 liblensfun mold openvino oss pgo pipewire +re-codecs sndio sr
 static-libs tensorflow test torch v4l wayland
-ebuild_revision_85
+ebuild_revision_62
 "
 
 # The distro has frei0r-plugins as GPL-2 only but source is actually GPL-2+, GPL-3+ [baltan.cpp], LGPL-2.1+ [nois0r.cpp].
@@ -772,6 +782,10 @@ REQUIRED_USE+="
 	fftools_cws2fws? (
 		zlib
 	)
+	glslang? (
+		!shaderc
+		vulkan
+	)
 	gnutls? (
 		!openssl
 	)
@@ -796,6 +810,10 @@ REQUIRED_USE+="
 		|| (
 			${_TRAINERS[@]}
 		)
+	)
+	shaderc? (
+		!glslang
+		vulkan
 	)
 	test? (
 		encode
@@ -985,6 +1003,10 @@ RDEPEND+="
 	gcrypt? (
 		>=dev-libs/libgcrypt-${LIBGCRYPT_PV}:=[${MULTILIB_USEDEP}]
 	)
+	glslang? (
+		>=dev-util/glslang-${GLSLANG_PV}:=[${MULTILIB_USEDEP}]
+		>=dev-util/spirv-tools-${SPIRV_TOOLS_PV}:=[${MULTILIB_USEDEP}]
+	)
 	gme? (
 		>=media-libs/game-music-emu-${GAME_MUSIC_EMU_PV}:=[${MULTILIB_USEDEP}]
 	)
@@ -1121,6 +1143,9 @@ RDEPEND+="
 	sdl? (
 		>=media-libs/libsdl2-${LIBSDL2_PV}:=[${MULTILIB_USEDEP},sound,threads(+),video,wayland?,X?]
 	)
+	shaderc? (
+		>=media-libs/shaderc-2019.1:=[${MULTILIB_USEDEP}]
+	)
 	sndio? (
 		>=media-sound/sndio-${SNDIO_PV}:=[${MULTILIB_USEDEP}]
 	)
@@ -1213,7 +1238,7 @@ if [[ -n "${FFMPEG_SOC_PATCH}" ]] ; then
 fi
 DEPEND+="
 	amf? (
-		>=media-libs/amf-headers-1.5.2:=
+		>=media-libs/amf-headers-1.5.0:=
 	)
 	cuda? (
 		virtual/cuda:=
@@ -1229,8 +1254,7 @@ DEPEND+="
 		sys-kernel/linux-headers:=
 	)
 	vulkan? (
-		dev-util/spirv-headers:=
-		>=dev-util/vulkan-headers-1.4.317:=
+		>=dev-util/vulkan-headers-1.4.317
 	)
 "
 # += for verify-sig above
@@ -1282,11 +1306,18 @@ PDEPEND+="
 	)
 "
 PATCHES=(
+#	"${FILESDIR}/${PN}-6.1-wint-conversion.patch"
+#	"${FILESDIR}/${PN}-6.0-fix-lto-type-mismatch.patch"
 	"${FILESDIR}/${PN}-6.1-opencl-parallel-gmake-fix.patch"
-	"${FILESDIR}/extra-patches/${PN}-2cf3f4d-allow-7regs.patch"			# Added by oiledmachine-overlay
+##	"${FILESDIR}/${PN}-6.1-gcc-14.patch"
+#	"${FILESDIR}/${PN}-6.0.1-alignment.patch"
+#	"${FILESDIR}/${PN}-6.1.1-vulkan-rename.patch"
+#	"${FILESDIR}/${PN}-6.1.1-memory-leak.patch"
+	"${FILESDIR}/extra-patches/${PN}-8.1.3-allow-7regs.patch"			# Added by oiledmachine-overlay
 	"${FILESDIR}/extra-patches/${PN}-5.1.2-configure-non-free-options.patch"	# Added by oiledmachine-overlay
 	"${FILESDIR}/extra-patches/${PN}-4.4.4-no-m32-or-m64-for-nvcc.patch"
-	"${FILESDIR}/extra-patches/${PN}-19035c3-add-includes-hwcontext_vulkan.patch"
+	"${FILESDIR}/extra-patches/${PN}-7.1-add-includes-hwcontext_vulkan.patch"
+#	"${FILESDIR}/extra-patches/${PN}-8.0.1-glslang-fix-configure-test.patch"
 )
 
 get_av_device_ids() {
@@ -2283,7 +2314,6 @@ einfo "Detected compiler switch.  Disabling LTO."
 	# libaribcaption is not packaged yet?
 		--disable-libaribcaption
 		--disable-liboapv
-		--disable-libonnxruntime
 		--disable-ohcodec
 		--enable-avfilter
 		--enable-pic
@@ -2293,7 +2323,7 @@ einfo "Detected compiler switch.  Disabling LTO."
 	# We use optflags, so that overrides them anyway.
 		--disable-optimizations
 	# bug #664158 \
-	#	--disable-libcelt
+		--disable-libcelt
 		"${myconf[@]}"
 	)
 
