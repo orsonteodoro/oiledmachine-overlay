@@ -27,7 +27,7 @@ CHKL_TIMESTAMPS=(
 inherit chkl cflags-hardened linux-info meson-multilib python-any-r1 readme.gentoo-r1 systemd tmpfiles secure-version virtualx
 
 if [[ "${PV}" =~ "9999" ]] ; then
-	FALLBACK_COMMIT="4f5796a37dd303b6030127d20cba52c72523df79"
+	FALLBACK_COMMIT="02ed952ed07d1264a94fc4e4a6e7d6186b51ab8b"
 	EGIT_BRANCH="main"
 	EGIT_REPO_URI="https://gitlab.freedesktop.org/dbus/dbus.git"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
