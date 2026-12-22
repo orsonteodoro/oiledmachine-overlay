@@ -25,7 +25,18 @@ LLVM_COMPAT=(
 inherit cflags-hardened cmake-multilib libstdcxx-slot libcxx-slot
 
 KEYWORDS="amd64 arm arm64 ~loong ~mips ppc ppc64 ~riscv ~sparc x86"
-SRC_URI="https://github.com/google/crc32c/archive/${PV}.tar.gz -> ${P}.tar.gz"
+
+if [[ "${PV}" =~ "9999" ]] ; then
+	EGIT_BRANCH="main"
+	EGIT_REPO_URI="https://github.com/google/crc32c.git"
+	FALLBACK_COMMIT="2bbb3be42e20a0e6c0f7b39dc07dc863d9ffbc07"
+	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
+		IUSE+=" fallback-commit"
+	fi
+	inherit git-r3
+else
+	SRC_URI="https://github.com/google/crc32c/archive/${PV}.tar.gz -> ${P}.tar.gz"
+fi
 
 DESCRIPTION="CRC32C implementation with support for CPU-specific acceleration instructions"
 HOMEPAGE="https://github.com/google/crc32c"
@@ -69,7 +80,8 @@ pkg_setup() {
 }
 
 src_prepare() {
-	sed -e "/-Werror/d" \
+	sed \
+		-e "/-Werror/d" \
 		-e "/-march=armv8/d" \
 		-i "CMakeLists.txt" || die
 	cmake_src_prepare
