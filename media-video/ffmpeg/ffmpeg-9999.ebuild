@@ -330,11 +330,6 @@ PPC_CPU_REQUIRED_USE="
 	)
 "
 
-ARM64_CPU_FEATURES_RAW=(
-	"sme:sme"
-	"sme2:sme2"
-)
-
 X86_CPU_FEATURES_RAW=(
 	"aes:aesni"
 	"avx:avx"
