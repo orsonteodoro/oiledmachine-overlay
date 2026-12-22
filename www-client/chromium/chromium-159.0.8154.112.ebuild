@@ -136,7 +136,7 @@ EAPI=8
 # All links below except for node are marked security-critical by upstream.
 # For "stable used instead", the stable is rounded up to the minimum required to the one containing the commit.
 #
-# https://github.com/chromium/chromium/blob/159.0.8154.112/third_party/abseil-cpp/README.chromium					# Live
+# https://github.com/chromium/chromium/blob/159.0.8154.112/third_party/abseil-cpp/README.chromium					# Live at 20261103
 # https://github.com/chromium/chromium/blob/159.0.8154.112/third_party/brotli/README.chromium						# Live
 # https://github.com/chromium/chromium/blob/159.0.8154.112/third_party/crc32c/README.chromium						# Stable used instead.  The commit id is newer than the suggested version but both are old.
 # https://github.com/chromium/chromium/blob/159.0.8154.112/third_party/dav1d/version/vcs_version.h#L2					# Live
@@ -246,7 +246,7 @@ PPC64_PATCHSET_PROVIDER=${PPC64_PATCHSET_PROVIDER:-"debian"} # Valid values debi
 
 inherit secure-version
 
-ABSEIL_CPP_SLOT="20251021"
+ABSEIL_CPP_SLOT="99999999"
 ALLOW_MKSNAPSHOT=1 # Ebuild maintainer value.  Setting to a value other than 1 is untested.
 CFI_CAST=0 # Global variable
 CFI_ICALL=0 # Global variable
@@ -281,7 +281,7 @@ OSHIT_OPTIMIZED=0 # Global variable
 PYTHON_COMPAT=( "python3_"{13..14} ) # Same as llvm-core/chromium[${PYTHON_SINGLE_USEDEP}]
 PYTHON_REQ_USE="xml(+)"
 USE_LTO=0 # Global variable
-RE2_SLOT="20250512"
+RE2_SLOT="20250814"
 # https://github.com/chromium/chromium/blob/159.0.8154.112/tools/rust/update_rust.py#L37 \
 # grep 'RUST_REVISION = ' ${S}/tools/rust/update_rust.py -A1 | cut -c 17- # \
 RUST_MAX_VER="1.100.1" # Pinned for Crubit
@@ -365,7 +365,7 @@ CHKL_TIMESTAMPS=(
 	"app-arch/snappy-9999"
 	"app-arch/zstd-9999"
 	"dev-build/ninja-9999"
-	"dev-cpp/abseil-cpp-9999"
+	"dev-cpp/abseil-cpp-99999999"
 	"dev-cpp/highway-9999"
 	"dev-cpp/simdutf-9999"
 	"dev-db/sqlite-9999"
@@ -2188,7 +2188,6 @@ COMMON_SNAPSHOT_DEPEND="
 	system-abseil-cpp? (
 		dev-cpp/abseil-cpp:=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP}]
 		|| (
-			dev-cpp/abseil-cpp:20261103=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP}]
 			dev-cpp/abseil-cpp:99999999=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP}]
 		)
 	)
@@ -2268,7 +2267,7 @@ COMMON_SNAPSHOT_DEPEND="
 		dev-libs/protobuf:6/6.33[${MULTILIB_USEDEP}]
 	)
 	system-re2? (
-		>=dev-libs/re2-0.2025.11.05:${RE2_SLOT}=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP}]
+		>=dev-libs/re2-0.2026.10.02:${RE2_SLOT}=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP}]
 	)
 	system-simdutf? (
 		>=dev-cpp/simdutf-8.0.0:=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS}]
