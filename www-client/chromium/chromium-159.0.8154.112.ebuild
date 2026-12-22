@@ -6635,6 +6635,14 @@ _remove_performance_flags() {
 		"-m*sse3"
 }
 
+_is_system_libcxx() (
+	if eselect profile list | grep -q -e "llvm.*[*]" ; then
+		return 0
+	else
+		return 1
+	fi
+)
+
 _configure_security(){
 	if use official ; then
 ewarn "Using hardened flag defaults for USE=official."
@@ -7356,13 +7364,17 @@ eerror
 	# libc++ default: true, but let's be explicit (vendored libc++ was forced since 120 ; USE removed 127).
 	#
 	if use system-clang ; then
-ewarn "C++ library:   libc++ (system)"
+		if _is_system_libcxx ; then
+einfo "C++ library:   libc++ (system)"
+		else
+ewarn "C++ library:   libstdc++ (system)"
+		fi
 ewarn "C++ library hardening:  Partially hardened to unhardened"
 		myconf_gn+=(
 			"buildconfig_use_custom_libcxx=false"
-			"use_custom_libcxx=false"
+			"use_custom_libcxx=false"			# Uses system's C++ standard library as default
 
-	# Force hardening libc++
+	# Force hardened libc++
 			"use_libcpp_hardening=true"
 
 	# Prevent adding -D_GLIBCXX_ASSERTIONS=1 to avoid linker warnings
@@ -7373,7 +7385,7 @@ einfo "C++ library:  libc++ (vendored)"
 einfo "C++ library hardening:  Fully hardened"
 		myconf_gn+=(
 			"buildconfig_use_custom_libcxx=true"
-			"use_custom_libcxx=true"
+			"use_custom_libcxx=true"			# Forces vendored libc++
 			"use_custom_libcxx_for_host=true"
 
 	# libc++ is already hardened enabled by default
