@@ -99,6 +99,7 @@ FFMPEG_FLAG_MAP=(
 	"+bzip2:bzlib"
 	"cairo"
 	"cpudetection:runtime-cpudetect"
+	"curl:libcurl"
 	"debug"
 	"gcrypt"
 	"+gnutls"
@@ -493,6 +494,7 @@ CHKL_TIMESTAMPS=(
 	"net-libs/libssh-9999"
 	"net-libs/srt-9999"
 	"net-libs/zeromq-9999"
+	"net-misc/curl-9999"
 	"x11-libs/cairo-9999"
 	"x11-libs/libX11-9999"
 )
@@ -915,6 +917,9 @@ RDEPEND+="
 		|| (
 			=virtual/cuda-12
 		)
+	)
+	curl? (
+		>=net-misc/curl-${CURL_PV}:=[${MULTILIB_USEDEP}]
 	)
 	dav1d? (
 		>=media-libs/dav1d-${DAV1D_PV}:=[${MULTILIB_USEDEP}]
