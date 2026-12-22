@@ -9,14 +9,14 @@ EAPI=8
 # See also https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/
 
 GENPATCHES_FALLBACK_COMMIT="d4fa92430e875432c3a61bb3abd9b6e68ea9fcbd" # 2026-06-04 18:26:32 -0400
-LINUX_SOURCES_FALLBACK_COMMIT="87b69755cfd30f028f8f8822a7f1ea88036f7d88" # Sun, 20 Dec 2026 12:38:16 -0800 @ [PATCH] Linux 7.4
+LINUX_SOURCES_FALLBACK_COMMIT="204d9a62039b78714199e4e77b03d07618af1f3e" # Dec 22, 2026 12:43 PM PST @ Merge tag 'liveupdate-v7.5-rc1' of
 RC_PV="" # See https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Makefile#n5
 
 # See
 # https://gitweb.gentoo.org/proj/linux-patches.git/log/?h=7.4
 # https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
 
-EBUILD_REV="ebuild_revision_78"
+EBUILD_REV="ebuild_revision_79"
 GENPATCHES_VER="9999" # can be live only when 9999
 PATCH_PROJC_VER="7.3-r0"
 PATCH_RT_VER="7.3-rt2"
