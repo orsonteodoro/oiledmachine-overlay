@@ -1746,12 +1746,33 @@ if [[ "${DOWNLOAD_FLAVOR}" == "tarball-lite" ]] ; then
 	"
 fi
 
+#
 # Vendored rust required at this time (Dec 2026) for building Crubit and to pass
 # the third_party/rust-toolchain/lib/rustlib/src/rust/library/alloc/src/byte_str.rs
 # build script check.
+#
+#
+# The system-re2 cannot be used with system-clang which may be used with
+# libstdc++ for the following reason:
+#
+# ERROR at //third_party/re2/BUILD.gn:9:1: Assertion failed.
+# assert(!use_custom_libcxx,
+# ^-----
+# Usage of the system libre2.so is not supported with use_custom_libcxx=true because the library's interface relies on libstdc++'s std::string and std::vector.
+# See //gpu/BUILD.gn:665:5: which caused the file to be included.
+#     "//third_party/re2",
+#     ^------------------
+#
+#
+# The system-abseil-cpp is disabled to avoid the following types of errors:
+#
+# //third_party/abseil-cpp:absl_component_deps(//build/toolchain/linux:clang_x64)
+#   needs //third_party/abseil-cpp/absl/algorithm:algorithm(//build/toolchain/linux:clang_x64)
+#
 REQUIRED_USE+="
 	${PATENT_USE_FLAGS}
 	${PYTHON_REQUIRED_USE}
+	!system-abseil-cpp
 	!system-libusb
 	!system-rust
 	!headless (
@@ -4379,6 +4400,7 @@ apply_oiledmachine_overlay_sed_patchset() {
 	# This ebuild only supports unbunding packages listed in /usr/share/chromium/159.0.8154.112/sources/build/linux/unbundle/replace_gn_files.py
 	local patterns=()
 	if use system-abseil-cpp ; then
+einfo "Adding sed patterns for system-abseil-cpp ..."
 	# Obtained from:  grep -r -e "#include \"third_party/abseil-cpp/absl" ./ | cut -f 2 -d ":" | sort | uniq
 		patterns+=(
 			-e 's|#include "third_party/abseil-cpp/absl/algorithm/container.h"|#include <absl/algorithm/container.h>|g'
@@ -4428,6 +4450,7 @@ apply_oiledmachine_overlay_sed_patchset() {
 		)
 	fi
 	if use system-brotli ; then
+einfo "Adding sed patterns for system-brotli ..."
 		patterns+=(
 			-e 's|#include "third_party/brotli/src/c/include/brotli/decode.h"|#include <brotli/decode.h>|g'
 			-e 's|#include "third_party/brotli/src/c/include/brotli/encode.h"|#include <brotli/encode.h>|g'
@@ -4435,22 +4458,26 @@ apply_oiledmachine_overlay_sed_patchset() {
 		)
 	fi
 	if use system-dav1d ; then
+einfo "Adding sed patterns for system-dav1d ..."
 		patterns+=(
 			-e 's|#include "third_party/dav1d/libdav1d/include/dav1d/dav1d.h"|#include <dav1d/dav1d.h>|g'
 		)
 	fi
 	if use system-double-conversion ; then
+einfo "Adding sed patterns for system-double-conversion ..."
 		patterns+=(
 			-e 's|#include "base/third_party/double_conversion/src/double-conversion/double-conversion.h"|#include <double-conversion/double-conversion.h>|g'
 		)
 	fi
 	if use system-flatbuffers ; then
+einfo "Adding sed patterns for system-flatbuffers ..."
 		patterns+=(
 			-e 's|#include "third_party/flatbuffers/src/include/flatbuffers/flatbuffers.h"|#include <flatbuffers/flatbuffers.h>|g'
 			-e 's|#include "third_party/flatbuffers/src/include/flatbuffers/util.h"|#include <flatbuffers/util.h>|g'
 		)
 	fi
 	if use system-ffmpeg ; then
+einfo "Adding sed patterns for system-ffmpeg ..."
 	# Obtained from:  grep -r -e "#include \"third_party/ffmpeg" ./ | cut -f 2 -d ":" | sort | uniq
 		patterns+=(
 	# Skipped third_party/ffmpeg/ffmpeg_features.h
@@ -4461,6 +4488,7 @@ apply_oiledmachine_overlay_sed_patchset() {
 		)
 	fi
 	if use system-flac ; then
+einfo "Adding sed patterns for system-flac ..."
 		patterns+=(
 			-e 's|#include "third_party/flac/include/FLAC/stream_decoder.h"|#include <FLAC/stream_decoder.h>|g'
 			-e 's|#include "third_party/flac/include/FLAC/stream_encoder.h"|#include <FLAC/stream_encoder.h>|g'
@@ -4468,12 +4496,14 @@ apply_oiledmachine_overlay_sed_patchset() {
 		)
 	fi
 	if use system-highway ; then
+einfo "Adding sed patterns for system-highway ..."
 		patterns+=(
 			-e 's|#include "third_party/highway/src/hwy/highway.h"|#include <hwy/highway.h>|g'
 			-e 's|#include "third_party/highway/src/hwy/foreach_target.h"|#include <hwy/foreach_target.h>|g'
 		)
 	fi
 	if use system-icu ; then
+einfo "Adding sed patterns for system-icu ..."
 	# Obtained from:  grep -r -e "#include \"third_party/icu/source" ./ | cut -f 2 -d ":" | sort | uniq
 		patterns+=(
 			-e 's|"third_party/icu/source/common/unicode/brkiter.h|#include <unicode/brkiter.h>|g'
@@ -4554,11 +4584,13 @@ apply_oiledmachine_overlay_sed_patchset() {
 		)
 	fi
 	if use system-jsoncpp ; then
+einfo "Adding sed patterns for system-jsoncpp ..."
 		patterns+=(
 			-e 's|#include "third_party/jsoncpp/src/include/json/json.h"|#include <jsoncpp/json/json.h>|g'
 		)
 	fi
 	if use system-libaom ; then
+einfo "Adding sed patterns for system-libaom ..."
 	# Obtained from:  grep -r -e "#include \"third_party/libaom/source" ./ | cut -f 2 -d ":" | sort | uniq
 		patterns+=(
 			-e 's|#include "third_party/libaom/source/libaom/aom/aom_codec.h"|#include <aom/aom_codec.h>|g'
@@ -4570,28 +4602,33 @@ apply_oiledmachine_overlay_sed_patchset() {
 		)
 	fi
 	if use system-libdrm ; then
+einfo "Adding sed patterns for system-libdrm ..."
 		patterns+=(
 			-e 's|#include "third_party/libdrm/src/xf86drm.h"|#include <xf86drm.h>|g'
 			-e 's|#include "third_party/libdrm/src/include/drm/drm_fourcc.h"|#include <libdrm/drm_fourcc.h>|g'
 		)
 	fi
 	if use system-libpng ; then
+einfo "Adding sed patterns for system-libpng ..."
 		patterns+=(
 			-e 's|#include "third_party/libpng/png.h"|#include <png.h>|g'
 		)
 	fi
 	if use system-libusb ; then
+einfo "Adding sed patterns for system-libusb ..."
 		patterns+=(
 			-e 's|#include "third_party/libusb/src/libusb/interrupt.h"|#include <libusb-1.0/interrupt.h>|g'		# Chromium only, referenced in services/device/usb/usb_context.cc
 			-e 's|#include "third_party/libusb/src/libusb/libusb.h"|#include <libusb-1.0/libusb.h>|g'
 		)
 	fi
 	if use system-libwebp ; then
+einfo "Adding sed patterns for system-libwebp ..."
 		patterns+=(
 			-e 's|#include "third_party/libwebp/src/src/webp/decode.h"|#include <webp/decode.h>|g'
 		)
 	fi
 	if use system-libvpx ; then
+einfo "Adding sed patterns for system-libvpx ..."
 		patterns+=(
 			-e 's|#include "third_party/libvpx/source/libvpx/vp8/vp8_ratectrl_rtc.h"|#include <vp8/vp8_ratectrl_rtc.h>|g'
 			-e 's|#include "third_party/libvpx/source/libvpx/vp9/common/vp9_blockd.h"|#include <vp9/common/vp9_blockd.h>|g'
@@ -4607,6 +4644,7 @@ apply_oiledmachine_overlay_sed_patchset() {
 		)
 	fi
 	if use system-libyuv ; then
+einfo "Adding sed patterns for system-libyuv ..."
 		patterns+=(
 			-e 's|#include "third_party/libyuv/include/libyuv.h"|#include <libyuv.h>|g'
 			-e 's|#include "third_party/libyuv/include/libyuv/compare.h"|#include <libyuv/compare.h>|g'
@@ -4621,33 +4659,39 @@ apply_oiledmachine_overlay_sed_patchset() {
 		)
 	fi
 	if use system-openh264 ; then
+einfo "Adding sed patterns for system-openh264 ..."
 		patterns+=(
 			-e 's|#include "third_party/openh264/src/codec/api/wels/codec_api.h"|#include <openh264/wels/codec_api.h>|g'
 		)
 	fi
 	if use system-opus ; then
+einfo "Adding sed patterns for system-opus ..."
 		patterns+=(
 			-e 's|#include "third_party/opus/src/include/opus.h"|#include <opus/opus.h>|g'
 			-e 's|#include "third_party/opus/src/include/opus_multistream.h"|#include <opus/opus_multistream.h>|g'
 		)
 	fi
 	if use system-re2 ; then
+einfo "Adding sed patterns for system-re2 ..."
 		patterns+=(
 			-e 's|#include "third_party/re2/src/re2/re2.h"|#include <re2/re2.h>|g'
 			-e 's|#include "third_party/re2/src/re2/set.h"|#include <re2/set.h>|g'
 		)
 	fi
 	if use system-simdutf ; then
+einfo "Adding sed patterns for system-simdutf ..."
 		patterns+=(
 			-e 's|#include "third_party/simdutf/simdutf.h"|#include <simdutf.h>|g'
 		)
 	fi
 	if use system-snappy ; then
+einfo "Adding sed patterns for system-snappy ..."
 		patterns+=(
 			-e 's|#include "third_party/snappy/src/snappy.h"|#include <snappy.h>|g'
 		)
 	fi
 	if use system-zlib ; then
+einfo "Skipping sed patterns for system-zlib ..."
 	# Skipped third_party/zlib/google/compression_utils.h
 	# Skipped third_party/zlib/google/compression_utils_portable.h
 	# Skipped third_party/zlib/google/redact.h
@@ -4657,6 +4701,7 @@ apply_oiledmachine_overlay_sed_patchset() {
 		:
 	fi
 	if use system-zstd ; then
+einfo "Adding sed patterns for system-zstd ..."
 		patterns+=(
 			-e 's|#include "third_party/zstd/src/lib/zstd.h"|#include <zstd.h>|g'
 			-e 's|#include "third_party/zstd/src/lib/zstd_errors.h"|#include <zstd_errors.h>|g'
@@ -4665,8 +4710,12 @@ apply_oiledmachine_overlay_sed_patchset() {
 
 	# Do this in O(n) time
 	if [[ ${#patterns[@]} -gt 0 ]]; then
-ewarn "Attempting to replace headers for system-* USE flags ..."
-ewarn "This may take several minutes."
+ewarn "Attempting to replace #include \"vendored-path\" with #include <system-path> for system-* USE flags ..."
+		if [[ "${DOWNLOAD_FLAVOR}" == "tarball-lite" ]] ; then
+ewarn "This sed replace will take ~11 minutes on HDD, ~1 minutes on SATA SSD, ~0.38 minutes on NVMe SSD." # Dec 2026
+		elif [[ "${DOWNLOAD_FLAVOR}" =~ ("depot_tools"|"tarball-full") ]] ; then
+ewarn "This sed replace will take ~34 minutes on HDD, ~2 minutes on SATA SSD, ~0.75 minutes on NVMe SSD." # Dec 2026, estimate
+		fi
 einfo "Start time:  "$(date)
 		time find . -type f \( -name '*.cc' -o -name '*.h' -o -name '*.gn' -o -name '*.gni' \) \
 			-exec sed -i "${patterns[@]}" {} + || die
@@ -7372,7 +7421,7 @@ ewarn "C++ library:   libstdc++ (system)"
 ewarn "C++ library hardening:  Partially hardened to unhardened"
 		myconf_gn+=(
 			"buildconfig_use_custom_libcxx=false"
-			"use_custom_libcxx=false"			# Uses system's C++ standard library as default
+			"use_custom_libcxx=false"			# This flag when false uses the system's C++ standard library as the default.
 
 	# Force hardened libc++
 			"use_libcpp_hardening=true"
@@ -7385,7 +7434,7 @@ einfo "C++ library:  libc++ (vendored)"
 einfo "C++ library hardening:  Fully hardened"
 		myconf_gn+=(
 			"buildconfig_use_custom_libcxx=true"
-			"use_custom_libcxx=true"			# Forces vendored libc++
+			"use_custom_libcxx=true"			# This flag when true forces vendored libc++.
 			"use_custom_libcxx_for_host=true"
 
 	# libc++ is already hardened enabled by default
