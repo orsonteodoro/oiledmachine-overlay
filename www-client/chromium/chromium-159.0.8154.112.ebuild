@@ -4469,8 +4469,6 @@ apply_oiledmachine_overlay_sed_patchset() {
 	if use system-icu ; then
 	# Obtained from:  grep -r -e "#include \"third_party/icu/source" ./ | cut -f 2 -d ":" | sort | uniq
 		patterns+=(
-			-e 's|"third_party/icu/source/common/unicode/unistr.h"|#include <unicode/unistr.h>|g'
-			-e 's|"third_party/icu/source/i18n/unicode/regex.h|#include <unicode/regex.h>|g'
 			-e 's|"third_party/icu/source/common/unicode/brkiter.h|#include <unicode/brkiter.h>|g'
 			-e 's|"third_party/icu/source/common/unicode/bytestream.h|#include <unicode/bytestream.h>|g'
 			-e 's|"third_party/icu/source/common/unicode/casemap.h|#include <unicode/casemap.h>|g'
