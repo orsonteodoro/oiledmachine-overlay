@@ -4890,7 +4890,6 @@ einfo "Removing SupportedLaneCount"
 		$(use system-clang || echo "${FILESDIR}/extra-patches/${PN}-159.0.8154.107-vendored-clang-paths.patch")
 		"${FILESDIR}/extra-patches/${PN}-159.0.8154.112-webrtc-use-system-libs.patch"
 	)
-	apply_oiledmachine_overlay_sed_patchset
 }
 
 is_cromite_patch_non_fatal() {
@@ -5454,6 +5453,8 @@ src_prepare() {
 	# Rollup references removed from inspector
 
 	default
+
+	apply_oiledmachine_overlay_sed_patchset		# Call must go after applying all patch files to avoid patch failures.
 
 	if use system-typescript ; then
 einfo "Changing hardcoded TypeScript path to slotted path ..."
