@@ -74,6 +74,7 @@ FFMPEG_COMPAT_SLOTS_LTS=(
 # @DESCRIPTION:
 # Adds all FFmpeg rolling slots
 FFMPEG_COMPAT_SLOTS_ROLLING=(
+	"61.63.63" # 9, F45
 	"60.62.62" # 8, F44, G23
 	"59.61.61" # 7, F43
 )
@@ -82,6 +83,7 @@ FFMPEG_COMPAT_SLOTS_ROLLING=(
 # @DESCRIPTION:
 # Adds all FFmpeg slots.
 FFMPEG_COMPAT_SLOTS_ALL=(
+	"61.63.63" # 9
 	"60.62.62" # 8
 	"59.61.61" # 7
 	"58.60.60" # 6

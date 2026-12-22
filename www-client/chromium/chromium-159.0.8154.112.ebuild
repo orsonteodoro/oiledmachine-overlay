@@ -167,7 +167,7 @@ EAPI=8
 
 #   https://github.com/rust-lang/rust/blob/4c4205163abcbd08948b3efab796c543ba1ea687/src/version						# Live
 # /usr/share/chromium/159.0.8154.112/sources/third_party/expat/README.chromium								# Stable
-# /usr/share/chromium/159.0.8154.112/sources/third_party/ffmpeg/README.chromium								# Live but old
+# /usr/share/chromium/159.0.8154.112/sources/third_party/ffmpeg/README.chromium								# Live but old at 8.0.git (20261002)
 # /usr/share/chromium/159.0.8154.112/sources/third_party/flac/BUILD.gn								L122	# Stable
 # /usr/share/chromium/159.0.8154.112/sources/third_party/fontconfig/src/fontconfig/fontconfig.h.in				L56     # Stable used instead, upstream provided old version id
 # /usr/share/chromium/159.0.8154.112/sources/third_party/freetype/src/CMakeLists.txt						L165	# Live.  The readme is confusing.  The commit is used instead.
@@ -219,6 +219,8 @@ EAPI=8
 # /usr/share/chromium/159.0.8154.112/sources/third_party/ffmpeg/libavcodec/version*.h
 # /usr/share/chromium/159.0.8154.112/sources/third_party/ffmpeg/libavformat/version*.h
 #
+# libavutil_sover_maj.libavcodec_sover_maj.libformat_sover_maj - slot
+# 61.63.63 - 9.0, 9.1, live
 
 # The unbundle build files logic is in
 # /usr/share/chromium/159.0.8154.112/sources/build/linux/unbundle/replace_gn_files.py
@@ -617,7 +619,7 @@ inherit ffmpeg
 FFMPEG_COMPAT_SLOTS=(
 	"${FFMPEG_COMPAT_SLOTS_9[@]}"
 )
-FFMPEG_SLOT="61.63.63" # Same as ffmpeg 9.0 ; 0/libavutil_sover_maj.libavcodec_sover_maj.libformat_sover_maj
+FFMPEG_SLOT="61.63.63" # Same as FFmpeg 9.0, 9.1, live; 0/libavutil_sover_maj.libavcodec_sover_maj.libformat_sover_maj
 
 # CFI Basic (.a) mode requires all third party modules built as static.
 
@@ -1593,7 +1595,7 @@ ${SYSTEM_IUSE[@]}
 mold +mpris -official +partitionalloc pax-kernel +pdf pic +pgo +plugins
 +pulseaudio +reporting-api -qt6 +rar +screencast selinux systemd test
 +v8-snapshot +wayland +webassembly -widevine +X
-ebuild_revision_43
+ebuild_revision_44
 "
 # What is considered a proprietary codec can be found at:
 #
@@ -1774,7 +1776,6 @@ REQUIRED_USE+="
 	${PATENT_USE_FLAGS}
 	${PYTHON_REQUIRED_USE}
 	!system-abseil-cpp
-	!system-libusb
 	!system-rust
 	!headless (
 		extensions
@@ -1991,6 +1992,9 @@ REQUIRED_USE+="
 		bindist
 		patent_status_nonfree
 	)
+	kernel_Darwin? (
+		!system-libusb
+	)
 	miracleptr? (
 		partitionalloc
 	)
@@ -2152,7 +2156,7 @@ LIBVA_DEPEND="
 		>=media-libs/libva-${LIBVA_PV}:=[${MULTILIB_USEDEP},drm(+),wayland?,X?]
 		virtual/vaapi:=[${MULTILIB_USEDEP},patent_status_nonfree=]
 		system-ffmpeg? (
-			$(secure-version_gen_ffmpeg_depends '9.0' '[${MULTILIB_USEDEP},patent_status_nonfree=,vaapi]' 'single')
+			$(secure-version_gen_ffmpeg_depends '9.0-' '[${MULTILIB_USEDEP},patent_status_nonfree=,vaapi]' 'single')
 		)
 	)
 "
@@ -2344,14 +2348,15 @@ PATENT_STATUS_DEPEND="
 	system-ffmpeg? (
 		>=media-libs/mesa-${MESA_PV}:=[${MULTILIB_USEDEP},patent_status_nonfree=]
 		patent_status_nonfree? (
-			$(secure-version_gen_ffmpeg_depends '9.0' '[${MULTILIB_USEDEP},encode?,opus?,patent_status_nonfree,vorbis?,vpx?]' 'single')
+			$(secure-version_gen_ffmpeg_depends '9.0-' '[${MULTILIB_USEDEP},encode?,opus?,patent_status_nonfree,vorbis?,vpx?]' 'single')
 		)
 		!patent_status_nonfree? (
-			$(secure-version_gen_ffmpeg_depends '9.0' '[${MULTILIB_USEDEP},-amf,-cuda,encode?,-fdk,-kvazaar,-mmal,-nvdec,-nvenc,-openh264,opus?,-patent_status_nonfree,-qsv,-vaapi,-vdpau,vorbis?,-vulkan,vpx?,-vulkan,-x264,-x265]' 'single')
+			$(secure-version_gen_ffmpeg_depends '9.0-' '[${MULTILIB_USEDEP},-amf,-cuda,encode?,-fdk,-kvazaar,-mmal,-nvdec,-nvenc,-openh264,opus?,-patent_status_nonfree,-qsv,-vaapi,-vdpau,vorbis?,-vulkan,vpx?,-vulkan,-x264,-x265]' 'single')
 		)
 	)
 "
 COMMON_DEPEND="
+	${COMMON_SNAPSHOT_DEPEND}
 	${PATENT_STATUS_DEPEND}
 	!headless? (
 		${VIRTUAL_UDEV}
@@ -2376,7 +2381,6 @@ COMMON_DEPEND="
 			${COMMON_X_DEPEND}
 		)
 	)
-	${COMMON_SNAPSHOT_DEPEND}
 	>=app-arch/bzip2-${BZIP2_PV}:=[${MULTILIB_USEDEP}]
 	>=dev-libs/expat-${EXPAT_PV}:=[${MULTILIB_USEDEP}]
 	>=net-misc/curl-${CURL_PV}:=[${MULTILIB_USEDEP},ssl]
@@ -2397,7 +2401,7 @@ COMMON_DEPEND="
 		system-opus? (
 			>=media-libs/opus-${OPUS_PV}:=[${MULTILIB_USEDEP}]
 		)
-		$(secure-version_gen_ffmpeg_depends '9.0' '[${MULTILIB_USEDEP}]' 'single')
+		$(secure-version_gen_ffmpeg_depends '9.0-' '[${MULTILIB_USEDEP}]' 'single')
 	)
 	system-flac? (
 		>=media-libs/flac-${FLAC_PV}:=[${MULTILIB_USEDEP}]
@@ -4618,7 +4622,7 @@ einfo "Adding sed patterns for system-libpng ..."
 	if use system-libusb ; then
 einfo "Adding sed patterns for system-libusb ..."
 		patterns+=(
-			-e 's|#include "third_party/libusb/src/libusb/interrupt.h"|#include <libusb-1.0/interrupt.h>|g'		# Chromium only, referenced in services/device/usb/usb_context.cc
+			#-e 's|#include "third_party/libusb/src/libusb/interrupt.h"|#include <libusb-1.0/interrupt.h>|g'		# Chromium only, referenced in services/device/usb/usb_context.cc for mac builds
 			-e 's|#include "third_party/libusb/src/libusb/libusb.h"|#include <libusb-1.0/libusb.h>|g'
 		)
 	fi
@@ -4687,19 +4691,17 @@ einfo "Adding sed patterns for system-simdutf ..."
 	fi
 	if use system-snappy ; then
 einfo "Adding sed patterns for system-snappy ..."
-		patterns+=(
-			-e 's|#include "third_party/snappy/src/snappy.h"|#include <snappy.h>|g'
-		)
 	fi
 	if use system-zlib ; then
-einfo "Skipping sed patterns for system-zlib ..."
+einfo "Adding sed patterns for system-zlib ..."
+		patterns+=(
+			-e 's|#include "third_party/zlib/zlib.h"|#include <zlib.h>|g'
+		)
 	# Skipped third_party/zlib/google/compression_utils.h
 	# Skipped third_party/zlib/google/compression_utils_portable.h
 	# Skipped third_party/zlib/google/redact.h
 	# Skipped third_party/zlib/google/zip.h
 	# Skipped third_party/zlib/google/zip_reader.h
-	# Skipped third_party/zlib/zlib.h
-		:
 	fi
 	if use system-zstd ; then
 einfo "Adding sed patterns for system-zstd ..."
@@ -5898,10 +5900,8 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/x11proto"
 		"third_party/xcbproto"
 		"third_party/xnnpack"
-
-		"third_party/zlib"												# Already kept.  Required keep because different headers
-		"third_party/zlib/google"											# Required keep because different headers
-
+		$(_keeplibs_usex system-zlib '' "third_party/zlib")
+		"third_party/zlib/google"
 		$(_keeplibs_usex system-zstd '' 'third_party/zstd')
 		"third_party/zxcvbn-cpp"
 		"url/third_party/mozilla"
