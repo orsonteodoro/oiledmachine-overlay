@@ -171,6 +171,10 @@ einfo "ATO = Account Takeover"
 		if [[ "${VULNERABILITIES_FIXED[@]}" =~ (^|" "|";"|",")"AW"($|" "|";"|",") ]] ; then
 einfo "AW = Arbitrary Write"
 		fi
+		if [[ "${VULNERABILITIES_FIXED[@]}" =~ (^|" "|";"|",")"BAC"($|" "|";"|",") ]] ; then
+# Same as IAC (Inappropriate Access Control)
+einfo "BAC = Broken Access Control"
+		fi
 		if [[ "${VULNERABILITIES_FIXED[@]}" =~ (^|" "|";"|",")"BGC"($|" "|";"|",") ]] ; then
 # See also JITM, MISCOMP, PGC
 einfo "BGC = Badly Generated Code"
@@ -368,6 +372,7 @@ einfo "I = Integrity Impacted"
 einfo "IA = Improper Authentication"
 		fi
 		if [[ "${VULNERABILITIES_FIXED[@]}" =~ (^|" "|";"|",")"IAC"($|" "|";"|",") ]] ; then
+# Same as BAC (Broken Access Control)
 einfo "IAC = Improper Access Control"
 		fi
 		if [[ "${VULNERABILITIES_FIXED[@]}" =~ (^|" "|";"|",")"IBC"($|" "|";"|",") ]] ; then
