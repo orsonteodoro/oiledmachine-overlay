@@ -7413,12 +7413,13 @@ eerror
 	#
 	# libc++ default: true, but let's be explicit (vendored libc++ was forced since 120 ; USE removed 127).
 	#
+	if _is_system_libcxx ; then
+einfo "C++ library used as systemwide default:   libc++ (system)"
+	else
+ewarn "C++ library used as systemwide default:   libstdc++ (system)"
+	fi
 	if use system-clang ; then
-		if _is_system_libcxx ; then
-einfo "C++ library:   libc++ (system)"
-		else
-ewarn "C++ library:   libstdc++ (system)"
-		fi
+einfo "C++ library used to build Chromium:  libc++ (system)"		# The ebuild will try to build Chromium with -stdlib=libc++.
 ewarn "C++ library hardening:  Partially hardened to unhardened"
 		myconf_gn+=(
 			"buildconfig_use_custom_libcxx=false"
@@ -7431,7 +7432,7 @@ ewarn "C++ library hardening:  Partially hardened to unhardened"
 	#		"use_safe_libstdcxx=false"
 		)
 	else
-einfo "C++ library:  libc++ (vendored)"
+einfo "C++ library used to build Chromium:  libc++ (vendored)"
 einfo "C++ library hardening:  Fully hardened"
 		myconf_gn+=(
 			"buildconfig_use_custom_libcxx=true"
