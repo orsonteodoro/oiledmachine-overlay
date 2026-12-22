@@ -44,8 +44,7 @@ ebuild_revision_23
 "
 RDEPEND="
 	icu? (
-		dev-libs/icu:0[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP},${MULTILIB_USEDEP}]
-		dev-libs/icu:=
+		dev-libs/icu:0=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP},${MULTILIB_USEDEP}]
 	)
 "
 DEPEND="

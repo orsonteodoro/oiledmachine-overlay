@@ -18,7 +18,7 @@ CFLAGS_HARDENED_USE_CASES="sensitive-data untrusted-data"
 CXX_STANDARD=17
 DISTUTILS_EXT=1
 DISTUTILS_USE_PEP517="setuptools"
-PYTHON_COMPAT=( "python3_"{10..12} )
+PYTHON_COMPAT=( "python3_"{11..14} )	# See .github/workflows/ci-bazel.yml
 SONAME="11"				# https://github.com/google/re2/blob/2025-11-05/CMakeLists.txt#L33
 
 inherit libstdcxx-compat
@@ -51,10 +51,9 @@ IUSE="
 ebuild_revision_23
 "
 RDEPEND="
-	>=dev-cpp/abseil-cpp-${ABSEIL_CPP_PV}:${ABSEIL_CPP_SLOT}[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
+	>=dev-cpp/abseil-cpp-${ABSEIL_CPP_PV}:${ABSEIL_CPP_SLOT}=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP}]
 	icu? (
-		dev-libs/icu:0[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP},${MULTILIB_USEDEP}]
-		dev-libs/icu:=
+		dev-libs/icu:0=[${LIBCXX_USEDEP},${LIBSTDCXX_USEDEP},${MULTILIB_USEDEP}]
 	)
 "
 DEPEND="
