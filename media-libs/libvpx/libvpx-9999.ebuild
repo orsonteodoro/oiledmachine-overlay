@@ -65,7 +65,7 @@ IUSE+="
 ${_TRAINERS[@]}
 ${CPU_FLAGS_PPC[@]}
 chromium doc +examples +highbitdepth pgo postproc static-libs svc test +threads
-ebuild_revision_49
+ebuild_revision_51
 "
 REQUIRED_USE="
 	pgo? (
@@ -1026,6 +1026,41 @@ src_install() {
 		multilib_check_headers
 	}
 	multilib_foreach_abi install_abi
+	multilib_src_install_all
+}
+
+_chromium_required_headers() {
+	# Install for www-client/chromium[system-libvpx]
+	insinto "/usr/include/vp8/common"
+	doins "${S}/vp8/common/"*".h"
+
+	insinto "/usr/include/vp8"
+	doins "${S}/vp8/"*".h"
+
+	insinto "/usr/include/vp9/common"
+	doins "${S}/vp9/common/"*".h"
+
+	insinto "/usr/include/vp9"
+	doins "${S}/vp9/"*".h"
+
+	insinto "/usr/include/vpx_dsp"
+	doins "${S}/vpx_dsp/"*".h"
+
+	insinto "/usr/include/vpx_ports"
+	doins "${S}/vpx_ports/"*".h"
+
+	insinto "/usr/include/vpx_scale"
+	doins "${S}/vpx_scale/"*".h"
+
+	insinto "/usr/include/vpx/internal"
+	doins "${S}/vpx/internal/"*".h"
+
+	insinto "/usr/include/vpx_util"
+	doins "${S}/vpx_util/"*".h"
+}
+
+multilib_src_install_all() {
+	_chromium_required_headers
 }
 
 pkg_postinst() {

@@ -1748,6 +1748,7 @@ fi
 REQUIRED_USE+="
 	${PATENT_USE_FLAGS}
 	${PYTHON_REQUIRED_USE}
+	!system-libusb
 	!system-rust
 	!headless (
 		extensions
@@ -2028,6 +2029,7 @@ REQUIRED_USE+="
 		wayland
 	)
 	test? (
+		!system-flatbuffers
 		cfi
 	)
 	vaapi-hevc? (
@@ -2184,7 +2186,11 @@ COMMON_SNAPSHOT_DEPEND="
 		)
 	)
 	system-abseil-cpp? (
-		dev-cpp/abseil-cpp:20251021=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP}]
+		dev-cpp/abseil-cpp:=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP}]
+		|| (
+			dev-cpp/abseil-cpp:20261103=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP}]
+			dev-cpp/abseil-cpp:99999999=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP}]
+		)
 	)
 	system-brotli? (
 		>=app-arch/brotli-${BROTLI_PV}:=[${MULTILIB_USEDEP}]
@@ -4361,6 +4367,309 @@ $(use cpu_flags_ppc_vsx3 && echo "${base_path}/ppc64le/core/baseline-isa-3-0.pat
 	)
 }
 
+# Separate to prevent patchset from interfering
+# Apply as sed patch to work with ungoogle-chromium or vanilla sources.
+apply_oiledmachine_overlay_sed_patchset() {
+	# This ebuild only supports unbunding packages listed in /usr/share/chromium/159.0.8154.112/sources/build/linux/unbundle/replace_gn_files.py
+	local patterns=()
+	if use system-abseil-cpp ; then
+	# Obtained from:  grep -r -e "#include \"third_party/abseil-cpp/absl" ./ | cut -f 2 -d ":" | sort | uniq
+		patterns+=(
+			-e 's|#include "third_party/abseil-cpp/absl/algorithm/container.h"|#include <absl/algorithm/container.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/base/attributes.h"|#include <absl/base/attributes.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/base/call_once.h"|#include <absl/base/call_once.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/base/config.h"|#include <absl/base/config.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/base/dynamic_annotations.h"|#include <absl/base/dynamic_annotations.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/base/internal/raw_logging.h"|#include <absl/base/internal/raw_logging.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/base/macros.h"|#include <absl/base/macros.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/base/optimization.h"|#include <absl/base/optimization.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/base/options.h"|#include <absl/base/options.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/base/thread_annotations.h"|#include <absl/base/thread_annotations.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/cleanup/cleanup.h"|#include <absl/cleanup/cleanup.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/container/btree_map.h"|#include <absl/container/btree_map.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/container/fixed_array.h"|#include <absl/container/fixed_array.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/container/flat_hash_map.h"|#include <absl/container/flat_hash_map.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/container/flat_hash_set.h"|#include <absl/container/flat_hash_set.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/container/hash_container_defaults.h"|#include <absl/container/hash_container_defaults.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/container/inlined_vector.h"|#include <absl/container/inlined_vector.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/container/node_hash_map.h"|#include <absl/container/node_hash_map.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/functional/any_invocable.h"|#include <absl/functional/any_invocable.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/functional/function_ref.h"|#include <absl/functional/function_ref.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/functional/overload.h"|#include <absl/functional/overload.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/hash/hash.h"|#include <absl/hash/hash.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/hash/hash_testing.h"|#include <absl/hash/hash_testing.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/memory/memory.h"|#include <absl/memory/memory.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/meta/type_traits.h"|#include <absl/meta/type_traits.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/numeric/bits.h"|#include <absl/numeric/bits.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/numeric/int128.h"|#include <absl/numeric/int128.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/status/status.h"|#include <absl/status/status.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/status/statusor.h"|#include <absl/status/statusor.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/strings/ascii.h"|#include <absl/strings/ascii.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/strings/cord.h"|#include <absl/strings/cord.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/strings/has_absl_stringify.h"|#include <absl/strings/has_absl_stringify.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/strings/has_ostream_operator.h"|#include <absl/strings/has_ostream_operator.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/strings/str_cat.h"|#include <absl/strings/str_cat.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/strings/str_format.h"|#include <absl/strings/str_format.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/strings/str_replace.h"|#include <absl/strings/str_replace.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/strings/str_split.h"|#include <absl/strings/str_split.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/strings/string_view.h"|#include <absl/strings/string_view.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/synchronization/mutex.h"|#include <absl/synchronization/mutex.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/synchronization/notification.h"|#include <absl/synchronization/notification.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/time/time.h"|#include <absl/time/time.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/types/optional.h"|#include <absl/types/optional.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/types/span.h"|#include <absl/types/span.h>|g'
+			-e 's|#include "third_party/abseil-cpp/absl/types/variant.h"|#include <absl/types/variant.h>|g'
+		)
+	fi
+	if use system-brotli ; then
+		patterns+=(
+			-e 's|#include "third_party/brotli/src/c/include/brotli/decode.h"|#include <brotli/decode.h>|g'
+			-e 's|#include "third_party/brotli/src/c/include/brotli/encode.h"|#include <brotli/encode.h>|g'
+			-e 's|#include "third_party/brotli/src/c/include/brotli/shared_dictionary.h"|#include <brotli/shared_dictionary.h>|g'
+		)
+	fi
+	if use system-dav1d ; then
+		patterns+=(
+			-e 's|#include "third_party/dav1d/libdav1d/include/dav1d/dav1d.h"|#include <dav1d/dav1d.h>|g'
+		)
+	fi
+	if use system-double-conversion ; then
+		patterns+=(
+			-e 's|#include "base/third_party/double_conversion/src/double-conversion/double-conversion.h"|#include <double-conversion/double-conversion.h>|g'
+		)
+	fi
+	if use system-flatbuffers ; then
+		patterns+=(
+			-e 's|#include "third_party/flatbuffers/src/include/flatbuffers/flatbuffers.h"|#include <flatbuffers/flatbuffers.h>|g'
+			-e 's|#include "third_party/flatbuffers/src/include/flatbuffers/util.h"|#include <flatbuffers/util.h>|g'
+		)
+	fi
+	if use system-ffmpeg ; then
+	# Obtained from:  grep -r -e "#include \"third_party/ffmpeg" ./ | cut -f 2 -d ":" | sort | uniq
+		patterns+=(
+	# Skipped third_party/ffmpeg/ffmpeg_features.h
+			-e 's|#include "third_party/ffmpeg/libavcodec/packet.h"|#include <libavcodec/packet.h>|g'
+			-e 's|#include "third_party/ffmpeg/libavformat/avformat.h"|#include <libavformat/avformat.h>|g'
+			-e 's|#include "third_party/ffmpeg/libavutil/avutil.h"|#include <libavutil/avutil.h>|g'
+			-e 's|#include "third_party/ffmpeg/libavutil/rational.h"|#include <libavutil/rational.h>|g'
+		)
+	fi
+	if use system-flac ; then
+		patterns+=(
+			-e 's|#include "third_party/flac/include/FLAC/stream_decoder.h"|#include <FLAC/stream_decoder.h>|g'
+			-e 's|#include "third_party/flac/include/FLAC/stream_encoder.h"|#include <FLAC/stream_encoder.h>|g'
+			-e 's|#include "third_party/flac/include/FLAC/ordinals.h"|#include <FLAC/ordinals.h>|g'
+		)
+	fi
+	if use system-highway ; then
+		patterns+=(
+			-e 's|#include "third_party/highway/src/hwy/highway.h"|#include <hwy/highway.h>|g'
+			-e 's|#include "third_party/highway/src/hwy/foreach_target.h"|#include <hwy/foreach_target.h>|g'
+		)
+	fi
+	if use system-icu ; then
+	# Obtained from:  grep -r -e "#include \"third_party/icu/source" ./ | cut -f 2 -d ":" | sort | uniq
+		patterns+=(
+			-e 's|"third_party/icu/source/common/unicode/unistr.h"|#include <unicode/unistr.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/regex.h|#include <unicode/regex.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/brkiter.h|#include <unicode/brkiter.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/bytestream.h|#include <unicode/bytestream.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/casemap.h|#include <unicode/casemap.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/char16ptr.h|#include <unicode/char16ptr.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/dtintrv.h|#include <unicode/dtintrv.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/errorcode.h|#include <unicode/errorcode.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/localebuilder.h|#include <unicode/localebuilder.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/localematcher.h|#include <unicode/localematcher.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/locid.h|#include <unicode/locid.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/normalizer2.h|#include <unicode/normalizer2.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/normlzr.h|#include <unicode/normlzr.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/putil.h|#include <unicode/putil.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/rbbi.h|#include <unicode/rbbi.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/schriter.h|#include <unicode/schriter.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/strenum.h|#include <unicode/strenum.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/stringpiece.h|#include <unicode/stringpiece.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/ubidi.h|#include <unicode/ubidi.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/ubrk.h|#include <unicode/ubrk.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/uchar.h|#include <unicode/uchar.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/uclean.h|#include <unicode/uclean.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/ucnv_cb.h|#include <unicode/ucnv_cb.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/ucnv_err.h|#include <unicode/ucnv_err.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/ucnv.h|#include <unicode/ucnv.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/udata.h|#include <unicode/udata.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/uidna.h|#include <unicode/uidna.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/uloc.h|#include <unicode/uloc.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/umachine.h|#include <unicode/umachine.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/uniset.h|#include <unicode/uniset.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/unistr.h|#include <unicode/unistr.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/urename.h|#include <unicode/urename.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/ures.h|#include <unicode/ures.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/uscript.h|#include <unicode/uscript.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/ustring.h|#include <unicode/ustring.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/utext.h|#include <unicode/utext.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/utf16.h|#include <unicode/utf16.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/utf8.h|#include <unicode/utf8.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/utrace.h|#include <unicode/utrace.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/utypes.h|#include <unicode/utypes.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/uvernum.h|#include <unicode/uvernum.h>|g'
+			-e 's|"third_party/icu/source/common/unicode/uversion.h|#include <unicode/uversion.h>|g'
+			-e 's|"third_party/icu/source/i18n/astro.h|#include <unicode/astro.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/calendar.h|#include <unicode/calendar.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/coll.h|#include <unicode/coll.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/curramt.h|#include <unicode/curramt.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/currunit.h|#include <unicode/currunit.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/datefmt.h|#include <unicode/datefmt.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/dcfmtsym.h|#include <unicode/dcfmtsym.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/decimfmt.h|#include <unicode/decimfmt.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/dtfmtsym.h|#include <unicode/dtfmtsym.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/dtitvfmt.h|#include <unicode/dtitvfmt.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/dtptngen.h|#include <unicode/dtptngen.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/fieldpos.h|#include <unicode/fieldpos.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/fmtable.h|#include <unicode/fmtable.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/gregocal.h|#include <unicode/gregocal.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/listformatter.h|#include <unicode/listformatter.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/measfmt.h|#include <unicode/measfmt.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/measunit.h|#include <unicode/measunit.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/measure.h|#include <unicode/measure.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/msgfmt.h|#include <unicode/msgfmt.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/numfmt.h|#include <unicode/numfmt.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/numsys.h|#include <unicode/numsys.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/plurrule.h|#include <unicode/plurrule.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/regex.h|#include <unicode/regex.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/smpdtfmt.h|#include <unicode/smpdtfmt.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/timezone.h|#include <unicode/timezone.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/translit.h|#include <unicode/translit.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/tzfmt.h|#include <unicode/tzfmt.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/ucal.h|#include <unicode/ucal.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/ucol.h|#include <unicode/ucol.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/ulocdata.h|#include <unicode/ulocdata.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/unumberformatter.h|#include <unicode/unumberformatter.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/unum.h|#include <unicode/unum.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/uregex.h|#include <unicode/uregex.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/usearch.h|#include <unicode/usearch.h>|g'
+			-e 's|"third_party/icu/source/i18n/unicode/uspoof.h|#include <unicode/uspoof.h>|g'
+		)
+	fi
+	if use system-jsoncpp ; then
+		patterns+=(
+			-e 's|#include "third_party/jsoncpp/src/include/json/json.h"|#include <jsoncpp/json/json.h>|g'
+		)
+	fi
+	if use system-libaom ; then
+	# Obtained from:  grep -r -e "#include \"third_party/libaom/source" ./ | cut -f 2 -d ":" | sort | uniq
+		patterns+=(
+			-e 's|#include "third_party/libaom/source/libaom/aom/aom_codec.h"|#include <aom/aom_codec.h>|g'
+			-e 's|#include "third_party/libaom/source/libaom/aom/aom_encoder.h"|#include <aom/aom_encoder.h>|g'
+			-e 's|#include "third_party/libaom/source/libaom/aom/aom_image.h"|#include <aom/aom_image.h>|g'
+			-e 's|#include "third_party/libaom/source/libaom/aom/aomcx.h"|#include <aom/aomcx.h>|g'
+			-e 's|#include "third_party/libaom/source/libaom/aom_util/aom_thread.h"|#include <aom_util/aom_thread.h>|g'
+			-e 's|#include "third_party/libaom/source/libaom/av1/ratectrl_rtc.h"|#include <av1/ratectrl_rtc.h>|g'
+		)
+	fi
+	if use system-libdrm ; then
+		patterns+=(
+			-e 's|#include "third_party/libdrm/src/xf86drm.h"|#include <xf86drm.h>|g'
+			-e 's|#include "third_party/libdrm/src/include/drm/drm_fourcc.h"|#include <libdrm/drm_fourcc.h>|g'
+		)
+	fi
+	if use system-libpng ; then
+		patterns+=(
+			-e 's|#include "third_party/libpng/png.h"|#include <png.h>|g'
+		)
+	fi
+	if use system-libusb ; then
+		patterns+=(
+			-e 's|#include "third_party/libusb/src/libusb/interrupt.h"|#include <libusb-1.0/interrupt.h>|g'		# Chromium only, referenced in services/device/usb/usb_context.cc
+			-e 's|#include "third_party/libusb/src/libusb/libusb.h"|#include <libusb-1.0/libusb.h>|g'
+		)
+	fi
+	if use system-libwebp ; then
+		patterns+=(
+			-e 's|#include "third_party/libwebp/src/src/webp/decode.h"|#include <webp/decode.h>|g'
+		)
+	fi
+	if use system-libvpx ; then
+		patterns+=(
+			-e 's|#include "third_party/libvpx/source/libvpx/vp8/vp8_ratectrl_rtc.h"|#include <vp8/vp8_ratectrl_rtc.h>|g'
+			-e 's|#include "third_party/libvpx/source/libvpx/vp9/common/vp9_blockd.h"|#include <vp9/common/vp9_blockd.h>|g'
+			-e 's|#include "third_party/libvpx/source/libvpx/vp9/ratectrl_rtc.h"|#include <vp9/ratectrl_rtc.h>|g'
+			-e 's|#include "third_party/libvpx/source/libvpx/vpx/vp8cx.h"|#include <vpx/vp8cx.h>|g'
+			-e 's|#include "third_party/libvpx/source/libvpx/vpx/vp8dx.h"|#include <vpx/vp8dx.h>|g'
+			-e 's|#include "third_party/libvpx/source/libvpx/vpx/vpx_codec.h"|#include <vpx/vpx_codec.h>|g'
+			-e 's|#include "third_party/libvpx/source/libvpx/vpx/vpx_decoder.h"|#include <vpx/vpx_decoder.h>|g'
+			-e 's|#include "third_party/libvpx/source/libvpx/vpx/vpx_encoder.h"|#include <vpx/vpx_encoder.h>|g'
+			-e 's|#include "third_party/libvpx/source/libvpx/vpx/vpx_frame_buffer.h"|#include <vpx/vpx_frame_buffer.h>|g'
+			-e 's|#include "third_party/libvpx/source/libvpx/vpx/vpx_image.h"|#include <vpx/vpx_image.h>|g'
+			-e 's|#include "third_party/libvpx/source/libvpx/vpx_util/vpx_thread.h"|#include <vpx_util/vpx_thread.h>|g'
+		)
+	fi
+	if use system-libyuv ; then
+		patterns+=(
+			-e 's|#include "third_party/libyuv/include/libyuv.h"|#include <libyuv.h>|g'
+			-e 's|#include "third_party/libyuv/include/libyuv/compare.h"|#include <libyuv/compare.h>|g'
+			-e 's|#include "third_party/libyuv/include/libyuv/convert.h"|#include <libyuv/convert.h>|g'
+			-e 's|#include "third_party/libyuv/include/libyuv/convert_argb.h"|#include <libyuv/convert_argb.h>|g'
+			-e 's|#include "third_party/libyuv/include/libyuv/convert_from.h"|#include <libyuv/convert_from.h>|g'
+			-e 's|#include "third_party/libyuv/include/libyuv/convert_from_argb.h"|#include <libyuv/convert_from_argb.h>|g'
+			-e 's|#include "third_party/libyuv/include/libyuv/planar_functions.h"|#include <libyuv/planar_functions.h>|g'
+			-e 's|#include "third_party/libyuv/include/libyuv/scale.h"|#include <libyuv/scale.h>|g'
+			-e 's|#include "third_party/libyuv/include/libyuv/scale_argb.h"|#include <libyuv/scale_argb.h>|g'
+			-e 's|#include "third_party/libyuv/include/libyuv/video_common.h"|#include <libyuv/video_common.h>|g'
+		)
+	fi
+	if use system-openh264 ; then
+		patterns+=(
+			-e 's|#include "third_party/openh264/src/codec/api/wels/codec_api.h"|#include <openh264/wels/codec_api.h>|g'
+		)
+	fi
+	if use system-opus ; then
+		patterns+=(
+			-e 's|#include "third_party/opus/src/include/opus.h"|#include <opus/opus.h>|g'
+			-e 's|#include "third_party/opus/src/include/opus_multistream.h"|#include <opus/opus_multistream.h>|g'
+		)
+	fi
+	if use system-re2 ; then
+		patterns+=(
+			-e 's|#include "third_party/re2/src/re2/re2.h"|#include <re2/re2.h>|g'
+			-e 's|#include "third_party/re2/src/re2/set.h"|#include <re2/set.h>|g'
+		)
+	fi
+	if use system-simdutf ; then
+		patterns+=(
+			-e 's|#include "third_party/simdutf/simdutf.h"|#include <simdutf.h>|g'
+		)
+	fi
+	if use system-snappy ; then
+		patterns+=(
+			-e 's|#include "third_party/snappy/src/snappy.h"|#include <snappy.h>|g'
+		)
+	fi
+	if use system-zlib ; then
+	# Skipped third_party/zlib/google/compression_utils.h
+	# Skipped third_party/zlib/google/compression_utils_portable.h
+	# Skipped third_party/zlib/google/redact.h
+	# Skipped third_party/zlib/google/zip.h
+	# Skipped third_party/zlib/google/zip_reader.h
+	# Skipped third_party/zlib/zlib.h
+		:
+	fi
+	if use system-zstd ; then
+		patterns+=(
+			-e 's|#include "third_party/zstd/src/lib/zstd.h"|#include <zstd.h>|g'
+			-e 's|#include "third_party/zstd/src/lib/zstd_errors.h"|#include <zstd_errors.h>|g'
+		)
+	fi
+
+	# Do this in O(n) time
+	if [[ ${#patterns[@]} -gt 0 ]]; then
+ewarn "Attempting to replace headers for system-* USE flags ..."
+ewarn "This may take several minutes."
+einfo "Start time:  "$(date)
+		time find . -type f \( -name '*.cc' -o -name '*.h' -o -name '*.gn' -o -name '*.gni' \) \
+			-exec sed -i "${patterns[@]}" {} + || die
+einfo "End time:  "$(date)
+	fi
+}
+
 apply_oiledmachine_overlay_patchset() {
 	[[ "${OILEDMACHINE_OVERLAY_PATCHSET:-1}" == "1" ]] || return
 einfo "Applying the oiledmachine-overlay patchset ..."
@@ -4584,6 +4893,7 @@ einfo "Removing SupportedLaneCount"
 		$(use system-clang || echo "${FILESDIR}/extra-patches/${PN}-159.0.8154.107-vendored-clang-paths.patch")
 		"${FILESDIR}/extra-patches/${PN}-159.0.8154.112-webrtc-use-system-libs.patch"
 	)
+	apply_oiledmachine_overlay_sed_patchset
 }
 
 is_cromite_patch_non_fatal() {
@@ -5377,7 +5687,7 @@ elog "Removing bundled binaries from source tree ..."
 		$(_keeplibs_usex system-libaom '' 'third_party/libaom/source/libaom/third_party/fastfeat')
 		$(_keeplibs_usex system-libaom '' 'third_party/libaom/source/libaom/third_party/x86inc')
 		"third_party/libc++"
-		"third_party/libdrm"
+		$(_keeplibs_usex system-libdrm '' 'third_party/libdrm')
 		"third_party/libgav1"
 		"third_party/libjingle"
 		$(_keeplibs_usex system-libjpeg-turbo '' 'third_party/libjpeg_turbo')
@@ -5390,7 +5700,7 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/libtess2/src/Include"
 		"third_party/libtess2/src/Source"
 		"third_party/liburlpattern"
-		$(_keeplibs_usex system-libusb '' 'third_party/libusb')
+		"third_party/libusb"										# Needs vendored interrupt.h
 		"third_party/libva_protected_content"
 		$(_keeplibs_usex system-libvpx '' 'third_party/libvpx')
 		$(_keeplibs_usex system-libvpx '' 'third_party/libvpx/source/libvpx/third_party/x86inc')
@@ -5535,8 +5845,8 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/xcbproto"
 		"third_party/xnnpack"
 
-		#$(_keeplibs_usex system-zlib '' 'third_party/zlib') # Already kept
-		"third_party/zlib/google"
+		"third_party/zlib"												# Already kept.  Required keep because different headers
+		"third_party/zlib/google"											# Required keep because different headers
 
 		$(_keeplibs_usex system-zstd '' 'third_party/zstd')
 		"third_party/zxcvbn-cpp"
@@ -8908,10 +9218,15 @@ ewarn "The system-re2 USE flag is experimental with multislot re2.  Consider dis
 	myconf_gn+=(
 	# Set used by distros
 		"media_use_system_opus=$(usex system-opus true false)"			# For media/audio
+		"use_system_abseil_cpp=$(usex system-abseil-cpp true false)"		# For media
+		"use_system_dav1d=$(usex system-dav1d true false)"			# For media
+		"use_system_flac=$(usex system-flac true false)"			# For media
+		"use_system_flatbuffers=$(usex system-flatbuffers true false)"		# For media
 		"use_system_freetype=$(usex system-freetype true false)"		# For freetype, pdfium, skia, unbundle
 		"use_system_freetype2=$(usex system-freetype true false)"		# For pdfium
 		"use_system_harfbuzz=$(usex system-harfbuzz true false)"		# For freetype, harfbuzz-ng, skia, unbundle; See dependency logic in third_party/BUILD.gn
 		"use_system_lcms2=$(usex system-lcms true false)"			# For pdfium
+		"use_system_libaom=$(usex system-libaom true false)"			# For media
 		"use_system_libdrm=false"						# For libdrm, unbundle, system-libdrm is not supported for linux
 		"use_system_libffi=true"						# For libffi, use always shared since libffi_pic.a is not available on distro, build/config/linux/libffi/BUILD.gn
 		"use_system_libjpeg=$(usex system-libjpeg-turbo true false)"		# For angle, libjpeg, pdfium, unbundle
@@ -8921,8 +9236,9 @@ ewarn "The system-re2 USE flag is experimental with multislot re2.  Consider dis
 		"use_system_libvpx=$(usex system-libvpx true false)"			# For webrtc
 		"use_system_libyuv=$(usex system-libyuv true false)"			# For webrtc
 #		"use_system_minigbm=$(usex system-minigbm true false)"			# For minigbm, false is production setting on linux which default in build scripts, third_party/minigbm/BUILD.gn
-		"use_system_opus=$(usex system-opus true false)"			# For iamf_tools, opus
-#		"use_system_re2=$(usex system-re2 true false)"				# For unbundle, missing gn* reference, triggers failure build/linux/unbundle/re2.gn
+		"use_system_openh264=$(usex system-openh264 true false)"		# For media
+		"use_system_opus=$(usex system-opus true false)"			# For iamf_tools, media, opus
+#		"use_system_re2=$(usex system-re2 true false)"				# For media, unbundle, missing gn* reference, triggers failure build/linux/unbundle/re2.gn
 		"use_system_zlib=$(usex system-zlib true false)"			# For pdfium, perfetto, skia, unbundle
 
 	# Available options but not used across distros.

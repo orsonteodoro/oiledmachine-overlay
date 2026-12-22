@@ -129,7 +129,7 @@ ${CPU_FLAGS_PPC[@]}
 ${CPU_FLAGS_RISCV[@]}
 ${CPU_FLAGS_X86[@]}
 +asm chromium clang debug doc +examples gcc -highway lossless pgo static-libs test
-ebuild_revision_56
+ebuild_revision_58
 "
 REQUIRED_USE="
 	^^ (
@@ -1298,8 +1298,18 @@ src_install() {
 	multilib_src_install_all
 }
 
+_chromium_required_headers() {
+	# Install for www-client/chromium[system-libaom]
+	insinto "/usr/include/av1"
+	doins "${S}/av1/ratectrl_rtc.h"
+
+	insinto "/usr/include/aom_util"
+	doins "${S}/aom_util/aom_thread.h"
+}
+
 multilib_src_install_all() {
 	find "${ED}" -type f \( -name "*.la" \) -delete || die
+	_chromium_required_headers
 }
 
 get_arch_enabled_use_flags() {
