@@ -1752,8 +1752,9 @@ fi
 # build script check.
 #
 #
-# The system-re2 cannot be used with system-clang which may be used with
-# libstdc++ for the following reason:
+# The system-re2 (which may be built with libstdc++) cannot be used with
+# vendored Clang (which the configuation/ebuild is simplified to just using
+# libc++) for the following reason:
 #
 # ERROR at //third_party/re2/BUILD.gn:9:1: Assertion failed.
 # assert(!use_custom_libcxx,
