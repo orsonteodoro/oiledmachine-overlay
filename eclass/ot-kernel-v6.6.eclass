@@ -1061,6 +1061,13 @@ ewarn "[2] RAID234 users may want to try >= 6.10 instead."
 ewarn "[3] VMware virtual machine users should use >= 6.10 instead for mitigation."
 ewarn "[4] XFS users should use >= 6.11 instead."
 ewarn
+einfo
+einfo "Merge window:  ${MERGE_WINDOW_STATUS}"
+einfo
+einfo "The merge window - the period when reworks or new code are accepted."
+einfo "The period after rc7 (no extraversion) and before rc1.  Officially"
+einfo "announced in the Linux Kernel Mailing List (LKML) and lasting 2 weeks."
+einfo
 	if [[ "${PV}" =~ "9999" ]] ; then
 ewarn
 ewarn "You are using the live kernel sources.  This may result in data loss,"

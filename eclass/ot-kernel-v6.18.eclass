@@ -1068,6 +1068,13 @@ ewarn
 ewarn "Upstream security update delay from live:  0-6 days"
 ewarn "Release quality:  Production ready"
 ewarn
+einfo
+einfo "Merge window:  ${MERGE_WINDOW_STATUS}"
+einfo
+einfo "The merge window - the period when reworks or new code are accepted."
+einfo "The period after rc7 (no extraversion) and before rc1.  Officially"
+einfo "announced in the Linux Kernel Mailing List (LKML) and lasting 2 weeks."
+einfo
 	if [[ "${PV}" =~ "9999" ]] ; then
 ewarn
 ewarn "This ebuild series is a WIP / IN DEVELOPMENT."
