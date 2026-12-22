@@ -1250,7 +1250,6 @@ HAS_NO_GLIBCXX=(
 	"-system-libxml"			# S1					untrusted-data
 	"-system-libxnvctrl"			# S3/S4					sensitive-data
 	"-system-libxslt"			# S1					untrusted-data
-	"-system-lua"				#					For testing only
 	"-system-minigbm"			# S0/S1					security-critical, untrusted-data
 	"-system-opus"				# S0					security-critical		# TODO dedupe/simplify *DEPENDs
 	"-system-protobuf"			# S0/S1					security-critical, untrusted-data
@@ -1260,8 +1259,12 @@ HAS_NO_GLIBCXX=(
 	"-system-zstd"				# S0					security-critical
 )
 
-SYSTEM_USE=(
-	# All packages below are security-critical
+SYSTEM_IUSE=(
+	# S0 - Critical, Full RCE
+	# S1 - Medium, Sandboxed RCE
+	# S2 - Medium, ID or DoS
+	# S3 - Low, ID or DoS
+	# S4 - Performance critical (outside threat model)
 
 	# Deps for unbundle
 	# Package				# Security-critical criticality		CFLAGS_HARDENED_USE_CASES	# Notes
@@ -1280,6 +1283,7 @@ SYSTEM_USE=(
 	"-system-icu"				# S1					untrusted-data
 	"-system-jsoncpp"			# S1					untrusted-data
 	"-system-libaom"			# S0					security-critical
+	"-system-libdrm"			# S0					security-critical
 	"-system-libjpeg-turbo"			# S0					security-critical
 	"-system-libpng"			# S0					security-critical
 	"-system-libusb"			# S0					security-critical
@@ -1300,12 +1304,6 @@ SYSTEM_USE=(
 	"-system-woff2"				# S0					security-critical
 	"-system-zlib"				# S0					security-critical
 	"-system-zstd"				# S0					security-critical
-	# S0 - Critical, Full RCE
-	# S1 - Medium, Sandboxed RCE
-	# S2 - Medium, ID or DoS
-	# S3 - Low, ID or DoS
-	# S4 - Performance critical (outside threat model)
-
 
 	# pdfium deps
 	"-system-libtiff"			# S0					security-critical
@@ -1318,7 +1316,14 @@ SYSTEM_USE=(
 	# perfetto deps
 	"-system-sqlite"			# S0/S1					security-critical, untrusted-data
 	"-system-protobuf"			# S0/S1					security-critical, untrusted-data
-	"-system-lua"				#					For testing only
+
+	# compilers
+	"-system-clang"				# S0/S1					security-critical
+	"-system-esbuild"			#					security-critical
+	"-system-go"				#					security-critical
+	"-system-node"				#					security-critical
+	"-system-rust"				# S0/S1					security-critical
+	"-system-typescript"			#					security-critical
 )
 
 # C++ needs LLVM 23.
@@ -1581,14 +1586,13 @@ ${CPU_FLAGS_X86[@]/#/cpu_flags_x86_}
 ${IUSE_CODECS[@]}
 ${LLVM_COMPAT[@]/#/llvm_slot_}
 ${PATENT_STATUS[@]}
-${SYSTEM_USE[@]}
+${SYSTEM_IUSE[@]}
 +accessibility bindist bluetooth +cfi -cet +cups +css-hyphen -debug -drumbrake
 +encode +extensions ffmpeg-chromium firejail -force-unbundler -gtk3 -gtk4
 -gwp-asan -hangouts -headless +hidpi +jit +js-type-check +kerberos +miracleptr
 mold +mpris -official +partitionalloc pax-kernel +pdf pic +pgo +plugins
-+pulseaudio +reporting-api -qt6 +rar +screencast selinux -system-clang
--system-esbuild -system-go -system-node -system-rust -system-typescript systemd
-test +v8-snapshot +wayland +webassembly -widevine +X
++pulseaudio +reporting-api -qt6 +rar +screencast selinux systemd test
++v8-snapshot +wayland +webassembly -widevine +X
 ebuild_revision_43
 "
 # What is considered a proprietary codec can be found at:
@@ -1781,7 +1785,7 @@ REQUIRED_USE+="
 		!system-ffmpeg
 	)
 	cfi? (
-		${SYSTEM_USE[@]/-/!}
+		${SYSTEM_IUSE[@]/-/!}
 		!mold
 	)
 
@@ -1966,7 +1970,7 @@ REQUIRED_USE+="
 		partitionalloc
 	)
 	official? (
-		${SYSTEM_USE[@]/-/!}
+		${SYSTEM_IUSE[@]/-/!}
 		!cet
 		!debug
 		!drumbrake
@@ -5793,7 +5797,6 @@ elog "Removing bundled binaries from source tree ..."
 	#	$(_keeplibs_usex system-libpng '' 'third_party/skia/third_party/libpng')
 	#	$(_keeplibs_usex system-libwebp '' 'third_party/skia/third_party/libwebp')
 	#	$(_keeplibs_usex system-libjpeg-turbo '' 'third_party/skia/third_party/libjpeg-turbo')
-	#	$(_keeplibs_usex system-lua '' 'third_party/skia/third_party/lua')
 	#	$(_keeplibs_usex system-zlib '' 'third_party/skia/third_party/zlib'
 		"third_party/smhasher"
 		$(_keeplibs_usex system-snappy '' 'third_party/snappy')
@@ -9253,7 +9256,6 @@ ewarn "The system-re2 USE flag is experimental with multislot re2.  Consider dis
 		"skia_use_system_libjpeg_turbo=true"
 		"skia_use_system_libpng=true"
 		"skia_use_system_libwebp=true"
-		"skia_use_system_lua=true"
 		"skia_use_system_zlib=true"
 
 	# Workarounds
