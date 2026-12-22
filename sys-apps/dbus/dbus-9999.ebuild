@@ -47,7 +47,7 @@ KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~m68k ~mips ~ppc ~ppc64 ~riscv 
 # TODO: USE=daemon
 IUSE+="
 apparmor audit debug doc elogind selinux static-libs systemd test valgrind X
-ebuild_revision_3
+ebuild_revision_4
 "
 RESTRICT="!test? ( test )"
 
