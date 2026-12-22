@@ -9217,15 +9217,10 @@ ewarn "The system-re2 USE flag is experimental with multislot re2.  Consider dis
 	myconf_gn+=(
 	# Set used by distros
 		"media_use_system_opus=$(usex system-opus true false)"			# For media/audio
-		"use_system_abseil_cpp=$(usex system-abseil-cpp true false)"		# For media
-		"use_system_dav1d=$(usex system-dav1d true false)"			# For media
-		"use_system_flac=$(usex system-flac true false)"			# For media
-		"use_system_flatbuffers=$(usex system-flatbuffers true false)"		# For media
 		"use_system_freetype=$(usex system-freetype true false)"		# For freetype, pdfium, skia, unbundle
 		"use_system_freetype2=$(usex system-freetype true false)"		# For pdfium
 		"use_system_harfbuzz=$(usex system-harfbuzz true false)"		# For freetype, harfbuzz-ng, skia, unbundle; See dependency logic in third_party/BUILD.gn
 		"use_system_lcms2=$(usex system-lcms true false)"			# For pdfium
-		"use_system_libaom=$(usex system-libaom true false)"			# For media
 		"use_system_libdrm=false"						# For libdrm, unbundle, system-libdrm is not supported for linux
 		"use_system_libffi=true"						# For libffi, use always shared since libffi_pic.a is not available on distro, build/config/linux/libffi/BUILD.gn
 		"use_system_libjpeg=$(usex system-libjpeg-turbo true false)"		# For angle, libjpeg, pdfium, unbundle
@@ -9235,7 +9230,6 @@ ewarn "The system-re2 USE flag is experimental with multislot re2.  Consider dis
 		"use_system_libvpx=$(usex system-libvpx true false)"			# For webrtc
 		"use_system_libyuv=$(usex system-libyuv true false)"			# For webrtc
 #		"use_system_minigbm=$(usex system-minigbm true false)"			# For minigbm, false is production setting on linux which default in build scripts, third_party/minigbm/BUILD.gn
-		"use_system_openh264=$(usex system-openh264 true false)"		# For media
 		"use_system_opus=$(usex system-opus true false)"			# For iamf_tools, media, opus
 #		"use_system_re2=$(usex system-re2 true false)"				# For media, unbundle, missing gn* reference, triggers failure build/linux/unbundle/re2.gn
 		"use_system_zlib=$(usex system-zlib true false)"			# For pdfium, perfetto, skia, unbundle
