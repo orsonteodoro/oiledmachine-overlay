@@ -1091,7 +1091,7 @@ ewarn "Upstream security update delay from live:  3"
 ewarn "Release quality:  Production ready"
 	else
 ewarn "Upstream security update delay from live:  0"
-ewarn "Release quality:  >= 7.4-rc7 < 7.4-rc8 tag (development quality for WIP code, production quality for mature code)"
+ewarn "Release quality:  >= 7.4 < 7.5-rc1 tag (development quality for WIP code, production quality for mature code)"
 	fi
 einfo
 einfo "Merge window:  ${MERGE_WINDOW_STATUS}"
