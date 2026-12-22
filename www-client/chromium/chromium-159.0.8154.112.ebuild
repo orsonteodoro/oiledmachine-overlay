@@ -2195,7 +2195,7 @@ COMMON_SNAPSHOT_DEPEND="
 		>=app-arch/brotli-${BROTLI_PV}:=[${MULTILIB_USEDEP}]
 	)
 	system-crc32c? (
-		>=dev-libs/crc32c-1.1.0:=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP}]
+		>=dev-libs/crc32c-${CRC32C_PV}:=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP}]
 	)
 	system-dav1d? (
 		>=media-libs/dav1d-${DAV1D_PV}:=[${MULTILIB_USEDEP},8bit]
