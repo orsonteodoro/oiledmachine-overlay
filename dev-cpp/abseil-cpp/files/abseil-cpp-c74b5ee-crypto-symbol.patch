@@ -1,0 +1,25 @@
+diff '--color=auto' -urp abseil-cpp-99999999.orig/absl/copts/copts.py abseil-cpp-99999999/absl/copts/copts.py
+--- abseil-cpp-99999999.orig/absl/copts/copts.py	2026-12-21 17:19:09.592113586 -0800
++++ abseil-cpp-99999999/absl/copts/copts.py	2026-12-21 17:26:22.639842504 -0800
+@@ -204,16 +204,14 @@ COPT_VARS = {
+     ],
+     # Hardware-accelerated Randen AES flags (isolated to randen_hwaes.cc).
+     "ABSL_RANDOM_HWAES_ARM64_FLAGS": [
+-        "-march=armv8-a+crypto",
++        __ARM64_CRYPTO_FLAGS__
+     ],
+     # Big-endian ppc64 does not enable VSX or POWER8 vector instructions by
+     # default, and Clang's -mcrypto does not imply -mpower8-vector or -mvsx.
+     "ABSL_RANDOM_HWAES_PPC_FLAGS": [
+-        "-mcrypto",
+-        "-mpower8-vector",
+-        "-mvsx",
++        __PPC_CRYPTO_FLAGS__
+     ],
+     "ABSL_RANDOM_HWAES_X64_FLAGS": [
+-        "-maes",
++        __X86_CRYPTO_FLAGS__
+     ],
+ }
+Only in abseil-cpp-99999999/absl/random/internal: BUILD.bazel.orig
+Only in abseil-cpp-99999999/absl/random/internal: BUILD.bazel.rej

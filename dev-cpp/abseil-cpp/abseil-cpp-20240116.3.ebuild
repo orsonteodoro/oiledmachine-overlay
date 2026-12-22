@@ -54,7 +54,7 @@ https://github.com/abseil/abseil-cpp/archive/${PV}.tar.gz
 	-> ${P}.tar.gz
 "
 
-DESCRIPTION="Abseil Common Libraries (C++), LTS Branch"
+DESCRIPTION="Abseil Common Libraries (C++), LTS branch"
 LICENSE="
 	Apache-2.0
 	test? (

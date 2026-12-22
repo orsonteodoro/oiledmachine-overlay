@@ -53,7 +53,7 @@ https://github.com/abseil/abseil-cpp/commit/b957f0ccd00481cd4fd663d8320aa02ae056
 	-> abseil-cpp-b957f0c.patch
 "
 
-DESCRIPTION="Abseil Common Libraries (C++), LTS Branch"
+DESCRIPTION="Abseil Common Libraries (C++), master branch"
 LICENSE="
 	Apache-2.0
 	test? (
@@ -265,6 +265,18 @@ setup_cpu_flags() {
 			append-flags "-mno-ssse3"
 		fi
 	fi
+}
+
+src_unpack() {
+	if [[ "${PV}" =~ "9999" ]] ; then
+		if in_iuse fallback-commit && use fallback-commit ; then
+			EGIT_COMMIT="${FALLBACK_COMMIT}"
+		fi
+		git-r3_src_unpack
+	else
+		unpack ${A}
+	fi
+
 }
 
 src_prepare() {

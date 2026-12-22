@@ -53,7 +53,7 @@ https://github.com/abseil/abseil-cpp/commit/b957f0ccd00481cd4fd663d8320aa02ae056
 	-> abseil-cpp-b957f0c.patch
 "
 
-DESCRIPTION="Abseil Common Libraries (C++), LTS Branch"
+DESCRIPTION="Abseil Common Libraries (C++), LTS branch"
 LICENSE="
 	Apache-2.0
 	test? (

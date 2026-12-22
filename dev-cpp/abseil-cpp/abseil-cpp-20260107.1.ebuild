@@ -49,7 +49,7 @@ https://github.com/abseil/abseil-cpp/archive/${PV}.tar.gz
 	-> ${P}.tar.gz
 "
 
-DESCRIPTION="Abseil Common Libraries (C++), LTS Branch"
+DESCRIPTION="Abseil Common Libraries (C++), LTS branch"
 LICENSE="
 	Apache-2.0
 	test? (
@@ -240,6 +240,8 @@ setup_aes_flags() {
 		fi
 		str="${str:1}"
 		sed -i -e "s|__PPC_CRYPTO_FLAGS__|${str}|" "absl/random/internal/BUILD.bazel" || die
+	else
+		sed -i -e "s|__PPC_CRYPTO_FLAGS__||" "absl/random/internal/BUILD.bazel" || die
 	fi
 }
 
