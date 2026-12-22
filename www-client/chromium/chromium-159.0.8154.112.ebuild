@@ -1763,6 +1763,9 @@ REQUIRED_USE+="
 			X
 		)
 	)
+	!system-clang? (
+		!system-re2
+	)
 	?? (
 		gtk3
 		gtk4
