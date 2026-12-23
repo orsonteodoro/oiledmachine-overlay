@@ -5541,7 +5541,9 @@ ot-kernel_apply_fixes() {
 # Apply additional patch fixes to fix deadlocks and forced reboot less than 30 day uptime
 ot-kernel_apply_rtw88_fixes() {
 	if [[ "${PV}" =~ "9999" ]] ; then
-		_fpatch "${FILESDIR}/linux-7.4.9999-rtw88-deadlock-fix.patch"
+		_fpatch "A${FILESDIR}/linux-7.4.9999-rtw88-deadlock-fix.patch"
+	elif ver_test "${KV_MAJOR_MINOR}" "-ge" "7.4" ; then
+		_fpatch "${FILESDIR}/linux-7.4-rtw88-deadlock-fix.patch"
 	elif ver_test "${KV_MAJOR_MINOR}" "-ge" "7.1" ; then
 		_fpatch "${FILESDIR}/linux-7.1.9-rtw88-deadlock-fix.patch"
 	elif ver_test "${KV_MAJOR_MINOR}" "-ge" "6.18" ; then
@@ -6020,6 +6022,8 @@ einfo "Copying disable_debug to ${BUILD_DIR}"
 
 	if [[ "${PV}" =~ "9999" ]] ; then
 	# It needs review because profile-arcs was removed in Makefile.
+		:
+	elif ver_test "${KV_MAJOR_MINOR}" "-ge" "7.4" ; then
 		:
 	elif ver_test "${KV_MAJOR_MINOR}" "-ge" "7.3" ; then
 		eapply "${FILESDIR}/gcc-pgo-flags-7.2.patch"
