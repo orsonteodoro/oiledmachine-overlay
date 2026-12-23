@@ -1284,7 +1284,6 @@ PDEPEND+="
 "
 PATCHES=(
 	"${FILESDIR}/${PN}-6.1-opencl-parallel-gmake-fix.patch"
-	"${FILESDIR}/${PN}-9.1-vulkan-1.4.370.patch"
 	"${FILESDIR}/extra-patches/${PN}-c8df5bb-allow-7regs.patch"			# Added by oiledmachine-overlay
 	"${FILESDIR}/extra-patches/${PN}-5.1.2-configure-non-free-options.patch"	# Added by oiledmachine-overlay
 	"${FILESDIR}/extra-patches/${PN}-4.4.4-no-m32-or-m64-for-nvcc.patch"
