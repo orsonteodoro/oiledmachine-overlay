@@ -20,7 +20,7 @@ CHKL_TIMESTAMPS=(
 inherit autotools cflags-hardened flag-o-matic python-any-r1 systemd toolchain-funcs multilib-minimal secure-version
 
 if [[ "${PV}" =~ "9999" ]] ; then
-	FALLBACK_COMMIT="690cbe7d9b6d095cbeb77fe3e4d0c910f97bbb3e"
+	FALLBACK_COMMIT="10fe553b980396721166fe3257ed2b0254019593"
 	EGIT_BRANCH="master"
 	EGIT_CHECKOUT_DIR="${WORKDIR}/${MY_P}"
 	EGIT_REPO_URI="https://github.com/krb5/krb5.git"
@@ -41,7 +41,7 @@ SLOT="0"
 KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~mips ppc ppc64 ~riscv ~s390 ~sparc x86"
 IUSE+="
 cpu_flags_x86_aes doc +keyutils lmdb nls openldap +pkinit selinux test xinetd
-ebuild_revision_5
+ebuild_revision_7
 "
 
 RESTRICT="!test? ( test )"
@@ -81,8 +81,8 @@ PATCHES=(
 	"${FILESDIR}/${PN}-1.12_warn_cflags.patch"
 	"${FILESDIR}/${PN}_dont_create_rundir.patch"
 	"${FILESDIR}/${PN}-1.18.2-krb5-config.patch"
-#	"${FILESDIR}/${PN}-1.22-openssl-4.patch"
-	"${FILESDIR}/${PN}-1.22-socket-too-long.patch"
+	"${FILESDIR}/${PN}-1.22.4-socket-too-long.patch"
+	"${FILESDIR}/${PN}-1.22-check-pytests-dep.patch"
 )
 
 MULTILIB_CHOST_TOOLS=(
@@ -116,6 +116,9 @@ src_configure() {
 
 	# lto-type-mismatch (bug #854225)
 	filter-lto
+
+	# configure tests for *_r are broken w/ C23 (bug #988582)
+	append-cflags -std=gnu17
 
 	if tc-is-cross-compiler; then
 		# assume modern system
