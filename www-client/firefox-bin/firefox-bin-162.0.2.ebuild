@@ -34,10 +34,13 @@ MOZ_P="${MOZ_PN}-${MOZ_PV}"
 MOZ_PV_DISTFILES="${MOZ_PV}${MOZ_PV_SUFFIX}"
 MOZ_P_DISTFILES="${MOZ_PN}-${MOZ_PV_DISTFILES}"
 
-MITIGATION_DATE="Dec 15, 2026" # Official annoucement (advisories)
-MITIGATION_LAST_UPDATE=1797323880 # From `date +%s -d "15-Dec-2026 00:38"` From https://ftp.mozilla.org/pub/firefox/releases/162.0.1/source/
-MITIGATION_URI="https://www.mozilla.org/en-US/security/advisories/mfsa2026-142/"
+MITIGATION_DATE="Dec 21, 2026" # Official annoucement (advisories)
+MITIGATION_LAST_UPDATE=1797883980 # From `date +%s -d "21-Dec-2026 12:13"` From https://ftp.mozilla.org/pub/firefox/releases/162.0.2/source/
+MITIGATION_URI="https://www.firefox.com/en-US/firefox/162.0.2/releasenotes/"
 VULNERABILITIES_FIXED=(
+	# 162.0.2
+	";CRSH;"
+
 	# 162.0.1
 	"CVE-2026-151049;IPR;"
 
