@@ -485,6 +485,7 @@ VULNERABILITIES_FIXED=(
 	"Use-After-Rebirth, CVE-2026-143204;UAF, LPE, CB, DoS, DT, ID;7.8 High"
 	"Use-After-Rebirth, CVE-2026-143466;UAF, OOBW, LPE, CB, DoS, DT, ID;7.8 High"
         "Dirty Wrap, CVE-2026-145930;LPE, CB, OOBW, DoS, DT, ID;7.8 High, nearly an 8-year-old bug"
+	"CVE-2026-146388;UAF;14-year-old TUN memory read vulnerability"
 
 	# Less popular or under the radar:
 	"CVE-2026-157692;;"
@@ -897,7 +898,6 @@ VULNERABILITIES_FIXED=(
 	"CVE-2026-146391;UAF;"
 	"CVE-2026-146390;OF;"
 	"CVE-2026-146389;;"
-	"CVE-2026-146388;UAF;"
 	"CVE-2026-146387;RC;"
 	"CVE-2026-146386;RC;"
 	"CVE-2026-146385;;"
@@ -5541,7 +5541,7 @@ ot-kernel_apply_fixes() {
 # Apply additional patch fixes to fix deadlocks and forced reboot less than 30 day uptime
 ot-kernel_apply_rtw88_fixes() {
 	if [[ "${PV}" =~ "9999" ]] ; then
-		_fpatch "A${FILESDIR}/linux-7.4.9999-rtw88-deadlock-fix.patch"
+		_fpatch "${FILESDIR}/linux-204d9a6-rtw88-deadlock-fix.patch"
 	elif ver_test "${KV_MAJOR_MINOR}" "-ge" "7.4" ; then
 		_fpatch "${FILESDIR}/linux-7.4-rtw88-deadlock-fix.patch"
 	elif ver_test "${KV_MAJOR_MINOR}" "-ge" "7.1" ; then
