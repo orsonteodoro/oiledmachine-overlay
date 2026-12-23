@@ -4,6 +4,10 @@
 
 EAPI=8
 
+# F45 (python3_15)
+# Nunstable (python3_14)
+# Utenacious (python3_14)
+
 #
 # Since FFmpeg ships several libraries, subslot is kind of limited here.  Most
 # consumers will use those three libraries, if a "less used" library changes its
@@ -33,7 +37,7 @@ CFLAGS_HARDENED_VULNERABILITY_HISTORY="BO CE DF DOS HO IO MC NPD OOBR OOBW RC SO
 FFMPEG_SOC_PATCH=""
 N_SAMPLES=1
 NV_CODEC_HEADERS_PV="9.1.23.1"
-PYTHON_COMPAT=( "python3_14" )
+PYTHON_COMPAT=( "python3_"{14,15} ) # F45 = 3.15
 TRAIN_SANDBOX_EXCEPTION_VAAPI=1
 UOPTS_SUPPORT_EBOLT=1
 UOPTS_SUPPORT_EPGO=1
