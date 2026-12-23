@@ -47,7 +47,7 @@ CHKL_TIMESTAMPS=(
 inherit branding cflags-hardened chkl libcxx-slot libstdcxx-slot meson secure-version
 
 if [[ "${PV}" =~ "9999" ]]; then
-	FALLBACK_COMMIT="16e4fbe501dfc93813905a981a6b9e8724870577"
+	FALLBACK_COMMIT="aced0db29aff5f6c9f6e85b68bce336e786ffbc9"
 	EGIT_BRANCH="main"
 	EGIT_REPO_URI="https://github.com/noctalia-dev/noctalia.git"
 	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
@@ -69,7 +69,7 @@ LICENSE="MIT"
 SLOT="0/5"
 IUSE+="
 jemalloc native-optimizations systemd test
-ebuild_revision_6
+ebuild_revision_7
 "
 REQUIRED_USE="
 "
