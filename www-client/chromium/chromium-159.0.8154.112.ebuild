@@ -6710,7 +6710,7 @@ ewarn "mitigate a possible code execution attack."
 ewarn
 ewarn "The scores:"
 ewarn
-ewarn "    Mitigation combo                                           | Score     | Security posture     | Upstream default?"
+ewarn "    Mitigation combo                                           | Score     | Criticality          | Upstream default?"
 ewarn "--------------------------------------------------------------------------------------------------------------"
 ewarn " 1. CFI (icall + vcall + cast) + SCS                           | 0.91285   | Security-critical    |"
 ewarn " 2. CFI (icall + vcall + cast) + BTI + PAC                     | 0.9082    | Security-critical    |"
@@ -6739,7 +6739,7 @@ ewarn
 ewarn "The scores:"
 ewarn
 	# Do not put ShadowCallStack.  It is broken in amd64.
-ewarn "    Mitigation combo                                           | Score     | Security posture     | Upstream default?"
+ewarn "    Mitigation combo                                           | Score     | Criticality          | Upstream default?"
 ewarn "--------------------------------------------------------------------------------------------------------------"
 ewarn " 1. CFI (icall + vcall + cast)                                 | 0.87      | Security-critical    |"
 ewarn " 2. CET                                                        | 0.845     | Balanced             |"
@@ -7108,18 +7108,18 @@ ewarn
 ewarn "Enable one of the combos below for increased coverage against memory"
 ewarn "corruption attacks."
 ewarn
-ewarn "    Mitigation combo                                        | Score | Security posture     | Upstream default?"
+ewarn "    Mitigation combo                                        | Score | Criticality          | Upstream default?"
 ewarn "-----------------------------------------------------------------------------------------------------------"
 ewarn " 1. PartitionAlloc + MiraclePtr + MTE                       |  17.8 | Security-critical    |"
 ewarn " 2. PartitionAlloc + MiraclePtr + GWP-ASan                  |  17.2 | Security-critical    |"
 ewarn " 3. MiraclePtr + MTE                                        |  13.6 | Security-critical    |"
 ewarn " 4. MiraclePtr + GWP-ASan                                   |  13.0 | Security-critical    |"
-ewarn " 5. PartitionAlloc + MTE                                    |  12.6 | Balance              |"
-ewarn " 6. PartitionAlloc + GWP-ASan                               |  12.0 | Balance              |"
-ewarn " 7. MiraclePtr + PartitionAlloc                             |  11.4 | Balance              | Yes"
+ewarn " 5. PartitionAlloc + MTE                                    |  12.6 | Balanced             |"
+ewarn " 6. PartitionAlloc + GWP-ASan                               |  12.0 | Balanced             |"
+ewarn " 7. MiraclePtr + PartitionAlloc                             |  11.4 | Balanced             | Yes"
 ewarn " 8. MTE                                                     |   8.4 | Performance-critical |"
 ewarn " 9. GWP-ASan                                                |   7.8 | Security-critical    |"
-ewarn "10. MiraclePtr                                              |   7.8 | Balance              |"
+ewarn "10. MiraclePtr                                              |   7.8 | Balanced             |"
 ewarn "11. PartitionAlloc                                          |   7.8 | Performance-critical |"
 ewarn
 ewarn "The scores reflect maximizing mitigation coverage, minimizing overhead,"
@@ -7134,9 +7134,9 @@ ewarn
 ewarn "Enable one of the combos below for increased coverage against memory"
 ewarn "corruption attacks."
 ewarn
-ewarn "    Mitigation combo                                        | Score | Security posture     | Upstream default?"
+ewarn "    Mitigation combo                                        | Score | Criticality          | Upstream default?"
 ewarn "-----------------------------------------------------------------------------------------------------------"
-ewarn " 1. MiraclePtr + PartitionAlloc                             |  11.4 | Balance              | Yes"
+ewarn " 1. MiraclePtr + PartitionAlloc                             |  11.4 | Balanced             | Yes"
 ewarn
 ewarn "Use 64-bit instead for a more secure build."
 ewarn
@@ -7148,14 +7148,14 @@ ewarn
 ewarn "Enable one of the combos below for increased coverage against memory"
 ewarn "corruption attacks."
 ewarn
-ewarn "    Mitigation combo                                        | Score | Security posture     | Upstream default?"
+ewarn "    Mitigation combo                                        | Score | Criticality          | Upstream default?"
 ewarn "-----------------------------------------------------------------------------------------------------------"
 ewarn " 1. PartitionAlloc + MiraclePtr + GWP-ASan                  |  17.2 | Security-critical    |"
 ewarn " 2. MiraclePtr + GWP-ASan                                   |  13.0 | Security-critical    |"
-ewarn " 3. PartitionAlloc + GWP-ASan                               |  12.0 | Balance              |"
-ewarn " 4. MiraclePtr + PartitionAlloc                             |  11.4 | Balance              | Yes"
+ewarn " 3. PartitionAlloc + GWP-ASan                               |  12.0 | Balanced             |"
+ewarn " 4. MiraclePtr + PartitionAlloc                             |  11.4 | Balanced             | Yes"
 ewarn " 5. GWP-ASan                                                |   7.8 | Security-critical    |"
-ewarn " 6. MiraclePtr                                              |   7.8 | Balance              |"
+ewarn " 6. MiraclePtr                                              |   7.8 | Balanced             |"
 ewarn " 7. PartitionAlloc                                          |   7.8 | Performance-critical |"
 ewarn
 ewarn "The scores reflect maximizing mitigation coverage, minimizing overhead,"
