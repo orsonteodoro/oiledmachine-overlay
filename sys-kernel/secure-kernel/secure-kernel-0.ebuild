@@ -89,6 +89,7 @@ KERNEL_SLOTS=(
 	"kernel_slot_6_18"
 	"kernel_slot_6_18_live"
 	"kernel_slot_7_3"
+	"kernel_slot_7_4"
 	"kernel_slot_rc"
 	"kernel_slot_live"
 )
@@ -101,7 +102,6 @@ MULTISLOT_LATEST_KERNEL_RELEASE=(
 	"${LINUX_KERNEL_6_12_PV}"
 	"${LINUX_KERNEL_6_18_PV}"
 	"${LINUX_KERNEL_7_3_PV}"
-	"${LINUX_KERNEL_7_4_RC_PV}"
 	"${LINUX_KERNEL_7_4_PV}"
 )
 
@@ -117,7 +117,7 @@ VIDEO_CARDS=(
 )
 IUSE+="
 ${VIDEO_CARDS[@]}
-ebuild_revision_25
+ebuild_revision_27
 "
 
 RDEPEND="
