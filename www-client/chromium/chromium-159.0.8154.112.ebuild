@@ -8798,6 +8798,17 @@ from collections import defaultdict
 
 log_file = sys.argv[1]
 
+def get_non_test_sets(gn_text, prefix=""):
+    sets = []
+    for m in re.finditer(r'source_set\("([^"]+)"\)\s*\{([^}]*)\}', gn_text):
+        name, body = m.group(1), m.group(2)
+        if any(k in name for k in ("test", "mock", "benchmark")):
+            continue
+        if "testonly = true" in body:
+            continue
+        sets.append(f"{prefix}:{name}")
+    return sets
+
 # Dynamically locate the active multislotted abseil-cpp include directory via pkg-config
 absl_inc_dir = "/usr/include"
 try:
