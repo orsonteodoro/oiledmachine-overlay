@@ -1110,7 +1110,7 @@ CHKL_TIMESTAMPS=(
 	"x11-libs/libxkbcommon-9999"
 )
 
-inherit cargo cflags-hardened chkl edo lcnr rust rustflags-hardened
+inherit cargo cflags-hardened chkl edo lcnr rust rustflags-hardened xdg
 
 if [[ "${PV}" =~ "9999" || "${PV}" =~ "2026" ]] ; then
 	EGIT_BRANCH="main"
@@ -1354,7 +1354,7 @@ src_install() {
 	insinto "/usr/share/icons/hicolor/scalable/apps"
 	doins "crates/rf-app/assets/rustyfiles.svg"
 
-	insinto "/usr/share/doc/rustyfiles"
+	insinto "/usr/share/doc/${P}"
 	doins "packaging/linux/copyright"
 
 	use doc && einstalldocs
