@@ -1139,7 +1139,51 @@ HOMEPAGE="
 	https://rustyfiles.com/
 	https://github.com/gelenmedya/rustyfiles
 "
+CARGO_CRATE_LICENSES="
+	(
+		all-rights-reserved
+		MIT
+	)
+	0BSD
+	Apache-2.0
+	Apache-2.0-with-LLVM-exceptions
+	APSL-2
+	BSD
+	BSD-2
+	CC0-1.0
+	CDLA-Permissive-2.0
+	custom
+	GPL-2
+	icu
+	ISC
+	LGPL-2.1+
+	MIT
+	Unicode-3.0
+	Unicode-DFS-2016
+	ZLIB
+"
+# Apache-2.0, BSD, CC-BY-3.0, MIT - ./gentoo/crossbeam-channel-0.5.17/LICENSE-THIRD-PARTY
+# all-rights-reserved MIT - ./gentoo/deflate64-0.1.12/LICENSE
+# all-rights-reserved MIT - ./gentoo/uds_windows-1.2.1/LICENSE
+# APSL-2 - ./gentoo/security-framework-3.7.0/THIRD_PARTY
+# bzip2 - ./gentoo/libbz2-rs-sys-0.2.6/LICENSE
+# BSD-2 - ./gentoo/rav1e-0.8.1/LICENSE
+# CDLA-Permissive-2.0 - ./gentoo/webpki-roots-1.0.12/LICENSE
+# custom - ./gentoo/wayland-protocols-plasma-0.3.12/plasma-wayland-protocols/LICENSES/MIT-CMU.txt
+# Unicode-3.0, icu - ./gentoo/icu_segmenter-2.4.0/LICENSE
+# GPL-2 - ./gentoo/self_cell-1.3.0/LICENSE-GPLv2
+# MPL-2.0 - ./gentoo/cbindgen-0.29.4/LICENSE
+# LGPL-2.1+ - ./gentoo/wayland-protocols-plasma-0.3.12/plasma-wayland-protocols/LICENSES/LGPL-2.1-or-later.txt
+# Unicode-3.0 - ./gentoo/zerofrom-derive-0.1.8/LICENSE
+# The distro's MIT license template does not have all rights reserved.
+FONT_LICENSES="
+	ISC
+	MIT
+	OFL-1.1
+"
 LICENSE="
+	${CARGO_CRATE_LICENSES}
+	${FONT_LICENSES}
 	MIT
 "
 RESTRICT="mirror" # Speed up downloads
