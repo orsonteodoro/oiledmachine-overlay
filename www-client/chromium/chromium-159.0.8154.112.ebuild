@@ -8789,107 +8789,96 @@ ewarn "The system-abseil-cpp USE flag is experimental with multislot abseil-cpp.
 		abseil-cpp_src_configure # Setup pkg-config to point search path to specific abseil-cpp SLOT.
 
 		einfo "Generating missing system-abseil-cpp GN stubs"
-		"${EPYTHON}" - "${FILESDIR}/chromium-159.0.8154.112-abseil-cpp-log.txt" <<-'EOF' || die
-			import os
-			import re
-			import subprocess
-			import sys
-			from collections import defaultdict
+"${EPYTHON}" - "${FILESDIR}/chromium-159.0.8154.112-abseil-cpp-log.txt" <<-'EOF' || die
+import os
+import re
+import subprocess
+import sys
+from collections import defaultdict
 
-			def get_non_test_sets(gn_text, prefix=""):
-			    sets = []
-			    for m in re.finditer(r'source_set\("([^"]+)"\)\s*\{([^}]*)\}', gn_text):
-			        name, body = m.group(1), m.group(2)
-			        if any(k in name for k in ("test", "mock", "benchmark")):
-			            continue
-			        if "testonly = true" in body:
-			            continue
-			        sets.append(f"{prefix}:{name}")
-			    return sets
+log_file = sys.argv[1]
 
-			log_file = sys.argv[1]
+# Dynamically locate the active multislotted abseil-cpp include directory via pkg-config
+absl_inc_dir = "/usr/include"
+try:
+    cflags = subprocess.check_output(
+        ["pkg-config", "--cflags-only-I", "absl_base"],
+        text=True,
+        stderr=subprocess.DEVNULL,
+    )
+    for flag in cflags.split():
+        if flag.startswith("-I") and "abseil-cpp" in flag:
+            absl_inc_dir = flag[2:]
+            break
+except Exception:
+    pass
 
-			# Dynamically locate the active multislotted abseil-cpp include directory via pkg-config
-			absl_inc_dir = "/usr/include"
-			try:
-			    cflags = subprocess.check_output(
-			        ["pkg-config", "--cflags-only-I", "absl_base"],
-			        text=True,
-			        stderr=subprocess.DEVNULL,
-			    )
-			    for flag in cflags.split():
-			        if flag.startswith("-I") and "abseil-cpp" in flag:
-			            absl_inc_dir = flag[2:]
-			            break
-			except Exception:
-			    pass
+with open(log_file, "r", encoding="utf-8", errors="replace") as f:
+    output = f.read()
 
-			with open(log_file, "r", encoding="utf-8", errors="replace") as f:
-			    output = f.read()
+pattern = re.compile(r"needs\s+//(third_party/abseil-cpp/[^:\s]+):([^(\s]+)")
+missing = defaultdict(set)
 
-			pattern = re.compile(r"needs\s+//(third_party/abseil-cpp/[^:\s]+):([^(\s]+)")
-			missing = defaultdict(set)
+for match in pattern.finditer(output):
+    missing[match.group(1)].add(match.group(2))
 
-			for match in pattern.finditer(output):
-			    missing[match.group(1)].add(match.group(2))
+for rel_dir, targets in sorted(missing.items()):
+    os.makedirs(rel_dir, exist_ok=True)
+    build_gn = os.path.join(rel_dir, "BUILD.gn")
 
-			for rel_dir, targets in sorted(missing.items()):
-			    os.makedirs(rel_dir, exist_ok=True)
-			    build_gn = os.path.join(rel_dir, "BUILD.gn")
+    existing = ""
+    if os.path.exists(build_gn):
+        with open(build_gn, "r", encoding="utf-8") as f:
+            existing = f.read()
 
-			    existing = ""
-			    if os.path.exists(build_gn):
-			        with open(build_gn, "r", encoding="utf-8") as f:
-			            existing = f.read()
+    # Collect existing non-test source_sets in this BUILD.gn (or parent module's BUILD.gn)
+    local_sets = get_non_test_sets(existing)
 
-			    # Collect existing non-test source_sets in this BUILD.gn (or parent module's BUILD.gn)
-			    local_sets = get_non_test_sets(existing)
+    if not local_sets:
+        parent_dir = os.path.dirname(rel_dir)
+        parent_gn = os.path.join(parent_dir, "BUILD.gn")
+        if os.path.exists(parent_gn):
+            with open(parent_gn, "r", encoding="utf-8") as pf:
+                local_sets = get_non_test_sets(pf.read(), f"//{parent_dir}")
 
-			    if not local_sets:
-			        parent_dir = os.path.dirname(rel_dir)
-			        parent_gn = os.path.join(parent_dir, "BUILD.gn")
-			        if os.path.exists(parent_gn):
-			            with open(parent_gn, "r", encoding="utf-8") as pf:
-				        local_sets = get_non_test_sets(pf.read(), f"//{parent_dir}")
+    # Prefix like "absl/algorithm/"
+    absl_prefix = rel_dir.replace("third_party/abseil-cpp/", "") + "/"
 
-			    # Prefix like "absl/algorithm/"
-			    absl_prefix = rel_dir.replace("third_party/abseil-cpp/", "") + "/"
+    with open(build_gn, "a", encoding="utf-8") as f:
+        if 'import("//build/shim_headers.gni")' not in existing:
+            f.write('\nimport("//build/shim_headers.gni")\n')
 
-			    with open(build_gn, "a", encoding="utf-8") as f:
-			        if 'import("//build/shim_headers.gni")' not in existing:
-			            f.write('\nimport("//build/shim_headers.gni")\n')
+        for t in sorted(targets):
+            if f'"{t}"' in existing:
+                continue
 
-			        for t in sorted(targets):
-			            if f'"{t}"' in existing:
-			                continue
+            if t.endswith(("_test", "_mock", "_benchmark")) or "test" in t or "mock" in t:
+                f.write(f'\nsource_set("{t}") {{\n  testonly = true\n}}\n')
+                continue
 
-			            if t.endswith(("_test", "_mock", "_benchmark")) or "test" in t or "mock" in t:
-			                f.write(f'\nsource_set("{t}") {{\n  testonly = true\n}}\n')
-			                continue
+            # Expose <target>.h from /usr/lib/abseil-cpp/<slot>/include/absl/... if present
+            sys_header = os.path.join(absl_inc_dir, absl_prefix, f"{t}.h")
+            shim_dep = ""
+            if os.path.exists(sys_header):
+                f.write(
+                    f'\nshim_headers("{t}_shim") {{\n'
+                    f'  root_path = "."\n'
+                    f'  prefix = "{absl_prefix}"\n'
+                    f'  headers = [ "{t}.h" ]\n'
+                    f"}}\n"
+                )
+                shim_dep = f'":{t}_shim"'
 
-			            # Expose <target>.h from /usr/lib/abseil-cpp/<slot>/include/absl/... if present
-			            sys_header = os.path.join(absl_inc_dir, absl_prefix, f"{t}.h")
-			            shim_dep = ""
-			            if os.path.exists(sys_header):
-			                f.write(
-			                    f'\nshim_headers("{t}_shim") {{\n'
-			                    f'  root_path = "."\n'
-			                    f'  prefix = "{absl_prefix}"\n'
-			                    f'  headers = [ "{t}.h" ]\n'
-			                    f"}}\n"
-			                )
-			                shim_dep = f'":{t}_shim"'
+            deps = ([shim_dep] if shim_dep else []) + local_sets
+            deps_str = ", ".join(f'"{d}"' if not d.startswith('"') else d for d in deps)
+            public_deps_line = f"  public_deps = [ {deps_str} ]\n" if deps else ""
 
-			            deps = ([shim_dep] if shim_dep else []) + local_sets
-			            deps_str = ", ".join(f'"{d}"' if not d.startswith('"') else d for d in deps)
-			            public_deps_line = f"  public_deps = [ {deps_str} ]\n" if deps else ""
-
-			            f.write(
-			                f'\nsource_set("{t}") {{\n'
-			                f"{public_deps_line}"
-			                f"}}\n"
-			            )
-		EOF
+            f.write(
+                f'\nsource_set("{t}") {{\n'
+                f"{public_deps_line}"
+                f"}}\n"
+            )
+EOF
 		sed -i \
 			-e '/source_set("mock_helpers")/a\  testonly = true' \
 			"${S}/third_party/abseil-cpp/absl/random/internal/BUILD.gn" \
