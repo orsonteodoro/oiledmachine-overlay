@@ -8793,7 +8793,6 @@ _add_abseil_cpp_stubs() {
 			from collections import defaultdict
 
 			log_file = sys.argv[1]
-			umbrella_target = "//third_party/abseil-cpp:absl"
 
 			with open(log_file, "r", encoding="utf-8", errors="replace") as f:
 			    output = f.read()
@@ -8813,16 +8812,59 @@ _add_abseil_cpp_stubs() {
 			        with open(build_gn, "r", encoding="utf-8") as f:
 			            existing = f.read()
 
+			    # Collect existing non-test source_sets in this BUILD.gn (or parent module's BUILD.gn)
+			    local_sets = [
+			        f":{m}"
+			        for m in re.findall(r'source_set\("([^"]+)"\)', existing)
+			        if not m.endswith(("_test", "_mock", "_benchmark"))
+			    ]
+
+			    if not local_sets:
+			        parent_dir = os.path.dirname(rel_dir)
+			        parent_gn = os.path.join(parent_dir, "BUILD.gn")
+			        if os.path.exists(parent_gn):
+			            with open(parent_gn, "r", encoding="utf-8") as pf:
+			                local_sets = [
+			                    f"//{parent_dir}:{m}"
+			                    for m in re.findall(r'source_set\("([^"]+)"\)', pf.read())
+			                    if not m.endswith(("_test", "_mock", "_benchmark"))
+			                ]
+
+			    # Prefix like "absl/algorithm/"
+			    absl_prefix = rel_dir.replace("third_party/abseil-cpp/", "") + "/"
+
 			    with open(build_gn, "a", encoding="utf-8") as f:
+			        if 'import("//build/shim_headers.gni")' not in existing:
+			            f.write('\nimport("//build/shim_headers.gni")\n')
+
 			        for t in sorted(targets):
 			            if f'"{t}"' in existing:
 			                continue
-			            is_test = "test" in t or "mock" in t
-			            testonly_line = "  testonly = true\n" if is_test else ""
+
+			            if t.endswith(("_test", "_mock", "_benchmark")) or "test" in t or "mock" in t:
+			                f.write(f'\nsource_set("{t}") {{\n  testonly = true\n}}\n')
+			                continue
+
+			            # Expose <target>.h from /usr/include/absl/... if present on the system
+			            sys_header = os.path.join("/usr/include", absl_prefix, f"{t}.h")
+			            shim_dep = ""
+			            if os.path.exists(sys_header):
+			                f.write(
+			                    f'\nshim_headers("{t}_shim") {{\n'
+			                    f'  root_path = "."\n'
+			                    f'  prefix = "{absl_prefix}"\n'
+			                    f'  headers = [ "{t}.h" ]\n'
+			                    f"}}\n"
+			                )
+			                shim_dep = f'":{t}_shim"'
+
+			            deps = ([shim_dep] if shim_dep else []) + local_sets
+			            deps_str = ", ".join(f'"{d}"' if not d.startswith('"') else d for d in deps)
+			            public_deps_line = f"  public_deps = [ {deps_str} ]\n" if deps else ""
+
 			            f.write(
-			                f'\ngroup("{t}") {{\n'
-			                f"{testonly_line}"
-			                f'  public_deps = [ "{umbrella_target}" ]\n'
+			                f'\nsource_set("{t}") {{\n'
+			                f"{public_deps_line}"
 			                f"}}\n"
 			            )
 		EOF
