@@ -8785,6 +8785,9 @@ _configure_debug() {
 _add_abseil_cpp_stubs() {
 	# AI generated section
 	if use system-abseil-cpp; then
+ewarn "The system-abseil-cpp USE flag is experimental with multislot abseil-cpp.  Consider disabling the abseil-cpp USE flag if it fails."
+		abseil-cpp_src_configure # Setup pkg-config to point search path to specific abseil-cpp SLOT.
+
 		einfo "Generating missing system-abseil-cpp GN stubs"
 		"${EPYTHON}" - "${FILESDIR}/chromium-159.0.8154.112-abseil-cpp-log.txt" <<-'EOF' || die
 			import os
@@ -9366,10 +9369,7 @@ ewarn "Unbundling libs and lowering security"
 		)
 	fi
 
-	if use system-abseil-cpp ; then
-ewarn "The system-abseil-cpp USE flag is experimental with multislot abseil-cpp.  Consider disabling the abseil-cpp USE flag if it fails."
-		abseil-cpp_src_configure
-	fi
+	# Moved abseil-cpp_src_configure earlier
 
 	if use system-ffmpeg ; then
 ewarn "The system-ffmpeg USE flag is experimental with multislot ffmpeg.  Consider disabling the ffmpeg USE flag if it fails."
