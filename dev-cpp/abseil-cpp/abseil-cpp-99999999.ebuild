@@ -74,7 +74,7 @@ ${CPU_FLAGS_ARM[@]}
 ${CPU_FLAGS_PPC[@]}
 ${CPU_FLAGS_X86[@]}
 test
-ebuild_revision_30
+ebuild_revision_37
 "
 # Missing _mm_xor_si128 wrapper function for non sse2.
 REQUIRED_USE="
@@ -310,6 +310,11 @@ src_prepare() {
 	# Now generate cmake files
 	python_fix_shebang "absl/copts/generate_copts.py"
 	"absl/copts/generate_copts.py" || die
+
+	# For Chromium
+	sed -i -e "s|ABSL_OPTION_HARDENED 0|ABSL_OPTION_HARDENED 1|g" \
+		"absl/base/options.h" \
+		|| die
 }
 
 src_configure() {
