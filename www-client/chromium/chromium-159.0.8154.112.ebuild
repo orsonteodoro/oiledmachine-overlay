@@ -8796,6 +8796,17 @@ ewarn "The system-abseil-cpp USE flag is experimental with multislot abseil-cpp.
 			import sys
 			from collections import defaultdict
 
+			def get_non_test_sets(gn_text, prefix=""):
+			    sets = []
+			    for m in re.finditer(r'source_set\("([^"]+)"\)\s*\{([^}]*)\}', gn_text):
+			        name, body = m.group(1), m.group(2)
+			        if any(k in name for k in ("test", "mock", "benchmark")):
+			            continue
+			        if "testonly = true" in body:
+			            continue
+			        sets.append(f"{prefix}:{name}")
+			    return sets
+
 			log_file = sys.argv[1]
 
 			# Dynamically locate the active multislotted abseil-cpp include directory via pkg-config
@@ -8832,22 +8843,14 @@ ewarn "The system-abseil-cpp USE flag is experimental with multislot abseil-cpp.
 			            existing = f.read()
 
 			    # Collect existing non-test source_sets in this BUILD.gn (or parent module's BUILD.gn)
-			    local_sets = [
-			        f":{m}"
-			        for m in re.findall(r'source_set\("([^"]+)"\)', existing)
-			        if not m.endswith(("_test", "_mock", "_benchmark"))
-			    ]
+			    local_sets = get_non_test_sets(existing)
 
 			    if not local_sets:
 			        parent_dir = os.path.dirname(rel_dir)
 			        parent_gn = os.path.join(parent_dir, "BUILD.gn")
 			        if os.path.exists(parent_gn):
 			            with open(parent_gn, "r", encoding="utf-8") as pf:
-			                local_sets = [
-			                    f"//{parent_dir}:{m}"
-			                    for m in re.findall(r'source_set\("([^"]+)"\)', pf.read())
-			                    if not m.endswith(("_test", "_mock", "_benchmark"))
-			                ]
+				        local_sets = get_non_test_sets(pf.read(), f"//{parent_dir}")
 
 			    # Prefix like "absl/algorithm/"
 			    absl_prefix = rel_dir.replace("third_party/abseil-cpp/", "") + "/"
@@ -8887,6 +8890,10 @@ ewarn "The system-abseil-cpp USE flag is experimental with multislot abseil-cpp.
 			                f"}}\n"
 			            )
 		EOF
+		sed -i \
+			-e '/source_set("mock_helpers")/a\  testonly = true' \
+			"${S}/third_party/abseil-cpp/absl/random/internal/BUILD.gn" \
+			|| die
 	fi
 
 }
