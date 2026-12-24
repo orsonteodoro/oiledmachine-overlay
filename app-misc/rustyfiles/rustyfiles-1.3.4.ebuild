@@ -1194,7 +1194,7 @@ DOCS=(
 )
 
 pkg_setup() {
-ewarn "Code quality:  experimental"
+ewarn "Code quality:  experimental (pre-alpha / early-alpha)"
 	rust_pkg_setup
 }
 
