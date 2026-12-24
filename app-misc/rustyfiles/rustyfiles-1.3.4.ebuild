@@ -1123,7 +1123,7 @@ if [[ "${PV}" =~ "9999" || "${PV}" =~ "2026" ]] ; then
 	inherit git-r3
 	S="${WORKDIR}/${P}"
 else
-	#KEYWORDS="~amd64" # It is still experimental.
+	#KEYWORDS="~amd64 ~arm64"		# It is still experimental.
 	S="${WORKDIR}/${PN}-${PV}"
 	SRC_URI+="
 https://github.com/gelenmedya/rustyfiles/archive/refs/tags/v${PV}.tar.gz
@@ -1194,7 +1194,7 @@ DOCS=(
 )
 
 pkg_setup() {
-ewarn "Code quality:  experimental (pre-alpha / early-alpha)"
+ewarn "Code quality (Linux port):  experimental (pre-alpha / early-alpha)"
 	rust_pkg_setup
 }
 
