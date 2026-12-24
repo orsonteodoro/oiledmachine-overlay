@@ -8789,10 +8789,26 @@ _add_abseil_cpp_stubs() {
 		"${EPYTHON}" - "${FILESDIR}/chromium-159.0.8154.112-abseil-cpp-log.txt" <<-'EOF' || die
 			import os
 			import re
+			import subprocess
 			import sys
 			from collections import defaultdict
 
 			log_file = sys.argv[1]
+
+			# Dynamically locate the active multislotted abseil-cpp include directory via pkg-config
+			absl_inc_dir = "/usr/include"
+			try:
+			    cflags = subprocess.check_output(
+			        ["pkg-config", "--cflags-only-I", "absl_base"],
+			        text=True,
+			        stderr=subprocess.DEVNULL,
+			    )
+			    for flag in cflags.split():
+			        if flag.startswith("-I") and "abseil-cpp" in flag:
+			            absl_inc_dir = flag[2:]
+			            break
+			except Exception:
+			    pass
 
 			with open(log_file, "r", encoding="utf-8", errors="replace") as f:
 			    output = f.read()
@@ -8845,8 +8861,8 @@ _add_abseil_cpp_stubs() {
 			                f.write(f'\nsource_set("{t}") {{\n  testonly = true\n}}\n')
 			                continue
 
-			            # Expose <target>.h from /usr/include/absl/... if present on the system
-			            sys_header = os.path.join("/usr/include", absl_prefix, f"{t}.h")
+			            # Expose <target>.h from /usr/lib/abseil-cpp/<slot>/include/absl/... if present
+			            sys_header = os.path.join(absl_inc_dir, absl_prefix, f"{t}.h")
 			            shim_dep = ""
 			            if os.path.exists(sys_header):
 			                f.write(
