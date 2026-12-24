@@ -1766,16 +1766,9 @@ fi
 #     "//third_party/re2",
 #     ^------------------
 #
-#
-# The system-abseil-cpp is disabled to avoid the following types of errors:
-#
-# //third_party/abseil-cpp:absl_component_deps(//build/toolchain/linux:clang_x64)
-#   needs //third_party/abseil-cpp/absl/algorithm:algorithm(//build/toolchain/linux:clang_x64)
-#
 REQUIRED_USE+="
 	${PATENT_USE_FLAGS}
 	${PYTHON_REQUIRED_USE}
-	!system-abseil-cpp
 	!system-rust
 	!headless (
 		extensions
@@ -5608,6 +5601,7 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/angle/src/third_party/ceval"
 		"third_party/angle/src/third_party/libxnvctrl"
 		"third_party/angle/src/third_party/volk"
+		"third_party/angle/third_party/libdrm"								# Do not prune with or without system-libdrm.  system-libdrm needs third_party/libdrm/src/gen_table_fourcc.py
 		"third_party/anonymous_tokens"
 		"third_party/apple_apsl"
 		"third_party/axe-core"
@@ -5650,6 +5644,7 @@ elog "Removing bundled binaries from source tree ..."
 		$(_keeplibs_usex system-dav1d '' 'third_party/dav1d')
 		"third_party/dawn"
 		"third_party/dawn/third_party/gn/webgpu-cts"
+		"third_party/dawn/third_party/libdrm"								# Do not prune with or without system-libdrm.  system-libdrm needs third_party/libdrm/src/gen_table_fourcc.py
 		"third_party/dawn/third_party/OpenGL-Registry"
 		"third_party/dawn/third_party/renderdoc"
 		"third_party/dawn/third_party/webgpu-headers"
@@ -5744,7 +5739,7 @@ elog "Removing bundled binaries from source tree ..."
 		$(_keeplibs_usex system-libaom '' 'third_party/libaom/source/libaom/third_party/fastfeat')
 		$(_keeplibs_usex system-libaom '' 'third_party/libaom/source/libaom/third_party/x86inc')
 		"third_party/libc++"
-		$(_keeplibs_usex system-libdrm '' 'third_party/libdrm')
+		"third_party/libdrm"										# Do not prune with or without system-libdrm.  system-libdrm needs third_party/libdrm/src/gen_table_fourcc.py
 		"third_party/libgav1"
 		"third_party/libjingle"
 		$(_keeplibs_usex system-libjpeg-turbo '' 'third_party/libjpeg_turbo')
@@ -8787,6 +8782,53 @@ _configure_debug() {
 	_remove_debug_flags
 }
 
+_add_abseil_cpp_stubs() {
+	# AI generated section
+	if use system-abseil-cpp; then
+		einfo "Generating missing system-abseil-cpp GN stubs"
+		"${EPYTHON}" - "${FILESDIR}/chromium-159.0.8154.112-abseil-cpp-log.txt" <<-'EOF' || die
+			import os
+			import re
+			import sys
+			from collections import defaultdict
+
+			log_file = sys.argv[1]
+			umbrella_target = "//third_party/abseil-cpp:absl"
+
+			with open(log_file, "r", encoding="utf-8", errors="replace") as f:
+			    output = f.read()
+
+			pattern = re.compile(r"needs\s+//(third_party/abseil-cpp/[^:\s]+):([^(\s]+)")
+			missing = defaultdict(set)
+
+			for match in pattern.finditer(output):
+			    missing[match.group(1)].add(match.group(2))
+
+			for rel_dir, targets in sorted(missing.items()):
+			    os.makedirs(rel_dir, exist_ok=True)
+			    build_gn = os.path.join(rel_dir, "BUILD.gn")
+
+			    existing = ""
+			    if os.path.exists(build_gn):
+			        with open(build_gn, "r", encoding="utf-8") as f:
+			            existing = f.read()
+
+			    with open(build_gn, "a", encoding="utf-8") as f:
+			        for t in sorted(targets):
+			            if f'"{t}"' in existing:
+			                continue
+			            is_test = "test" in t or "mock" in t
+			            testonly_line = "  testonly = true\n" if is_test else ""
+			            f.write(
+			                f'\ngroup("{t}") {{\n'
+			                f"{testonly_line}"
+			                f'  public_deps = [ "{umbrella_target}" ]\n'
+			                f"}}\n"
+			            )
+		EOF
+	fi
+
+}
 
 _configure_features() {
 	# Bug 491582.
@@ -9000,6 +9042,7 @@ ewarn "Unbundling libs and lowering security"
 			"${gn_system_libraries[@]}" \
 			|| die "Failed to replace GN files for system libraries"
 	fi
+	_add_abseil_cpp_stubs
 
 	# TODO 131: The above call clobbers `enable_freetype = true` in the freetype gni file
 	# drop the last line, then append the freetype line and a new curly brace to end the block
