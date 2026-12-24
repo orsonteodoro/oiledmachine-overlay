@@ -1302,6 +1302,7 @@ src_install() {
 	doexe "target/release/rustyfiles"
 
 	insinto "/usr/share/applications"
+	doins "${S}/packaging/linux/rustyfiles.desktop"
 
 	insinto "/usr/share/icons/hicolor/256x256/apps"
 	doins "crates/rf-app/assets/rustyfiles.png"
@@ -1316,9 +1317,6 @@ src_install() {
 	docinto "licenses"
 	dodoc "LICENSE"
 	dodoc "THIRD-PARTY-NOTICES.md"
-
-	insinto "/usr/share/applications"
-	doins "${S}/packaging/linux/rustyfiles.desktop"
 
 	# Copy all the licenses, copyright notices, readmes
         LCNR_SOURCE="${WORKDIR}/cargo_home/gentoo"
