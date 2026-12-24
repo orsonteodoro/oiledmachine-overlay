@@ -1,0 +1,44 @@
+[package]
+name = "rf-elevate"
+description = "The helper for the jobs that need administrator rights, behind the one switch in Settings (off by default)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "rf_elevate"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rustyfiles-elevated"
+path = "src/main.rs"
+
+# (build time only: the version resource)
+[build-dependencies]
+embed-resource = "3"
+
+# Tiny on purpose, like rf-shellguard: it runs with administrator rights, so the less code in it the better (std and the windows
+# crate, plus rayon for the file table reader below: rf-win's mft.rs is compiled in here by path, not rf-win itself, so none of its
+# many other dependencies (pictures, fonts, archives) end up in the elevated program).
+[dependencies]
+rayon.workspace = true
+windows = { version = "0.62", features = [
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_IO",
+    "Win32_System_Ioctl",
+    "Win32_System_Ole",
+    "Win32_System_Pipes",
+    "Win32_System_Registry",
+    "Win32_System_TaskScheduler",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }

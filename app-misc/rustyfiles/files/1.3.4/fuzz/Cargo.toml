@@ -1,0 +1,52 @@
+[package]
+name = "rustyfiles-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+chrono = "0.4"
+rf-archive = { path = "../crates/rf-archive" }
+rf-core = { path = "../crates/rf-core" }
+
+# a workspace of its own: the fuzz build needs nightly and sanitizer flags the app's build must not get
+[workspace]
+
+[[bin]]
+name = "archive"
+path = "fuzz_targets/archive.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "jpeg_dc"
+path = "fuzz_targets/jpeg_dc.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "media_duration"
+path = "fuzz_targets/media_duration.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ical"
+path = "fuzz_targets/ical.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "textload"
+path = "fuzz_targets/textload.rs"
+test = false
+doc = false
+bench = false

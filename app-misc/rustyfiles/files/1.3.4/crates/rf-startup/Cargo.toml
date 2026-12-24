@@ -1,0 +1,11 @@
+[package]
+name = "rf-startup"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "What Windows starts at sign-in, as a list and a plan: the parts that touch no Windows API (shared by rustyfiles and HyperTask)"
+
+# No dependencies on purpose: everything here runs over traits, so it is tested with fakes and any program can supply its own
+# registry, folders and processes (rf-win has the real machine; HyperTask brings its own reader).
+[dependencies]

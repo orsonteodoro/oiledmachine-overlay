@@ -1,0 +1,35 @@
+[package]
+name = "rf-linux"
+description = "Linux platform layer for rustyfiles (scaffolding and freedesktop implementations)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rf-core.workspace = true
+rf-convert.workspace = true
+anyhow.workspace = true
+log.workspace = true
+dirs.workspace = true
+parking_lot.workspace = true
+chrono.workspace = true
+image = { workspace = true, features = ["png", "jpeg", "gif", "webp", "bmp", "ico", "tiff", "qoi"] }
+png = "0.18"
+md-5.workspace = true
+sha1.workspace = true
+sha2.workspace = true
+crc32fast.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+libc.workspace = true
+# the document previews (docs), shared with rf-win
+zip.workspace = true
+roxmltree = "0.20"
+encoding_rs = "0.8"
+# SFTP (sftp.rs, issue 1379): the Windows build's own, pure Rust; the same crates and features as rf-win
+russh = { version = "0.66", default-features = false, features = ["ring", "cipher-aes-ctr", "cipher-aes-gcm", "kex-ecdh", "kex-mlkem", "key-ecdsa", "key-rsa", "key-encryption", "hash-sha1"] }
+russh-sftp = "4"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "sync", "io-util"] }
+# the recursive search's walk (search.rs), as in rf-win
+rayon.workspace = true

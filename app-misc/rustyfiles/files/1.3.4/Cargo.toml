@@ -1,0 +1,254 @@
+[workspace]
+resolver = "3"
+members = ["crates/rf-core", "crates/rf-win", "crates/rf-startup", "crates/rf-glass", "crates/rf-linux", "crates/rf-app", "crates/rf-ui", "crates/rf-i18n", "crates/rf-settings", "crates/rf-nearby", "crates/rf-archive", "crates/rf-dialog", "crates/rf-shellguard", "crates/rf-elevate", "crates/rf-launcher", "crates/rf-player", "crates/rustdecoder", "crates/rf-jxl", "crates/rf-convert", "tools/gpustress"]
+# The macOS app (Swift in macos/, its Rust bridge in crates/rf-mac) is built on the Mac only, as a workspace of its own.
+# fuzz/ is a cargo-fuzz project (nightly + sanitizers), a workspace of its own.
+exclude = ["crates/rf-mac", "macos", "vendor/velopack", "fuzz"]
+
+[workspace.package]
+version = "1.3.4"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+rf-core = { path = "crates/rf-core" }
+rf-i18n = { path = "crates/rf-i18n" }
+rf-settings = { path = "crates/rf-settings" }
+rf-ui = { path = "crates/rf-ui" }
+rf-win = { path = "crates/rf-win" }
+rf-startup = { path = "crates/rf-startup" }
+rf-glass = { path = "crates/rf-glass" }
+rf-linux = { path = "crates/rf-linux" }
+libc = "0.2"
+rf-player = { path = "crates/rf-player" }
+rf-nearby = { path = "crates/rf-nearby" }
+rustdecoder = { path = "crates/rustdecoder" }
+# FilmCraft (MIT OR Apache-2.0): saf Rust kapsayıcı ve kodek çözücüleri, sabit commit.
+filmcraft-media = { git = "https://github.com/storytold/filmcraft", rev = "c2f65871e998cca4700a74dbcf9348cab51fb06b" }
+filmcraft-codecs = { git = "https://github.com/storytold/filmcraft", rev = "c2f65871e998cca4700a74dbcf9348cab51fb06b" }
+filmcraft-frame = { git = "https://github.com/storytold/filmcraft", rev = "c2f65871e998cca4700a74dbcf9348cab51fb06b" }
+filmcraft-color = { git = "https://github.com/storytold/filmcraft", rev = "c2f65871e998cca4700a74dbcf9348cab51fb06b" }
+filmcraft-opus = { git = "https://github.com/storytold/filmcraft", rev = "c2f65871e998cca4700a74dbcf9348cab51fb06b" }
+filmcraft-time = { git = "https://github.com/storytold/filmcraft", rev = "c2f65871e998cca4700a74dbcf9348cab51fb06b" }
+# Every GPUI crate comes from rf-gpui, patched in below.
+gpui = { version = "=0.3.0", default-features = false }
+gpui_platform = { version = "=0.3.0", default-features = false, features = ["image", "wayland", "x11"] }
+anyhow = "1"
+thiserror = "2"
+log = "0.4"
+parking_lot = "0.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.9"
+crossbeam-channel = "0.5"
+futures = "0.3"
+notify = "8"
+raw-window-handle = "0.6"
+image = { version = "0.25", default-features = false }
+rayon = "1"
+dirs = "6"
+chrono = "0.4"
+md-5 = "0.10"
+sha1 = "0.10"
+sha2 = "0.10"
+crc32fast = "1"
+regex = "1"
+# property tests (dev-dependency of rf-core only)
+proptest = { version = "1", default-features = false, features = ["std"] }
+rf-archive = { path = "crates/rf-archive" }
+rf-convert = { path = "crates/rf-convert" }
+tar = { version = "0.4", default-features = false }
+flate2 = { version = "1.1", default-features = false, features = ["zlib-rs"] }
+zstd = { version = "0.14", default-features = false, features = ["zstdmt"] }
+zip = { version = "9.3", default-features = false, features = ["deflate-flate2-zlib-rs", "deflate64", "aes-crypto"] }
+sevenz-rust2 = { version = "0.24", default-features = false, features = ["compress", "aes256"] }
+hadris-iso = { version = "3.0.0-rc.3", default-features = false, features = ["std", "sync"] }
+hadris-fs = "3.0.0-rc.3"
+hadris-io = "3.0.0-rc.3"
+hadris-udf = { version = "3.0.0-rc.3", default-features = false, features = ["std", "sync"] }
+hadris-storage = "3.0.0-rc.3"
+lzma-rust2 = { version = "0.25", default-features = false, features = ["std", "xz", "encoder"] }
+windows = { version = "0.62", features = [
+    "Data_Pdf",
+    # Windows.Media.Ocr: the text in a picture, read on this PC in the user's installed languages (rf-win ocr.rs)
+    "Globalization",
+    "Graphics_Imaging",
+    "Media_Ocr",
+    # Windows.Graphics.Capture: the glass's screen capture that leaves chosen windows out of one capture only (glass/wgc.rs)
+    "Foundation_Collections",
+    # (the Store edition asks the Store for its own update: rf_win::package::store_update_available)
+    "Services_Store",
+    "Graphics_Capture",
+    "Graphics_DirectX",
+    "Graphics_DirectX_Direct3D11",
+    "Security_Authorization_AppCapabilityAccess",
+    "UI",
+    "Win32_System_WinRT",
+    "Win32_System_WinRT_Direct3D11",
+    "Win32_System_WinRT_Graphics_Capture",
+    "Storage",
+    "Storage_Streams",
+    "Foundation",
+    "Win32_Foundation",
+    "Win32_Security_Cryptography",
+    "Win32_Storage_FileSystem",
+    "Win32_Storage_Xps",
+    "Win32_NetworkManagement_NetManagement",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_Networking_WinSock",
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Devices_Properties",
+    "Win32_Media_KernelStreaming",
+    "Win32_NetworkManagement_WiFi",
+    "Win32_Networking_WinHttp",
+    "Win32_Networking_WinInet",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Ole",
+    "Win32_System_Threading",
+    "Win32_System_Search",
+    "Win32_System_Variant",
+    "Win32_System_SystemServices",
+    "Win32_System_Performance",
+    "Win32_System_ProcessStatus",
+    "Win32_System_SystemInformation",
+    # the notification panel: a notification's UTC time to the user's local date
+    "Win32_System_Time",
+    "Win32_System_IO",
+    "Win32_System_Ioctl",
+    "Win32_System_DataExchange",
+    "Win32_System_Memory",
+    "Win32_System_Registry",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Pipes",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Kernel",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_StationsAndDesktops",
+    "Win32_Storage_EnhancedStorage",
+    # the pointer motion blur helper: Raw Input wakes it when the mouse moves (rf-win cursor_blur.rs)
+    "Win32_UI_Input",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Input_Ime",
+    "Win32_UI_TextServices",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Security_WinTrust",
+    # the dock's Start panel: the power buttons (lock, sleep, sign out, restart, shut down) and the user's display name
+    "Win32_System_Power",
+    "Win32_System_Shutdown",
+    "Win32_Security_Authentication_Identity",
+    # the shell host: the session number of a process (the single-instance names of the dock / shell group carry it)
+    "Win32_System_RemoteDesktop",
+    "Win32_System_RestartManager",
+    # the dock's control centre: Core Audio (volume, devices), the system media session, network / radio / Bluetooth state, battery,
+    # and DDC/CI brightness
+    "Win32_Media_Audio_Endpoints",
+    "Win32_Devices_FunctionDiscovery",
+    "Win32_Devices_Display",
+    "Media_Control",
+    # the dock's notification panel: UserNotificationListener (the list other apps have posted, read-only polling) and the app behind each
+    "UI_Notifications",
+    "UI_Notifications_Management",
+    # our own toasts (Ferry's questions and arrivals: rf-win toast_post.rs)
+    "Data_Xml_Dom",
+    "ApplicationModel",
+    # the share sheet for our windows (rf-win share.rs, issue 48)
+    "ApplicationModel_DataTransfer",
+    "Storage_Search",
+    # opening a file in a packaged app with its folder (rf-win neighbours.rs, issue 70)
+    "System",
+    "Networking_Connectivity",
+    "Devices_Radios",
+    # the dock's weather from the PC's approximate position (rf-win weather_location.rs)
+    "Devices_Geolocation",
+    "Devices_Bluetooth",
+    "Devices_Enumeration",
+    "Win32_UI_Accessibility",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Controls",
+    "Win32_Globalization",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_GdiPlus",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D_Fxc",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_DirectComposition",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Imaging",
+    "Win32_NetworkManagement_WNet",
+    "Win32_Media_Audio",
+    "Win32_Media_MediaFoundation",
+] }
+windows-core = "0.62"
+# IIterable / IVectorView for the window exclusion list of a capture session (windows-rs 0.62 does not ship them)
+windows-collections = "0.3"
+
+[profile.dev]
+# Keep debug builds snappy: optimize deps, keep our code debuggable.
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+# hot loops (natural sort of 100k names) stay fast in debug builds too
+[profile.dev.package.rf-core]
+opt-level = 2
+
+# so do the decoders' (a 4K DNxHR frame unoptimized: 5 fps on a Ryzen 5 5600G, under the speed tests' limit)
+[profile.dev.package.rustdecoder]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+panic = "abort"
+strip = true
+debug = false
+
+# Iterating on optimized builds: release without LTO, incremental. A one-line change in rf-app
+# took 144 s with --release (thin LTO links the two exes) against ~10 s in dev (measured by the
+# rustbuilder session). Speed numbers and published builds still come from --release.
+#   cargo build --profile fast -p rf-app   →   target/fast/rustyfiles.exe
+[profile.fast]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+
+[patch.crates-io]
+# rf-gpui: our fork of the official GPUI (github.com/gelenmedya/rf-gpui, branch `rf`; what it carries is in its FORK.md).
+gpui_bench_metrics = { git = "https://github.com/gelenmedya/rf-gpui", rev = "53f1ec86814bedabd8a926401a0db8a3b95e85cd" }
+gpui_derive_refineable = { git = "https://github.com/gelenmedya/rf-gpui", rev = "53f1ec86814bedabd8a926401a0db8a3b95e85cd" }
+gpui = { git = "https://github.com/gelenmedya/rf-gpui", rev = "53f1ec86814bedabd8a926401a0db8a3b95e85cd" }
+gpui-macros = { git = "https://github.com/gelenmedya/rf-gpui", rev = "53f1ec86814bedabd8a926401a0db8a3b95e85cd" }
+gpui_platform = { git = "https://github.com/gelenmedya/rf-gpui", rev = "53f1ec86814bedabd8a926401a0db8a3b95e85cd" }
+gpui_platform_apple = { git = "https://github.com/gelenmedya/rf-gpui", rev = "53f1ec86814bedabd8a926401a0db8a3b95e85cd" }
+gpui_platform_ios = { git = "https://github.com/gelenmedya/rf-gpui", rev = "53f1ec86814bedabd8a926401a0db8a3b95e85cd" }
+gpui_platform_linux = { git = "https://github.com/gelenmedya/rf-gpui", rev = "53f1ec86814bedabd8a926401a0db8a3b95e85cd" }
+gpui_platform_macos = { git = "https://github.com/gelenmedya/rf-gpui", rev = "53f1ec86814bedabd8a926401a0db8a3b95e85cd" }
+gpui_platform_web = { git = "https://github.com/gelenmedya/rf-gpui", rev = "53f1ec86814bedabd8a926401a0db8a3b95e85cd" }
+gpui_platform_windows = { git = "https://github.com/gelenmedya/rf-gpui", rev = "53f1ec86814bedabd8a926401a0db8a3b95e85cd" }
+gpui_renderer_d3d11 = { git = "https://github.com/gelenmedya/rf-gpui", rev = "53f1ec86814bedabd8a926401a0db8a3b95e85cd" }
+gpui_renderer_metal = { git = "https://github.com/gelenmedya/rf-gpui", rev = "53f1ec86814bedabd8a926401a0db8a3b95e85cd" }
+gpui_renderer_wgpu = { git = "https://github.com/gelenmedya/rf-gpui", rev = "53f1ec86814bedabd8a926401a0db8a3b95e85cd" }
+gpui_scheduler = { git = "https://github.com/gelenmedya/rf-gpui", rev = "53f1ec86814bedabd8a926401a0db8a3b95e85cd" }
+gpui_shared_string = { git = "https://github.com/gelenmedya/rf-gpui", rev = "53f1ec86814bedabd8a926401a0db8a3b95e85cd" }
+gpui_util = { git = "https://github.com/gelenmedya/rf-gpui", rev = "53f1ec86814bedabd8a926401a0db8a3b95e85cd" }
+gpui_http_client = { git = "https://github.com/gelenmedya/rf-gpui", rev = "53f1ec86814bedabd8a926401a0db8a3b95e85cd" }
+gpui_refineable = { git = "https://github.com/gelenmedya/rf-gpui", rev = "53f1ec86814bedabd8a926401a0db8a3b95e85cd" }
+gpui_sum_tree = { git = "https://github.com/gelenmedya/rf-gpui", rev = "53f1ec86814bedabd8a926401a0db8a3b95e85cd" }
+# accesskit_windows 0.35.3 that does not panic when a window is gone (issue 4827): rf-gpui's compat folder, see its FORK.md
+accesskit_windows = { git = "https://github.com/gelenmedya/rf-gpui", rev = "53f1ec86814bedabd8a926401a0db8a3b95e85cd" }
+# Velopack with one change: its downloads trust the Windows certificate store (issue 121), see vendor/velopack/VENDORED.md
+velopack = { path = "vendor/velopack" }

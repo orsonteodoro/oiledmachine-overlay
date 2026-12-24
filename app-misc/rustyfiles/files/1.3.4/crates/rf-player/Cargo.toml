@@ -1,0 +1,28 @@
+[package]
+name = "rf-player"
+description = "Pure-Rust media player for the preview: FilmCraft decoders, WASAPI audio, D3D11 video"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+rayon.workspace = true
+filmcraft-media.workspace = true
+filmcraft-codecs.workspace = true
+filmcraft-frame.workspace = true
+filmcraft-color.workspace = true
+filmcraft-time.workspace = true
+# the local stream of a file being downloaded (HyperDownload): plain http to 127.0.0.1, no TLS
+# (3.5 only, as in rf-app: ureq 3.6 brings aws-lc-rs)
+ureq = { version = "~3.5", default-features = false }
+# shrinking a frame to the window with a proper filter (the same crate and features as rf-win)
+fast_image_resize = { version = "6.2", features = ["only_u8x4"] }
+
+[target.'cfg(windows)'.dependencies]
+windows.workspace = true
+
+[dev-dependencies]
+# (our MP3 encoder's files, decoded by the player's engine in its tests)
+rf-convert.workspace = true

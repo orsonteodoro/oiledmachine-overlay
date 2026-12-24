@@ -1,0 +1,82 @@
+[package]
+name = "rf-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "rustyfiles"
+path = "src/main.rs"
+
+[dependencies]
+# the speed test asks rustyfiles.com for a short result link (already in the tree through velopack)
+# socks-proxy: a SOCKS5 proxy in ALL_PROXY is used, not refused (issue 1243: the update check failed with "Connection refused"). The
+# feature has no dependencies of its own, and it reaches Velopack's downloads too (one ureq in the tree).
+# win-system-proxy: Windows' Internet Settings proxy (ProxyEnable/ProxyServer in the registry) is used when no environment proxy is set
+# (ureq reads only the environment by default; discussion #3759). Without it a system proxy was ignored and the update check never
+# reached GitHub. This reaches Velopack's downloads too (one ureq in the tree).
+# (3.5 only: ureq 3.6 makes rustls use aws-lc-rs, a C library built with cmake, which the ARM64 build cannot assume)
+ureq = { version = "~3.5", features = ["socks-proxy", "win-system-proxy"] }
+sha2.workspace = true
+flate2.workspace = true
+rf-core.workspace = true
+rf-i18n.workspace = true
+rf-settings.workspace = true
+rf-ui.workspace = true
+# the Open/Save dialog request types (the DLL itself is a separate build output)
+rf-dialog = { path = "../rf-dialog" }
+rf-archive.workspace = true
+rf-convert.workspace = true
+rf-nearby.workspace = true
+rf-player.workspace = true
+rustdecoder.workspace = true
+gpui.workspace = true
+gpui_platform.workspace = true
+anyhow.workspace = true
+log.workspace = true
+env_logger = "0.11"
+parking_lot.workspace = true
+syntect = { version = "5", default-features = false, features = ["default-fancy"] }
+serde.workspace = true
+serde_json.workspace = true
+# font previews and freedesktop SVG icon packs (resvg is already in the tree through rf-win)
+ttf-parser = "0.25"
+resvg = { version = "0.46", default-features = false, features = ["text", "system-fonts", "memmap-fonts", "raster-images"] }
+# DirectLook: e-mail (.eml) previews
+mail-parser = "1.0"
+toml.workspace = true
+dirs.workspace = true
+crossbeam-channel.workspace = true
+futures.workspace = true
+image = { workspace = true, features = ["png", "jpeg", "webp"] }
+raw-window-handle.workspace = true
+chrono.workspace = true
+unicode-bidi = "0.3"
+unicode-segmentation = "1"
+
+[target.'cfg(windows)'.dependencies]
+rf-win.workspace = true
+rf-elevate = { path = "../rf-elevate" }
+# installer and auto-update (GitHub Releases)
+velopack = { version = "=1.2.161", features = ["public-utils"] }
+
+# rf-gpui's Windows layer: the program's own entry points into it (drag and drop effects, smooth wheel, frame light/dark)
+gpui_platform_windows = "=0.3.0"
+windows-registry = "0.6"
+windows.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rf-linux.workspace = true
+# Follow the desktop's reduced-motion setting through the same portal client as rf-gpui.
+ashpd = { version = "0.14", default-features = false, features = ["async-io", "settings"] }
+
+[dev-dependencies]
+# each test thread keeps its own language (tests switch languages in parallel)
+rf-i18n = { workspace = true, features = ["test-threads"] }
+png = "0.18"
+memchr = "2"
+zstd.workspace = true
+
+[target.'cfg(windows)'.build-dependencies]
+embed-resource = "3"

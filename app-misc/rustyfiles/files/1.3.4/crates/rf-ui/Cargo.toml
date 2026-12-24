@@ -1,0 +1,13 @@
+[package]
+name = "rf-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+data-url = "0.3"
+gpui.workspace = true
+markdown = "1.0.0"
+unicode-bidi = "0.3"
+unicode-segmentation = "1"

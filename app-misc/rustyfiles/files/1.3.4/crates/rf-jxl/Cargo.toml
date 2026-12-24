@@ -1,0 +1,16 @@
+[package]
+name = "rf-jxl"
+description = "A small JPEG XL encoder of our own for the thumbnail cache: lossy (VarDCT) pictures of up to a few thousand pixels, 8-bit RGB or RGBA."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+# Reference decoders and a quality measure, only for the tests and the measuring tools.
+jxl-image-rs-integration = "0.8"
+jxl-oxide = "0.12"
+ssimulacra2 = "0.5"
+image.workspace = true
