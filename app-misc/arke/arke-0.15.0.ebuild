@@ -1059,10 +1059,10 @@ CARGO_CRATE_LICENSES="
 # ISC, MIT - cargo_home/gentoo/minisign-0.7.9/LICENSE
 # icu, Unicode-3.0 - cargo_home/gentoo/zerofrom-derive-0.1.8/LICENSE
 # FTL - cargo_home/gentoo/freetype-sys-0.20.1/freetype2/docs/FTL.TXT
-# LGPL-2.1+ - cargo_home/gentoo/wayland-protocols-plasma-0.3.12/plasma-wayland-protocols/LICENSES/LGPL-2.1-or-later.txt
 # GPL-2 - cargo_home/gentoo/freetype-sys-0.20.1/freetype2/docs/GPLv2.TXT
-# public-domain - cargo_home/gentoo/tiff-0.11.3/tests/benches/README.md
+# LGPL-2.1+ - cargo_home/gentoo/wayland-protocols-plasma-0.3.12/plasma-wayland-protocols/LICENSES/LGPL-2.1-or-later.txt
 # MPL-2.0 - cargo_home/gentoo/nucleo-0.5.0/LICENSE
+# public-domain - cargo_home/gentoo/tiff-0.11.3/tests/benches/README.md
 # The distro's MIT license template does not have all rights reserved.
 LICENSE="
 	${CARGO_CRATE_LICENSES}
