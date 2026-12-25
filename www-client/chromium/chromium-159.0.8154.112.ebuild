@@ -8894,6 +8894,11 @@ EOF
 			-e '/source_set("mock_helpers")/a\  testonly = true' \
 			"${S}/third_party/abseil-cpp/absl/random/internal/BUILD.gn" \
 			|| die
+
+		sed -i \
+			-e '/source_set("mocking_access")/,/}/ s/testonly = true//' \
+			"${S}/third_party/abseil-cpp/absl/random/BUILD.gn" \
+			|| die
 	fi
 
 }
