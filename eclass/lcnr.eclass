@@ -106,10 +106,14 @@ einfo "Copying third party licenses and copyright notices${message_extension}"
 	for f in \
 		$(find "${LCNR_SOURCE}" \
 			   -iname "*licen*" \
+			-o -iname "BSD*" \
 			-o -iname "*copyright*" \
 			-o -iname "*copying*" \
 			-o -iname "*patent*" \
 			-o -iname "FTL.TXT" \
+			-o -iname "GPL*" \
+			-o -iname "LGPL*" \
+			-o -iname "MIT*" \
 			-o -iname "ofl.txt" \
 			-o -iname "*notice*" \
 			-o -iname "*author*" \
