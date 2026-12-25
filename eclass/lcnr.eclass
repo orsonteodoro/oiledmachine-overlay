@@ -109,6 +109,7 @@ einfo "Copying third party licenses and copyright notices${message_extension}"
 			-o -iname "*copyright*" \
 			-o -iname "*copying*" \
 			-o -iname "*patent*" \
+			-o -iname "FTL.TXT" \
 			-o -iname "ofl.txt" \
 			-o -iname "*notice*" \
 			-o -iname "*author*" \
