@@ -454,8 +454,8 @@ UKSM_BASE_URI="https://raw.githubusercontent.com/dolohow/uksm/master/v${KV_MAJOR
 UKSM_FN="uksm-${KV_MAJOR_MINOR}.patch"
 UKSM_SRC_URI="${UKSM_BASE_URI}${UKSM_FN}"
 
-MITIGATION_DATE="2026-12-22 13:51 UTC" # Advisory date
-MITIGATION_LAST_UPDATE=1797799096 # From `date --date="20 Dec 2026 12:38:16 -0800" +%s` from changelog for latest tag from either mainline, stable, or longterm
+MITIGATION_DATE="2026-12-24 8:45 UTC" # Advisory date
+MITIGATION_LAST_UPDATE=1797799096 # From `date --date="Wed Dec 23, 2026 10:45:48 +0100" +%s` from changelog for latest tag from either mainline, stable, or longterm
 MITIGATION_URI="https://lore.kernel.org/linux-cve-announce/"
 VULNERABILITIES_FIXED=(
 # High and critical are noted and only those that are fixed on this release day
@@ -488,6 +488,12 @@ VULNERABILITIES_FIXED=(
 	"CVE-2026-146388;UAF;14-year-old TUN memory read vulnerability"
 
 	# Less popular or under the radar:
+	"CVE-2026-89996;IV;Rejected"
+	"CVE-2026-157697;;"
+	"CVE-2026-157694;;"
+	"CVE-2026-157696;;"
+	"CVE-2026-157695;;"
+
 	"CVE-2026-157692;;"
 	"CVE-2026-157693;;"
 	"CVE-2026-157684;;"
