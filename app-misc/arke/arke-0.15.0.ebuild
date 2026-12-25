@@ -1032,6 +1032,7 @@ CARGO_CRATE_LICENSES="
 	BSD-2
 	CC0-1.0
 	CDLA-Permissive-2.0
+	custom
 	icu
 	ISC
 	FTL
@@ -1054,6 +1055,7 @@ CARGO_CRATE_LICENSES="
 # BZIP2 - cargo_home/gentoo/libbz2-rs-sys-0.2.6/LICENSE
 # CC0-1.0 - cargo_home/gentoo/tiny-keccak-2.0.2/LICENSE
 # CDLA-Permissive-2.0 - cargo_home/gentoo/webpki-roots-1.0.12/LICENSE
+# custom - cargo_home/gentoo/wayland-protocols-plasma-0.3.12/plasma-wayland-protocols/LICENSES/MIT-CMU.txt
 # ISC, MIT - cargo_home/gentoo/minisign-0.7.9/LICENSE
 # icu, Unicode-3.0 - cargo_home/gentoo/zerofrom-derive-0.1.8/LICENSE
 # FTL - cargo_home/gentoo/freetype-sys-0.20.1/freetype2/docs/FTL.TXT
