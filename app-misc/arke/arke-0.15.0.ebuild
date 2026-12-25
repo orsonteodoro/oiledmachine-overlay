@@ -1019,7 +1019,49 @@ HOMEPAGE="
 	https://github.com/Koimsurai/Arke
 "
 CARGO_CRATE_LICENSES="
+	(
+		all-rights-reserved
+		MIT
+	)
+	0BSD
+	Apache-2.0
+	Apache-2.0-with-LLVM-exceptions
+	APSL-2
+	BSD
+	BSD-1
+	BSD-2
+	CC0-1.0
+	CDLA-Permissive-2.0
+	icu
+	ISC
+	FTL
+	GPL-2
+	LGPL-2.1+
+	MIT
+	MIT-0
+	MPL-2.0
+	public-domain
+	Unicode-3.0
+	Unicode-DFS-2016
+	ZLIB
 "
+# all-rights-reserved MIT - cargo_home/gentoo/deflate64-0.1.12/LICENSE
+# all-rights-reserved MIT - cargo_home/gentoo/uds_windows-1.2.1/LICENSE
+# APSL-2 - cargo_home/gentoo/security-framework-3.7.0/THIRD_PARTY
+# BSD - cargo_home/gentoo/tiny-skia-path-0.12.0/LICENSE
+# BSD-1 - cargo_home/gentoo/fiat-crypto-0.3.0/LICENSE-BSD-1
+# BSD-2 - cargo_home/gentoo/arrayref-0.3.9/LICENSE
+# BZIP2 - cargo_home/gentoo/libbz2-rs-sys-0.2.6/LICENSE
+# CC0-1.0 - cargo_home/gentoo/tiny-keccak-2.0.2/LICENSE
+# CDLA-Permissive-2.0 - cargo_home/gentoo/webpki-roots-1.0.12/LICENSE
+# ISC, MIT - cargo_home/gentoo/minisign-0.7.9/LICENSE
+# icu, Unicode-3.0 - cargo_home/gentoo/zerofrom-derive-0.1.8/LICENSE
+# FTL - cargo_home/gentoo/freetype-sys-0.20.1/freetype2/docs/FTL.TXT
+# LGPL-2.1+ - cargo_home/gentoo/wayland-protocols-plasma-0.3.12/plasma-wayland-protocols/LICENSES/LGPL-2.1-or-later.txt
+# GPL-2 - cargo_home/gentoo/freetype-sys-0.20.1/freetype2/docs/GPLv2.TXT
+# public-domain - cargo_home/gentoo/tiff-0.11.3/tests/benches/README.md
+# MPL-2.0 - cargo_home/gentoo/nucleo-0.5.0/LICENSE
+# The distro's MIT license template does not have all rights reserved.
 LICENSE="
 	${CARGO_CRATE_LICENSES}
 	AGPL-3
