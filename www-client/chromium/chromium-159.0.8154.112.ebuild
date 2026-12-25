@@ -248,7 +248,7 @@ PPC64_PATCHSET_PROVIDER=${PPC64_PATCHSET_PROVIDER:-"debian"} # Valid values debi
 
 inherit secure-version
 
-ABSEIL_CPP_SLOT="99999999"
+ABSEIL_CPP_SLOT="20261103"
 ALLOW_MKSNAPSHOT=1 # Ebuild maintainer value.  Setting to a value other than 1 is untested.
 CFI_CAST=0 # Global variable
 CFI_ICALL=0 # Global variable
@@ -2214,7 +2214,7 @@ COMMON_SNAPSHOT_DEPEND="
 	system-abseil-cpp? (
 		dev-cpp/abseil-cpp:=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP}]
 		|| (
-			dev-cpp/abseil-cpp:99999999=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP}]
+			dev-cpp/abseil-cpp:20261103=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP}]
 		)
 	)
 	system-brotli? (
