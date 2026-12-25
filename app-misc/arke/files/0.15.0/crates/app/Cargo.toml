@@ -1,0 +1,137 @@
+[package]
+name = "arke-app"
+description = "Arke: a fast file explorer for Windows (GPUI app and Windows integration)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# The app is a library (`arke_app`) so tests and benchmarks can use it; `arke.exe` is a thin
+# main around it. Doc comments here are prose, not examples: no doctests.
+[lib]
+name = "arke_app"
+path = "src/lib.rs"
+doctest = false
+
+[[bin]]
+name = "arke"
+path = "src/main.rs"
+
+[dependencies]
+arke-core.workspace = true
+arke-lang.workspace = true
+arke-notes.workspace = true
+arke-platform.workspace = true
+arke-remote.workspace = true
+arke-ui.workspace = true
+# The video host's protocol and loop; on Linux its frames' shared memory (#37)
+arke-video.workspace = true
+gpui.workspace = true
+gpui_platform.workspace = true
+flume.workspace = true
+log.workspace = true
+env_logger.workspace = true
+unicode-segmentation.workspace = true
+rust-i18n.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+minisign-verify.workspace = true
+# HWND of the GPUI window, so shell dialogs are owned by it
+raw-window-handle = "0.6"
+image.workspace = true
+# The small pictures kept as workspaces' icons, in their JSON file (`workspace_icon.rs`)
+base64.workspace = true
+parking_lot.workspace = true
+percent-encoding.workspace = true
+thiserror.workspace = true
+# The interface texts (`texts.rs`): unpacked, and looked up as rust-i18n does, which brings it
+flate2.workspace = true
+foldhash = "0.2"
+# The program out of a Linux release tarball (`update.rs`); arke-core has it already
+tar.workspace = true
+
+# GPUI's Linux platform: without a window system it runs headless and opens no window.
+[target.'cfg(target_os = "linux")'.dependencies]
+gpui_platform = { workspace = true, features = ["wayland", "x11"] }
+# The whole-computer search service (`arke --indexd`), as on Windows.
+arke-indexd.workspace = true
+
+# Arke is Windows-only for now; on other targets build.rs stops with a clear message instead of
+# these failing to build (#57).
+[target.'cfg(windows)'.dependencies]
+arke-indexd.workspace = true
+gpui_windows.workspace = true
+windows-core.workspace = true
+
+[target.'cfg(windows)'.dependencies.windows]
+workspace = true
+features = [
+    "Storage",
+    # Cloud sync roots (StorageProviderSyncRootManager)
+    "Storage_Provider",
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    # Always keep on this device / free up space (CfSetPinState)
+    "Win32_Storage_CloudFilters",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_DataExchange",
+    "Win32_System_Environment",
+    "Win32_System_IO",
+    # Crash log: which module faulted
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Kernel",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_System_Pipes",
+    # The uninstaller finds Arke's other processes (EnumProcesses)
+    "Win32_System_ProcessStatus",
+    # The HKEY field in SHELLEXECUTEINFOW, and the folder handler registration (folder_handler.rs)
+    "Win32_System_Registry",
+    "Win32_System_RemoteDesktop",
+    "Win32_System_Threading",
+    "Win32_System_Time",
+    "Win32_System_Variant",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[features]
+# A made-up phone for screenshots and recordings (`demo_phone.rs`); never in a release build.
+demo-devices = ["arke-remote/test-support"]
+
+[build-dependencies]
+embed-resource = "3"
+# Packs the texts for `texts.rs`; the translations are read as `rust_i18n::i18n!` reads them
+flate2.workspace = true
+rust-i18n-support = { version = "4", features = ["codegen"] }
+
+[dev-dependencies]
+rust-i18n-support = { version = "4", features = ["codegen"] }
+tempfile.workspace = true
+# Node ids for accessibility actions in tests; the version gpui uses.
+accesskit = "0.24"
+# Signs test downloads with a throwaway key
+minisign.workspace = true
+zip.workspace = true
+gpui = { workspace = true, features = ["test-support"] }
+arke-core = { workspace = true, features = ["test-support"] }
+arke-platform = { workspace = true, features = ["test-support"] }
+arke-remote = { workspace = true, features = ["test-support"] }
+arke-ui = { workspace = true, features = ["test-support"] }
+# Property tests for layout decisions: fold rules checked over generated widths
+proptest = "1.12"
+
+[lints]
+workspace = true
+
+# `#[implement]` (folder_com.rs, remote_clip.rs) expands to `::windows_core`, which cargo shear
+# can't see in the source.
+[package.metadata.cargo-shear]
+ignored = ["windows-core"]

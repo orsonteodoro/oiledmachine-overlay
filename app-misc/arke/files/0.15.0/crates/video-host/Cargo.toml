@@ -1,0 +1,33 @@
+[package]
+name = "arke-video-host"
+description = "Arke's video host on Linux: plays Quick Look's videos with GStreamer in a process of its own, and reads videos' details and thumbnails for Arke"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# A program of its own, next to `arke`: Arke never links GStreamer, so it starts on systems
+# without it. Packages recommend GStreamer rather than depend on it (packaging/linux/nfpm.yaml).
+[[bin]]
+name = "arke-video-host"
+path = "src/main.rs"
+test = true
+doctest = false
+
+# Linux only; elsewhere the program is a stub. GStreamer 1.14 or newer (the bindings' baseline;
+# AlmaLinux 9 has 1.22). Building needs its development files: packaging/linux/build-deps.sh
+# installs them.
+[target.'cfg(target_os = "linux")'.dependencies]
+arke-video.workspace = true
+gstreamer = "0.25"
+gstreamer-app = "0.25"
+gstreamer-pbutils = "0.25"
+gstreamer-video = "0.25"
+# The thumbnails it writes, as PNG; the image crate Arke already builds
+image.workspace = true
+log.workspace = true
+parking_lot.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

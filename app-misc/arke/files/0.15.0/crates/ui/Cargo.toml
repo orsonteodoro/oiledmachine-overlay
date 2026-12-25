@@ -1,0 +1,44 @@
+[package]
+name = "arke-ui"
+description = "Arke's design system and GPUI widgets: theme, icons, motion, text input, popups"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+arke-core.workspace = true
+gpui.workspace = true
+log.workspace = true
+parking_lot.workspace = true
+raw-window-handle = "0.6"
+serde.workspace = true
+unicode-segmentation.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+# Lets the mouse through a popup that is fading out (Arke's patch, see third_party/README.md)
+gpui_windows.workspace = true
+
+# Popups find the monitors and their work areas themselves (win_popup.rs)
+[target.'cfg(windows)'.dependencies.windows]
+workspace = true
+features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_HiDpi",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+# Popups find the monitors and their work areas, and move and shape their windows (linux_popup.rs)
+[target.'cfg(target_os = "linux")'.dependencies]
+x11rb.workspace = true
+
+[dev-dependencies]
+gpui = { workspace = true, features = ["test-support"] }
+
+[features]
+# Hooks the app's GPUI tests use: fixed monitors for popups, forced motion, recorded frames
+test-support = []
+
+[lints]
+workspace = true

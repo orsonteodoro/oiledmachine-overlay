@@ -1,0 +1,176 @@
+[package]
+name = "arke-platform"
+description = "Arke's operating system layer: what the app asks of the system (file operations, the shell's menus, drives, the Recycle Bin, ...), behind neutral types"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# Doc comments here are prose, not examples: no doctests.
+[lib]
+doctest = false
+
+[dependencies]
+arke-core.workspace = true
+arke-lang.workspace = true
+arke-remote.workspace = true
+flume.workspace = true
+image.workspace = true
+log.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+# The temp folders of `test-support`
+tempfile = { workspace = true, optional = true }
+
+# The C library: local time and disk space (`linux/time.rs`, `linux/mounts.rs`)
+[target.'cfg(target_os = "linux")'.dependencies]
+libc.workspace = true
+# Names and archive entries in the locale's legacy character set (`linux/system.rs`)
+encoding_rs.workspace = true
+# The descriptions of file types in shared-mime-info's XML (`linux/mime.rs`)
+quick-xml.workspace = true
+# SVG icons of the desktop's icon theme (`linux/icons.rs`), with the copy GPUI already draws with
+resvg.workspace = true
+# The session bus: the desktop's settings through the XDG desktop portal (`linux/desktop.rs`)
+zbus.workspace = true
+# The notification area icon (`linux/tray.rs`), on that same zbus
+ksni.workspace = true
+# Arke's windows under X11: moving and restoring them, their stacking order (`linux/x11_windows.rs`)
+x11rb.workspace = true
+# HTTP for update checks and WebDAV places (`linux/http.rs`, `linux/dav.rs`)
+ureq.workspace = true
+# The shared thumbnail cache (`linux/thumbnailer.rs`): its files' names, and the CRC of the text
+# chunks written into its PNGs
+md5.workspace = true
+crc32fast.workspace = true
+
+# Each system's layer is its own module (`windows.rs`, `linux.rs`).
+[target.'cfg(windows)'.dependencies]
+windows-collections.workspace = true
+windows-core.workspace = true
+# Packaged apps' manifests, for which items their context menu commands are for (#278)
+quick-xml.workspace = true
+zip.workspace = true
+
+[target.'cfg(windows)'.dependencies.windows]
+workspace = true
+features = [
+    # The share panel (windows/share.rs)
+    "ApplicationModel_DataTransfer",
+    # PDF previews (Windows.Data.Pdf renders a page into an in-memory stream)
+    "Data_Pdf",
+    # Skip background update downloads on a metered connection (ConnectionCost)
+    "Networking_Connectivity",
+    "Storage",
+    "Storage_Streams",
+    # Blank disc check (IOCTL_CDROM_READ_TOC)
+    "Win32_Devices_Cdrom",
+    # Ejecting drives (SetupAPI, CM_Request_Device_EjectW)
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Foundation",
+    "Win32_Globalization",
+    # Video in Quick Look: the video host's device on Arke's adapter and the textures it shares
+    # (windows/video.rs)
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    # Whether Windows has the text drawing Arke's windows need (IDWriteFactory5)
+    "Win32_Graphics_DirectWrite",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    # Video in Quick Look: Media Foundation's media engine, and the host's 1 ms timer (timeBeginPeriod)
+    "Win32_Media",
+    "Win32_Media_MediaFoundation",
+    # A server's share list (NetShareEnum's buffer is freed with NetApiBufferFree)
+    "Win32_NetworkManagement_NetManagement",
+    "Win32_NetworkManagement_WNet",
+    # Update checks over WinHTTP (system certificates and proxy)
+    "Win32_Networking_WinHttp",
+    "Win32_Networking_WinSock",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    # Saved network credentials go to Windows Credential Manager
+    "Win32_Security_Credentials",
+    # Jump list titles (PKEY_Title)
+    "Win32_Storage_EnhancedStorage",
+    "Win32_Storage_FileSystem",
+    # Always keep on this device / free up space (CfSetPinState)
+    "Win32_Storage_CloudFilters",
+    "Win32_System_Com",
+    # A drop's data object handed to the menu host (CoMarshalInterface, windows/shell_drop.rs)
+    "Win32_System_Com_Marshal",
+    "Win32_System_Com_StructuredStorage",
+    # `--bench index` writes its report to the launching terminal
+    "Win32_System_Console",
+    "Win32_System_DataExchange",
+    "Win32_System_Environment",
+    "Win32_System_IO",
+    "Win32_System_Ioctl",
+    # Crash log: which module faulted
+    "Win32_System_Diagnostics_Debug",
+    # Problem reports and the log: how many threads Arke has (a snapshot of the system's threads)
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Kernel",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_System_Pipes",
+    # Defer index rebuilds in battery saver
+    "Win32_System_Power",
+    # `--bench index` reports the process's working set (GetProcessMemoryInfo)
+    "Win32_System_ProcessStatus",
+    # The HKEY field in SHELLEXECUTEINFOW, and the registry (windows/registry.rs)
+    "Win32_System_Registry",
+    # Which programs hold a file that can't be deleted (Restart Manager)
+    "Win32_System_RestartManager",
+    "Win32_System_RemoteDesktop",
+    # Problem reports: the antivirus products Windows Security lists (IWSCProductList)
+    "Win32_System_SecurityCenter",
+    # Key state flags for the outgoing drag source
+    "Win32_System_SystemServices",
+    "Win32_System_JobObjects",
+    "Win32_System_Threading",
+    "Win32_System_SystemInformation",
+    "Win32_System_Variant",
+    # Drive types (DRIVE_REMOTE, DRIVE_REMOVABLE) for the Send to menu's drives
+    "Win32_System_WindowsProgramming",
+    # Which programs have a folder open (NtQueryInformationFile, FileProcessIdsUsingFileInformation)
+    "Wdk_Storage_FileSystem",
+    # RtlGetVersion, to detect Windows 11 for Mica
+    "Wdk_System_SystemServices",
+    # Launcher command lines and parents for "Open folders in Arke" (NtQueryInformationProcess)
+    "Wdk_System_Threading",
+    # New windows of File Explorer's launcher, for "Open folders in Arke" (SetWinEventHook)
+    "Win32_UI_Accessibility",
+    # System image list (IImageList) for drag images
+    "Win32_UI_Controls",
+    # Problem reports: the monitors' scale and how Arke's window handles scaling (windows/system_report.rs)
+    "Win32_UI_HiDpi",
+    # Re-enable Arke's window if the file dialog process dies while modal (EnableWindow)
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[dev-dependencies]
+tempfile.workspace = true
+# The Recycle Bin usage tests read a fake file system (FakeFs)
+arke-core = { workspace = true, features = ["test-support"] }
+
+# Tests that list a process's threads (the menu host's leftover threads)
+[target.'cfg(windows)'.dev-dependencies.windows]
+workspace = true
+features = ["Win32_System_Diagnostics_ToolHelp"]
+
+[features]
+# What the app's tests use: temp folders under the long temp path, setting a file's times, the
+# helper processes' checks
+test-support = ["dep:tempfile"]
+
+[lints]
+workspace = true

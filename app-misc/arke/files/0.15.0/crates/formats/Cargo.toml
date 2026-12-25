@@ -1,0 +1,22 @@
+[package]
+name = "arke-formats"
+description = "File formats Arke previews and reads text from: Office Open XML, Markdown, EXIF, text encodings, syntax highlighting"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+jiff.workspace = true
+log.workspace = true
+pulldown-cmark.workspace = true
+quick-xml.workspace = true
+thiserror.workspace = true
+zip.workspace = true
+
+[features]
+# Office package fixtures (`office::fixtures`) for the app's tests
+test-support = []
+
+[lints]
+workspace = true

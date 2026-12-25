@@ -1,0 +1,10 @@
+[package]
+name = "arke-lang"
+description = "The one list of the languages Arke is in: what each is called, which system locales it stands for, and how its menus put access keys"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

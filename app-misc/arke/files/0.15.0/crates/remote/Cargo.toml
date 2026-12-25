@@ -1,0 +1,66 @@
+[package]
+name = "arke-remote"
+description = "Remote locations for Arke: SFTP, WebDAV, FTP and phones (WPD) behind the Fs trait"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+arke-core.workspace = true
+log.workspace = true
+parking_lot.workspace = true
+thiserror.workspace = true
+sha2.workspace = true
+rust-i18n.workspace = true
+# GBK names on FTP servers (the same encoding_rs the platform crate has; no new crate in the build)
+encoding_rs.workspace = true
+# SSH/SFTP in pure Rust (Apache-2.0). `ring` instead of the default aws-lc-rs (no C toolchain
+# needed). `rsa` checks the signature of a server that has only an RSA host key (#2465); it brings
+# the rsa crate, whose timing leak (RUSTSEC-2023-0071) is fixed since 0.10.0, the oldest version
+# russh takes. RSA key files are still signed with through ring (`rsa_key.rs`), which comes with
+# russh.
+russh = { version = "0.65", default-features = false, features = ["ring", "flate2", "rsa"] }
+ring = "0.17"
+num-bigint = "0.5"
+russh-sftp = "3"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "sync", "io-util", "macros"] }
+# PROPFIND responses
+roxmltree = "0.21"
+percent-encoding.workspace = true
+jiff.workspace = true
+base64.workspace = true
+flume.workspace = true
+
+[target.'cfg(windows)'.dependencies.windows]
+workspace = true
+features = [
+    "Win32_Devices_PortableDevices",
+    "Win32_Foundation",
+    "Win32_Networking_WinHttp",
+    "Win32_Security_Credentials",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Time",
+    "Win32_System_Variant",
+]
+
+[target.'cfg(windows)'.dependencies]
+windows-core.workspace = true
+
+# `#[implement]` (wpd/bulk.rs) expands to `::windows_core`, which cargo shear can't see in the
+# source.
+[package.metadata.cargo-shear]
+ignored = ["windows-core"]
+
+[features]
+# A local SFTP server for the app's end-to-end tests (`testing`)
+test-support = []
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

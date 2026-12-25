@@ -1,0 +1,22 @@
+[package]
+name = "xtask"
+description = "Arke release tooling: changesets, versioning, packaging and publishing (cargo xtask)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+arke-lang.workspace = true
+arke-notes.workspace = true
+anyhow.workspace = true
+sha2.workspace = true
+minisign.workspace = true
+base64.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true
