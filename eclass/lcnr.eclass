@@ -116,6 +116,7 @@ einfo "Copying third party licenses and copyright notices${message_extension}"
 			-o -iname "MIT*" \
 			-o -iname "ofl.txt" \
 			-o -iname "*notice*" \
+			-o -iname "*third*party*" \
 			-o -iname "*author*" \
 			-o -iname "*CONTRIBUTORS*" \
 			-o -iname "*credits*" \
