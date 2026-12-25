@@ -1201,7 +1201,6 @@ eerror "ARCH:  ${ARCH}"
 src_install() {
 	local app_id="io.github.koimsurai.Arke"
 
-/var/tmp/portage/app-misc/arke-0.15.0/work/Arke-0.15.0/target/x86_64-unknown-linux-gnu/release/arke
 	local arch=$(get_install_arch)
 	local program="target/${arch}-unknown-linux-gnu/release/arke"
 
