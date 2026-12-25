@@ -1175,7 +1175,7 @@ CARGO_CRATE_LICENSES="
 # CDLA-Permissive-2.0 - cargo_home/gentoo/webpki-roots-1.0.12/LICENSE
 # custom - cargo_home/gentoo/wayland-protocols-plasma-0.3.12/plasma-wayland-protocols/LICENSES/MIT-CMU.txt
 # FTL - cargo_home/gentoo/freetype-sys-0.20.1/freetype2/docs/FTL.TXT
-# Unicode-3.0, icu - cargo_home/gentoo/icu_segmenter-2.4.0/LICENSE
+# icu, Unicode-3.0 - cargo_home/gentoo/icu_segmenter-2.4.0/LICENSE
 # GPL-2 - cargo_home/gentoo/self_cell-1.3.0/LICENSE-GPLv2
 # LGPL-2.1+ - cargo_home/gentoo/wayland-protocols-plasma-0.3.12/plasma-wayland-protocols/LICENSES/LGPL-2.1-or-later.txt
 # MPL-2.0 - cargo_home/gentoo/cbindgen-0.29.4/LICENSE
