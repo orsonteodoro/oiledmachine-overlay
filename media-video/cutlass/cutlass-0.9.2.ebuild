@@ -749,10 +749,12 @@ SLOT="0"
 IUSE+="
 ${NON_FREE_CODECS[@]/#/-}
 ${PATENT_STATUS[@]}
-doc ollama wayland X
+doc ollama wayland +X
 ebuild_revision_1
 "
 REQUIRED_USE="
+	!wayland
+	X
 	!patent_status_nonfree? (
 		${NON_FREE_CODECS[@]/#/!}
 	)
@@ -871,4 +873,6 @@ src_install() {
 }
 
 # OILEDMACHINE-OVERLAY-META:  CREATED-EBUILD
-# OILEDMACHINE-OVERLAY-TEST:  FAIL 0.9.2 (interactive), no UI
+# OILEDMACHINE-OVERLAY-TEST:  PASSED 0.9.2 (interactive)
+# Wayland:  failed, no UI
+# X11:  passed
