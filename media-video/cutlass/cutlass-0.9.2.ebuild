@@ -876,7 +876,21 @@ src_install() {
 	lcnr_install_files
 }
 
+pkg_postinst() {
+	xdg_pkg_postinst
+	if use wayland ; then
+ewarn
+ewarn "You will need to enable XWayland support for your Wayland compositors"
+ewarn "for ${PN} to display the UI."
+ewarn
+	fi
+	if has_version "gui-wm/hyprland" ; then
+ewarn "You need to gui-wm/hyprland[X] for ${PN} to display the UI."
+	fi
+}
+
 # OILEDMACHINE-OVERLAY-META:  CREATED-EBUILD
 # OILEDMACHINE-OVERLAY-TEST:  PASSED 0.9.2 (interactive)
-# Wayland:  failed, no UI
+# Wayland (pure):  failed, no UI
+# XWayland:  passed
 # X11:  passed
