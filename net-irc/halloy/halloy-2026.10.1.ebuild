@@ -1274,17 +1274,30 @@ src_prepare() {
 src_configure() {
 	chkl_check_many_timestamps
 	export CARGO_TERM_VERBOSE="true"
-	cflags-hardened_append							# For *-sys crates
-	rustflags-hardened_append						# For CET/Retpoline, int overflow mitigation
 
 	if ! use cpu_flags_x86_sse4_1 ; then
-		if use amd64 ; then
-			filter-flags "-march=*"
-			append-cflags "-march=x86-64" "-mno-sse4.1" "-mno-sse4.2" "-mno-avx"
-			append-cxxflags "-march=x86-64" "-mno-sse4.1" "-mno-sse4.2" "-mno-avx"
-			RUSTFLAGS+=" -C target-cpu=x86-64 -C target-feature=-sse4.1,-sse4.2,-avx,-avx2"
+		if use amd64 || use x86 ; then
+#
+# These are AI suggested fix/suggestions/analysis:
+#
+# To get the backtrace of illegal instruction:
+# gdb -ex "run" -ex "bt" -ex "x/i \$pc" -batch /usr/bin/halloy
+#
+# There is a bug in the chacha20 crate for pre SSE4.1 which calls SSE4.1
+# intrinsic core::arch::x86_64::_mm_extract_epi32 behind sse2 gate.
+# When it calls _mm_extract_epi32 it calls extractps which triggers the illegal
+# instruction (SIGILL).  It has been fixed with the --cfg chacha20_backend="soft"
+# flag.
+#
+			RUSTFLAGS+=" --cfg chacha20_backend=\"soft\""
+einfo "CFLAGS:  ${CFLAGS}"
+einfo "CXXFLAGS:  ${CXXFLAGS}"
+einfo "RUSTFLAGS:  ${RUSTFLAGS}"
 		fi
 	fi
+
+	cflags-hardened_append							# For *-sys crates
+	rustflags-hardened_append						# For CET/Retpoline, int overflow mitigation
 
 	export RUSTFLAGS
 
@@ -1326,4 +1339,4 @@ src_install() {
 }
 
 # OILEDMACHINE-OVERLAY-META:  INDEPENDENTLY-CREATED-EBUILD
-# OILEDMACHINE-OVERLAY-TEST:  FAIL (illegal instruction)
+# OILEDMACHINE-OVERLAY-TEST:  PASSED 2026.10.1 (20261226)
