@@ -1,0 +1,1308 @@
+# Copyright 2024-2026 Orson Teodoro <orsonteodoro@hotmail.com>
+# Copyright 1999-2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+# U26
+
+# This file used AI suggestions.
+# Use upstream's Cargo.toml, Cargo.lock.  Do not delete Cargo.toml and update it.
+
+MY_PN="${PN}"
+MY_P="${MY_PN}-${PV}"
+
+inherit secure-version
+
+CARGO_LOCK_CHECKSUM="e94da9825c5a32ea721d2d85a13632e0c503601c7c13b70218cca9eb894030a5a71dff2c2b239b620ea94bba7b09e2b5c5c22d612714b14aea7b21667b9b4461"
+CFLAGS_HARDENED_USE_CASES="security-critical sensitive-data untrusted-data"
+RUST_MAX_VER="${RUST_LLVM_LIVE_PV}"
+RUST_MIN_VER="${RUST_LLVM_LIVE_PV}"
+RUST_PV="${RUST_MAX_VER}"
+RUSTFLAGS_HARDENED_USE_CASES="security-critical sensitive-data untrusted-data"
+
+COSMIC_TEXT_COMMIT="f959ab5f753a911ce3c3649c22494b07da5d5340"
+CRYOGLYPH_COMMIT="b4576782d7c22ecef973d32cf5b18881ad14fe89"
+ICED_COMMIT="138b1d0ddc86e108f7d4f25765afca126a8dc166"
+WINIT_COMMIT="05b8ff17a06562f0a10bb46e6eaacbe2a95cb5ed"
+
+declare -A GIT_CRATES=(
+[cosmic-text]="https://github.com/squidowl/cosmic-text;f959ab5f753a911ce3c3649c22494b07da5d5340;cosmic-text-%commit%" # 0.19.0
+[cryoglyph]="https://github.com/iced-rs/cryoglyph;b4576782d7c22ecef973d32cf5b18881ad14fe89;cryoglyph-%commit%" # 0.1.0
+[dpi]="https://github.com/iced-rs/winit;05b8ff17a06562f0a10bb46e6eaacbe2a95cb5ed;winit-%commit%/dpi" # 0.1.1
+[iced]="https://github.com/squidowl/iced;138b1d0ddc86e108f7d4f25765afca126a8dc166;iced-%commit%" # 0.15.0-dev
+[iced_beacon]="https://github.com/squidowl/iced;138b1d0ddc86e108f7d4f25765afca126a8dc166;iced-%commit%/beacon" # 0.15.0-dev
+[iced_core]="https://github.com/squidowl/iced;138b1d0ddc86e108f7d4f25765afca126a8dc166;iced-%commit%/core" # 0.15.0-dev
+[iced_debug]="https://github.com/squidowl/iced;138b1d0ddc86e108f7d4f25765afca126a8dc166;iced-%commit%/debug" # 0.15.0-dev
+[iced_devtools]="https://github.com/squidowl/iced;138b1d0ddc86e108f7d4f25765afca126a8dc166;iced-%commit%/devtools" # 0.15.0-dev
+[iced_futures]="https://github.com/squidowl/iced;138b1d0ddc86e108f7d4f25765afca126a8dc166;iced-%commit%/futures" # 0.15.0-dev
+[iced_graphics]="https://github.com/squidowl/iced;138b1d0ddc86e108f7d4f25765afca126a8dc166;iced-%commit%/graphics" # 0.15.0-dev
+[iced_highlighter]="https://github.com/squidowl/iced;138b1d0ddc86e108f7d4f25765afca126a8dc166;iced-%commit%/highlighter" # 0.15.0-dev
+[iced_program]="https://github.com/squidowl/iced;138b1d0ddc86e108f7d4f25765afca126a8dc166;iced-%commit%/program" # 0.15.0-dev
+[iced_renderer]="https://github.com/squidowl/iced;138b1d0ddc86e108f7d4f25765afca126a8dc166;iced-%commit%/renderer" # 0.15.0-dev
+[iced_runtime]="https://github.com/squidowl/iced;138b1d0ddc86e108f7d4f25765afca126a8dc166;iced-%commit%/runtime" # 0.15.0-dev
+[iced_tiny_skia]="https://github.com/squidowl/iced;138b1d0ddc86e108f7d4f25765afca126a8dc166;iced-%commit%/tiny_skia" # 0.15.0-dev
+[iced_wgpu]="https://github.com/squidowl/iced;138b1d0ddc86e108f7d4f25765afca126a8dc166;iced-%commit%/wgpu" # 0.15.0-dev
+[iced_widget]="https://github.com/squidowl/iced;138b1d0ddc86e108f7d4f25765afca126a8dc166;iced-%commit%/widget" # 0.15.0-dev
+[iced_winit]="https://github.com/squidowl/iced;138b1d0ddc86e108f7d4f25765afca126a8dc166;iced-%commit%/winit" # 0.15.0-dev
+[winit]="https://github.com/iced-rs/winit;05b8ff17a06562f0a10bb46e6eaacbe2a95cb5ed;winit-%commit%" # 0.30.8
+)
+
+DISABLED_CRATES="
+halloy-0.1.0
+irc_proto-0.1.0
+"
+
+# From "./convert-cargo-lock.sh 2026.10.1 2026.10.1"
+# Manually remove irc-0.1.0
+CRATES="
+ab_glyph-0.2.32
+ab_glyph_rasterizer-0.1.10
+adler2-2.0.1
+aes-0.8.4
+aes-0.9.3
+ahash-0.8.12
+aho-corasick-1.1.4
+aligned-0.4.3
+aligned-vec-0.6.4
+allocator-api2-0.2.21
+alsa-0.11.0
+alsa-sys-0.4.0
+amplify-4.9.0
+amplify_derive-4.0.1
+amplify_num-0.5.3
+amplify_syn-2.0.1
+android-activity-0.6.1
+android-build-0.1.4
+android-properties-0.2.2
+android_system_properties-0.1.5
+any_ascii-0.3.3
+anyhow-1.0.104
+apple-native-keyring-store-1.0.2
+approx-0.5.1
+arbitrary-1.4.2
+arboard-3.6.1
+arg_enum_proc_macro-0.3.4
+arrayref-0.3.9
+arrayvec-0.7.8
+arti-client-0.48.0
+ascii-1.1.0
+ash-0.38.0+1.3.281
+asn1-rs-0.7.1
+asn1-rs-derive-0.6.0
+asn1-rs-impl-0.2.0
+as-raw-xcb-connection-1.0.1
+as-slice-0.2.1
+async-broadcast-0.7.2
+async-channel-2.5.0
+async-compression-0.4.52
+async-executor-1.14.0
+async_executors-0.7.0
+asynchronous-codec-0.7.0
+async-http-proxy-1.2.5
+async-io-2.6.0
+async-lock-3.4.2
+async-process-2.5.0
+async-recursion-1.1.1
+async-signal-0.2.14
+async-task-4.7.1
+async-trait-0.1.92
+atomic-0.5.3
+atomic-0.6.1
+atomic-waker-1.1.2
+autocfg-1.5.0
+av1-grain-0.2.5
+avif-serialize-0.8.8
+av-scenechange-0.14.1
+aws-lc-rs-1.19.0
+aws-lc-sys-0.47.0
+base16ct-0.2.0
+base64-0.13.1
+base64-0.22.1
+base64-0.23.1
+base64ct-1.8.3
+bincode-1.3.3
+bincode-2.0.1
+bit_field-0.10.3
+bitflags-1.3.2
+bitflags-2.11.0
+bit-set-0.8.0
+bit-set-0.9.1
+bitstream-io-4.10.0
+bit-vec-0.8.0
+bit-vec-0.9.1
+bitvec-1.1.1
+blanket-0.3.0
+block2-0.5.1
+block2-0.6.2
+block-buffer-0.10.4
+block-buffer-0.12.0
+blocking-1.6.2
+block-padding-0.3.3
+bs58-0.5.1
+bstr-1.12.1
+built-0.8.0
+bumpalo-3.20.2
+by_address-1.2.1
+bytemuck-1.25.0
+bytemuck_derive-1.10.2
+byteorder-1.5.0
+byteorder-lite-0.1.0
+bytes-1.12.1
+bytesize-2.7.0
+calendrical_calculations-0.2.4
+calloop-0.13.0
+calloop-wayland-source-0.3.0
+caret-0.11.0
+cbc-0.1.2
+cc-1.2.58
+cfb-0.14.0
+cfg_aliases-0.2.1
+cfg-if-1.0.5
+chacha20-0.10.0
+chrono-0.4.45
+cipher-0.4.4
+cipher-0.5.2
+clipboard-win-5.4.1
+cmake-0.1.58
+cmov-0.5.4
+coarsetime-0.1.38
+codespan-reporting-0.13.1
+color_quant-1.1.0
+combine-4.6.7
+compression-codecs-0.4.47
+compression-core-0.4.34
+concurrent-queue-2.5.0
+const_format-0.2.37
+const_format_proc_macros-0.2.37
+const-oid-0.10.2
+const-oid-0.9.6
+convert_case-0.10.0
+cookie-factory-0.3.3
+coreaudio-rs-0.14.2
+core-foundation-0.10.1
+core-foundation-0.9.4
+core-foundation-sys-0.8.7
+core-graphics-0.23.2
+core-graphics-types-0.1.3
+core_maths-0.1.1
+cpal-0.18.2
+cpubits-0.1.1
+cpufeatures-0.2.17
+cpufeatures-0.3.0
+crc32fast-1.5.0
+crossbeam-deque-0.8.6
+crossbeam-epoch-0.9.20
+crossbeam-queue-0.3.12
+crossbeam-utils-0.8.21
+crunchy-0.2.4
+crypto-bigint-0.5.5
+crypto-common-0.1.7
+crypto-common-0.2.2
+ctor-lite-0.1.2
+ctr-0.10.1
+ctutils-0.4.5
+cursor-icon-1.2.0
+curve25519-dalek-5.1.0
+curve25519-dalek-derive-0.1.1
+darling-0.14.4
+darling-0.21.3
+darling-0.24.1
+darling_core-0.14.4
+darling_core-0.21.3
+darling_core-0.24.1
+darling_macro-0.14.4
+darling_macro-0.21.3
+darling_macro-0.24.1
+dasp_sample-0.11.0
+data-0.1.0
+data-encoding-2.11.1
+data-url-0.3.2
+der-0.7.10
+der-0.8.3
+deranged-0.5.8
+derive_builder_core_fork_arti-0.11.2
+derive_builder_fork_arti-0.11.2
+derive_builder_macro_fork_arti-0.11.2
+derive-deftly-1.14.0
+derive-deftly-macros-1.14.0
+derive_more-2.1.1
+derive_more-impl-2.1.1
+der-parser-10.0.0
+digest-0.10.7
+digest-0.11.3
+directories-6.0.0
+dirs-6.0.0
+dirs-7.0.0
+dirs-sys-0.5.0
+dispatch-0.2.0
+dispatch2-0.3.1
+displaydoc-0.2.5
+display-info-0.5.10
+dlib-0.5.3
+document-features-0.2.12
+downcast-rs-1.2.1
+downcast-rs-2.0.2
+dunce-1.0.5
+dyn-clone-1.0.20
+ecdsa-0.16.9
+ed25519-3.0.0
+ed25519-dalek-3.0.0
+educe-0.4.23
+either-1.15.0
+elliptic-curve-0.13.8
+embed-resource-2.5.2
+embed-resource-3.0.12
+emojis-0.9.1
+encoding_rs-0.8.35
+endi-1.1.1
+enum_dispatch-0.3.13
+enumflags2-0.7.12
+enumflags2_derive-0.7.12
+enum-ordinalize-3.1.15
+enumset-1.1.15
+enumset_derive-0.15.1
+equator-0.4.2
+equator-macro-0.4.2
+equivalent-1.0.3
+erased-serde-0.4.10
+errno-0.3.14
+error-code-3.3.2
+etagere-0.2.15
+euclid-0.22.14
+event-listener-5.4.2
+event-listener-strategy-0.5.4
+exr-1.74.0
+extend-1.2.0
+extended-0.1.0
+fallible-iterator-0.3.0
+fallible-streaming-iterator-0.1.9
+fancy-regex-0.16.2
+fancy-regex-0.20.0
+fastrand-2.3.0
+fast-socks5-1.0.0
+fax-0.2.6
+fax_derive-0.2.0
+fdeflate-0.3.7
+fern-0.7.1
+ff-0.13.1
+fiat-crypto-0.3.0
+figment-0.10.19
+filetime-0.2.27
+find-msvc-tools-0.1.9
+fixedbitset-0.5.7
+fixed_decimal-0.7.3
+flate2-1.1.10
+float-cmp-0.9.0
+fluid-let-1.0.0
+fnv-1.0.7
+foldhash-0.1.5
+foldhash-0.2.0
+fontconfig-parser-0.5.8
+fontdb-0.24.0
+font-types-0.11.1
+foreign-types-0.5.0
+foreign-types-macros-0.2.3
+foreign-types-shared-0.3.1
+form_urlencoded-1.2.2
+fs_extra-1.3.0
+fslock-guard-0.9.0
+fs-mistrust-0.16.1
+funty-2.0.0
+futures-0.3.34
+futures-channel-0.3.34
+futures-core-0.3.34
+futures-executor-0.3.34
+futures-io-0.3.34
+futures-lite-2.6.1
+futures-macro-0.3.34
+futures-rustls-0.26.0
+futures-sink-0.3.34
+futures-task-0.3.34
+futures-util-0.3.34
+generic-array-0.14.7
+gethostname-1.1.0
+getrandom-0.2.17
+getrandom-0.3.4
+getrandom-0.4.3
+getset-0.1.7
+gif-0.14.2
+glam-0.33.2
+gl_generator-0.14.0
+glob-match-0.2.1
+glow-0.17.0
+glutin_wgl_sys-0.6.1
+gpu-allocator-0.28.0
+gpu-descriptor-0.3.2
+gpu-descriptor-types-0.2.0
+group-0.13.0
+guillotiere-0.6.2
+h2-0.4.16
+half-2.7.1
+harfrust-0.5.2
+hashbrown-0.12.3
+hashbrown-0.15.5
+hashbrown-0.16.1
+hashbrown-0.17.1
+hashlink-0.12.2
+heck-0.5.0
+hermit-abi-0.5.2
+hex-0.4.3
+hexf-parse-0.2.1
+hkdf-0.12.4
+hkdf-0.13.0
+hmac-0.12.1
+hmac-0.13.0
+hostname-validator-1.1.1
+html-escape-0.3.0
+http-1.5.0
+httparse-1.10.1
+http-body-1.0.1
+http-body-util-0.1.3
+httpdate-1.0.3
+humantime-2.4.0
+humantime-serde-1.1.1
+hybrid-array-0.4.10
+hyper-1.9.0
+hyper-rustls-0.27.7
+hyper-util-0.1.20
+iana-time-zone-0.1.65
+iana-time-zone-haiku-0.1.2
+icu_calendar-2.4.0
+icu_calendar_data-2.4.0
+icu_collections-2.4.0
+icu_datetime-2.4.0
+icu_datetime_data-2.4.0
+icu_decimal-2.4.0
+icu_decimal_data-2.4.0
+icu_locale-2.4.0
+icu_locale_core-2.4.0
+icu_locale_data-2.4.0
+icu_locale_fallback-2.4.0
+icu_locale_fallback_data-2.4.0
+icu_normalizer-2.4.0
+icu_normalizer_data-2.4.0
+icu_pattern-0.5.1
+icu_plurals-2.4.0
+icu_plurals_data-2.4.0
+icu_properties-2.4.0
+icu_properties_data-2.4.0
+icu_provider-2.4.0
+icu_time-2.4.0
+icu_time_data-2.4.0
+ident_case-1.0.1
+idna-1.1.0
+idna_adapter-1.2.1
+image-0.25.10
+imagesize-0.13.0
+image-webp-0.2.4
+imara-diff-0.2.0
+imgref-1.12.0
+indexmap-1.9.3
+indexmap-2.14.2
+infer-0.22.0
+inotify-0.11.1
+inotify-sys-0.1.5
+inout-0.1.4
+inout-0.2.5
+interpolate_name-0.2.4
+interprocess-1.2.1
+intmap-0.7.1
+inventory-0.3.25
+ipc-0.1.0
+ipnet-2.12.0
+iprange-0.6.7
+iri-string-0.7.12
+is-docker-0.2.0
+is-wsl-0.4.0
+itertools-0.14.0
+itertools-0.15.0
+itoa-1.0.18
+ixdtf-0.6.7
+jiff-0.2.41
+jiff-core-0.1.4
+jiff-icu-0.2.4
+jiff-static-0.2.41
+jiff-tzdb-0.1.9
+jiff-tzdb-platform-0.1.3
+jni-0.22.4
+jni-macros-0.22.4
+jni-sys-0.3.1
+jni-sys-0.4.1
+jni-sys-macros-0.4.1
+jobserver-0.1.34
+js-sys-0.3.85
+kamadak-exif-0.6.1
+keccak-0.2.2
+keyring-core-1.0.1
+khronos_api-3.1.0
+khronos-egl-6.0.0
+konst-0.2.20
+konst_macro_rules-0.2.19
+kqueue-1.1.1
+kqueue-sys-1.0.4
+kurbo-0.10.4
+kurbo-0.11.3
+lazy_static-1.5.0
+lebe-0.5.3
+libc-0.2.191
+libfuzzer-sys-0.4.12
+libloading-0.8.9
+liblzma-0.4.9
+liblzma-sys-0.4.9
+libm-0.2.16
+libredox-0.1.15
+libsqlite3-sys-0.38.2
+lilt-0.8.1
+linebender_resource_handle-0.1.1
+linux-raw-sys-0.12.1
+linux-raw-sys-0.4.15
+litemap-0.8.2
+litrs-1.0.0
+lock_api-0.4.14
+log-0.4.35
+loop9-0.1.5
+lru-0.16.3
+mach2-0.6.0
+mac-notification-sys-0.6.15
+maybe-rayon-0.1.1
+memchr-2.8.0
+memmap2-0.9.12
+memoffset-0.9.1
+mime-0.3.17
+mime_guess-2.0.5
+minimal-lexical-0.2.1
+miniz_oxide-0.8.9
+miniz_oxide-0.9.1
+mio-1.2.0
+moxcms-0.8.1
+mundy-0.2.3
+mutate_once-0.1.2
+naga-29.0.3
+ndk-0.9.0
+ndk-context-0.1.1
+ndk-sys-0.6.0+11769913
+netwatcher-0.8.0
+new_debug_unreachable-1.0.6
+nix-0.31.3
+nom-7.1.3
+nom-8.0.0
+nonany-0.3.0
+noop_proc_macro-0.3.0
+no_std_io2-0.9.3
+notify-8.2.0
+notify-rust-4.18.2
+notify-types-2.1.0
+ntapi-0.4.3
+nucleo-matcher-0.3.1
+num-0.4.3
+num-bigint-0.4.6
+num-bigint-dig-0.8.6
+num-complex-0.4.6
+num-conv-0.2.2
+num-derive-0.4.2
+num_enum-0.7.6
+num_enum_derive-0.7.6
+num-integer-0.1.46
+num-iter-0.1.45
+num-rational-0.4.2
+num-traits-0.2.19
+objc2-0.5.2
+objc2-0.6.5
+objc2-app-kit-0.2.2
+objc2-app-kit-0.3.2
+objc2-audio-toolbox-0.3.2
+objc2-avf-audio-0.3.2
+objc2-cloud-kit-0.2.2
+objc2-cloud-kit-0.3.2
+objc2-contacts-0.2.2
+objc2-core-audio-0.3.2
+objc2-core-audio-types-0.3.2
+objc2-core-data-0.2.2
+objc2-core-data-0.3.2
+objc2-core-foundation-0.3.2
+objc2-core-graphics-0.3.2
+objc2-core-image-0.2.2
+objc2-core-image-0.3.2
+objc2-core-location-0.2.2
+objc2-core-text-0.3.2
+objc2-core-video-0.3.2
+objc2-encode-4.1.0
+objc2-foundation-0.2.2
+objc2-foundation-0.3.2
+objc2-io-kit-0.3.2
+objc2-io-surface-0.3.2
+objc2-link-presentation-0.2.2
+objc2-metal-0.2.2
+objc2-metal-0.3.2
+objc2-quartz-core-0.2.2
+objc2-quartz-core-0.3.2
+objc2-symbols-0.2.2
+objc2-ui-kit-0.2.2
+objc2-uniform-type-identifiers-0.2.2
+objc2-uniform-type-identifiers-0.3.2
+objc2-user-notifications-0.2.2
+objc-sys-0.3.5
+once_cell-1.21.4
+oneshot-fused-workaround-0.8.0
+open-5.4.5
+openssl-probe-0.2.1
+option-ext-0.2.0
+orbclient-0.3.51
+ordered-float-2.10.1
+ordered-float-5.3.0
+ordered-stream-0.2.0
+os_pipe-1.2.3
+os_str_bytes-6.6.1
+owned_ttf_parser-0.25.1
+p256-0.13.2
+p384-0.13.1
+p521-0.13.3
+palette-0.7.7
+palette_derive-0.7.7
+palette_math-0.7.7
+parking-2.2.1
+parking_lot-0.12.5
+parking_lot_core-0.9.12
+paste-1.0.15
+pastey-0.1.1
+pem-rfc7468-0.7.0
+percent-encoding-2.3.2
+petgraph-0.8.3
+phf-0.13.1
+phf-0.14.0
+phf_generator-0.14.0
+phf_macros-0.14.0
+phf_shared-0.13.1
+phf_shared-0.14.0
+pico-args-0.5.0
+pin-project-1.1.11
+pin-project-internal-1.1.11
+pin-project-lite-0.2.17
+pin-utils-0.1.0
+piper-0.2.5
+pkcs1-0.7.5
+pkcs8-0.10.2
+pkcs8-0.11.0
+pkg-config-0.3.32
+plain-0.2.3
+png-0.17.16
+png-0.18.1
+polling-3.11.0
+pollster-1.0.1
+polyval-0.7.3
+portable-atomic-1.13.1
+portable-atomic-util-0.2.6
+postage-0.5.0
+potential_utf-0.1.5
+powerfmt-0.2.0
+ppv-lite86-0.2.21
+presser-0.3.1
+primeorder-0.13.6
+proc-macro2-1.0.106
+proc-macro-crate-3.5.0
+profiling-1.0.17
+profiling-procmacros-1.0.17
+pwd-grp-1.0.2
+pxfm-0.1.28
+qoi-0.4.1
+quick-error-2.0.1
+quick-xml-0.30.0
+quick-xml-0.39.2
+quote-1.0.45
+radium-0.7.0
+rand-0.10.3
+rand-0.8.5
+rand-0.9.4
+rand_chacha-0.10.0
+rand_chacha-0.3.1
+rand_chacha-0.9.0
+rand_core-0.10.1
+rand_core-0.6.4
+rand_core-0.9.5
+rand_distr-0.6.0
+rand_jitter-0.6.1
+range-alloc-0.1.5
+rangemap-1.8.0
+rav1e-0.8.1
+ravif-0.13.0
+raw-window-handle-0.6.2
+raw-window-metal-1.1.0
+rayon-1.11.0
+rayon-core-1.13.0
+rdrand-0.9.0
+read-fonts-0.37.0
+redox_syscall-0.4.1
+redox_syscall-0.5.18
+redox_syscall-0.7.3
+redox_users-0.5.2
+ref-cast-1.0.25
+ref-cast-impl-1.0.25
+r-efi-5.3.0
+r-efi-6.0.0
+regex-1.12.3
+regex-automata-0.4.16
+regex-syntax-0.8.10
+renderdoc-sys-1.1.0
+reqwest-0.13.5
+reseeding_rng-0.10.7
+resvg-0.45.1
+retry-error-0.14.0
+rfc6979-0.4.0
+rfd-0.18.0
+rgb-0.8.53
+ring-0.17.14
+rodio-0.23.0
+roxmltree-0.20.0
+rsa-0.9.10
+rsqlite-vfs-0.1.0
+rtrb-0.3.5
+rusqlite-0.40.2
+rustc-hash-1.1.0
+rustc-hash-2.1.2
+rustc_version-0.4.1
+rusticata-macros-4.1.0
+rustix-0.38.44
+rustix-1.1.4
+rustls-0.23.48
+rustls-native-certs-0.8.4
+rustls-pki-types-1.15.1
+rustls-platform-verifier-0.7.1
+rustls-platform-verifier-android-0.2.0
+rustls-webpki-0.103.16
+rustversion-1.0.22
+safelog-0.10.1
+same-file-1.0.6
+sanitize-filename-0.6.0
+saturating-time-0.6.0
+schannel-0.1.29
+schemars-0.9.0
+schemars-1.2.1
+scoped-tls-1.0.1
+scopeguard-1.2.0
+sctk-adwaita-0.10.1
+seahash-4.1.0
+sec1-0.7.3
+secret-service-5.1.0
+security-framework-3.7.0
+security-framework-sys-2.17.0
+self_cell-1.2.2
+semver-1.0.27
+serde-1.0.229
+serde_core-1.0.229
+serde_derive-1.0.229
+serde_ignored-0.1.14
+serde_json-1.0.157
+serde_repr-0.1.20
+serde_spanned-0.6.9
+serde_spanned-1.1.3
+serde_test-1.0.177
+serde-untagged-0.1.9
+serde-value-0.7.0
+serde_with-3.24.0
+serde_with_macros-3.24.0
+sha1-0.11.0
+sha2-0.10.9
+sha2-0.11.1
+sha3-0.12.0
+shake-0.1.0
+shellexpand-3.1.2
+shlex-1.3.0
+signal-hook-0.4.6
+signal-hook-registry-1.4.8
+signature-2.2.0
+signature-3.0.0
+simd-adler32-0.3.9
+simd_cesu8-1.1.1
+simd_helpers-0.1.0
+simdutf8-0.1.5
+simplecss-0.2.2
+siphasher-1.0.2
+skrifa-0.40.0
+slab-0.4.12
+slotmap-1.1.1
+slotmap-careful-0.9.0
+smallvec-1.16.5
+smithay-client-toolkit-0.19.2
+smithay-client-toolkit-0.20.0
+smol_str-0.2.2
+smol_str-0.3.6
+socket2-0.5.10
+socket2-0.6.5
+softbuffer-0.4.8
+spin-0.9.8
+spinning-0.1.0
+spirv-0.4.0+sdk-1.4.341.0
+spki-0.7.3
+spki-0.8.1
+sponge-cursor-0.1.0
+sqlite-wasm-rs-0.5.2
+ssh-cipher-fork-arti-0.2.0
+ssh-encoding-fork-arti-0.2.0
+ssh-key-fork-arti-0.6.7
+stable_deref_trait-1.2.1
+static_assertions-1.1.0
+strict-num-0.1.1
+strobe-rs-0.13.0
+strsim-0.10.0
+strsim-0.11.1
+strum-0.28.0
+strum_macros-0.28.0
+subtle-2.6.1
+svg_fmt-0.4.5
+svgtypes-0.15.3
+swash-0.2.7
+symphonia-0.5.5
+symphonia-bundle-flac-0.5.5
+symphonia-bundle-mp3-0.5.5
+symphonia-codec-aac-0.5.5
+symphonia-codec-pcm-0.5.5
+symphonia-codec-vorbis-0.5.5
+symphonia-core-0.5.5
+symphonia-format-isomp4-0.5.5
+symphonia-format-ogg-0.5.5
+symphonia-format-riff-0.5.5
+symphonia-metadata-0.5.5
+symphonia-utils-xiph-0.5.5
+syn-1.0.109
+syn-2.0.117
+syn-3.0.3
+sync_wrapper-1.0.2
+synstructure-0.13.2
+synstructure-0.14.0
+syntect-5.3.0
+sysinfo-0.33.1
+sysinfo-0.38.4
+sys-locale-0.3.2
+system-configuration-0.7.0
+system-configuration-sys-0.6.0
+tap-1.0.1
+tauri-winrt-notification-0.8.1
+tempfile-3.27.0
+termcolor-1.4.1
+thiserror-1.0.69
+thiserror-2.0.21
+thiserror-impl-1.0.69
+thiserror-impl-2.0.21
+tiff-0.11.3
+time-0.3.55
+time-core-0.1.9
+time-macros-0.2.32
+tiny-skia-0.11.4
+tiny-skia-path-0.11.4
+tinystr-0.8.5
+tinyvec-1.11.0
+tinyvec_macros-0.1.1
+tiny-xlib-0.2.4
+tokio-1.54.1
+tokio-macros-2.7.0
+tokio-rustls-0.26.6
+tokio-stream-0.1.19
+tokio-tungstenite-0.30.0
+tokio-util-0.7.20
+to_method-1.1.0
+toml-0.8.23
+toml-1.2.1+spec-1.1.0
+toml_datetime-0.6.11
+toml_datetime-1.1.3+spec-1.1.0
+toml_edit-0.22.27
+toml_edit-0.25.9+spec-1.1.0
+toml_parser-1.1.5+spec-1.1.0
+toml_write-0.1.2
+toml_writer-1.2.0+spec-1.1.0
+tor-async-utils-0.48.0
+tor-basic-utils-0.48.0
+tor-bytes-0.48.0
+tor-cell-0.48.0
+tor-cert-0.48.0
+tor-chanmgr-0.48.0
+tor-checkable-0.48.0
+tor-circmgr-0.48.0
+tor-config-0.48.0
+tor-config-path-0.48.0
+tor-consdiff-0.48.0
+tor-dirclient-0.48.0
+tor-dircommon-0.48.0
+tor-dirmgr-0.48.0
+tor-error-0.48.0
+tor-general-addr-0.48.0
+tor-guardmgr-0.48.0
+tor-hsclient-0.48.0
+tor-hscrypto-0.48.0
+tor-key-forge-0.48.0
+tor-keymgr-0.48.0
+tor-linkspec-0.48.0
+tor-llcrypto-0.48.0
+tor-log-ratelim-0.48.0
+tor-memquota-0.48.0
+tor-memquota-cost-0.48.0
+tor-netdir-0.48.0
+tor-netdoc-0.48.0
+tor-persist-0.48.0
+tor-proto-0.48.0
+tor-protover-0.48.0
+tor-relay-selection-0.48.0
+tor-rtcompat-0.48.0
+tor-socksproto-0.48.0
+tor-units-0.48.0
+tower-0.5.3
+tower-http-0.6.8
+tower-layer-0.3.3
+tower-service-0.3.3
+tracing-0.1.44
+tracing-attributes-0.1.31
+tracing-core-0.1.36
+tree_magic_mini-3.2.2
+try-lock-0.2.5
+ttf-parser-0.25.1
+tungstenite-0.30.0
+two-face-0.5.2+bat-0.26.1
+typed-index-collections-3.5.0
+typeid-1.0.3
+typenum-1.20.1
+uds_windows-1.2.1
+uncased-0.9.10
+unicase-2.9.0
+unicode-bidi-0.3.18
+unicode-ident-1.0.24
+unicode-linebreak-0.1.5
+unicode-normalization-0.1.25
+unicode-properties-0.1.4
+unicode-script-0.5.8
+unicode-security-0.1.2
+unicode-segmentation-1.13.3
+unicode-width-0.2.2
+unicode-xid-0.2.6
+universal-hash-0.6.1
+untrusted-0.9.0
+unty-0.0.4
+uptime_lib-0.3.1
+url-2.5.8
+usvg-0.45.1
+utf8_iter-1.0.4
+uuid-1.29.0
+vcpkg-0.2.15
+version_check-0.9.5
+version-compare-0.2.1
+v_frame-0.3.9
+visibility-0.1.1
+void-1.0.2
+vswhom-0.1.0
+vswhom-sys-0.1.3
+walkdir-2.5.0
+want-0.3.1
+wasi-0.11.1+wasi-snapshot-preview1
+wasip2-1.0.2+wasi-0.2.9
+wasix-0.13.1
+wasm-bindgen-0.2.108
+wasm-bindgen-futures-0.4.58
+wasm-bindgen-macro-0.2.108
+wasm-bindgen-macro-support-0.2.108
+wasm-bindgen-shared-0.2.108
+wasm-streams-0.5.0
+wasmtimer-0.4.3
+wayland-backend-0.3.15
+wayland-client-0.31.14
+wayland-csd-frame-0.3.0
+wayland-cursor-0.31.14
+wayland-protocols-0.32.12
+wayland-protocols-experimental-20250721.0.1
+wayland-protocols-misc-0.3.12
+wayland-protocols-plasma-0.3.12
+wayland-protocols-wlr-0.3.12
+wayland-scanner-0.31.10
+wayland-sys-0.31.11
+weak-table-0.4.0
+webpki-root-certs-1.0.10
+web-sys-0.3.85
+web-time-1.1.0
+web-time-compat-0.3.0
+weezl-0.1.12
+wgpu-29.0.3
+wgpu-core-29.0.3
+wgpu-core-deps-apple-29.0.3
+wgpu-core-deps-emscripten-29.0.3
+wgpu-core-deps-windows-linux-android-29.0.3
+wgpu-hal-29.0.3
+wgpu-naga-bridge-29.0.3
+wgpu-types-29.0.3
+widestring-1.2.1
+winapi-0.3.9
+winapi-i686-pc-windows-gnu-0.4.0
+winapi-util-0.1.11
+winapi-x86_64-pc-windows-gnu-0.4.0
+windows-0.57.0
+windows-0.62.2
+windows_aarch64_gnullvm-0.48.5
+windows_aarch64_gnullvm-0.52.6
+windows_aarch64_gnullvm-0.53.1
+windows_aarch64_msvc-0.48.5
+windows_aarch64_msvc-0.52.6
+windows_aarch64_msvc-0.53.1
+windows-collections-0.3.2
+windows-core-0.57.0
+windows-core-0.62.2
+windows_exe_info-0.4.2
+windows-future-0.3.2
+windows_i686_gnu-0.48.5
+windows_i686_gnu-0.52.6
+windows_i686_gnu-0.53.1
+windows_i686_gnullvm-0.52.6
+windows_i686_gnullvm-0.53.1
+windows_i686_msvc-0.48.5
+windows_i686_msvc-0.52.6
+windows_i686_msvc-0.53.1
+windows-implement-0.57.0
+windows-implement-0.60.2
+windows-interface-0.57.0
+windows-interface-0.59.3
+windows-link-0.2.1
+windows-native-keyring-store-1.1.0
+windows-numerics-0.3.1
+windows-registry-0.6.1
+windows-result-0.1.2
+windows-result-0.4.1
+windows-strings-0.5.1
+windows-sys-0.48.0
+windows-sys-0.52.0
+windows-sys-0.59.0
+windows-sys-0.60.2
+windows-sys-0.61.2
+windows-targets-0.48.5
+windows-targets-0.52.6
+windows-targets-0.53.5
+windows-threading-0.2.1
+windows-version-0.1.7
+windows_x86_64_gnu-0.48.5
+windows_x86_64_gnu-0.52.6
+windows_x86_64_gnu-0.53.1
+windows_x86_64_gnullvm-0.48.5
+windows_x86_64_gnullvm-0.52.6
+windows_x86_64_gnullvm-0.53.1
+windows_x86_64_msvc-0.48.5
+windows_x86_64_msvc-0.52.6
+windows_x86_64_msvc-0.53.1
+winnow-0.7.15
+winnow-1.0.1
+winreg-0.52.0
+winreg-0.56.0
+wit-bindgen-0.51.0
+wl-clipboard-rs-0.9.3
+writeable-0.6.4
+wyz-0.5.1
+x11-dl-2.21.0
+x11rb-0.13.2
+x11rb-protocol-0.13.2
+x25519-dalek-3.0.0
+xcb-1.7.0
+xcursor-0.3.10
+xdg-3.0.0
+xkbcommon-dl-0.4.2
+xkeysym-0.2.1
+xml-rs-0.8.28
+xmlwriter-0.1.0
+y4m-0.8.0
+yazi-0.2.1
+yoke-0.8.4
+yoke-derive-0.8.4
+zbus-5.19.0
+zbus_macros-5.19.0
+zbus_names-4.3.5
+zbus-secret-service-keyring-store-1.0.1
+zcheapstr-1.2.0
+zeno-0.3.3
+zerocopy-0.8.48
+zerocopy-derive-0.8.48
+zerofrom-0.1.7
+zerofrom-derive-0.1.7
+zeroize-1.9.1
+zeroize_derive-1.5.0
+zerotrie-0.2.5
+zerovec-0.11.9
+zerovec-derive-0.11.7
+zlib-rs-0.6.7
+zmij-1.0.21
+zstd-0.14.3
+zstd-safe-8.2.0
+zstd-sys-2.1.2+zstd.1.5.7
+zune-core-0.5.1
+zune-inflate-0.2.54
+zune-jpeg-0.5.15
+zvariant-5.15.1
+zvariant_derive-5.15.1
+zvariant_utils-4.2.0
+"
+
+CHKL_TIMESTAMPS=(
+	"dev-libs/openssl-4.1.9999"
+	"dev-libs/openssl-4.0.9999"
+	"dev-libs/openssl-3.5.9999"
+	"media-libs/fontconfig-9999"
+	"media-libs/alsa-lib-9999"
+	"sys-apps/dbus-9999"
+	"x11-libs/libX11-9999"
+	"x11-libs/libxcb-9999"
+	"x11-libs/libxkbcommon-9999"
+)
+
+inherit cargo cflags-hardened chkl edo lcnr rust rustflags-hardened xdg
+
+if [[ "${PV}" =~ "9999" ]] ; then
+	EGIT_BRANCH="main"
+	EGIT_CHECKOUT_DIR="${WORKDIR}/${P}"
+	EGIT_REPO_URI="https://github.com/squidowl/halloy.git"
+	FALLBACK_COMMIT="cc24d083fc29c1385e1bb33bd242edf6c0693646"
+	if [[ -n "${FALLBACK_COMMIT}" ]] ; then
+		IUSE+=" fallback-commit"
+	fi
+	inherit git-r3
+	S="${WORKDIR}/${P}"
+else
+	#KEYWORDS="~amd64 ~arm64"
+	S="${WORKDIR}/${MY_PN}-${PV}"
+	SRC_URI+="
+https://github.com/squidowl/halloy/archive/refs/tags/${PV}.tar.gz
+	-> ${P}.tar.gz
+	"
+fi
+SRC_URI+="
+$(cargo_crate_uris ${CRATES})
+"
+
+DESCRIPTION="IRC application written in Rust"
+HOMEPAGE="
+	https://halloy.chat/
+	https://github.com/squidowl/halloy
+"
+CARGO_CRATE_LICENSES="
+	(
+		all-rights-reserved
+		Apache-2.0
+	)
+	(
+		all-rights-reserved
+		MIT
+	)
+	0BSD
+	Apache-2.0
+	Apache-2.0-with-LLVM-exceptions
+	APSL-2
+	BSD
+	BSD-1
+	BSD-2
+	CC0-1.0
+	CDLA-Permissive-2.0
+	custom
+	ISC
+	GPL-2
+	GPL-3
+	LGPL-2.1
+	LGPL-2.1+
+	MIT
+	MIT-0
+	MPL-2.0
+	public-domain
+	unicode
+	Unicode-3.0
+	Unicode-DFS-2016
+	ZLIB
+"
+# all-rights-reserved MIT - cargo_home/gentoo/uds_windows-1.2.1/LICENSE
+# APSL-2 - cargo_home/gentoo/security-framework-3.7.0/THIRD_PARTY
+# ( all-rights-reserved Apache-2.0 ), Apache-2.0, BSD, CC0-1.0, ISC, MIT, MIT-0, || ( Apache-2.0 ISC MIT ), || ( Apache-2.0 ISC MIT-0 ), || ( Apache-2.0 ISC )  - cargo_home/gentoo/aws-lc-sys-0.47.0/aws-lc/LICENSE
+# BSD-1 - cargo_home/gentoo/fiat-crypto-0.3.0/LICENSE-BSD-1
+# BSD-2 - cargo_home/gentoo/kamadak-exif-0.6.1/LICENSE
+# CDLA-Permissive-2.0  - cargo_home/gentoo/webpki-root-certs-1.0.10/LICENSE
+# custom - cargo_home/gentoo/wayland-protocols-plasma-0.3.12/plasma-wayland-protocols/LICENSES/MIT-CMU.txt
+# GPL-2 - cargo_home/gentoo/liblzma-sys-0.4.9/xz/COPYING.GPLv2
+# GPL-3 - cargo_home/gentoo/liblzma-sys-0.4.9/xz/COPYING.GPLv3
+# icu, Unicode-3.0 - cargo_home/gentoo/icu_time-2.4.0/src/third_party.rs
+# LGPL-2.1 - cargo_home/gentoo/liblzma-sys-0.4.9/xz/COPYING.LGPLv2.1
+# LGPL-2.1+ - cargo_home/gentoo/wayland-protocols-plasma-0.3.12/plasma-wayland-protocols/LICENSES/LGPL-2.1-or-later.txt
+# MPL-2.0 - cargo_home/gentoo/option-ext-0.2.0/LICENSE.txt
+# public-domain - cargo_home/gentoo/async_executors-0.7.0/LICENSE
+# unicode - cargo_home/gentoo/harfrust-0.5.2/src/hb/unicode_emoji_table.rs
+# Unicode-3.0 - cargo_home/gentoo/emojis-0.9.1/LICENSE-UNICODE
+# Unicode-DFS-2016 - cargo_home/gentoo/regex-syntax-0.8.10/src/unicode_tables/LICENSE-UNICODE
+# The distro's Apache-2.0 license template does not have all rights reserved.
+# The distro's MIT license template does not have all rights reserved.
+LICENSE="
+	${CARGO_CRATE_LICENSES}
+	GPL-3
+"
+RESTRICT="mirror" # Speed up downloads
+SLOT="0"
+IUSE+="
+doc wayland X
+ebuild_revision_2
+"
+# build-essential is equivalent to:
+# bash
+# coreutils
+# diffutils
+# emerge,
+# findutils
+# grep
+# gzip
+# glib
+# ncurses
+# perl
+# sed
+# tar
+# util-linux,
+# || (
+#	sys-apps/coreutils[hostname]
+#	sys-apps/net-tools[hostname]
+# )
+RDEPEND+="
+	$(secure-version_gen_openssl_depends)
+	>=media-libs/fontconfig-${FONTCONFIG_PV}:=
+	>=media-libs/alsa-lib-${ALSA_LIB_PV}:=
+	>=sys-apps/dbus-${DBUS_PV}:=
+	>=x11-libs/libX11-${LIBX11_PV}:=
+	>=x11-libs/libxcb-${LIBXCB_PV}:=
+	>=x11-libs/libxkbcommon-${LIBXKBCOMMON_PV}:=[wayland?,X?]
+	virtual/udev:*
+"
+DEPEND+="
+	${RDEPEND}
+	>=dev-util/vulkan-headers-${VULKAN_PV}:=
+	virtual/pkg-config:*
+"
+
+# build-essential is equivalent to gcc[cxx], glibc, make, dpkg
+BDEPEND+="
+	dev-build/make
+	sys-devel/gcc:=[cxx]
+	virtual/pkgconfig
+	|| (
+		dev-lang/rust:${RUST_PV}
+		dev-lang/rust-bin:${RUST_PV}
+	)
+"
+DOCS=(
+	"CHANGELOG.md"
+	"README.md"
+)
+
+pkg_setup() {
+	rust_pkg_setup
+}
+
+src_unpack() {
+	if [[ "${PV}" =~ "9999" ]] ; then
+		if in_iuse fallback-commit && use fallback-commit ; then
+			EGIT_COMMIT="${FALLBACK_COMMIT}"
+		fi
+		git-r3_src_unpack
+	else
+		unpack ${A}
+	fi
+	#die
+	local actual_checksum=$(sha512sum "${S}/Cargo.lock" | cut -f 1 -d " ")
+	local expected_checksum="${CARGO_LOCK_CHECKSUM}"
+	if [[ "${actual_checksum}" != "${expected_checksum}" ]] ; then
+eerror "Update CRATES, GIT_CRATES, CARGO_LOCK_CHECKSUM"
+eerror "Actual Cargo.lock checksum:  ${actual_checksum}"
+eerror "Expected Cargo.lock checksum:  ${expected_checksum}"
+		die
+	fi
+	cargo_src_unpack
+	cp -aT \
+		"${FILESDIR}/${PV}"* \
+		"${S}" \
+		|| die
+}
+
+# This function is partially AI generated.
+src_prepare() {
+	default
+
+	local CG="${WORKDIR}/cryoglyph-${CRYOGLYPH_COMMIT}"
+	local CT="${WORKDIR}/cosmic-text-${COSMIC_TEXT_COMMIT}"
+	local ICED="${WORKDIR}/iced-${ICED_COMMIT}"
+	local WINIT="${WORKDIR}/winit-${WINIT_COMMIT}"
+
+	# Point every iced git patch at the unpacked tree (package → subdir).
+	# Keys must match [patch.crates-io] names.
+	local -A _PATHS=(
+		[cosmic-text]="${CT}"
+		[cryoglyph]="${CG}"
+		[iced]="${ICED}"
+		[iced_beacon]="${ICED}/beacon"
+		[iced_core]="${ICED}/core"
+		[iced_debug]="${ICED}/debug"
+		[iced_devtools]="${ICED}/devtools"
+		[iced_futures]="${ICED}/futures"
+		[iced_graphics]="${ICED}/graphics"
+		[iced_highlighter]="${ICED}/highlighter"
+		[iced_program]="${ICED}/program"
+		[iced_renderer]="${ICED}/renderer"
+		[iced_runtime]="${ICED}/runtime"
+		[iced_tiny_skia]="${ICED}/tiny_skia"
+		[iced_wgpu]="${ICED}/wgpu"
+		[iced_widget]="${ICED}/widget"
+		[iced_winit]="${ICED}/winit"
+		[winit]="${WINIT}"
+	)
+
+	local pkg
+	for pkg in "${!_PATHS[@]}"; do
+		[[ -f ${_PATHS[${pkg}]}/Cargo.toml ]] || die "missing ${_PATHS[${pkg}]}"
+		# Match the git form used in Cargo.toml (with or without trailing #rev).
+		sed -i \
+			-e "s|^${pkg} = { git = \"https://github.com/iced-rs/cryoglyph\".*$|${pkg} = { path = \"${_PATHS[${pkg}]}\" }|" \
+			-e "s|^${pkg} = { git = \"https://github.com/iced-rs/winit\".*$|${pkg} = { path = \"${_PATHS[${pkg}]}\" }|" \
+			-e "s|^${pkg} = { git = \"https://github.com/hecrj/cosmic-text.git\".*$|${pkg} = { path = \"${_PATHS[${pkg}]}\" }|" \
+			-e "s|^${pkg} = { git = \"https://github.com/squidowl/cosmic-text\".*$|${pkg} = { path = \"${_PATHS[${pkg}]}\" }|" \
+			-e "s|^${pkg} = { git = \"https://github.com/squidowl/iced\".*$|${pkg} = { path = \"${_PATHS[${pkg}]}\" }|" \
+			"${S}/Cargo.toml" \
+			"${WORKDIR}/cryoglyph-${CRYOGLYPH_COMMIT}/Cargo.toml" \
+			"${WORKDIR}/iced-${ICED_COMMIT}/Cargo.toml" \
+			|| die
+	done
+
+	einfo "patch.crates-io after rewrite:"
+	sed -n '/^\[patch\.crates-io\]/,/^\[/{p}' "${S}/Cargo.toml" || true
+}
+
+src_configure() {
+	chkl_check_many_timestamps
+	export CARGO_TERM_VERBOSE="true"
+	cflags-hardened_append							# For *-sys crates
+	rustflags-hardened_append						# For CET/Retpoline, int overflow mitigation
+	export RUSTFLAGS
+	cargo_src_configure
+}
+
+src_compile() {
+	cd "${S}" || die
+	cargo_src_compile
+}
+
+src_install() {
+	exeinto "/usr/bin"
+	doexe "target/release/halloy"
+
+	insinto "/usr/share/metainfo"
+	doins "assets/linux/org.squidowl.halloy.appdata.xml"
+
+	insinto "/usr/share/applications"
+	doins "assets/linux/org.squidowl.halloy.desktop"
+
+	insinto "/usr/share/"
+	doins -r "assets/linux/icons"
+
+	use doc && einstalldocs
+	docinto "licenses"
+	dodoc "LICENSE"
+	dodoc "PRIVACY.md"
+
+	# Copy all the licenses, copyright notices, readmes
+        LCNR_SOURCE="${WORKDIR}/cargo_home/gentoo"
+        LCNR_TAG="third_party"
+	lcnr_install_files
+}
+
+# OILEDMACHINE-OVERLAY-META:  INDEPENDENTLY-CREATED-EBUILD
+# OILEDMACHINE-OVERLAY-TEST:  ?
