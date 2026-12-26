@@ -1,0 +1,48 @@
+[package]
+name = "repartee-web"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+leptos = { version = "0.8.22", features = ["csr"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+web-sys = { version = "0.3", features = [
+    "WebSocket", "CustomEvent", "MessageEvent", "ErrorEvent", "CloseEvent",
+    "Location", "Window", "Storage", "Document", "Element", "HtmlElement",
+    "KeyboardEventInit", "HtmlDocument", "HtmlInputElement", "HtmlTextAreaElement", "KeyboardEvent",
+    "HtmlCanvasElement", "File", "FileList", "Blob",
+    "Clipboard", "Navigator", "FontFaceSet", "FontFaceSetLoadStatus",
+    "ClipboardEvent", "DataTransfer",
+    "TouchEvent", "Touch", "TouchList",
+    # `MouseEvent` powers the completion popup's mousedown-accept in
+    # `input.rs` (preventDefault keeps the textarea focused on tap).
+    "MouseEvent",
+    # `CssStyleDeclaration` backs HtmlElement::style() writes (textarea
+    # auto-resize, --font-size/--line-height vars) and the computed-style
+    # read in `appearance.rs`.
+    "CssStyleDeclaration",
+    # `ResizeObserver` re-pins the chat to the bottom whenever the scroll
+    # container's box changes (keyboard, URL bar, growing input textarea) —
+    # see `chat_view.rs`.
+    "ResizeObserver",
+    # `Selection` + `NodeList` + `HtmlCollection` power the copy handler in
+    # `chat_view.rs` — it walks the selection to rebuild each `.chat-line`
+    # as space-separated text instead of newline-separated flex items.
+    "Selection", "NodeList", "HtmlCollection",
+    # `DomRect` powers the backlog scroll-anchor in `chat_view.rs`
+    # (`get_bounding_client_rect` → element offset for the prepend restore).
+    "DomRect",
+] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+gloo-net = { version = "0.7.0", features = ["websocket", "http"] }
+gloo-timers = { version = "0.4.0", features = ["futures"] }
+chrono = { version = "0.4", features = ["wasmbind"] }
+futures-util = { version = "0.3", features = ["sink"] }
+futures-channel = { version = "0.3", features = ["sink"] }
+console_error_panic_hook = "0.1"
+beamterm-renderer = "1.0.0"
+emojis = "0.9.0"

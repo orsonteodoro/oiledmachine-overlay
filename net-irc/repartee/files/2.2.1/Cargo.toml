@@ -1,0 +1,134 @@
+[workspace]
+members = [".", "web-ui"]
+
+[package]
+name = "repartee"
+version = "2.2.1"
+edition = "2024"
+# The real floor, not the edition's. Edition 2024 alone needs 1.85, and the
+# dependency graph asks 1.90 (`quantette`, via ratatui-image → icy_sixel),
+# but our own code uses `Duration::from_hours` and const APIs stabilised in
+# 1.91. Declaring it does two things for `cargo install`: it fails fast
+# with "requires rustc 1.91 or newer" instead of a compile error deep in a
+# dependency, and it lets the edition-2024 resolver pick dependency
+# versions that still build on 1.91 rather than always taking the newest.
+#
+# `clippy::incompatible_msrv` enforces this against our own code, so a use
+# of a newer API fails the 0-warnings gate rather than silently raising the
+# floor. Raise the value only together with the README and docs.
+rust-version = "1.91"
+description = "A modern terminal IRC client built with Ratatui and Tokio"
+license = "MIT"
+repository = "https://github.com/outragedevs/repartee"
+homepage = "https://repart.ee/"
+readme = "README.md"
+keywords = ["irc", "terminal", "tui", "chat", "client"]
+categories = ["command-line-utilities", "network-programming"]
+authors = ["outragedevs"]
+exclude = [
+    ".adal/", ".agent/", ".augment/", ".codebuddy/", ".commandcode/",
+    ".continue/", ".crush/", ".factory/", ".goose/", ".iflow/",
+    ".junie/", ".kilocode/", ".kiro/", ".kode/", ".mcpjam/",
+    ".mux/", ".neovate/", ".openhands/", ".pi/", ".pochi/",
+    ".qoder/", ".qwen/", ".roo/", ".trae/", ".vibe/",
+    ".windsurf/", ".zencoder/", ".claude/",
+    "docs/node_modules/", "docs/bun.lock",
+]
+
+[dependencies]
+ratatui = "0.30.2"
+crossterm = { version = "0.29", features = ["event-stream", "serde"] }
+postcard = { version = "1.1", features = ["use-std"] }
+libc = "0.2"
+tokio = { version = "1.50", features = ["full"] }
+irc = { version = "1.5.2", package = "irc-repartee", default-features = false, features = ["tls-rust", "channel-lists", "encoding"] }
+color-eyre = "0.6"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "1.0"
+tracing = "0.1"
+tracing-log = "0.2"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+futures-util = { version = "0.3", features = ["sink"] }
+chrono = { version = "0.4", features = ["serde"] }
+unicode-width = "0.2"
+unicode-segmentation = "1"
+thiserror = "2.0"
+indexmap = { version = "2", features = ["serde"] }
+regex = "1"
+isolang = { version = "2.4", default-features = false }
+whatlang = "0.18"
+rusqlite = { version = "0.40.2", features = ["bundled-full"] }
+aes-gcm = "0.11.1"
+getrandom = "0.4"
+base64 = "0.23.1"
+sha2 = "0.11.1"
+sha1 = "0.11.0"
+hmac = "0.13.0"
+pbkdf2 = { version = "0.13.0", default-features = false }
+# SASLprep (RFC 4013) for SASL credentials.
+stringprep = "0.1"
+# NIST P-256 for SASL ECDSA-NIST256P-CHALLENGE. `pem` pulls in SEC1 + PKCS#8
+# PEM parsing so both key encodings in the wild are accepted.
+p256 = { version = "0.14.0", features = ["pem"] }
+uuid = { version = "1.21", features = ["v4"] }
+hex = "0.4"
+shell-words = "1.1"
+# E2E encryption (RPE2E v1.0)
+ed25519-dalek = "3.0.0"
+x25519-dalek = { version = "3.0.0", features = ["static_secrets"] }
+chacha20poly1305 = { version = "0.11.0", features = ["zeroize"] }
+# Not used directly: wipes the keystream buffer of the stream cipher inside
+# chacha20poly1305, which 0.10 enabled implicitly and 0.11 does not forward.
+cipher = { version = "0.5.2", default-features = false, features = ["zeroize"] }
+hkdf = "0.13.0"
+bip39 = "3.0.0"
+zeroize = { version = "1", features = ["derive", "serde"] }
+mlua = { version = "0.12.2", features = ["lua54", "vendored", "send"] }
+ratatui-image = { version = "11.1.0", default-features = false, features = ["crossterm"] }
+spellbook = "0.4"
+image = { version = "0.25", default-features = false, features = [
+    "rayon", "bmp", "dds", "exr", "ff", "gif", "hdr", "ico",
+    "jpeg", "png", "pnm", "qoi", "tga", "tiff", "webp",
+] }
+reqwest = { version = "0.13", features = ["json", "rustls"], default-features = false }
+axum = { version = "0.8", features = ["ws"] }
+axum-extra = { version = "0.12", features = ["cookie-signed"] }
+# `time` is a transitive dep via axum-extra → cookie; declared directly so
+# we can construct `time::Duration` for `Cookie::max_age`.
+time = "0.3"
+tower = { version = "0.5", features = ["limit"] }
+rcgen = { version = "0.14", default-features = false, features = ["pem", "aws_lc_rs"] }
+tokio-rustls = "0.26"
+hyper-util = { version = "0.1", features = ["tokio", "server-auto"] }
+rust-embed = "8"
+# Used for the web-snapshot RwLock — std::sync::RwLock blocks the tokio
+# worker if it ever contends; parking_lot is a faster drop-in that is
+# safe to hold briefly from async (we never hold across an await).
+parking_lot = "0.12"
+portable-pty = "0.9.0"
+vt100 = "0.16.2"
+
+[dev-dependencies]
+log = "0.4"
+tempfile = "3.26"
+
+# Swap glibc ptmalloc2 for jemalloc on Linux. glibc fragments its arena
+# under bursty allocation patterns in long-running processes (we observed
+# RSS growth to 3 GB over a week of uptime before the v0.8.4 chat_view fix).
+# jemalloc returns memory to the OS more aggressively and is already the
+# default system allocator on FreeBSD. macOS keeps libsystem_malloc.
+[target.'cfg(target_os = "linux")'.dependencies]
+tikv-jemallocator = "0.7.0"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+perf = { level = "deny", priority = 1 }
+redundant_clone = { level = "deny", priority = 2 }
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
