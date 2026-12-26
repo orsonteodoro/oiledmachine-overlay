@@ -104,11 +104,7 @@ rustdecoder-1.3.4
 rustyfiles-fuzz-0.0.0
 "
 
-# From "./convert-cargo-lock.sh 0.3.0 0.3.0"
-# Manually add wasm_thread-0.3.3
-# Manually add zed-xim-0.4.0-zed
-# Manually add xim-parser-0.2.1, a path member of zed-xim.
-# Manually add xim-ctext-0.3.0, a path member of zed-xim.
+# From "./convert-cargo-lock.sh 1.3.4 1.3.4"
 CRATES="
 accesskit-0.25.2
 accesskit_atspi_common-0.21.2

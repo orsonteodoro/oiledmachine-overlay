@@ -7,8 +7,7 @@
     <name>Orson Teodoro</name>
   </maintainer>
   <upstream>
-    <bugs-to>https://github.com/fief-dev/zxcvbn-rs-py/issues</bugs-to>
-    <remote-id type="github">fief-dev/zxcvbn-rs-py</remote-id>
-    <remote-id type="pypi">zxcvbn-rs-py</remote-id>
+    <bugs-to>https://github.com/gelenmedya/rustyfiles/issues</bugs-to>
+    <remote-id type="github">gelenmedya/rustyfiles</remote-id>
   </upstream>
 </pkgmetadata>
