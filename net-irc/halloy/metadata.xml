@@ -15,7 +15,7 @@
       Adds the Iosevka Term font and uses it as the default.
     </flag>
     <flag name="tor">
-      Adds the embedded Tor client.
+      Adds the embedded Rust based Tor client to hide real IP address.
     </flag>
   </use>
 </pkgmetadata>
