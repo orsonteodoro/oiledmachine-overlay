@@ -1280,7 +1280,7 @@ src_configure() {
 #
 # These are AI suggested fix/suggestions/analysis:
 #
-# To get the backtrace of illegal instruction:
+# To get the backtrace of illegal instruction of an unstripped binary (after src_compile completed):
 # gdb -ex "run" -ex "bt" -ex "x/i \$pc" -batch /usr/bin/halloy
 #
 # There is a bug in the chacha20 crate for pre SSE4.1 which calls SSE4.1
