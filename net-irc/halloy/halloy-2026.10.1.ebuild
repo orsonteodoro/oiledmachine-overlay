@@ -1138,7 +1138,7 @@ RESTRICT="mirror" # Speed up downloads
 SLOT="0"
 IUSE+="
 ${CPU_FLAGS_X86[@]}
-doc wayland X
+doc +iosevka-font -tor wayland X
 ebuild_revision_2
 "
 # build-essential is equivalent to:
@@ -1287,7 +1287,13 @@ src_configure() {
 	fi
 
 	export RUSTFLAGS
-	cargo_src_configure
+
+	local myfeatures=(
+		$(usev iosevka-font)
+		$(usev tor)
+	)
+
+	cargo_src_configure "--no-default-features"
 }
 
 src_compile() {

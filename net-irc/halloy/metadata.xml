@@ -10,4 +10,12 @@
     <bugs-to>https://github.com/squidowl/halloy/issues</bugs-to>
     <remote-id type="github">squidowl/halloy</remote-id>
   </upstream>
+  <use>
+    <flag name="iosevka-font">
+      Adds the Iosevka Term font and uses it as the default.
+    </flag>
+    <flag name="tor">
+      Adds the embedded Tor client.
+    </flag>
+  </use>
 </pkgmetadata>
