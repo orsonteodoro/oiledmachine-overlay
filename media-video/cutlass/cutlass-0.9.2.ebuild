@@ -750,10 +750,9 @@ IUSE+="
 ${NON_FREE_CODECS[@]/#/-}
 ${PATENT_STATUS[@]}
 doc ollama wayland +X
-ebuild_revision_1
+ebuild_revision_2
 "
 REQUIRED_USE="
-	!wayland
 	X
 	!patent_status_nonfree? (
 		${NON_FREE_CODECS[@]/#/!}
@@ -846,7 +845,12 @@ src_compile() {
 
 src_install() {
 	exeinto "/usr/bin"
-	doexe "target/release/cutlass"
+	newexe "target/release/cutlass" ".cutlass"
+	doexe "${FILESDIR}/cutlass"
+
+	#!/bin/sh
+	unset WAYLAND_DISPLAY
+	exec /usr/bin/.cutlass "$@"
 
 	insinto "/usr/share/icons/hicolor/512x512/apps"
 	newins "apps/desktop/icons/square.png" "${PN}.png"

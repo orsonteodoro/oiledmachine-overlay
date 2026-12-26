@@ -1,0 +1,6 @@
+#!/bin/sh
+# This file was AI generated.
+# Cutlass runs fine under X11, but not as pure Wayland.
+# Run as XWayland as a workaround.
+unset WAYLAND_DISPLAY
+exec /usr/bin/.cutlass "$@"
