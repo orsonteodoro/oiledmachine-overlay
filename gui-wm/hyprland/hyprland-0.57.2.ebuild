@@ -84,7 +84,7 @@ SLOT="0"
 IUSE+="
 ${GCC_COMPAT[@]}
 clang gcc legacy-renderer -guiutils systemd test X
-ebuild_revision_38
+ebuild_revision_39
 "
 REQUIRED_USE="
 	^^ (
@@ -228,6 +228,13 @@ src_unpack() {
 
 src_prepare() {
 	cmake_src_prepare
+
+	# Prevent _FORTIFY_SOURCE bypass
+	sed -i \
+		-e "s|-O3|-O2|g" \
+		"CMakeLists.txt" \
+		"subprojects/tracy/profiler/CMakeLists.txt" \
+		|| die
 }
 
 src_configure() {
