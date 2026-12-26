@@ -21,6 +21,10 @@ RUST_MIN_VER="${RUST_LLVM_LIVE_PV}"
 RUST_PV="${RUST_MAX_VER}"
 RUSTFLAGS_HARDENED_USE_CASES="security-critical sensitive-data untrusted-data"
 
+CPU_FLAGS_X86=(
+	"cpu_flags_x86_sse4_1"
+)
+
 COSMIC_TEXT_COMMIT="f959ab5f753a911ce3c3649c22494b07da5d5340"
 CRYOGLYPH_COMMIT="b4576782d7c22ecef973d32cf5b18881ad14fe89"
 ICED_COMMIT="138b1d0ddc86e108f7d4f25765afca126a8dc166"
@@ -1133,6 +1137,7 @@ LICENSE="
 RESTRICT="mirror" # Speed up downloads
 SLOT="0"
 IUSE+="
+${CPU_FLAGS_X86[@]}
 doc wayland X
 ebuild_revision_2
 "
@@ -1271,6 +1276,16 @@ src_configure() {
 	export CARGO_TERM_VERBOSE="true"
 	cflags-hardened_append							# For *-sys crates
 	rustflags-hardened_append						# For CET/Retpoline, int overflow mitigation
+
+	if ! use cpu_flags_x86_sse4_1 ; then
+		if use amd64 ; then
+			filter-flags "-march=*"
+			append-cflags "-march=x86-64" "-mno-sse4.1" "-mno-sse4.2" "-mno-avx"
+			append-cxxflags "-march=x86-64" "-mno-sse4.1" "-mno-sse4.2" "-mno-avx"
+			RUSTFLAGS+=" -C target-cpu=x86-64 -C target-feature=-sse4.1,-sse4.2,-avx,-avx2"
+		fi
+	fi
+
 	export RUSTFLAGS
 	cargo_src_configure
 }
@@ -1305,4 +1320,4 @@ src_install() {
 }
 
 # OILEDMACHINE-OVERLAY-META:  INDEPENDENTLY-CREATED-EBUILD
-# OILEDMACHINE-OVERLAY-TEST:  ?
+# OILEDMACHINE-OVERLAY-TEST:  FAIL (illegal instruction)
