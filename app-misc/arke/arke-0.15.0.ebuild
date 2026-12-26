@@ -1072,7 +1072,7 @@ RESTRICT="mirror" # Speed up downloads
 SLOT="0"
 IUSE+="
 doc wayland X
-ebuild_revision_1
+ebuild_revision_2
 "
 # We are tracking the Deb deps set from https://github.com/Koimsurai/Arke/blob/v0.15.0/packaging/linux/build-deps.sh
 RDEPEND+="
@@ -1235,7 +1235,7 @@ src_install() {
 		256
 	)
 	for size in ${sizes[@]} ; do
-		insinto "/usr/share/icons/hicolor/${size}x${size}/apps/${app_id}.png"
+		insinto "/usr/share/icons/hicolor/${size}x${size}/apps"
 		newins "packaging/linux/icons/arke-${size}.png" "${app_id}.png"
 	done
 
