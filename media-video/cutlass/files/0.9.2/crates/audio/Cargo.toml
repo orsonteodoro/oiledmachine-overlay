@@ -1,0 +1,19 @@
+[package]
+name = "cutlass-audio"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "PCM resample, stretch, fades, the limiter, and speech enhancement on the on-device engine."
+
+[dependencies]
+cutlass-codec = { path = "../codec", version = "0.9.2" }
+cutlass-ml = { path = "../ml", version = "0.9.2" }
+rustfft = "6.4.1"
+
+[[bench]]
+name = "downmix"
+harness = false
+
+[lints]
+workspace = true

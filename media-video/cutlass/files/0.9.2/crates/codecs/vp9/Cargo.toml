@@ -1,0 +1,24 @@
+[package]
+name = "cutlass-vp9"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The vp9 codec."
+
+[dependencies]
+cutlass-decode = { path = "../../decode", version = "0.9.2" }
+cutlass-encode = { path = "../../encode", version = "0.9.2" }
+cutlass-simd = { path = "../../simd", version = "0.9.2" }
+
+[dev-dependencies]
+cutlass-codec = { path = "../../codec", version = "0.9.2" }
+cutlass-container = { path = "../../container", version = "0.9.2" }
+cutlass-matroska = { path = "../../containers/matroska", version = "0.9.2" }
+
+[[bench]]
+name = "against_ffmpeg"
+harness = false
+
+[lints]
+workspace = true

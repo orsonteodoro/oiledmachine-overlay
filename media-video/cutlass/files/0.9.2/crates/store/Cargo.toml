@@ -1,0 +1,17 @@
+[package]
+name = "cutlass-store"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The project folder, JSON, upgrade, and repair."
+
+[dependencies]
+cutlass-model = { path = "../model", version = "0.9.2" }
+cutlass-motion = { path = "../motion", version = "0.9.2" }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["float_roundtrip"] }
+sha2 = "0.10.9"
+
+[lints]
+workspace = true

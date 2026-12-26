@@ -1,0 +1,28 @@
+[package]
+name = "cutlass-agent"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The tool loop, skills, and the sandbox trait."
+
+[dependencies]
+cutlass-effects = { path = "../effects", version = "0.9.2" }
+cutlass-model = { path = "../model", version = "0.9.2" }
+cutlass-session = { path = "../session", version = "0.9.2" }
+cutlass-settings = { path = "../settings", version = "0.9.2" }
+# The model's answers are markdown; the panels paint them as blocks.
+pulldown-cmark = { version = "0.13.4", default-features = false }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+rhai = { version = "=1.27.0", default-features = false, features = ["std", "serde", "no_module"], optional = true }
+
+[features]
+# The local sandbox's language: Rhai, run by `run_script` and `serve_script`.
+script = ["dep:rhai"]
+
+[dev-dependencies]
+cutlass-agent = { path = ".", features = ["script"] }
+
+[lints]
+workspace = true

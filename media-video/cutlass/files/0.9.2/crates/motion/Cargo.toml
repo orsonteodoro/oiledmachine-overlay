@@ -1,0 +1,13 @@
+[package]
+name = "cutlass-motion"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "Follows a target through frames: pyramidal Lucas-Kanade and a RANSAC fit, pure Rust."
+
+[dev-dependencies]
+cutlass-jpeg = { path = "../codecs/jpeg", version = "0.9.2" }
+
+[lints]
+workspace = true

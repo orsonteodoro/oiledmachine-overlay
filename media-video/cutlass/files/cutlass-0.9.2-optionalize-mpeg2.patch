@@ -1,0 +1,65 @@
+# This file uses AI suggested edits.
+--- a/apps/desktop/src/shell.rs.orig	2026-12-24 04:42:31.000000000 -0800
++++ b/apps/desktop/src/shell.rs	2026-12-25 18:14:25.049706245 -0800
+@@ -9238,11 +9238,14 @@ impl Shell {
+             Some(rate) => rate.min(MAX_BITRATE),
+             None => request.quality.bitrate(short_side, request.codec),
+         };
+-        if request.codec == CodecId::Mpeg2
+-            && let Some(why) =
+-                self.mpeg2_refusal(request.short_side, Some(base.frame_rate), bitrate)
++        #[cfg(feature = "mpeg2")]
+         {
+-            return Err(ShellError::Unavailable(why));
++            if request.codec == CodecId::Mpeg2
++                && let Some(why) =
++                    self.mpeg2_refusal(request.short_side, Some(base.frame_rate), bitrate)
++            {
++                return Err(ShellError::Unavailable(why));
++            }
+         }
+         let (width, height) = self.scaled_canvas(request.short_side)?;
+         let mut params = CodecParams::with_format(
+@@ -9513,6 +9516,7 @@ impl Shell {
+     /// `bitrate` zero leaves the rate to the quality step. Asked before the
+     /// job starts, so a picture past 1920×1152, 1080p at 50 or 60 Hz, or a
+     /// frame rate MPEG-2 does not list is named in the dialog.
++    #[cfg(feature = "mpeg2")]
+     pub fn mpeg2_refusal(
+         &self,
+         short_side: i32,
+@@ -21420,6 +21424,7 @@ mod tests {
+     /// an MP4 `mp4v` track, which the desktop's readers decode back to the
+     /// clip's colour with hardware decode on and off; a MOV is refused.
+     #[test]
++    #[cfg(feature = "mpeg2")]
+     fn mpeg2_settings_past_main_profile_are_refused_before_the_job() {
+         let fps = |numerator| {
+             Some(FrameRate {
+--- a/apps/desktop/src/view.rs.orig	2026-12-24 04:42:31.000000000 -0800
++++ b/apps/desktop/src/view.rs	2026-12-25 18:31:55.569724924 -0800
+@@ -11581,7 +11581,15 @@ fn export_choices(shell: &Shell, ui: &mu
+         // 6-4 frame rates, so the steps past those are greyed.
+         let mpeg2 = export.codec == CodecId::Mpeg2;
+         let holds = |side: i32, rate: Option<FrameRate>| {
+-            !mpeg2 || shell.mpeg2_refusal(side, rate, 0).is_none()
++            #[cfg(feature = "mpeg2")]
++            {
++                !mpeg2 || shell.mpeg2_refusal(side, rate, 0).is_none()
++            }
++            #[cfg(not(feature = "mpeg2"))]
++            {
++                let _ = (side, rate);
++                !mpeg2
++            }
+         };
+         choices_row(ui, "Frame rate", |ui| {
+             for (rate, name) in [
+@@ -11612,6 +11620,7 @@ fn export_choices(shell: &Shell, ui: &mu
+                 }
+             }
+         });
++        #[cfg(feature = "mpeg2")]
+         if mpeg2 {
+             let custom = view.export_mbps.as_deref().and_then(parse_mbps);
+             let refusal =

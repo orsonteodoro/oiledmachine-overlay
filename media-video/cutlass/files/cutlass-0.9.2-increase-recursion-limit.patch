@@ -1,0 +1,92 @@
+Fixes:
+error: overflow evaluating the requirement `OnceLock<std::result::Result<Arc<Gpu>, GpuError>>: Sync`
+  --> crates/ml-gpu/src/lib.rs:75:16
+   |
+75 | static SHARED: std::sync::OnceLock<Result<std::sync::Arc<Gpu>, GpuError>> =
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: which requires `std::result::Result<Arc<Gpu>, GpuError>: Send`
+   = note: which requires `Arc<Gpu>: Send`
+   = note: which requires `Gpu: Send`
+   = note: which requires `Arc<Pool>: Send`
+   = note: which requires `Pool: Send`
+   = note: which requires `std::sync::Mutex<Free>: Send`
+   = note: which requires `Free: Send`
+   = note: which requires `Vec<(u64, wgpu::Buffer)>: Send`
+   = note: which requires `alloc::raw_vec::RawVec<(u64, wgpu::Buffer)>: Send`
+   = note: which requires `PhantomData<(u64, wgpu::Buffer)>: Send`
+   = note: which requires `(u64, wgpu::Buffer): Send`
+   = note: which requires `wgpu::Buffer: Send`
+   = note: which requires `wgpu::dispatch::DispatchBuffer: Send`
+   = note: which requires `Arc<wgpu::backend::wgpu_core::CoreBuffer>: Send`
+   = note: which requires `wgpu::backend::wgpu_core::CoreBuffer: Send`
+   = note: and so on...
+   = help: consider adding a manual `impl` of auto traits like `Send` for intermediate types, if auto traits are involved
+   = help: or consider increasing the recursion limit by adding a `#![recursion_limit = "256"]` attribute to your crate (`cutlass_ml_gpu`)
+   = note: this lint is attached to the whole crate and can't be disabled on a per-function basis
+   = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+   = note: for more information, see issue #159228 <https://github.com/rust-lang/rust/issues/159228>
+   = note: `-D recursion-depth-exceeding-limit` implied by `-D future-incompatible`
+   = help: to override `-D future-incompatible` add `#[allow(recursion_depth_exceeding_limit)]`
+
+warning: `cutlass-ml-gpu` (lib) generated 1 warning (1 duplicate)
+error: could not compile `cutlass-ml-gpu` (lib) due to 1 previous error; 1 warning emitted
+
+--- a/crates/ml-gpu/src/lib.rs.orig	2026-12-24 04:42:31.000000000 -0800
++++ b/crates/ml-gpu/src/lib.rs	2026-12-25 15:13:12.924743586 -0800
+@@ -24,6 +24,7 @@
+ //! same at more shapes.
+ 
+ #![forbid(unsafe_code)]
++#![recursion_limit = "256"]
+ 
+ mod check;
+ mod graph;
+--- a/crates/render/src/lib.rs.orig	2026-12-24 04:42:31.000000000 -0800
++++ b/crates/render/src/lib.rs	2026-12-25 17:13:30.522137783 -0800
+@@ -18,6 +18,7 @@
+ //! [`Renderer::headless`] and read the canvas back.
+ 
+ #![forbid(unsafe_code)]
++#![recursion_limit = "256"]
+ 
+ mod ahead;
+ mod blur;
+--- a/crates/transcription/src/lib.rs.orig	2026-12-24 04:42:31.000000000 -0800
++++ b/crates/transcription/src/lib.rs	2026-12-25 17:21:08.862264519 -0800
+@@ -15,6 +15,7 @@
+ //! of [`Recognizer`] and is not built while that switch is off.
+ 
+ #![forbid(unsafe_code)]
++#![recursion_limit = "256"]
+ 
+ mod captions;
+ mod checkpoint;
+--- a/crates/speech/src/lib.rs.orig	2026-12-24 04:42:31.000000000 -0800
++++ b/crates/speech/src/lib.rs	2026-12-25 17:34:19.387442043 -0800
+@@ -8,6 +8,7 @@
+ //! each app would otherwise write again.
+ 
+ #![forbid(unsafe_code)]
++#![recursion_limit = "256"]
+ 
+ #[cfg(target_vendor = "apple")]
+ pub mod coreml;
+--- a/crates/picks/src/lib.rs.orig	2026-12-24 04:42:31.000000000 -0800
++++ b/crates/picks/src/lib.rs	2026-12-25 17:44:09.121321211 -0800
+@@ -12,6 +12,7 @@
+ //! each.
+ 
+ #![forbid(unsafe_code)]
++#![recursion_limit = "256"]
+ 
+ pub mod bench;
+ pub mod jobs;
+--- a/apps/desktop/src/lib.rs.orig	2026-12-25 18:17:36.838521100 -0800
++++ b/apps/desktop/src/lib.rs	2026-12-25 18:32:53.568226705 -0800
+@@ -1,4 +1,5 @@
+ #![forbid(unsafe_code)]
++#![recursion_limit = "256"]
+ 
+ use std::path::{Path, PathBuf};
+ 
