@@ -751,7 +751,7 @@ IUSE+="
 ${NON_FREE_CODECS[@]/#/-}
 ${PATENT_STATUS[@]}
 doc ollama wayland +X
-ebuild_revision_2
+ebuild_revision_3
 "
 REQUIRED_USE="
 	X
@@ -861,9 +861,9 @@ src_install() {
 		"--eapi9" \
 		"/usr/bin/${PN}" \
 		-a "%F" \
-		-n "${PN^}" \
-		-i "${PN}" \
 		-c "AudioVideo;Video;AudioVideoEditing" \
+		-i "${PN}" \
+		-n "${PN^}"
 
 	use doc && einstalldocs
 	docinto "licenses"
