@@ -33,5 +33,8 @@
     <flag name="qtutils">
       Install Hyprland QT utility apps
     </flag>
+    <flag name="X">
+      Enables XWayland support
+    </flag>
   </use>
 </pkgmetadata>
