@@ -808,7 +808,7 @@ RESTRICT="mirror" # Speed up downloads
 SLOT="0"
 IUSE+="
 doc
-ebuild_revision_2
+ebuild_revision_3
 "
 RDEPEND+="
 "
@@ -879,8 +879,23 @@ src_install() {
 	make_desktop_entry \
 		"--eapi9" \
 		"/usr/bin/${PN}" \
-		-n "${PN}" \
-		-c "Network;IRCClient"
+		-c "Network;IRCClient" \
+		-i "${PN}" \
+		-n "${PN}"
+
+	newicon -s "scalable" "${FILESDIR}/icons/repartee-icon-white-256x256.svg" "${PN}.svg"
+
+	local sizes=(
+		256
+		128
+		64
+		48
+		32
+	)
+	local
+	for size in ${sizes[@]} ; do
+		newicon -s "${size}" "repartee-icon-white-${size}x${size}.png" "${PN}.png"
+	done
 
 	use doc && einstalldocs
 	docinto "licenses"
