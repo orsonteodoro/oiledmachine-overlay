@@ -676,6 +676,7 @@ zune-jpeg-0.5.15
 CHKL_TIMESTAMPS=(
 	"media-libs/alsa-lib-9999"
 	"sci-ml/ollama-9999"
+	"x11-base/xwayland-9999"
 	"x11-libs/gtk+-3.24.9999"
 )
 
@@ -763,6 +764,9 @@ RDEPEND+="
 	>=x11-libs/gtk+-${GTK3_PV}:3=[wayland?,X?]
 	ollama? (
 		>=sci-ml/ollama-${OLLAMA_PV}:=
+	)
+	wayland? (
+		>=x11-base/xwayland-${XWAYLAND_PV}:=
 	)
 "
 DEPEND+="
