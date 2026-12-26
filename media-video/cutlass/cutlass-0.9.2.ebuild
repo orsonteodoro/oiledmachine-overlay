@@ -848,10 +848,6 @@ src_install() {
 	newexe "target/release/cutlass" ".cutlass"
 	doexe "${FILESDIR}/cutlass"
 
-	#!/bin/sh
-	unset WAYLAND_DISPLAY
-	exec /usr/bin/.cutlass "$@"
-
 	insinto "/usr/share/icons/hicolor/512x512/apps"
 	newins "apps/desktop/icons/square.png" "${PN}.png"
 
