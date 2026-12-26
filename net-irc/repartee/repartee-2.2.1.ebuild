@@ -894,7 +894,7 @@ src_install() {
 	)
 	local
 	for size in ${sizes[@]} ; do
-		newicon -s "${size}" "repartee-icon-white-${size}x${size}.png" "${PN}.png"
+		newicon -s "${size}" "${FILESDIR}/icons/repartee-icon-white-${size}x${size}.png" "${PN}.png"
 	done
 
 	use doc && einstalldocs
