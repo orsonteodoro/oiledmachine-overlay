@@ -14,7 +14,7 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | acct-group/lobehub | A group for LobeHub |
 | acct-group/local-ai | A group for LocalAI |
 | acct-group/local-recall | A group for LocalRecall |
-| acct-group/minio | A group for MinIO |
+| acct-group/nghttpx | A group for nghttpx |
 | acct-group/ollama | A group for ollama |
 | acct-group/openclaw | A group for OpenClaw |
 | acct-group/open-webui | A group for Open WebUI |
@@ -22,11 +22,12 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | acct-group/searxng | A group for SearXNG's web application |
 | acct-group/searxng-valkey | A group for SearXNG's key-value in-memory database |
 | acct-group/voltaml-fast-stable-diffusion | A group for VoltaML - Fast Stable Diffusion |
+| acct-group/wazuh | A group for wazuh |
 | acct-user/coolercontrold | A user for coolercontrold |
 | acct-user/lobehub | A user for LobeHub |
 | acct-user/local-ai | A user for LocalAI |
 | acct-user/local-recall | A user for LocalRecall |
-| acct-user/minio | A user for MinIO |
+| acct-user/nghttpx | A user for nghttpx |
 | acct-user/ollama | A user for ollama |
 | acct-user/openclaw | A user for OpenClaw |
 | acct-user/open-webui | A user for Open WebUI |
@@ -34,12 +35,16 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | acct-user/searxng | A user for SearXNG's web application |
 | acct-user/searxng-valkey | A user for SearXNG's key-value in-memory database |
 | acct-user/voltaml-fast-stable-diffusion | A user for VoltaML - Fast Stable Diffusion |
+| acct-user/wazuh | User for Wazuh |
 | app-accessibility/at-spi2-core | D-Bus accessibility specifications and registration daemon |
 | app-accessibility/espeak-ng | Software speech synthesizer for English, and some other languages |
 | app-accessibility/speech-dispatcher | Speech synthesis interface |
 | app-accessibility/whisper-cpp | Port of OpenAI's Whisper model in C/C++ |
 | app-admin/coreboot-utils | A selection from coreboot/utils useful in general |
+| app-admin/coreutils-muxer | Virtual for coreutils implementations |
 | app-admin/howdy | Facial authentication for Linux |
+| app-admin/wazuh-agent | Wazuh agent – endpoint security monitoring |
+| app-admin/wazuh-docker | Wazuh central components (manager + indexer + dashboard) via the official Docker Compose |
 | app-alternatives/awk | /bin/awk and /usr/bin/awk symlinks |
 | app-alternatives/bc | bc symlink |
 | app-alternatives/bzip2 | bzip2 symlink |
@@ -58,6 +63,7 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | app-arch/cpio | File archival tool which can also read and write tar files |
 | app-arch/gzip | Standard GNU compressor |
 | app-arch/libarchive | Multi-format archive and compression library |
+| app-arch/libdeflate | Heavily optimized DEFLATE/zlib/gzip (de)compression |
 | app-arch/lz4 | Extremely Fast Compression algorithm |
 | app-arch/pigz | A parallel implementation of gzip |
 | app-arch/snappy | A high-speed compression/decompression library by Google |
@@ -71,15 +77,19 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | app-benchmarks/mixbench | A GPU benchmark tool for evaluating GPUs and CPUs on mixed operational intensity kernels (CUDA, OpenCL, HIP, SYCL, OpenMP) |
 | app-benchmarks/opencl-benchmark | A small OpenCL benchmark program to measure peak GPU/CPU performance. |
 | app-benchmarks/transferbench | TransferBench is a utility capable of benchmarking simultaneous copies between user-specified devices (CPUs/GPUs) |
+| app-containers/containerd | A daemon to control runC |
+| app-containers/docker | The core functions you need to create Docker images and run Docker containers |
+| app-containers/docker-cli | the command line binary for docker |
+| app-containers/docker-compose | Multi-container orchestration for Docker |
+| app-containers/runc | CLI tool for spawning and running containers |
 | app-crypt/argon2 | Password hashing software that won the Password Hashing Competition (PHC) |
 | app-crypt/gcr | Libraries for cryptographic UIs and accessing PKCS#11 modules |
 | app-crypt/hashcat | The World's fastest and most advanced password recovery utility |
-| app-crypt/hashtopolis | Hashtopolis is a Hashcat wrapper for distributed password recovery |
 | app-crypt/hashtopolis-python-agent | The official Python agent for using the distributed hashcracker Hashtopolis |
 | app-crypt/libsecret | GObject library for accessing the freedesktop.org Secret Service API |
 | app-crypt/libzc | Tool and library for cracking legacy zip files. |
 | app-crypt/mit-krb5 | MIT Kerberos V |
-| app-crypt/webhashcat | Hashcat web interface |
+| app-crypt/rhash | Console utility and library for computing and verifying file hash sums |
 | app-editors/leafpad | Simple GTK2 text editor |
 | app-editors/mousepad | GTK+-based editor for the Xfce Desktop Environment |
 | app-editors/nano | GNU GPL'd Pico clone with more functionality |
@@ -88,6 +98,7 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | app-eselect/eselect-typescript | Manages the /usr/bin/tsc /usr/bin/tsserver symlinks |
 | app-misc/alpaca | An Ollama AI client made with GTK4 and Adwaita |
 | app-misc/amica | Amica is a customizable friendly interactive AI with 3D characters, voice synthesis, speech recognition, emotion engine |
+| app-misc/arke | A fast, beautiful file explorer that never makes you wait. |
 | app-misc/ca-certificates | Common CA Certificates PEM files |
 | app-misc/elfx86exts | Disassemble a x86 binary and print out used instruction sets |
 | app-misc/geoclue | Location information D-Bus service |
@@ -95,7 +106,7 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | app-misc/june | Local voice AI chatbot for engaging conversations, powered by Ollama, Hugging Face Transformers, and Coqui TTS Toolkit |
 | app-misc/liquidctl | Cross-platform tool and drivers for liquid coolers and other devices |
 | app-misc/llocal | Aiming to provide a seamless and privacy driven AI chatting experience with open-sourced technologies |
-| app-misc/minio-docker | MinIO object storage for LobeHub (Docker-based) |
+| app-misc/rustyfiles | A File Explorer and Finder alternative written in Rust |
 | app-misc/screen | screen manager with VT100/ANSI terminal emulation |
 | app-misc/ssl-cert-snakeoil | A self-signed certificate required by some *.deb packages or projects |
 | app-shells/emoji-cli | Emoji completion on the command line |
@@ -110,22 +121,32 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | app-text/pdfchain | Graphical User Interface for PDF Toolkit (PDFtk) |
 | app-text/poppler | PDF rendering library based on the xpdf-3.0 code base |
 | dev-build/bazel | Fast and correct automated build system |
-| dev-build/rocm-cmake | Radeon Open Compute CMake Modules |
+| dev-cpp/abseil-cpp | Abseil Common Libraries (C++), for Chromium use only |
+| dev-cpp/abseil-cpp | Abseil Common Libraries (C++), LTS branch |
 | dev-cpp/abseil-cpp | Abseil Common Libraries (C++), LTS Branch |
+| dev-cpp/abseil-cpp | Abseil Common Libraries (C++), master branch |
 | dev-cpp/antlr4 | C++ runtime support for ANTLR 4 |
+| dev-cpp/atkmm | C++ interface for the ATK library |
 | dev-cpp/benchmark | A microbenchmark support library |
 | dev-cpp/blaze | A high performance C++ math library |
+| dev-cpp/cairomm | C++ bindings for the Cairo vector graphics library |
 | dev-cpp/cpp-httplib | C++ HTTP/HTTPS server and client library |
+| dev-cpp/eigen | C++ template library for linear algebra |
+| dev-cpp/fast_float | Fast and exact implementation of the C++ from_chars functions for number types |
 | dev-cpp/frugally-deep | Header-only library for using Keras (TensorFlow) models in C++. |
 | dev-cpp/FunctionalPlus | Functional Programming Library for C++. Write concise and readable C++ code. |
 | dev-cpp/gflags | Google's C++ argument parsing library |
 | dev-cpp/glaze | Extremely fast, in memory, JSON and interface library for modern C++ |
+| dev-cpp/glibmm | C++ interface for glib2 |
 | dev-cpp/glog | Google Logging library |
 | dev-cpp/gtest | Google C++ Testing Framework |
+| dev-cpp/gtkmm | C++ interface for GTK+ |
 | dev-cpp/highway | Performance-portable, length-agnostic SIMD with runtime dispatch |
+| dev-cpp/mm-common | Build infrastructure and utilities for GNOME C++ bindings |
 | dev-cpp/muParser | Library for parsing mathematical expressions |
 | dev-cpp/nlohmann_json | JSON for Modern C++ |
 | dev-cpp/opentelemetry-cpp | The OpenTelemetry C++ Client |
+| dev-cpp/pangomm | C++ interface for pango |
 | dev-cpp/prometheus-cpp | Prometheus Client Library for Modern C++ |
 | dev-cpp/pystring | C++ functions matching the interface and behavior of Python string methods |
 | dev-cpp/sdbus-c++ | High-level C++ D-Bus library |
@@ -140,14 +161,15 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-db/nanodbc | A small C++ wrapper for the native C ODBC API |
 | dev-db/pg_search | Full text search for PostgreSQL using BM25 |
 | dev-db/pgvector | Open-source vector similarity search for Postgres |
+| dev-db/redis | A persistent caching system, key-value, and data structures database |
 | dev-db/sqlite | SQL database engine |
 | dev-debug/systemtap | Linux trace/probe tool |
 | dev-dotnet/aforgedotnet | AForge.NET Framework is a C# framework designed for developers and researchers in the fields of Computer Vision and Artificial Intelligence - image processing, neural networks, genetic algorithms, machine learning, robotics, etc. |
 | dev-dotnet/BulletSharpPInvoke | .NET wrapper for the Bullet physics library using Platform Invoke |
 | dev-dotnet/dotdevelop | DotDevelop will hopefully be a full-featured integrated development environment (IDE) for .NET using GTK. |
 | dev-dotnet/faudio | FAudio - Accuracy-focused XAudio reimplementation for open platforms |
-| dev-dotnet/fna3d | FNA3D - 3D Graphics Library for FNA |
 | dev-dotnet/fna | FNA - Accuracy-focused XNA4 reimplementation for open platforms |
+| dev-dotnet/fna3d | FNA3D - 3D Graphics Library for FNA |
 | dev-dotnet/fsharp-mono-bin | The F# compiler, F# core library, and F# editor tools |
 | dev-dotnet/gtk-sharp | GTK bindings for Mono |
 | dev-dotnet/gtk-sharp | Gtk# is a Mono/.NET binding to the cross platform Gtk+ GUI toolkit and the foundation of most GUI apps built with Mono |
@@ -157,23 +179,9 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-dotnet/monodevelop-database-bin | Database Addin for MonoDevelop |
 | dev-dotnet/monodevelop-nunit-bin | NUnit plugin for MonoDevelop |
 | dev-dotnet/monodevelop-versioncontrol-bin | VersionControl plugin for MonoDevelop |
-| dev-dotnet/monogame-extended | MonoGame.Extended are classes and extensions to make MonoGame more awesome |
 | dev-dotnet/monogame | One framework for creating powerful cross-platform games. |
+| dev-dotnet/monogame-extended | MonoGame.Extended are classes and extensions to make MonoGame more awesome |
 | dev-dotnet/mono-msbuild-bin | MSBuild is the build platform for .NET and VS. |
-| dev-dotnet.old/assimp-net | AssimpNet is a C# language binding to the Assimp library |
-| dev-dotnet.old/atitextureconverter | A C# Wrapper for the TextureConverter native library to allow |
-| dev-dotnet.old/freeimagenet | FreeImage.NET is a wrapper for the FreeImage library for popular |
-| dev-dotnet.old/gnome-sharp | Bindings to the core Gnome APIs |
-| dev-dotnet.old/gwen-dotnet | GWEN.Net is a .Net port of GWEN, and is a lightweight GUI library aimed at games. |
-| dev-dotnet.old/libgdiplus | Library for using System.Drawing with Mono |
-| dev-dotnet.old/libgit2sharp | A C# PInvoke wrapper library for LibGit2 C library |
-| dev-dotnet.old/mono-addins | A generic framework for creating extensible applications |
-| dev-dotnet.old/ndesk-options | NDesk.Options |
-| dev-dotnet.old/nvorbis | NVorbis is a C# vorbis decoder |
-| dev-dotnet.old/opentk | OpenTK - A .NET interface to OpenCL/OpenAL/OpenGL |
-| dev-dotnet.old/pvrtexlibnet | Simple C# wrapper around PVRTexLib from Imagination Technologies |
-| dev-dotnet.old/sharpfont | Cross-platform FreeType bindings for .NET |
-| dev-dotnet.old/xwt | Cross platform GUI framework for desktop and mobile applications |
 | dev-dotnet/sdl2-cs | SDL2# - C# Wrapper for SDL2 |
 | dev-dotnet/sfmldotnet | SFML.Net is a C# language binding for SFML |
 | dev-dotnet/sharpnav | SharpNav is an advanced pathfinding library for C# |
@@ -193,6 +201,7 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-go/protoc-gen-go-grpc | This tool generates Go language bindings of services in protobuf definition files for gRPC |
 | dev-java/gradle-bin | A project automation and build tool with a Groovy based DSL |
 | dev-java/grpc-java | Java libraries for the high performance gRPC framework |
+| dev-lang/chromium-typescript | TypeScript with Chromium patches |
 | dev-lang/classic-flang | Flang is a Fortran language front-end designed for integration with LLVM. |
 | dev-lang/gambas | Gambas is a free development environment and a full powerful development platform based on a Basic interpreter with object extensions and form designer. |
 | dev-lang/halide | A language for fast, portable data-parallel computation |
@@ -205,7 +214,7 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-lang/php | The PHP language runtime engine |
 | dev-lang/python | An interpreted, interactive, object-oriented programming language |
 | dev-lang/python-exec | Python script wrapper |
-| dev-lang/rocm-flang | ROCm's fork of Classic Flang with GPU offload support |
+| dev-lang/ruby | An object-oriented scripting language |
 | dev-lang/rust-bin | Systems programming language from Mozilla |
 | dev-lang/spidermonkey | Mozilla's JavaScript engine written in C and C++ |
 | dev-lang/swig | Simplified Wrapper and Interface Generator |
@@ -220,6 +229,8 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-libs/crc32c | CRC32C implementation with support for CPU-specific acceleration instructions |
 | dev-libs/dlpack | Common in-memory tensor structure |
 | dev-libs/double-conversion | Binary-decimal and decimal-binary conversion routines for IEEE doubles |
+| dev-libs/elfutils | Libraries/utilities to handle ELF objects (drop in replacement for libelf) |
+| dev-libs/ell | Embedded Linux Library provides core, low-level functionality for system daemons |
 | dev-libs/expat | Stream-oriented XML parser library |
 | dev-libs/flatbuffers | Memory efficient serialization library |
 | dev-libs/fribidi | A free implementation of the unicode bidirectional algorithm |
@@ -228,8 +239,6 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-libs/gmp | Library for arbitrary-precision arithmetic on different type of numbers |
 | dev-libs/hardened_malloc | A hardened allocator designed for modern systems |
 | dev-libs/hip-cpu | An implementation of HIP that works on CPUs |
-| dev-libs/hipother | Other HIP backend compatibility |
-| dev-libs/hsa-amd-aqlprofile | AQLPROFILE library for AMD HSA runtime API extension support |
 | dev-libs/hyphen | ALTLinux hyphenation library |
 | dev-libs/hyprgraphics | Hyprland graphics / resource utilities |
 | dev-libs/hyprland-protocols | Wayland protocol extensions for Hyprland |
@@ -241,7 +250,7 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-libs/jemalloc-usd | USD support for Jemalloc, a general-purpose scalable concurrent allocator |
 | dev-libs/json-c | A JSON implementation in C |
 | dev-libs/jsoncpp | C++ JSON reader and writer |
-| dev-libs/leveldb | A fast key-value storage library |
+| dev-libs/kdsingleapplication | KDAB's helper class for single-instance policy applications |
 | dev-libs/libdatachannel | C/C++ WebRTC network library featuring Data Channels, Media Transport, and WebSockets |
 | dev-libs/libei | Library for Emulated Input, primarily aimed at the Wayland stack |
 | dev-libs/libevent | Library to execute a function when a specific event occurs on a file descriptor |
@@ -251,6 +260,7 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-libs/libgcrypt | General purpose crypto library based on the code used in GnuPG |
 | dev-libs/libinput | Library to handle input devices in Wayland |
 | dev-libs/libpcre2 | Perl-compatible regular expression library |
+| dev-libs/libsigc++ | Typesafe callback system for standard C++ |
 | dev-libs/libsodium | Portable fork of NaCl, a higher-level cryptographic library |
 | dev-libs/libtasn1 | ASN.1 library |
 | dev-libs/libtomcrypt | LibTomCrypt is a comprehensive, modular and portable cryptographic toolkit |
@@ -275,18 +285,11 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-libs/pocl | Portable Computing Language (an implementation of OpenCL) |
 | dev-libs/protobuf | An extensible mechanism for serializing structured data |
 | dev-libs/pugixml | Light-weight, simple, and fast XML parser for C++ with XPath support |
+| dev-libs/qcoro | C++ Coroutine Library for Qt |
 | dev-libs/rapidjson | A fast JSON parser/generator for C++ with both SAX/DOM style API |
 | dev-libs/rccl-rdma-sharp-plugins | rccl-rdma-sharp plugin enables RDMA and Switch based collectives (SHARP) with AMD's RCCL library |
-| dev-libs/rccl | ROCm Communication Collectives Library (RCCL) |
 | dev-libs/re2 | An efficient, principled regular expression library |
-| dev-libs/ROCdbgapi | AMD Debugger API |
-| dev-libs/rocm-comgr | Radeon Open Compute Code Object Manager |
-| dev-libs/rocm-core | rocm-core is a utility which can be used to get ROCm release version. |
-| dev-libs/rocm-debug-agent | Radeon Open Compute Debug Agent |
-| dev-libs/rocm-device-libs | Radeon Open Compute Device Libraries |
-| dev-libs/rocm-opencl-runtime | Radeon Open Compute OpenCL Compatible Runtime |
-| dev-libs/rocprofiler-register | The rocprofiler-register helper library |
-| dev-libs/rocr-runtime | Radeon Open Compute Runtime |
+| dev-libs/rollup-wasm-node | Next-generation ES module bundler with Node wasm |
 | dev-libs/safeclib | safec libc extension with all C11 Annex K functions |
 | dev-libs/spdlog | Very fast, header only, C++ logging library |
 | dev-libs/thrift | C++ bindings for Apache Thrift |
@@ -294,6 +297,7 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-libs/unittest++ | A lightweight unit testing framework for C++ |
 | dev-libs/utf8_range | Fast UTF-8 validation with Range algorithm (NEON+SSE4+AVX2) |
 | dev-libs/wayland | Wayland protocol libraries |
+| dev-libs/xxhash | Extremely fast non-cryptographic hash algorithm |
 | dev-lua/luafilesystem | File System Library for the Lua Programming Language |
 | dev-lua/luasqlite3 | LuaSQLite 3 is a thin wrapper around the public domain SQLite3 database engine |
 | dev-lua/luaxml | A minimal set of XML processing funcs & simple XML<->Tables mapping |
@@ -323,15 +327,15 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-python/anthropic | The official Python library for the anthropic API |
 | dev-python/anyio | A compatibility layer for multiple asynchronous event loop implementations |
 | dev-python/apscheduler | In-process task scheduler with Cron-like capabilities |
-| dev-python/argon2-cffi-bindings | Low-level CFFI bindings for the Argon2 password hashing library |
 | dev-python/argon2-cffi | CFFI bindings to the Argon2 password hashing library |
+| dev-python/argon2-cffi-bindings | Low-level CFFI bindings for the Argon2 password hashing library |
 | dev-python/array-record | A file format that achieves a new frontier of IO efficiency |
 | dev-python/asdff | Adetailer Stable Diffusion diFFusers pipeline |
 | dev-python/astunparse | An Abstract Syntax Tree (AST) unparser for Python |
 | dev-python/auditwheel | Auditing and relabeling cross-distribution Linux wheels |
 | dev-python/Authlib | The ultimate Python library in building OAuth and OpenID Connect servers |
-| dev-python/autorom-accept-rom-license | AutoROM ROMs |
 | dev-python/autorom | A tool to automate installing Atari ROMs for the Arcade Learning Environment |
+| dev-python/autorom-accept-rom-license | AutoROM ROMs |
 | dev-python/av | Pythonic bindings for FFmpeg's libraries. |
 | dev-python/azure-ai-documentintelligence | Microsoft Azure AI Document Intelligence Client Library for Python |
 | dev-python/azure-core | Azure Core shared client library for Python |
@@ -347,6 +351,7 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-python/cachetools | Extensible memoizing collections and decorators |
 | dev-python/catalogue | Super lightweight function registries for your library |
 | dev-python/celshast | A Sphinx documentation theme based on the Furo template |
+| dev-python/chardet | Universal character encoding detector |
 | dev-python/chex | Chex is a library of utilities for helping to write reliable JAX code. |
 | dev-python/chromadb | the AI-native open-source embedding database |
 | dev-python/chroma-hnswlib | Chroma's fork of hnswlib - a header-only C++/python library for fast approximate nearest neighbors |
@@ -408,13 +413,13 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-python/encodec | State-of-the-art deep learning based audio codec supporting both mono 24 kHz audio and stereo 48 kHz audio. |
 | dev-python/etils | Collection of eclectic utils for Python |
 | dev-python/exhale | Automatic C++ library api documentation generation: breathe doxygen in and exhale it out |
-| dev-python/extractcode_7z | A ScanCode path provider plugin to provide a prebuilt native sevenzip binary |
 | dev-python/extractcode | A mostly universal archive extractor using 7zip, libarchive and the Python standard library for reliable archive extraction |
+| dev-python/extractcode_7z | A ScanCode path provider plugin to provide a prebuilt native sevenzip binary |
 | dev-python/extractcode-libarchive | A ScanCode path provider plugin to provide a prebuilt native libarchive binary |
 | dev-python/extract-msg | Extracts emails and attachments saved in Microsoft Outlook's .msg files |
 | dev-python/facemorpher | 👼 Morph faces with Python, Numpy, Scipy |
-| dev-python/face_recognition_models | Models used by the face_recognition package. |
 | dev-python/face-recognition | Recognize faces from Python or from the command line |
+| dev-python/face_recognition_models | Models used by the face_recognition package. |
 | dev-python/facexlib | FaceXlib provides face-related functions |
 | dev-python/fake-useragent | Up-to-date simple useragent faker with real world database |
 | dev-python/Farama-Notifications | Gymnasium Notices |
@@ -442,13 +447,13 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-python/gin-config | Gin-Config: A lightweight configuration library for Python |
 | dev-python/gitdb | IO of git-style object databases |
 | dev-python/go-inspector | A scancode plugin to extract symbols and dependencies found in Go binaries |
+| dev-python/google | Python bindings to the Google search engine. |
 | dev-python/google-ai-generativelanguage | Google AI Generative Language API client library |
 | dev-python/google-api-core | Core Library for Google Client Libraries |
-| dev-python/google-auth-oauthlib | oauthlib integration for the Google Auth library |
 | dev-python/google-auth | The Google Auth library simplifies server-to-server authentication to Google APIs |
+| dev-python/google-auth-oauthlib | oauthlib integration for the Google Auth library |
 | dev-python/google-genai | GenAI Python SDK |
 | dev-python/google-generativeai | Google Generative AI High level API client library and tools |
-| dev-python/google | Python bindings to the Google search engine. |
 | dev-python/gpep517 | Python package builder and installer for non-pip-centric world |
 | dev-python/grpcio | Python libraries for the high performance gRPC framework |
 | dev-python/grpcio-status | Reference package for GRPC Python status proto mapping |
@@ -487,8 +492,8 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-python/kaggle | The Official Kaggle API |
 | dev-python/kaldi-io | Python functions for reading kaldi data formats which is useful for rapid prototyping |
 | dev-python/k-diffusion | Diffusion models for PyTorch |
-| dev-python/keras-applications | Keras deep learning library reference implementations of deep learning models |
 | dev-python/keras | Deep Learning for humans |
+| dev-python/keras-applications | Keras deep learning library reference implementations of deep learning models |
 | dev-python/keras-preprocessing | Easy data preprocessing and data augmentation for deep learning models |
 | dev-python/kornia | Geometric computer vision library for spatial AI |
 | dev-python/kornia-rs | A low-level 3D computer vision library in Rust |
@@ -511,11 +516,11 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-python/language-data | An optional supplement to `langcodes ` that stores names and statistics of languages |
 | dev-python/Levenshtein | The Levenshtein Python C extension module contains functions for fast computation of Levenshtein distance and string similarity |
 | dev-python/librosa | A Python package for music and audio analysis |
+| dev-python/lightning | The Deep Learning framework to train, deploy, and ship AI products Lightning fast. |
 | dev-python/lightning-api-access | Lightning Frontend Showing how a given API can be accessed |
 | dev-python/lightning-app | Use Lightning Apps to build everything from production-ready, multi-cloud ML systems to simple research demos. |
 | dev-python/lightning-cloud | Lightning Cloud |
 | dev-python/lightning-fabric | Fabric is the fast and lightweight way to scale PyTorch models without boilerplate |
-| dev-python/lightning | The Deep Learning framework to train, deploy, and ship AI products Lightning fast. |
 | dev-python/lightning-utilities | Common Python utilities and GitHub Actions in Lightning Ecosystem |
 | dev-python/llama-cpp-python | Python bindings for llama.cpp |
 | dev-python/llvmlite | A lightweight wrapper around basic LLVM functionality |
@@ -530,11 +535,11 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-python/ml-datasets | 🌊 Machine learning dataset loaders for testing and example scripts |
 | dev-python/ml-dtypes | A stand-alone implementation of several NumPy dtype extensions used in machine learning. |
 | dev-python/model-index | Create a source of truth for ML model results and browse it on Papers with Code |
-| dev-python/monotonic-alignment-search | Monotonically align text and speech |
 | dev-python/monotonic | An implementation of time.monotonic() for Python 2 & Python 3 |
+| dev-python/monotonic-alignment-search | Monotonically align text and speech |
 | dev-python/moviepy | Video editing with Python |
-| dev-python/msal-extensions | Microsoft Authentication Extensions for Python |
 | dev-python/msal | Microsoft Authentication Library (MSAL) for Python |
+| dev-python/msal-extensions | Microsoft Authentication Extensions for Python |
 | dev-python/msoffcrypto-tool | |
 | dev-python/mujoco | Python bindings for MuJoCo (Multi-Joint dynamics with Contact), a general purpose physics simulator. |
 | dev-python/multi-agent-ale-py | A fork of the the Arcade Learning Environment (ALE) platform for AI research with multiplayer support |
@@ -567,11 +572,11 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-python/opentelemetry-exporter-otlp-proto-common | OpenTelemetry Protobuf encoding |
 | dev-python/opentelemetry-exporter-otlp-proto-grpc | OpenTelemetry Collector Protobuf over gRPC Exporter |
 | dev-python/opentelemetry-exporter-otlp-proto-http | OpenTelemetry Collector Protobuf over HTTP Exporter |
+| dev-python/opentelemetry-instrumentation | Instrumentation Tools & Auto Instrumentation for OpenTelemetry Python |
 | dev-python/opentelemetry-instrumentation-aiohttp-client | OpenTelemetry aiohttp client instrumentation |
 | dev-python/opentelemetry-instrumentation-asgi | ASGI instrumentation for OpenTelemetry |
 | dev-python/opentelemetry-instrumentation-fastapi | OpenTelemetry FastAPI Instrumentation |
 | dev-python/opentelemetry-instrumentation-httpx | OpenTelemetry HTTPX Instrumentation |
-| dev-python/opentelemetry-instrumentation | Instrumentation Tools & Auto Instrumentation for OpenTelemetry Python |
 | dev-python/opentelemetry-instrumentation-logging | OpenTelemetry Logging instrumentation |
 | dev-python/opentelemetry-instrumentation-redis | OpenTelemetry Redis instrumentation |
 | dev-python/opentelemetry-instrumentation-requests | OpenTelemetry requests instrumentation |
@@ -584,8 +589,8 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-python/optax | Optax is a gradient processing and optimization library for JAX. |
 | dev-python/optree | tree is a library for working with nested data structures |
 | dev-python/oracledb | A Python driver for the Oracle database |
-| dev-python/orbax-checkpoint | A checkpointing library for Orbax |
 | dev-python/orbax | Orbax is a library providing common utilities for JAX users. |
+| dev-python/orbax-checkpoint | A checkpointing library for Orbax |
 | dev-python/ormsgpack | Fast, correct Python msgpack library supporting dataclasses, datetimes, and numpy |
 | dev-python/packagedcode-msitools | A ScanCode path provider plugin to provide prebuilt binaries from msitools |
 | dev-python/packvers | Core utilities for Python packages. Fork to support LegacyVersion |
@@ -598,7 +603,6 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-python/pep8-naming | Naming Convention checker for Python |
 | dev-python/pettingzoo | A standard API for multi-agent reinforcement learning environments, with popular reference environments and related utilities |
 | dev-python/pgvector | pgvector support for Python |
-| dev-python/pillow-simd | The friendly PIL fork |
 | dev-python/pinecone | Pinecone Python SDK |
 | dev-python/pip-requirements-parser | A mostly correct pip requirements parsing library because it uses pip's own code |
 | dev-python/pkginfo2 | Query metadatdata from sdists / bdists / installed packages. Safer fork of pkginfo to avoid doing arbitrary imports and eval() |
@@ -626,6 +630,7 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-python/pycryptodome | A self-contained cryptographic library for Python (Crypto namespace) |
 | dev-python/pycsdr | Python bindings for the csdr library |
 | dev-python/pydantic-settings | Settings management using Pydantic |
+| dev-python/pydata-sphinx-theme | Bootstrap-based Sphinx theme from the PyData community |
 | dev-python/pydigiham | Python bindings for the digiham library |
 | dev-python/pyee | A port of node.js's EventEmitter to python. |
 | dev-python/pyfiglet | An implementation of figlet written in Python |
@@ -670,6 +675,7 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-python/qdrant-client | Python client for Qdrant vector search engine |
 | dev-python/rank-bm25 | A collection of BM25 algorithms in Python |
 | dev-python/RapidFuzz | Rapid fuzzy string matching in Python using various string metrics |
+| dev-python/rapidocr | Awesome OCR Library |
 | dev-python/rapidocr-onnxruntime | A cross platform OCR Library based on OnnxRuntime |
 | dev-python/realesrgan | Real-ESRGAN aims at developing practical algorithms for general image or video restoration |
 | dev-python/red-black-tree-mod | Flexible python implementation of red black trees |
@@ -685,7 +691,6 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-python/ruamel-yaml-clibz | C-based reader/scanner and emitter for dev-python/ruamel-yaml |
 | dev-python/runs | Run a block of text as a subprocess |
 | dev-python/rust-inspector | A scancode plugin to extract symbols and dependencies found in Rust binaries |
-| dev-python/safetensors | Simple, safe way to store and distribute tensors |
 | dev-python/saneyaml | Read and write readable YAML safely preserving order and avoiding bad surprises with unwanted infered type conversions |
 | dev-python/scenedetect | 🎥 Python and OpenCV-based scene cut/transition detection program & library |
 | dev-python/SciencePlots | Matplotlib styles for scientific plotting |
@@ -701,6 +706,12 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-python/spacy-legacy | 🕸️ Legacy architectures and other registered spaCy v3.x functions for backwards-compatibility |
 | dev-python/spacy-loggers | 📟 Logging utilities for spaCy |
 | dev-python/sphinx | Python documentation generator |
+| dev-python/sphinxcontrib-applehelp | Sphinx extension which outputs Apple help book |
+| dev-python/sphinxcontrib-devhelp | Sphinx extension which outputs Devhelp documents |
+| dev-python/sphinxcontrib-htmlhelp | Sphinx extension which outputs HTML help book |
+| dev-python/sphinxcontrib-jsmath | Sphinx extension which renders display math in HTML via JavaScript |
+| dev-python/sphinxcontrib-qthelp | Sphinx extension which outputs QtHelp documents |
+| dev-python/sphinxcontrib-serializinghtml | Sphinx extension which outputs outputs serialized HTML files |
 | dev-python/sphinx-theme-builder | Clean up the public namespace of your package! |
 | dev-python/sqlmodel | SQL databases in Python, designed for simplicity, compatibility, and robustness |
 | dev-python/srsly | 🦉 Modern high-performance serialization utilities for Python (JSON, MessagePack, Pickle) |
@@ -730,10 +741,10 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-python/types-dataclasses | Typing stubs for dataclasses |
 | dev-python/types-toml | Typing stubs for toml |
 | dev-python/typing-extensions | Backported and experimental type hints for Python |
-| dev-python/ultralytics-thop | Ultralytics THOP package for fast computation of PyTorch model FLOPs and parameters |
 | dev-python/ultralytics | Ultralytics YOLO 🚀 for SOTA object detection, multi-object tracking, instance segmentation, pose estimation and image classification |
-| dev-python/unstructured-client | A Python client for the Unstructured hosted API |
+| dev-python/ultralytics-thop | Ultralytics THOP package for fast computation of PyTorch model FLOPs and parameters |
 | dev-python/unstructured | Open source libraries and APIs to build custom preprocessing pipelines for labeling, training, or production machine learning pipelines |
+| dev-python/unstructured-client | A Python client for the Unstructured hosted API |
 | dev-python/upscale-ncnn-py | Python bindings for upscaling using neural networks and Vulkan |
 | dev-python/urlpy | Simple URL parsing, canonicalization and equivalence |
 | dev-python/uv-dynamic-versioning | Dynamic versioning based on VCS tags for uv/hatch project |
@@ -761,7 +772,6 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-qt/qtwayland | Toolbox for making Qt based Wayland compositors |
 | dev-qt/qtwebengine | Library for rendering dynamic web content in Qt6 C++ and QML applications |
 | dev-ruby/libcaca | A library that creates colored ASCII-art graphics |
-| dev-util/amd-smi | ROCm Application for Reporting System Info |
 | dev-util/android-ndk | The Android Native Development Kit |
 | dev-util/android-sdk-build-tools | Android SDK Build-Tools |
 | dev-util/android-sdk-commandlinetools | Android SDK Command-line Tools |
@@ -770,9 +780,11 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-util/binaryen | Compiler infrastructure and toolchain library for WebAssembly |
 | dev-util/carbon-now-cli | Beautiful images of your code from right inside your terminal. |
 | dev-util/cargo-pgrx | pgrx: A Rust framework for creating Postgres extensions |
+| dev-util/ccache | Fast compiler cache |
 | dev-util/DOCA-Host | DOCA-Host |
 | dev-util/dyninst | DyninstAPI: Tools for binary instrumentation, analysis, and modification. |
 | dev-util/emscripten | LLVM-to-JavaScript Compiler |
+| dev-util/esbuild | A modern, extremely fast, JavaScript and CSS bundler and minifier |
 | dev-util/gdbus-codegen | GDBus code and documentation generator |
 | dev-util/geany | GTK+ based fast and lightweight IDE |
 | dev-util/glib-utils | Build utilities for GLib using projects |
@@ -780,30 +792,22 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | dev-util/google-perftools | Fast, multi-threaded malloc() and nifty performance analysis tools |
 | dev-util/grex | grex generates regular expressions from user-provided test cases. |
 | dev-util/gycm | A Geany plugin to support the ycmd code completion server |
-| dev-util/hip | C++ Heterogeneous-Compute Interface for Portability |
 | dev-util/hipfort | Fortran interfaces for ROCm libraries |
-| dev-util/HIPIFY | HIPIFY: Convert CUDA to Portable C++ Code |
-| dev-util/hip-meta | HIP metapackage |
 | dev-util/hyprwayland-scanner | A Hyprland implementation of wayland-scanner, in and for C++ |
 | dev-util/perf | Userland tools for Linux Performance Counters |
 | dev-util/pnnx | pnnx is an open standard for PyTorch model interoperability |
-| dev-util/ROCgdb | Heterogeneous debugging for x86 and AMDGPU on ROCm™ software |
 | dev-util/rocm_bandwidth_test | Bandwidth test for ROCm |
-| dev-util/rocminfo | ROCm Application for Reporting System Info |
-| dev-util/rocm-meta | ROCm metapackage |
-| dev-util/rocm-smi | ROCm System Management Interface Library |
 | dev-util/rocm-validation-suite | The ROCm Validation Suite is a system administrator’s and cluster manager's tool for detecting and troubleshooting common problems affecting AMD GPU(s) running in a high-performance computing environment. |
-| dev-util/rocprofiler-compute | System performance profiling tool for machine learning/HPC workloads running on AMD MI GPUs |
-| dev-util/rocprofiler-systems | A comprehensive profiling and tracing tool |
-| dev-util/rocprofiler | The ROC profiler library for profiling with perf-counters and derived metrics |
-| dev-util/roctracer | Callback/Activity Library for Performance tracing AMD GPU's |
 | dev-util/scancode-toolkit | ScanCode detects licenses, copyrights, package manifests, direct dependencies, and more |
+| dev-util/sccache | ccache/distcc like tool with support for rust and cloud storage |
+| dev-util/spirv-headers | Machine-readable files for the SPIR-V Registry |
 | dev-util/spirv-llvm-translator | Bi-directional translator between SPIR-V and LLVM IR |
 | dev-util/spirv-tools | Provides an API and commands for processing SPIR-V modules |
 | dev-util/tbump | tbump helps you bump the version of your project easily |
-| dev-util/Tensile | Stretching GPU performance for GEMMs and tensor contractions |
 | dev-util/uglifyjs | JavaScript parser / mangler / compressor / beautifier toolkit |
 | dev-util/vulkan-headers | Vulkan Header files and API registry |
+| dev-util/vulkan-tools | Official Vulkan Tools and Utilities for Windows, Linux, Android, and MacOS |
+| dev-util/wayland-scanner | wayland-scanner tool |
 | dev-util/ycmd | A code-completion & code-comprehension server |
 | dev-util/ycm-generator | Generates config files for YouCompleteMe |
 | dev-vcs/breezy | Breezy is a friendly powerful distributed version control system. |
@@ -812,6 +816,8 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | games-rpg/Risuai | Make your own story. User-friendly software for LLM roleplaying |
 | gnome-base/librsvg | Scalable Vector Graphics (SVG) rendering library |
 | gnome-extra/secrets | Manage your passwords |
+| gui-apps/hyprlauncher | A multipurpose and versatile launcher / picker for Hyprland |
+| gui-apps/hyprlock | Hyprland's GPU-accelerated screen locking utility |
 | gui-apps/noctalia | A sleek, customizable desktop shell crafted for Wayland. |
 | gui-apps/taigo | A virtual pet for your desktop built with GTK+, Vala, and love. |
 | gui-apps/wayle | A compositor agnostic shell with extensive customization |
@@ -824,6 +830,7 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | gui-libs/hyprutils | Hyprland utilities library used across the ecosystem |
 | gui-libs/hyprwire | A fast and consistent wire protocol for IPC |
 | gui-libs/libdecor | A client-side decorations library for Wayland clients |
+| gui-libs/vte-common | Library providing a virtual terminal emulator widget |
 | gui-libs/wlroots | Pluggable, composable, unopinionated modules for building a Wayland compositor |
 | gui-wm/dwl | dwm for Wayland |
 | gui-wm/hyprland | A dynamic tiling Wayland compositor that doesn't sacrifice on its looks |
@@ -831,19 +838,20 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | gui-wm/sway | i3-compatible Wayland window manager |
 | llvm-core/clang | C language family frontend for LLVM |
 | llvm-core/clang-common | Common files shared between multiple slots of clang |
+| llvm-core/clang-toolchain-symlinks | Symlinks to use Clang on GCC-free system |
 | llvm-core/lld | The LLVM linker (link editor) |
-| llvm-core/llvm-common | Common files shared between multiple slots of LLVM |
 | llvm-core/llvm | Low Level Virtual Machine |
+| llvm-core/llvm-common | Common files shared between multiple slots of LLVM |
+| llvm-core/llvmgold | LLVMgold plugin symlink for autoloading |
 | llvm-core/mlir | Multi Level Intermediate Representation for LLVM |
 | llvm-core/pstl | Parallel STL is an implementation of the C++ standard library algorithms with support for execution policies |
-| llvm-runtimes/clang-runtime | A meta-ebuild for the Clang runtime libraries |
 | llvm-runtimes/clang-runtime | Meta-ebuild for clang runtime libraries |
 | llvm-runtimes/compiler-rt | Compiler runtime library for clang (built-in part) |
 | llvm-runtimes/compiler-rt-sanitizers | Compiler runtime libraries for clang (sanitizers & xray) |
 | llvm-runtimes/compiler-rt-sanitizers-logging | Enable/disable sanitizer logging systemwide |
 | llvm-runtimes/libclc | OpenCL C library |
-| llvm-runtimes/libcxxabi | Low level support for a standard C++ library |
 | llvm-runtimes/libcxx | New implementation of the C++ standard library, targeting C++11 |
+| llvm-runtimes/libcxxabi | Low level support for a standard C++ library |
 | llvm-runtimes/libunwind | C++ runtime stack unwinder from LLVM |
 | llvm-runtimes/openmp | OpenMP runtime libraries for LLVM/clang compiler |
 | llvm-runtimes/openmp | OpenMP runtime library for LLVM/clang compiler |
@@ -856,8 +864,6 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | media-gfx/eog | The Eye of GNOME image viewer |
 | media-gfx/face-morpher-plus | Face morpher plus based on facemorpher |
 | media-gfx/gimp | GNU Image Manipulation Program |
-| media-gfx/gmic | GREYC's Magic for Image Computing: A full-featured open-source framework for image processing |
-| media-gfx/gmic-qt | G'MIC-Qt is a versatile frontend to the image processing framework G'MIC |
 | media-gfx/graphite2 | Library providing rendering capabilities for complex non-Roman writing systems |
 | media-gfx/imagemagick | A collection of tools and libraries for many image formats |
 | media-gfx/inkscape | SVG based generic vector-drawing program |
@@ -865,15 +871,14 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | media-gfx/openvdb | Library for the efficient manipulation of volumetric data |
 | media-gfx/optipng | Compress PNG files without affecting image quality |
 | media-gfx/optipng | Recompress PNG files to a smaller size without loss of information |
-| media-gfx/upscayl-custom-models | Extra custom models for Upscayl. |
+| media-gfx/re-pixel | RePixel is an open-source desktop application for AI image upscaling, enhancement and restoration, written in Rust |
 | media-gfx/upscayl | Upscayl is an AI based image upscaler |
-| media-gfx/voltaml-fast-stable-diffusion | A beautiful and easy to use Stable Diffusion web user interface |
+| media-gfx/upscayl-custom-models | Extra custom models for Upscayl. |
 | media-libs/alsa-lib | Advanced Linux Sound Architecture Library |
 | media-libs/alure | The OpenAL Utility Toolkit |
 | media-libs/aras-p-opencollada | OpenCOLLADA Cleanup Fork |
 | media-libs/assimp | Importer library to import assets from 3D files |
 | media-libs/cgif | A fast and lightweight GIF encoder |
-| media-libs/cimg | C++ template image processing toolkit |
 | media-libs/csfml | The official binding of SFML for C |
 | media-libs/dav1d | dav1d is an AV1 Decoder :) |
 | media-libs/embree | Collection of high-performance ray tracing kernels |
@@ -882,8 +887,9 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | media-libs/freetype | High-quality and portable font engine |
 | media-libs/gd | Graphics library for fast image creation |
 | media-libs/giflib | Library to handle, display and manipulate GIF images |
-| media-libs/glui | GLUI User Interface Library |
+| media-libs/glfw | Portable OpenGL FrameWork |
 | media-libs/glu | The OpenGL Utility Library |
+| media-libs/glui | GLUI User Interface Library |
 | media-libs/gst-devtools | A GStreamer based RTSP server library |
 | media-libs/gst-plugins-bad | A set of bad plugins that fall short of code quality or support needs of GStreamer |
 | media-libs/gst-plugins-base | A based set of plugins meeting code quality and support needs of GStreamer |
@@ -912,6 +918,7 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | media-libs/libogg | The Ogg media file format library |
 | media-libs/libplacebo | Reusable library for GPU-accelerated image processing primitives |
 | media-libs/libpng | Portable Network Graphics library |
+| media-libs/libprojectm | A graphical music visualization plugin similar to milkdrop |
 | media-libs/libpulse | Libraries for PulseAudio clients |
 | media-libs/libsdl2 | Simple Direct Media Layer |
 | media-libs/libsdl3 | Simple Direct Media Layer |
@@ -945,8 +952,8 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | media-libs/opentimelineio | An interchange format for editorial timeline information |
 | media-libs/openusd | Universal Scene Description is a system for 3D scene interexchange between apps |
 | media-libs/openxr | Generated headers and sources for OpenXR loader. |
-| media-libs/opusfile | A high-level decoding and seeking API for .opus files |
 | media-libs/opus | Open codec for interactive speech and music transmission over the Internet |
+| media-libs/opusfile | A high-level decoding and seeking API for .opus files |
 | media-libs/osl | Advanced shading language for production GI renderers |
 | media-libs/partio | Library for particle IO and manipulation |
 | media-libs/ptex | Per-Face Texture Mapping for Production Rendering |
@@ -955,6 +962,7 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | media-libs/shaderc | Collection of tools, libraries and tests for shader compilation |
 | media-libs/speex | Audio compression format designed for speech |
 | media-libs/svt-av1 | Scalable Video Technology for AV1 (SVT-AV1 Encoder) |
+| media-libs/taglib | Library for reading and editing audio meta data |
 | media-libs/theoraplay | TheoraPlay is a simple library to make decoding of Ogg Theora videos easier. |
 | media-libs/tiff | Tag Image File Format (TIFF) library |
 | media-libs/tremor | A fixed-point version of the Ogg Vorbis decoder (also known as libvorbisidec) |
@@ -1000,9 +1008,9 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | media-plugins/gst-plugins-demucs | A redirect ebuild for gst-plugins-demucs |
 | media-plugins/gst-plugins-dtls | DTLS encoder/decoder with SRTP support plugin for GStreamer |
 | media-plugins/gst-plugins-dts | DTS audio decoder plugin for GStreamer |
+| media-plugins/gst-plugins-dv | DV demuxer and decoder plugin for GStreamer |
 | media-plugins/gst-plugins-dvb | DVB device capture plugin for GStreamer |
 | media-plugins/gst-plugins-dvdread | DVD read plugin for GStreamer |
-| media-plugins/gst-plugins-dv | DV demuxer and decoder plugin for GStreamer |
 | media-plugins/gst-plugins-elevenlabs | A redirect ebuild for gst-plugins-elevenlabs |
 | media-plugins/gst-plugins-faac | AAC audio encoder plugin for GStreamer |
 | media-plugins/gst-plugins-faad | AAC audio decoder plugin |
@@ -1018,8 +1026,8 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | media-plugins/gst-plugins-gopbuffer | A redirect ebuild for gst-plugins-gopbuffer |
 | media-plugins/gst-plugins-gs | Elements to interact with Google Cloud Storage for GStreamer |
 | media-plugins/gst-plugins-gsm | GSM plugin for GStreamer |
-| media-plugins/gst-plugins-gtk4 | A redirect ebuild for gst-plugins-gtk4 |
 | media-plugins/gst-plugins-gtk | Video sink plugin for GStreamer that renders to a GtkWidget |
+| media-plugins/gst-plugins-gtk4 | A redirect ebuild for gst-plugins-gtk4 |
 | media-plugins/gst-plugins-hls | HTTP live streaming plugin for GStreamer |
 | media-plugins/gst-plugins-hlsmultivariantsink | A redirect ebuild for gst-plugins-hlsmultivariantsink |
 | media-plugins/gst-plugins-hlssink3 | A redirect ebuild for gst-plugins-hlssink3 |
@@ -1069,8 +1077,8 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | media-plugins/gst-plugins-oss | OSS (Open Sound System) support plugin for GStreamer |
 | media-plugins/gst-plugins-pulse | PulseAudio sound server plugin for GStreamer |
 | media-plugins/gst-plugins-qroverlay | Overlay QR codes on an element from a buffer for GStreamer |
-| media-plugins/gst-plugins-qt6 | A Qt6 video sink plugin for GStreamer |
 | media-plugins/gst-plugins-qt | A Qt5 video sink plugin for GStreamer |
+| media-plugins/gst-plugins-qt6 | A Qt6 video sink plugin for GStreamer |
 | media-plugins/gst-plugins-quinn | A redirect ebuild for gst-plugins-quinn |
 | media-plugins/gst-plugins-raptorq | A redirect ebuild for gst-plugins-raptorq |
 | media-plugins/gst-plugins-rav1e | A redirect ebuild for gst-plugins-rav1e |
@@ -1078,6 +1086,7 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | media-plugins/gst-plugins-regex | A redirect ebuild for gst-plugins-regex |
 | media-plugins/gst-plugins-reqwest | A redirect ebuild for gst-plugins-reqwest |
 | media-plugins/gst-plugins-resindvd | DVD playback support plugin for GStreamer |
+| media-plugins/gst-plugins-rs | Various GStreamer plugins written in Rust |
 | media-plugins/gst-plugins-rsanalytics | A redirect ebuild for gst-plugins-analytics |
 | media-plugins/gst-plugins-rsaudiofx | A redirect ebuild for gst-plugins-audiofx |
 | media-plugins/gst-plugins-rsclosedcaption | A redirect ebuild for gst-plugins-closedcaption (Rust implementation) |
@@ -1090,7 +1099,6 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | media-plugins/gst-plugins-rsrtsp | A redirect ebuild for gst-plugins-rtsp |
 | media-plugins/gst-plugins-rstracers | A redirect ebuild for gst-plugins-tracers |
 | media-plugins/gst-plugins-rsvalidate | A redirect ebuild for gst-plugins-rsvalidate |
-| media-plugins/gst-plugins-rs | Various GStreamer plugins written in Rust |
 | media-plugins/gst-plugins-rsvg | SVG overlay and decoder plugin for GStreamer |
 | media-plugins/gst-plugins-rsvideofx | A redirect ebuild for gst-plugins-videofx |
 | media-plugins/gst-plugins-rswebp | A redirect ebuild for gst-plugins-webp (Rust implementation) |
@@ -1111,8 +1119,8 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | media-plugins/gst-plugins-speechmatics | A redirect ebuild for gst-plugins-speechmatics |
 | media-plugins/gst-plugins-speex | Speex encoder/decoder plugin for GStreamer |
 | media-plugins/gst-plugins-spotify | A redirect ebuild for gst-plugins-spotify |
-| media-plugins/gst-plugins-srtp | SRTP encoder/decoder plugin for GStreamer |
 | media-plugins/gst-plugins-srt | Secure reliable transport (SRT) transfer plugin for GStreamer |
+| media-plugins/gst-plugins-srtp | SRTP encoder/decoder plugin for GStreamer |
 | media-plugins/gst-plugins-streamgrouper | A redirect ebuild for gst-plugins-streamgrouper |
 | media-plugins/gst-plugins-svtav1 | Scalable Video Technology for AV1 plugin for GStreamer |
 | media-plugins/gst-plugins-svthevcenc | Raw video to H.265 encoder plugin for GStreamer |
@@ -1134,8 +1142,8 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | media-plugins/gst-plugins-vvdec | A redirect ebuild for gst-plugins-vvdec |
 | media-plugins/gst-plugins-wavpack | Wavpack audio encoder/decoder plugin for GStreamer |
 | media-plugins/gst-plugins-webp | WebP image format support for GStreamer |
-| media-plugins/gst-plugins-webrtchttp | A redirect ebuild for gst-plugins-webrtchttp |
 | media-plugins/gst-plugins-webrtc | WebRTC plugins for GStreamer |
+| media-plugins/gst-plugins-webrtchttp | A redirect ebuild for gst-plugins-webrtchttp |
 | media-plugins/gst-plugins-whisper | A redirect ebuild for gst-plugins-whisper |
 | media-plugins/gst-plugins-wildmidi | WildMIDI soft synth plugin for GStreamer |
 | media-plugins/gst-plugins-wpe | WPE Web browser plugin for GStreamer |
@@ -1155,6 +1163,7 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | media-radio/owrx_connector | A direct connection layer for OpenWebRX |
 | media-radio/runds_connector | OpenWebRX connector implementation for R&S EB200 or Ammos protocol based receivers |
 | media-radio/sddc_connector | Implementation of an OpenWebRX connector for BBRF103 / RX666 / RX888 devices based on libsddc |
+| media-sound/fooyin | A customisable music player |
 | media-sound/gsm | Lossy speech compression library and tool |
 | media-sound/jack2 | Jackdmp jack implemention for multi-processor machine |
 | media-sound/puddletag | An audio tag editor |
@@ -1162,10 +1171,11 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | media-sound/spotify | A social music platform |
 | media-sound/w3crapcli-lastfm | w3crapcli/last.fm provides a command line interface for the last.fm web service |
 | media-video/blurfaces | Blurs faces in video |
+| media-video/cutlass | A modern open-source video editor with drag-in effects, transitions and text, built in Rust, with a built-in AI agent and an MCP server |
 | media-video/dashcam_anonymizer | Blur human faces and vehicle license plates in video and images |
 | media-video/deface | Video anonymization by face detection |
-| media-video/ffmpeg-chromium | Chromium's fork of FFmpeg with reduced attack surface |
 | media-video/ffmpeg | Complete solution to record/convert/stream audio and video. Includes libavcodec |
+| media-video/ffmpeg-chromium | Chromium's fork of FFmpeg with reduced attack surface |
 | media-video/flowblade | Non-linear video editor |
 | media-video/gspca_ep800 | Kernel Modules for Endpoints EP800/SE402/SE401* |
 | media-video/linux-enable-ir-emitter | Provides support for infrared cameras that are not directly enabled out-of-the box. |
@@ -1182,19 +1192,27 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | media-video/video2x-qt6 | An AI video upscaler with a graphical user friendly Qt6 frontend |
 | net-dns/avahi | System which facilitates service discovery on a local network |
 | net-dns/c-ares | C library that resolves names asynchronously |
+| net-dns/libidn | Internationalized Domain Names (IDN) implementation |
+| net-dns/libidn2 | An implementation of the IDNA2008 specifications (RFCs 5890, 5891, 5892, 5893) |
+| net-firewall/iptables | Linux kernel (2.4+) firewall, NAT and packet mangling tools |
+| net-firewall/nftables | Linux kernel firewall, NAT and packet mangling tools |
 | net-im/chatterino | Chat client for https://twitch.tv |
 | net-im/libsignal-client | libsignal contains platform-agnostic APIs used by the official Signal clients and servers |
 | net-im/ringrtc | A middleware library providing Signal Messenger applications with video and voice calling services built on top of WebRTC |
 | net-im/signalapp-sqlcipher | SQLCipher is a standalone fork of the SQLite database library that adds 256 bit AES database encryption, on-the-fly (OTF) encryption, tamper detection, memory sanitization, strong key derivation |
 | net-im/signal-desktop | Allows you to send and receive messages of Signal Messenger on your computer |
-| net-libs/bun | Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one |
-| net-libs/bun-jsc | A Bun fork of JavaScriptCore |
-| net-libs/bun-zig | Bun fork of Zig |
+| net-irc/halloy | IRC application written in Rust |
+| net-irc/repartee | A modern terminal IRC client built with Ratatui, Tokio, and Rust |
 | net-libs/cef-bin | Chromium Embedded Framework (CEF) is a simple framework for embedding Chromium-based browsers in other applications. |
 | net-libs/gnutls | Secure communications library implementing the SSL, TLS and DTLS protocols |
 | net-libs/google-cloud-cpp | Google Cloud Client Library for C++ |
 | net-libs/grpc | Modern open source high performance RPC framework |
 | net-libs/libavtp | Open source implementation of Audio Video Transport Protocol (AVTP) specified in IEEE 1722-2016 spec. |
+| net-libs/libmicrohttpd | Small C library to run an HTTP server as part of another application |
+| net-libs/libmnl | Minimalistic netlink library |
+| net-libs/libnetfilter_conntrack | Programming interface (API) to the in-kernel connection tracking state table |
+| net-libs/libnfnetlink | The low-level library for netfilter related kernel/userspace communication |
+| net-libs/libnftnl | Netlink API to the in-kernel nf_tables subsystem |
 | net-libs/libnice | Implementation of the Interactive Connectivity Establishment standard (ICE) |
 | net-libs/libpsl | C library for the Public Suffix List |
 | net-libs/librice | sans-IO implementation of ICE (RFC8445) in Rust |
@@ -1212,50 +1230,31 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | net-misc/dhcpcd | A fully featured, yet light weight RFC2131 compliant DHCP client |
 | net-misc/networkmanager | A set of co-operative tools that make networking simple and straightforward |
 | net-misc/OCDM-Clearkey | ClearKey OpenCDM(i) plugin |
+| net-misc/proxychains | force any tcp connections to flow through a proxy (or proxy chain) |
 | net-misc/ThunderClientLibraries | Thunder supporting libraries |
 | net-misc/ThunderInterfaces | Thunder interface definitions |
 | net-misc/ThunderNanoServices | Thunder NanoServices & AppEngines (aka WPEFrameworkPlugins) |
 | net-misc/ThunderTools | Thunder (aka WPEFramework) |
 | net-misc/ThunderUI | ThunderUI is the development and test UI that runs on top of Thunder |
-| net-misc/wget2 | GNU Wget2 is a file and recursive website downloader |
 | net-misc/wget | Network utility to retrieve files from the WWW |
+| net-misc/wget2 | GNU Wget2 is a file and recursive website downloader |
 | net-print/cups | The Common Unix Printing System |
 | net-wireless/bluez | Bluetooth Tools and System Daemons for Linux |
+| net-wireless/iwd | Wireless daemon for linux |
 | net-wireless/wpa_supplicant | IEEE 802.1X/WPA supplicant for secure wireless transfers |
 | sci-geosciences/google-earth-pro | A 3D interface to the planet |
 | sci-libs/ceres-solver | Nonlinear least-squares minimizer |
 | sci-libs/clblast | Tuned OpenCL BLAS |
-| sci-libs/composable-kernel | Composable Kernel: Performance Portable Programming Model for Machine Learning Tensor Operators |
 | sci-libs/ctranslate2 | Fast inference engine for Transformer models |
 | sci-libs/dlib | Numerical and networking C++ library |
-| sci-libs/hipBLAS-common | Common files shared by hipBLAS and hipBLASLt |
-| sci-libs/hipBLASLt | hipBLASLt is a library that provides general matrix-matrix operations with a flexible API and extends functionalities beyond a traditional BLAS library |
-| sci-libs/hipBLAS | ROCm BLAS marshalling library |
-| sci-libs/hipCUB | Wrapper of rocPRIM or CUB for GPU parallel primitives |
-| sci-libs/hipFFT | CU / ROCM agnostic hip FFT implementation |
-| sci-libs/hipRAND | CU / ROCM agnostic hip RAND implementation |
-| sci-libs/hipSOLVER | ROCm SOLVER marshalling library |
-| sci-libs/hipSPARSELt | hipSPARSELt is a SPARSE marshalling library, with multiple supported backends. |
-| sci-libs/hipSPARSE | ROCm SPARSE marshalling library |
-| sci-libs/hipTensor | AMD’s C++ library for accelerating tensor primitives |
+| sci-libs/gsl | The GNU Scientific Library |
+| sci-libs/libqalculate | A modern multi-purpose calculator library |
 | sci-libs/MIGraphX | AMD's graph optimization engine |
-| sci-libs/miopen | AMD's Machine Intelligence Library |
 | sci-libs/miopenkernels | Prebuilt kernels to reduce startup latency |
 | sci-libs/MIVisionX | MIVisionX toolkit is a set of comprehensive computer vision and machine intelligence libraries, utilities, and applications bundled into a single toolkit. |
 | sci-libs/openblas | Optimized BLAS library based on GotoBLAS2 |
 | sci-libs/rocAL | The AMD rocAL is designed to efficiently decode and process images and videos from a variety of storage formats and modify them through a processing graph programmable by the user. |
-| sci-libs/rocALUTION | Next generation library for iterative sparse solvers for ROCm platform |
-| sci-libs/rocBLAS | AMD's library for BLAS on ROCm |
-| sci-libs/rocDecode | rocDecode is a high performance video decode SDK for AMD hardware |
-| sci-libs/rocFFT | Next generation FFT implementation for ROCm |
 | sci-libs/rocMLIR | MLIR-based convolution and GEMM kernel generator for ROCm |
-| sci-libs/rocPRIM | HIP parallel primitives for developing performant GPU-accelerated code on ROCm |
-| sci-libs/rocRAND | Generate pseudo-random and quasi-random numbers |
-| sci-libs/rocSOLVER | Implementation of a subset of LAPACK functionality on the ROCm platform |
-| sci-libs/rocSPARSE | Basic Linear Algebra Subroutines for sparse computation |
-| sci-libs/rocThrust | A ported Thrust parallel library for AMD GPUs |
-| sci-libs/rocWMMA | AMD's C++ library for accelerating mixed-precision matrix multiply-accumulate (MMA) operations leveraging AMD GPU hardware |
-| sci-libs/rpp | AMD ROCm Performance Primitives (RPP) library is a comprehensive high-performance computer vision library for AMD processors with HIP/OpenCL/CPU back-ends. |
 | sci-libs/tensorstore | Library for reading and writing large multi-dimensional arrays |
 | sci-mathematics/clipper2 | Polygon Clipping and Offsetting |
 | sci-mathematics/manifold | Geometry library for topological robustness |
@@ -1272,6 +1271,7 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | sci-ml/openclaw-docker | OpenClaw - Personal AI assistant gateway (Docker Compose + OpenRC) |
 | sci-ml/openvino | OpenVINO™ is an open-source toolkit for optimizing and deploying AI inference |
 | sci-ml/pytorch | Tensors and dynamic neural networks in Python |
+| sci-ml/safetensors | Simple, safe way to store and distribute tensors |
 | sci-ml/sentencepiece | Unsupervised text tokenizer for neural network based text generation |
 | sci-ml/tensorflow | Computation framework using data flow graphs for scalable machine learning |
 | sci-ml/tensorflow-datasets | TFDS is a collection of datasets ready to use with TensorFlow, Jax, ... |
@@ -1283,6 +1283,7 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | sci-ml/tensorflow-text | Text processing in TensorFlow |
 | sci-ml/tf-models-official | Models and examples built with TensorFlow |
 | sci-ml/tf-slim | TensorFlow-Slim: A lightweight library for defining, training and evaluating complex models in TensorFlow |
+| sci-ml/therock | The HIP Environment and ROCm Kit - A lightweight open source build system for HIP and ROCm |
 | sci-ml/torchaudio | Data manipulation and transformation for audio signal processing, powered by PyTorch |
 | sci-ml/torchmetrics | PyTorch native Metrics |
 | sci-ml/torchvision | Datasets, transforms and models to specific to computer vision |
@@ -1290,11 +1291,12 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | sci-ml/XNNPACK | library of floating-point neural network inference operators |
 | sci-physics/bullet | Continuous Collision Detection and Physics Library |
 | sci-physics/mujoco | MuJoCo (Multi-Joint dynamics with Contact) is a general purpose physics simulator. |
+| sci-visualization/tensorboard | TensorFlow's Visualization Toolkit |
 | sci-visualization/tensorboard-data-server | Fast data loading for TensorBoard |
 | sci-visualization/tensorboard-plugin-profile | Clean up the public namespace of your package! |
 | sci-visualization/tensorboard-plugin-wit | What-If Tool TensorBoard plugin |
-| sci-visualization/tensorboard | TensorFlow's Visualization Toolkit |
 | sci-visualization/tensorboardx | TensorBoardX lets you watch tensors flow without TensorFlow |
+| sec-policy/selinux-wazuh | SELinux module for Wazuh agent (upstream wazuh.pp) |
 | sys-apps/bubblewrap | Unprivileged sandboxing tool, namespaces-powered chroot-like solution |
 | sys-apps/c2tcp | C2TCP: A Flexible Cellular TCP to Meet Stringent Delay Requirements. |
 | sys-apps/cellular-traces-nyc | Cellular Traces Collected in New York City for different scenarios |
@@ -1306,40 +1308,40 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | sys-apps/dbus | A message bus system, a simple way for applications to talk to each other |
 | sys-apps/deepcc | DeepCC: A Deep Reinforcement Learning Plug-in to Boost the performance of your TCP scheme in Cellular Networks! |
 | sys-apps/evhz | Show mouse refresh rate under linux + evdev |
-| sys-apps/finit-d | finit.d/*.conf files for the Finit init system |
 | sys-apps/finit | Fast init for Linux. Cookies included |
+| sys-apps/finit-d | finit.d/*.conf files for the Finit init system |
 | sys-apps/firejail | Security sandbox for any type of processes |
+| sys-apps/gnu-coreutils | Standard GNU utilities (chmod, cp, dd, ls, sort, tr, head, wc, who,...) |
 | sys-apps/lact | Linux AMDGPU Controller |
 | sys-apps/npm | The package manager for JavaScript |
 | sys-apps/oomd | A customizable Out-Of-Memory (OOM) killer for userspace |
 | sys-apps/orca | Orca: Towards Mastering Congestion Control In the Internet |
 | sys-apps/pnpm | Fast, disk space efficient package manager |
 | sys-apps/util-linux | Various useful Linux utilities |
+| sys-apps/uutils-coreutils-alt | GNU coreutils rewritten in Rust |
 | sys-apps/yarn | Fast, reliable, and secure dependency management. |
 | sys-auth/elogind | The systemd project's logind, extracted to a standalone package |
 | sys-auth/pam-python | Enables PAM modules to be written in Python |
 | sys-cluster/knem | High-Performance Intra-Node MPI Communication |
 | sys-cluster/openmpi | A high-performance message passing library (MPI) |
-| sys-cluster/rdc | The ROCm™ Data Center Tool simplifies the administration and addresses key infrastructure challenges in AMD GPUs in cluster and datacenter environments. |
 | sys-cluster/ucx | Unified Communication X is a network High Performance Computing (HPC) framework |
 | sys-cluster/xpmem | XPMEM is a Linux kernel module that enables a process to map the memory of another process into its virtual address space. |
-| sys-devel/aocc | The AOCC compiler system |
-| sys-devel/llvm-roc-symlinks | llvm-roc symlinks |
-| sys-devel/llvm-roc | The ROCm™ fork of the LLVM project |
 | sys-devel/mold | A Modern Linker |
 | sys-firmware/amdgpu-dkms-firmware | Firmware blobs used by the amdgpu kernel driver |
 | sys-fs/ecryptfs-utils | eCryptfs userspace utilities |
+| sys-kernel/amdgpu-dkms | The amdgpu DKMS kernel module |
+| sys-kernel/dss | Requirements for security-critical secure data storage |
 | sys-kernel/genkernel | Gentoo automatic kernel building scripts |
 | sys-kernel/gostcrypt-linux-crypto | GOST algorithms implementation for Linux Crypto subsystem |
-| sys-kernel/mitigate-dos | Enforce Denial of Service mitigations |
-| sys-kernel/mitigate-dt | Enforce Data Tampering mitigations |
-| sys-kernel/mitigate-id | Enforce Information Disclosure mitigations |
+| sys-kernel/mitigate-dos | Enforce denial of service kernel config mitigations |
+| sys-kernel/mitigate-dt | Enforce data tampering kernel config mitigations |
+| sys-kernel/mitigate-id | Enforce information disclosure kernel config mitigations |
 | sys-kernel/pcc | Performance-oriented Congestion Control |
-| sys-kernel/rock-dkms | ROCk DKMS kernel module |
-| sys-kernel/scx-loader | DBUS on-demand loader of sched-ext schedulers |
 | sys-kernel/scx | sched_ext schedulers and tools |
+| sys-kernel/scx-loader | DBUS on-demand loader of sched-ext schedulers |
+| sys-kernel/secure-kernel | Enforce secure kernel updates |
 | sys-libs/libbacktrace | C library that may be linked into a C/C++ program to produce symbolic backtraces |
-| sys-libs/llvm-roc-libomp | The ROCm™ fork of LLVM's libomp |
+| sys-libs/minizip-ng | Fork of the popular zip manipulation library found in the zlib distribution |
 | sys-libs/pam | Linux-PAM (Pluggable Authentication Modules) |
 | sys-libs/readline | Another cute console display library |
 | sys-libs/zlib | Standard (de)compression library |
@@ -1347,10 +1349,12 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | sys-process/nvtop | GPU & Accelerator process monitoring |
 | sys-process/procps | Standard informational utilities and process-handling tools |
 | sys-process/psdoom-ng | A First Person Shooter (FPS) process killer |
-| virtual/cuda-compiler | A virtual package to manage the underlying CUDA compiler dependency choices |
-| virtual/dss | Requirements for security-critical secure data storage |
-| virtual/hsa-code-object-version | HSA code object Version consistency |
+| virtual/coreutils | Virtual for coreutils implementations |
+| virtual/cuda | CUDA requirements |
+| virtual/jdk | Virtual for Java Development Kit (JDK) |
+| virtual/jre | Virtual for Java Runtime Environment (JRE) |
 | virtual/kfd | KFD (Kernel Fusion Driver) with version limited upper boundary |
+| virtual/libc | Virtual for the C library |
 | virtual/libcxx | Manages libc++ versioning |
 | virtual/libstdcxx | Manages libstdc++ versioning |
 | virtual/linux-sources | Virtual for Linux kernel sources |
@@ -1361,7 +1365,6 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | virtual/patent-status | A virtual package for patent status consistency across ebuilds |
 | virtual/pillow | Virtual for Python Pillow packages |
 | virtual/pkgconfig | Virtual for the pkg-config implementation |
-| virtual/rocm-libstdcxx | A virtual package to manage the underlying ROCm libstdc++ dependency choice |
 | virtual/tmpfiles | Virtual to select between different tmpfiles.d handlers |
 | virtual/vaapi | A metapackage for libva drivers |
 | virtual/vulkan | A virtual ebuild for Vulkan drivers |
@@ -1371,11 +1374,12 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | www-apps/open-webui | A user-friendly AI interface with web search RAG, document RAG, AI image generation, Ollama, OpenAI API support |
 | www-apps/searxng-docker | Official SearXNG container setup (docker-compose) for local CLI use with searxngr |
 | www-apps/xpra-html5 | HTML5 client for Xpra |
-| www-client/chromium-sources | Chromium sources |
 | www-client/chromium | The open-source version of the Chrome web browser |
+| www-client/chromium-common | Common configuration files for Chromium slots |
+| www-client/chromium-sources | Chromium sources |
 | www-client/chromium-toolchain | The Chromium toolchain (Clang + Rust + gn) |
-| www-client/firefox-bin | Firefox Web Browser |
 | www-client/firefox | Firefox Web Browser |
+| www-client/firefox-bin | Firefox Web Browser |
 | www-client/google-chrome | The web browser from Google |
 | www-client/surf | A simple web browser based on WebKitGTK |
 | www-misc/ddgr | DuckDuckGo from the terminal |
@@ -1421,7 +1425,11 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | x11-libs/libXcursor | X.Org Xcursor library |
 | x11-libs/libxcvt | X.Org xcvt library and cvt program |
 | x11-libs/libXfont2 | X.Org Xfont library |
+| x11-libs/libXi | X.Org Xi library |
 | x11-libs/libxkbcommon | Keymap handling library for toolkits and window systems |
+| x11-libs/libXpm | X.Org Xpm library |
+| x11-libs/libXrender | X.Org Xrender library |
+| x11-libs/libXtst | X.Org Xlib-based client API for the XTEST & RECORD extensions library |
 | x11-libs/pango | Internationalized text layout and rendering library |
 | x11-libs/pixman | Low-level pixel manipulation routines |
 | x11-libs/startup-notification | Application startup notification and feedback library |
@@ -1430,6 +1438,8 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | x11-misc/copyq | Clipboard manager with advanced features |
 | x11-misc/sddm | Simple Desktop Display Manager |
 | x11-misc/xsnow | Let it snow on your desktop and windows |
+| x11-terms/rio | A hardware-accelerated GPU terminal emulator powered by WebGPU |
+| x11-terms/wezterm | A GPU-accelerated cross-platform terminal emulator and multiplexer |
 | x11-terms/xfce4-terminal | A terminal emulator for the Xfce desktop environment |
 | x11-themes/geany-catppuccin-theme | Catppuccin for Geany |
 | x11-themes/geany-dracula-theme | Dracula for Geany |
@@ -1442,3 +1452,4 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | x11-themes/xfce4-terminal-catppuccin-theme | Catppuccin for Xfce Terminal |
 | x11-wm/dwm | A dynamic window manager for X11 |
 | x11-wm/xpra | X Persistent Remote Apps (xpra) and Partitioning WM (parti) based on wimpiggy |
+
