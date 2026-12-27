@@ -1,0 +1,48 @@
+[package]
+name = "repixel-inference"
+description = "RePixel L2: the adapter between RePixel's enhancement requests and the shared Craft AI client (craft-ai-integrations). Declares the upscale, web-photo and face roles and tools, registers the Candle and Burn runners with the client, installs weights through the shared tool desk, downloads the face model from its publishers once its terms are accepted, and runs tiles and faces as client jobs. Not an AI runtime of its own."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+craft = { workspace = true, features = ["image-codecs"] }
+craft-ai-client = { workspace = true }
+craft-ai-core = { workspace = true }
+craft-ai-features = { workspace = true }
+# The certificate check, proxy rule and address guard of the shared downloader, to find out why a download failed.
+craft-ai-http = { workspace = true }
+craft-ai-media = { workspace = true }
+craft-ai-native = { workspace = true }
+repixel-core = { workspace = true }
+repixel-upscale-burn = { workspace = true }
+repixel-upscale-candle = { workspace = true }
+repixel-upscale-diffusion = { workspace = true }
+# Free disk space before a large install: the version the shared client's downloader already brings.
+fs4 = { version = "=1.1.0", default-features = false, features = ["sync"] }
+# This computer's memory, on every system, for the large-model checks (MIT; the version craft-libs' craft-ai uses).
+sysinfo = { version = "=0.39.6", default-features = false, features = ["system"] }
+# The JSON value a request's options carry (the denoise strength); the shared client's own type.
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+log = { workspace = true }
+thiserror = { workspace = true }
+# One request after a failed download, to say why it failed: the client and the address type the shared downloader uses.
+ureq = { version = "3", default-features = false, features = ["rustls", "platform-verifier"] }
+url = "2"
+
+# How much memory of its own a PC's graphics card has, as its display driver records it in the registry, for the
+# fine-detail model's check (MIT; the version craft-libs' craft-update already brings on Windows).
+[target.'cfg(windows)'.dependencies]
+winreg = { version = "=0.55.0", default-features = false }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+craft-ai-client = { workspace = true }
+craft-ai-core = { workspace = true }
+craft-ai-native = { workspace = true }

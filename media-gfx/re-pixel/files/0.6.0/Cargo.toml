@@ -1,0 +1,112 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "apps/*", "xtask"]
+default-members = ["crates/*", "apps/*"]
+
+
+[workspace.package]
+version = "0.6.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://github.com/juansebsol/re-pixel"
+
+[workspace.dependencies]
+# The Craft framework through its facade (`craft::ui::…`), at the revision PhotoCraft pins (see
+# docs/dependency-compatibility.md). Every craft-libs dependency uses this one revision, and the egui
+# `[patch]` below must match `craft::egui_fork::REV` (checked by `cargo xtask egui-fork`).
+craft = { git = "https://github.com/storytold/craft-libs", rev = "5c5e0d52c387c0a4ae2908a07e476d7584f60362", default-features = false }
+craft-xtask = { git = "https://github.com/storytold/craft-libs", rev = "5c5e0d52c387c0a4ae2908a07e476d7584f60362" }
+# The shared AI layer (storytold/craft-ai-integrations), one reviewed commit for all of it. Its own
+# craft-ai-core copy is used; the facade's `ai-core` feature (craft-libs' copy) must stay off, since the two
+# copies are not interchangeable (craft-ai-integrations docs/CORE-SYNC.md, docs/dependency-compatibility.md).
+craft-ai-client = { git = "https://github.com/storytold/craft-ai-integrations", rev = "a822ad5b4db2c0dcd7a43bb62d6d75251fd3f8b5" }
+craft-ai-core = { git = "https://github.com/storytold/craft-ai-integrations", rev = "a822ad5b4db2c0dcd7a43bb62d6d75251fd3f8b5" }
+craft-ai-native = { git = "https://github.com/storytold/craft-ai-integrations", rev = "a822ad5b4db2c0dcd7a43bb62d6d75251fd3f8b5" }
+craft-ai-egui = { git = "https://github.com/storytold/craft-ai-integrations", rev = "a822ad5b4db2c0dcd7a43bb62d6d75251fd3f8b5" }
+craft-ai-engine = { git = "https://github.com/storytold/craft-ai-integrations", rev = "a822ad5b4db2c0dcd7a43bb62d6d75251fd3f8b5" }
+craft-ai-features = { git = "https://github.com/storytold/craft-ai-integrations", rev = "a822ad5b4db2c0dcd7a43bb62d6d75251fd3f8b5" }
+craft-ai-http = { git = "https://github.com/storytold/craft-ai-integrations", rev = "a822ad5b4db2c0dcd7a43bb62d6d75251fd3f8b5" }
+craft-ai-media = { git = "https://github.com/storytold/craft-ai-integrations", rev = "a822ad5b4db2c0dcd7a43bb62d6d75251fd3f8b5" }
+# LightCraft's face finder (YuNet on its own checked pure-Rust interpreter), at one reviewed commit. A departure from
+# shared rule 9 (an app should not depend on another app's crates) until the detector moves into craft-libs; see
+# docs/dependency-compatibility.md.
+lightcraft-faces = { git = "https://github.com/storytold/lightcraft", rev = "ea033fbe1c6dacdc7e1e99ee5a3e9fa0ce35d78c" }
+
+# internal
+repixel-core = { path = "crates/core" }
+repixel-image-io = { path = "crates/image-io" }
+repixel-tiling = { path = "crates/tiling" }
+repixel-faces = { path = "crates/faces" }
+repixel-upscale-candle = { path = "crates/upscale-candle" }
+repixel-upscale-burn = { path = "crates/upscale-burn" }
+repixel-upscale-diffusion = { path = "crates/upscale-diffusion" }
+repixel-enhancement = { path = "crates/enhancement" }
+repixel-engine = { path = "crates/engine" }
+repixel-inference = { path = "crates/inference" }
+repixel-ui-egui = { path = "crates/ui-egui" }
+
+# external
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# PNG reading and writing for `cargo xtask icon` (already in the graph through the image codecs).
+png = "0.18"
+# eframe, to open the window with RePixel's icon as the Craft apps do: the framework's version, from the fork below.
+eframe = { version = "0.37", default-features = false }
+log = "0.4"
+thiserror = "2"
+proptest = "1"
+tempfile = "3"
+clap = { version = "4", features = ["derive"] }
+sha2 = "0.10"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+cognitive_complexity = "deny"
+too_many_arguments = "deny"
+wildcard_imports = "deny"
+dbg_macro = "warn"
+todo = "warn"
+
+# Dependencies are built optimised and without debug assertions even in dev builds: the GPU stack (Burn, cubecl,
+# wgpu) does its kernel planning on the CPU and runs about three times slower with them (docs/hardware-support.md).
+# RePixel's own crates keep their assertions.
+[profile.dev.package."*"]
+opt-level = 3
+debug = false
+debug-assertions = false
+overflow-checks = false
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "unwind"
+
+# The complete egui family and the native event bridge on the reviewed fork commits the framework is built
+# with (craft::egui_fork::{GIT, REV, PACKAGES}). [patch] applies only at the workspace root.
+[patch.crates-io]
+ecolor = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+emath = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+epaint = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+epaint_default_fonts = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+egui = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+egui-winit = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+egui-wgpu = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+egui_glow = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+egui_extras = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+egui_kittest = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+egui_system_font_provider = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+eframe = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+egui_demo_lib = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "f5025284445ea19c35f746d96fc0b75468b3f560" }
+winit = { git = "https://github.com/storytold/winit.git", rev = "a517b3846ee8457d84ee4975110bfda6797c44dc" }
+# wgpu 30.0.2 with its next fix (gfx-rs/wgpu pull request 10985, the one commit after the release): opening a card
+# through Vulkan crashed inside older Intel drivers on Windows, so RePixel closed before its window (issue 31). A
+# departure from shared rule 10 until a 30.x release has it; see docs/dependency-compatibility.md.
+wgpu = { git = "https://github.com/gfx-rs/wgpu", rev = "b658cd09d1bbf66c65bd7cdcbd74647982ed9930" }

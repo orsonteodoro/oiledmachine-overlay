@@ -1,0 +1,22 @@
+[package]
+name = "repixel-enhancement"
+description = "RePixel L3: the upscale pipeline. Splits a picture into overlapped tiles (repixel-tiling), runs each through a tile runner (the shared AI client via repixel-inference), reassembles them exactly, resamples to the size asked for (craft-develop's resampler) and carries alpha across. Reports progress per tile and stops when cancelled."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+craft = { workspace = true, features = ["color", "develop"] }
+repixel-core = { workspace = true }
+repixel-faces = { workspace = true }
+repixel-inference = { workspace = true }
+repixel-tiling = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }

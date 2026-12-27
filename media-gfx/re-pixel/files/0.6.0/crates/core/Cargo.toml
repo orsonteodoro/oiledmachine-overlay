@@ -1,0 +1,19 @@
+[package]
+name = "repixel-core"
+description = "RePixel L0: data contracts shared by every layer (ids, validated dimensions, scale plans, enhancement and export settings, job states). No I/O, no UI, no inference."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+serde_json = { workspace = true }

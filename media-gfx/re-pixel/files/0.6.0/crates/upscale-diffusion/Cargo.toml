@@ -1,0 +1,40 @@
+[package]
+name = "repixel-upscale-diffusion"
+description = "RePixel L1: Kandinsky ImageSR 2.0, a one-step diffusion upscaler, as a Craft AI engine runner: the transformer on Candle (Metal, 8-bit weights), the VAE on Burn (native Metal shaders). One 1024-pixel tile per request at 1x, 2x or 4x. Also FLUX.2 [klein] 4B, which removes dust and scratches, on Burn from its published 4-bit file. Written from the published architectures to the craft-ai-engine runner contract for upstream contribution."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# The versions RePixel's other runners pin (docs/dependency-inventory.md).
+candle-core = { version = "=0.11.1", default-features = false }
+candle-nn = { version = "=0.11.1", default-features = false }
+burn = { version = "=0.22.1", default-features = false, features = ["std", "wgpu", "autotune", "fusion"] }
+# Only to give each loaded model a stream of its own, as repixel-upscale-burn does (its Cargo.toml says why).
+cubecl-environment = { version = "=0.11.4", default-features = false, features = ["std"] }
+craft = { workspace = true, features = ["image-codecs"] }
+craft-ai-core = { workspace = true }
+craft-ai-engine = { workspace = true }
+craft-ai-features = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+# The graphics card through Metal on macOS, as the other runners build Candle and Burn there.
+[target.'cfg(target_os = "macos")'.dependencies]
+candle-core = { version = "=0.11.1", default-features = false, features = ["metal"] }
+candle-nn = { version = "=0.11.1", default-features = false, features = ["metal"] }
+burn = { version = "=0.22.1", default-features = false, features = ["std", "wgpu", "autotune", "fusion", "metal"] }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+craft = { workspace = true, features = ["image-codecs"] }
+craft-ai-core = { workspace = true }
+craft-ai-engine = { workspace = true }
+candle-core = { version = "=0.11.1", default-features = false }
+serde_json = { workspace = true }

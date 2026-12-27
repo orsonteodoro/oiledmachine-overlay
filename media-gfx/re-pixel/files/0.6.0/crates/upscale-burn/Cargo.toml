@@ -1,0 +1,46 @@
+[package]
+name = "repixel-upscale-burn"
+description = "RePixel L1: Craft AI engine runners on Burn's GPU backend (wgpu; native Metal shaders on macOS): Real-ESRGAN's compact upscaler (SRVGGNetCompact, realesr-general-x4v3, the same safetensors file as the Candle runner), RealPLKSR (the web-photo model) and GFPGAN (the face restorer). Written to the craft-ai-engine runner contract for upstream contribution."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# The Burn the shared Burn engine (craft-ai-engine-burn) pins. Autotune picks each convolution's kernel by measuring
+# it, and fusion joins the element-wise passes; together with native Metal shaders on macOS they take this network
+# from 17 to 2 µs per pixel on an Apple M4 (docs/hardware-support.md). `persistence` (autotune results on disk) is
+# left off: it brings an embedded database with a cloud-sync client into a local-only app; RePixel gives each picture
+# one tile size instead, so a picture is measured once.
+burn = { version = "=0.22.1", default-features = false, features = ["std", "wgpu", "autotune", "fusion"] }
+# Burn's runtime underneath (the version burn 0.22.1 uses), only to give each loaded model a stream of its own: the
+# shared engine runs each tile on a new thread, and cubecl gives each thread a stream with its own memory pool.
+# `persistence` (an embedded database) stays off.
+cubecl-environment = { version = "=0.11.4", default-features = false, features = ["std"] }
+craft = { workspace = true, features = ["image-codecs"] }
+craft-ai-core = { workspace = true }
+craft-ai-engine = { workspace = true }
+craft-ai-features = { workspace = true }
+safetensors = "0.6"
+thiserror = { workspace = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+burn = { version = "=0.22.1", default-features = false, features = ["std", "wgpu", "autotune", "fusion", "metal"] }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+craft = { workspace = true, features = ["image-codecs"] }
+craft-ai-core = { workspace = true }
+craft-ai-engine = { workspace = true }
+# The Candle runner, itself checked against an independent ONNX runtime, as the reference this one must match.
+repixel-upscale-candle = { workspace = true }
+candle-core = { version = "=0.11.1", default-features = false }
+repixel-tiling = { workspace = true }
+# Test only: the independent ONNX runtime the shared rten engine uses, to check RealPLKSR against darktable's ONNX
+# export of published RealPLKSR weights.
+rten = { version = "=0.28.0", default-features = false, features = ["onnx_format"] }
+rten-tensor = "=0.28.0"

@@ -1,0 +1,16 @@
+[package]
+name = "repixel-tiling"
+description = "RePixel L1: overlapped tile plans for image-to-image models, tile extraction and exact reassembly at the model's scale. Model-independent; written for upstream extraction."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+proptest = { workspace = true }

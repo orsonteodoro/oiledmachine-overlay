@@ -1,0 +1,21 @@
+[package]
+name = "repixel"
+description = "RePixel desktop application"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+repixel-ui-egui = { workspace = true }
+repixel-engine = { workspace = true }
+repixel-inference = { workspace = true }
+log = { workspace = true }
+
+[build-dependencies]
+# The icon and version details inside repixel.exe, on Windows targets only (build.rs; MIT).
+winresource = "=0.1.34"

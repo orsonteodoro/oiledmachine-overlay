@@ -1,0 +1,25 @@
+[package]
+name = "repixel-engine"
+description = "RePixel L4: the application engine. Owns the authoritative state, registers every state-changing command and runs them identically for the desktop app, the CLI and automation. No UI."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+repixel-core = { workspace = true }
+repixel-enhancement = { workspace = true }
+repixel-image-io = { workspace = true }
+repixel-inference = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+# The face record the stand-in face model returns.
+repixel-faces = { workspace = true }

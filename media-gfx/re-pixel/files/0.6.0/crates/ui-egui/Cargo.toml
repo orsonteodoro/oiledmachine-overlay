@@ -1,0 +1,42 @@
+[package]
+name = "repixel-ui-egui"
+description = "RePixel L5: the desktop interface on the shared Craft framework (shell, panels, viewport presentation). Dispatches engine commands; runs no inference."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+craft = { workspace = true, features = ["ui-app", "dialogs", "settings", "menu", "window", "platform", "gpu-startup"] }
+# Opens the window with RePixel's icon, as the Craft apps do (the framework's eframe).
+eframe = { workspace = true }
+# The parent-window type craft-dialogs' `pump` takes (the version craft-dialogs uses; MIT OR Apache-2.0 OR Zlib).
+raw-window-handle = "0.6.2"
+repixel-core = { workspace = true }
+repixel-engine = { workspace = true }
+repixel-image-io = { workspace = true }
+serde = { workspace = true }
+log = { workspace = true }
+# The languages the user reads, which pick the shapes of Chinese characters (already in the graph through craft-i18n).
+sys-locale = "0.3"
+# The clock `ShellApp::tick` and craft-settings use (std's Instant on native targets).
+web-time = "1"
+
+[dev-dependencies]
+# The framework's fixture: the runtime installed, frames driven, painted text recorded.
+craft = { workspace = true, features = ["ui-app", "dialogs", "settings", "menu", "window", "platform", "ui-testing"] }
+repixel-core = { workspace = true }
+repixel-engine = { workspace = true }
+# A stand-in model for the window tests of enhancing and exporting.
+repixel-enhancement = { workspace = true }
+# The face record a stand-in face model returns.
+repixel-faces = { workspace = true }
+repixel-image-io = { workspace = true }
+# Compatibility smoke test: the shared AI widgets build and draw under the framework's egui revision.
+craft-ai-egui = { workspace = true }
+repixel-inference = { workspace = true }
+tempfile = { workspace = true }

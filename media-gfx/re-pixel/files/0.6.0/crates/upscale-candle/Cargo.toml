@@ -1,0 +1,35 @@
+[package]
+name = "repixel-upscale-candle"
+description = "RePixel L1: Real-ESRGAN's compact upscaler (SRVGGNetCompact, realesr-general-x4v3) as a Craft AI engine runner on Candle, sharing each tile between the Metal GPU and the processor on macOS (the processor elsewhere); and the converters from the publishers' PyTorch files (Real-ESRGAN's, and GFPGAN's older layout) to safetensors. Written to the craft-ai-engine runner contract for upstream contribution."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+candle-core = { version = "=0.11.1", default-features = false }
+candle-nn = { version = "=0.11.1", default-features = false }
+craft = { workspace = true, features = ["image-codecs"] }
+craft-ai-core = { workspace = true }
+craft-ai-engine = { workspace = true }
+craft-ai-features = { workspace = true }
+thiserror = { workspace = true }
+
+# Metal on macOS, as the shared Candle engine (craft-ai-engine-candle) builds it, and Apple's Accelerate for the
+# processor's matrix work (about 30% faster there than Candle's own; accelerate-src is MIT OR Apache-2.0 and links the
+# system framework).
+[target.'cfg(target_os = "macos")'.dependencies]
+candle-core = { version = "=0.11.1", default-features = false, features = ["metal", "accelerate"] }
+candle-nn = { version = "=0.11.1", default-features = false, features = ["metal", "accelerate"] }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+# Test only: the independent ONNX runtime the shared rten engine uses, to cross-check this network against an
+# ONNX export of the same weights.
+rten = { version = "=0.28.0", default-features = false, features = ["onnx_format"] }
+rten-tensor = "=0.28.0"
+repixel-tiling = { workspace = true }

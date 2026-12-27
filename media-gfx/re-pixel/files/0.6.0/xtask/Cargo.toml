@@ -1,0 +1,18 @@
+[package]
+name = "xtask"
+description = "RePixel's developer gate: `cargo xtask ci` (fmt, clippy, tests, egui fork pin, layering). Not shipped."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+# `craft::egui_fork::check_lockfile`, the framework's own check that every egui package comes from its fork.
+craft = { workspace = true }
+craft-xtask = { workspace = true }
+serde_json = { workspace = true }
+png = { workspace = true }
