@@ -21,10 +21,6 @@ RUST_MIN_VER="${RUST_LLVM_LIVE_PV}"
 RUST_PV="${RUST_MAX_VER}"
 RUSTFLAGS_HARDENED_USE_CASES="security-critical sensitive-data untrusted-data"
 
-CPU_FLAGS_X86=(
-	"cpu_flags_x86_sse4_1"
-)
-
 CRAFT_AI_INTEGRATIONS_COMMIT="a822ad5b4db2c0dcd7a43bb62d6d75251fd3f8b5"
 CRAFT_LIBS_COMMIT="5c5e0d52c387c0a4ae2908a07e476d7584f60362"
 EGUI_COMMIT="f5025284445ea19c35f746d96fc0b75468b3f560"
@@ -1387,7 +1383,6 @@ LICENSE="
 RESTRICT="mirror" # Speed up downloads
 SLOT="0"
 IUSE+="
-${CPU_FLAGS_X86[@]}
 doc wayland X
 ebuild_revision_1
 "
