@@ -1595,7 +1595,7 @@ ${SYSTEM_IUSE[@]}
 mold +mpris -official +partitionalloc pax-kernel +pdf pic +pgo +plugins
 +pulseaudio +reporting-api -qt6 +rar +screencast selinux systemd test
 +v8-snapshot +wayland +webassembly -widevine +X
-ebuild_revision_44
+ebuild_revision_45
 "
 # What is considered a proprietary codec can be found at:
 #
@@ -4720,6 +4720,9 @@ einfo "Adding sed patterns for system-simdutf ..."
 	fi
 	if use system-snappy ; then
 einfo "Adding sed patterns for system-snappy ..."
+		patterns+=(
+			-e 's|#include "third_party/snappy/src/snappy.h"|#include <snappy.h>|g'
+		)
 	fi
 	if use system-zlib ; then
 einfo "Adding sed patterns for system-zlib ..."
