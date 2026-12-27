@@ -1595,7 +1595,7 @@ ${SYSTEM_IUSE[@]}
 mold +mpris -official +partitionalloc pax-kernel +pdf pic +pgo +plugins
 +pulseaudio +reporting-api -qt6 +rar +screencast selinux systemd test
 +v8-snapshot +wayland +webassembly -widevine +X
-ebuild_revision_45
+ebuild_revision_46
 "
 # What is considered a proprietary codec can be found at:
 #
@@ -5791,7 +5791,7 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/libtess2/src/Include"
 		"third_party/libtess2/src/Source"
 		"third_party/liburlpattern"
-		"third_party/libusb"										# Needs vendored interrupt.h
+		$(_keeplibs_usex system-libusb '' "third_party/libusb")						# Needs vendored interrupt.h for macos build
 		"third_party/libva_protected_content"
 		$(_keeplibs_usex system-libvpx '' 'third_party/libvpx')
 		$(_keeplibs_usex system-libvpx '' 'third_party/libvpx/source/libvpx/third_party/x86inc')
@@ -9006,11 +9006,11 @@ _configure_features() {
 		$(use system-flatbuffers && echo "
 			flatbuffers
 		")
-		$(use system-freetype && echo "
-			freetype
-		")
 		$(use system-fontconfig && echo "
 			fontconfig
+		")
+		$(use system-freetype && echo "
+			freetype
 		")
 	# We need the harfbuzz_from_pkgconfig target.
 		$(use system-harfbuzz && echo "
@@ -9028,11 +9028,17 @@ _configure_features() {
 		$(use system-libaom && echo "
 			libaom
 		")
+		$(use system-libdrm && echo "
+			libdrm
+		")
 		$(use system-libjpeg-turbo && echo "
 			libjpeg
 		")
 		$(use system-libpng && echo "
 			libpng
+		")
+		$(use system-libusb && echo "
+			libusb
 		")
 		$(use system-libvpx && echo "
 			libvpx
@@ -9042,6 +9048,9 @@ _configure_features() {
 		")
 		$(use system-libxml && echo "
 			libxml
+		")
+		$(use system-libxnvctrl && echo "
+			libXNVCtrl
 		")
 		$(use system-libxslt && echo "
 			libxslt
@@ -9071,9 +9080,6 @@ _configure_features() {
 		$(use system-spirv-tools && echo "
 			swiftshader-SPIRV-Tools
 			vulkan-SPIRV-Tools
-		")
-		$(use system-libxnvctrl && echo "
-			libXNVCtrl
 		")
 		$(use system-vulkan-memory-allocator && echo "
 			vulkan_memory_allocator
