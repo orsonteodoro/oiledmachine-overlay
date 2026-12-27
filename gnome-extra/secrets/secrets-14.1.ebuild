@@ -70,7 +70,7 @@ SLOT="0/"$(ver_cut "1-2" "${PV}")
 # Upstream uses -safe-symbols by default.
 IUSE+="
 dev hibp +safe-symbols wayland X
-ebuild_revision_17
+ebuild_revision_19
 "
 REQUIRED_USE="
 	${PYTHON_REQUIRED_USE}
@@ -100,6 +100,9 @@ RDEPEND+="
 	>=gui-libs/gtk-${GTK4_PV}:=[introspection,wayland?,X?]
 	>=gui-libs/gtksourceview-5.0:=[introspection]
 	>=gui-libs/libadwaita-1.8_beta:=[introspection]
+	wayland? (
+		gui-apps/wl-clipboard:=
+	)
 "
 DEPEND+="
 	${RDEPEND}
@@ -119,6 +122,7 @@ PATCHES=(
 	"${FILESDIR}/${PN}-14.0-change-default-password-generator-length.patch"
 	"${FILESDIR}/${PN}-12.3-enable-numbers-as-default-for-password-generator.patch"
 	"${FILESDIR}/${PN}-12.3-symbol-set-change-and-enable-symbols-by-default.patch"
+	"${FILESDIR}/${PN}-14.1-wayland-clipboard-clear.patch"
 )
 
 pkg_setup() {
