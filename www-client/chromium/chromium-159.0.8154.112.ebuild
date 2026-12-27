@@ -3666,13 +3666,15 @@ ewarn "C++ library used as systemwide default:   libstdc++ (system)"
 	# The project to maintain Chromium libstdc++ (stha09/chromium-patches) is abandoned.
 	if _is_system_libstdcxx ; then
 		if use system-abseil-cpp ; then
-eerror "You cannot mix the systemwide libstdc++ with libc++ used to build ${PN} for system-abseil-cpp."
-eerror "The system-abseil-cpp USE flag must be disabled."
+eerror "${PN^} is always built with libc++."
+eerror "You cannot mix the systemwide libstdc++ with libc++ used to build ${CATEGORY}/${PN}[system-abseil-cpp]."
+eerror "The system-abseil-cpp USE flag must be disabled for ${CATEGORY}/${PN}."
 			die
 		fi
 		if use system-re2 ; then
-eerror "You cannot mix the systemwide libstdc++ with libc++ used to build ${PN} for system-re2."
-eerror "system-re2 USE flag must be disabled."
+eerror "${PN^} is always built with libc++."
+eerror "You cannot mix the systemwide libstdc++ with libc++ used to build ${CATEGORY}/${PN}[system-re2]."
+eerror "The system-re2 USE flag must be disabled for ${CATEGORY}/${PN}."
 			die
 		fi
 	fi
