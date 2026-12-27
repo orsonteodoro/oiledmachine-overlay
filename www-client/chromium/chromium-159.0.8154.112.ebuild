@@ -1779,9 +1779,6 @@ REQUIRED_USE+="
 			X
 		)
 	)
-	!system-clang? (
-		!system-re2
-	)
 	?? (
 		gtk3
 		gtk4
@@ -3400,6 +3397,22 @@ ewarn
 	fi
 }
 
+_is_system_libcxx() (
+	if eselect profile list | grep -q -e "llvm.*[*]" ; then
+		return 0
+	else
+		return 1
+	fi
+)
+
+_is_system_libstdcxx() (
+	if eselect profile list | grep -q -e "llvm.*[*]" ; then
+		return 1
+	else
+		return 0
+	fi
+)
+
 pkg_setup() {
 ewarn "This ebuild is still under maintenance."
 	if [[ "${MAINTENANCE_MODE}" == "1" || "${GEN_LICENSE_FILE}" == "1" ]] && [[ "${OILEDMACHINE_OVERLAY_MAINTAINER:-0}" == "0" ]] ; then
@@ -3641,6 +3654,27 @@ einfo "Rust version:  ${rust_pv}"
 
 	if use elibc_musl ; then
 ewarn "musl support is untested.  Fork ebuild and modify patches.  Set ALPINE_PATCHSET=1"
+	fi
+
+	if _is_system_libcxx ; then
+einfo "C++ library used as systemwide default:   libc++ (system)"
+	else
+ewarn "C++ library used as systemwide default:   libstdc++ (system)"
+	fi
+
+	# Chromium is always built as libc++ to avoid adding libstdc++ compatibility patches.
+	# The project to maintain Chromium libstdc++ (stha09/chromium-patches) is abandoned.
+	if _is_system_libstdcxx ; then
+		if use system-abseil-cpp ; then
+eerror "You cannot mix the systemwide libstdc++ with libc++ used to build ${PN} for system-abseil-cpp."
+eerror "The system-abseil-cpp USE flag must be disabled."
+			die
+		fi
+		if use system-re2 ; then
+eerror "You cannot mix the systemwide libstdc++ with libc++ used to build ${PN} for system-re2."
+eerror "system-re2 USE flag must be disabled."
+			die
+		fi
 	fi
 }
 
@@ -6680,14 +6714,6 @@ _remove_performance_flags() {
 		"-m*sse3"
 }
 
-_is_system_libcxx() (
-	if eselect profile list | grep -q -e "llvm.*[*]" ; then
-		return 0
-	else
-		return 1
-	fi
-)
-
 _configure_security(){
 	if use official ; then
 ewarn "Using hardened flag defaults for USE=official."
@@ -7413,6 +7439,7 @@ einfo "C++ library used as systemwide default:   libc++ (system)"
 	else
 ewarn "C++ library used as systemwide default:   libstdc++ (system)"
 	fi
+
 	if use system-clang ; then
 einfo "C++ library used to build Chromium:  libc++ (system)"		# The ebuild will try to build Chromium with -stdlib=libc++.
 ewarn "C++ library hardening:  Partially hardened to unhardened"
