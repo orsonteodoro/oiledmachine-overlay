@@ -4936,7 +4936,6 @@ einfo "V8 version:  ${v8_pv_c1}.${v8_pv_c2}.${v8_pv_c3}.${v8_pv_c4}"
 		"${FILESDIR}/extra-patches/${PN}-148.0.7778.167-system-clang-flags.patch"
 #		"${FILESDIR}/extra-patches/${PN}-145.0.7632.159-libcxx-headers.patch"
 		"${FILESDIR}/extra-patches/${PN}-145.0.7632.159-libcxx-hardening-flag.patch"
-		"${FILESDIR}/extra-patches/${PN}-145.0.7632.159-system-clang-flags-3.patch"
 		"${FILESDIR}/extra-patches/${PN}-148.0.7778.167-v8-disable-vendored-libcxx-check-for-sandbox.patch"
 	)
 
@@ -4993,6 +4992,7 @@ einfo "Removing SupportedLaneCount"
 		"${FILESDIR}/extra-patches/${PN}-159.0.8154.107-disable-version-assert-checks.patch"
 		$(use system-clang || echo "${FILESDIR}/extra-patches/${PN}-159.0.8154.107-vendored-clang-paths.patch")
 		"${FILESDIR}/extra-patches/${PN}-159.0.8154.112-system-ffmpeg-compat.patch"
+		"${FILESDIR}/extra-patches/${PN}-159.0.8154.112-use-system-libcxx.patch"
 	)
 }
 
@@ -7470,6 +7470,7 @@ ewarn "C++ Standard Library hardening:  Partially hardened to unhardened"
 		myconf_gn+=(
 			"buildconfig_use_custom_libcxx=false"
 			"use_custom_libcxx=false"				# This flag when false uses the system's C++ Standard Library as the default.
+			"use_system_libcxx=true"
 
 	# Force hardened libc++
 			"use_libcpp_hardening=true"
@@ -7484,6 +7485,7 @@ einfo "C++ Standard Library hardening:  Fully hardened"
 			"buildconfig_use_custom_libcxx=true"
 			"use_custom_libcxx=true"				# This flag when true forces vendored libc++.
 			"use_custom_libcxx_for_host=true"
+			"use_system_libcxx=false"
 
 	# libc++ is already hardened enabled by default
 	#		"use_safe_libcxx=true"

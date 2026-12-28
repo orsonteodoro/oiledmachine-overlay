@@ -1,0 +1,56 @@
+--- a/build/config/c++/c++.gni.orig	2026-12-28 11:03:36.942591328 -0800
++++ b/build/config/c++/c++.gni	2026-12-28 12:58:44.841723106 -0800
+@@ -56,6 +56,8 @@ declare_args() {
+   # Unified modules controls whether we unify sysroot, libc++, and builtins
+   # into a single module.
+   use_unified_system_module = true
++
++  use_system_libcxx = false
+ }
+ 
+ if (enable_strict_deps) {
+--- a/build/config/c++/BUILD.gn.orig	2026-12-28 11:03:36.945821041 -0800
++++ b/build/config/c++/BUILD.gn	2026-12-28 13:16:36.129511277 -0800
+@@ -73,17 +73,35 @@ config("runtime_library") {
+       ldflags += [ "/NATVIS:" + rebase_path("libc++.natvis", root_build_dir) ]
+     }
+   } else {
+-    cflags_cc += [
+-      "-nostdinc++",
+-      "-isystem" + rebase_path("$libcxx_prefix/include", root_build_dir),
+-      "-isystem" + rebase_path("$libcxxabi_prefix/include", root_build_dir),
+-    ]
++    if (use_system_libcxx) {
++      # Assumes system Clang compiler
++      cflags_cc += [
++        "-stdlib=libc++",
++      ]
++    } else {
++      # Assumes vendored Clang compiler
++      cflags_cc += [
++        "-nostdinc++",
++        "-isystem" + rebase_path("$libcxx_prefix/include", root_build_dir),
++        "-isystem" + rebase_path("$libcxxabi_prefix/include", root_build_dir),
++      ]
++    }
+ 
+     cflags_objcc = cflags_cc
+ 
+-    # Make sure we don't link against the system libstdc++ or libc++.
+     if (is_clang) {
+-      ldflags += [ "-nostdlib++" ]
++      if (use_system_libcxx) {
++        # Assumes system Clang compiler, which may default to libstdc++.
++        # Link against libc++ explicitly to override compiler default.
++        # Chromium is always built against libc++ to reduce patching.
++        ldflags += [
++          "-stdlib=libc++",
++        ]
++      } else {
++        # Assumes vendored Clang compiler, defaulting to libc++
++        # Make sure we don't link against the system libstdc++ or libc++.
++        ldflags += [ "-nostdlib++" ]
++      }
+     } else {
+       # Gcc has a built-in abs() definition with default visibility.
+       # If it was not disabled, it would conflict with libc++'s abs()
