@@ -7,6 +7,7 @@ publish.workspace = true
 
 [dependencies]
 anyhow.workspace = true
+zeroize = "1.9.2"
 tar.workspace = true
 flate2.workspace = true
 zstd.workspace = true
@@ -25,7 +26,7 @@ hadris-storage.workspace = true
 chrono.workspace = true
 
 [target.'cfg(windows)'.dependencies]
-windows = { workspace = true, features = ["Win32_System_Time", "Win32_Globalization", "Win32_System_Registry", "Win32_Foundation", "Win32_Storage_FileSystem"] }
+windows = { workspace = true, features = ["Win32_System_Time", "Win32_Globalization", "Win32_System_Registry", "Win32_Foundation", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_Ioctl"] }
 
 [target.'cfg(not(windows))'.dependencies]
 # OEM code pages (CP437, CP857, ...) for ZIP names without the UTF-8 flag

@@ -71,7 +71,7 @@ dependencies = [
 [[package]]
 name = "accesskit_windows"
 version = "0.35.3"
-source = "git+https://github.com/gelenmedya/rf-gpui?rev=53f1ec86814bedabd8a926401a0db8a3b95e85cd#53f1ec86814bedabd8a926401a0db8a3b95e85cd"
+source = "git+https://github.com/gelenmedya/rf-gpui?rev=99997d0a547bdcf5295c26cd5b29f4f0e21166e0#99997d0a547bdcf5295c26cd5b29f4f0e21166e0"
 dependencies = [
  "accesskit",
  "accesskit_consumer",
@@ -358,7 +358,7 @@ dependencies = [
  "wayland-backend",
  "wayland-client",
  "wayland-protocols",
- "zbus 6.6.0",
+ "zbus 6.9.0",
 ]
 
 [[package]]
@@ -677,12 +677,6 @@ name = "base16ct"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fd307490d624467aa6f74b0eabb77633d1f758a7b25f12bceb0b22e08d9726f6"
-
-[[package]]
-name = "base64"
-version = "0.22.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
 
 [[package]]
 name = "base64"
@@ -1315,7 +1309,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "be17b688510d934ce13f48a2beba700e11583e281e0fda99c22bb256a14eda73"
 dependencies = [
  "bitflags 2.13.2",
- "fontdb",
+ "fontdb 0.23.0",
  "harfrust 0.5.2",
  "linebender_resource_handle",
  "log",
@@ -2551,6 +2545,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "fontdb"
+version = "0.24.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2660c5e9157bf76d2db1294e4a9feba604ef610819a3b591088d0d8392a3290f"
+dependencies = [
+ "fontconfig-parser",
+ "log",
+ "memmap2",
+ "slotmap",
+ "tinyvec",
+]
+
+[[package]]
 name = "foreign-types"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2852,7 +2859,7 @@ dependencies = [
 [[package]]
 name = "gpui"
 version = "0.3.0"
-source = "git+https://github.com/gelenmedya/rf-gpui?rev=53f1ec86814bedabd8a926401a0db8a3b95e85cd#53f1ec86814bedabd8a926401a0db8a3b95e85cd"
+source = "git+https://github.com/gelenmedya/rf-gpui?rev=99997d0a547bdcf5295c26cd5b29f4f0e21166e0#99997d0a547bdcf5295c26cd5b29f4f0e21166e0"
 dependencies = [
  "accesskit",
  "anyhow",
@@ -2892,7 +2899,7 @@ dependencies = [
  "profiling",
  "rand 0.9.5",
  "raw-window-handle",
- "resvg 0.51.0",
+ "resvg",
  "schemars",
  "seahash",
  "serde",
@@ -2904,10 +2911,10 @@ dependencies = [
  "strum",
  "taffy",
  "thiserror 2.0.21",
- "tiny-skia-path 0.12.0",
+ "tiny-skia-path",
  "unicode-segmentation",
  "url",
- "usvg 0.51.0",
+ "usvg",
  "uuid",
  "waker-fn",
  "windows",
@@ -2916,7 +2923,7 @@ dependencies = [
 [[package]]
 name = "gpui-macros"
 version = "0.3.0"
-source = "git+https://github.com/gelenmedya/rf-gpui?rev=53f1ec86814bedabd8a926401a0db8a3b95e85cd#53f1ec86814bedabd8a926401a0db8a3b95e85cd"
+source = "git+https://github.com/gelenmedya/rf-gpui?rev=99997d0a547bdcf5295c26cd5b29f4f0e21166e0#99997d0a547bdcf5295c26cd5b29f4f0e21166e0"
 dependencies = [
  "heck",
  "proc-macro2",
@@ -2927,7 +2934,7 @@ dependencies = [
 [[package]]
 name = "gpui_derive_refineable"
 version = "0.3.0"
-source = "git+https://github.com/gelenmedya/rf-gpui?rev=53f1ec86814bedabd8a926401a0db8a3b95e85cd#53f1ec86814bedabd8a926401a0db8a3b95e85cd"
+source = "git+https://github.com/gelenmedya/rf-gpui?rev=99997d0a547bdcf5295c26cd5b29f4f0e21166e0#99997d0a547bdcf5295c26cd5b29f4f0e21166e0"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2937,7 +2944,7 @@ dependencies = [
 [[package]]
 name = "gpui_http_client"
 version = "0.3.0"
-source = "git+https://github.com/gelenmedya/rf-gpui?rev=53f1ec86814bedabd8a926401a0db8a3b95e85cd#53f1ec86814bedabd8a926401a0db8a3b95e85cd"
+source = "git+https://github.com/gelenmedya/rf-gpui?rev=99997d0a547bdcf5295c26cd5b29f4f0e21166e0#99997d0a547bdcf5295c26cd5b29f4f0e21166e0"
 dependencies = [
  "anyhow",
  "bytes",
@@ -2953,7 +2960,7 @@ dependencies = [
 [[package]]
 name = "gpui_platform"
 version = "0.3.0"
-source = "git+https://github.com/gelenmedya/rf-gpui?rev=53f1ec86814bedabd8a926401a0db8a3b95e85cd#53f1ec86814bedabd8a926401a0db8a3b95e85cd"
+source = "git+https://github.com/gelenmedya/rf-gpui?rev=99997d0a547bdcf5295c26cd5b29f4f0e21166e0#99997d0a547bdcf5295c26cd5b29f4f0e21166e0"
 dependencies = [
  "anyhow",
  "console_error_panic_hook",
@@ -2968,7 +2975,7 @@ dependencies = [
 [[package]]
 name = "gpui_platform_apple"
 version = "0.3.0"
-source = "git+https://github.com/gelenmedya/rf-gpui?rev=53f1ec86814bedabd8a926401a0db8a3b95e85cd#53f1ec86814bedabd8a926401a0db8a3b95e85cd"
+source = "git+https://github.com/gelenmedya/rf-gpui?rev=99997d0a547bdcf5295c26cd5b29f4f0e21166e0#99997d0a547bdcf5295c26cd5b29f4f0e21166e0"
 dependencies = [
  "anyhow",
  "async-task",
@@ -3000,7 +3007,7 @@ dependencies = [
 [[package]]
 name = "gpui_platform_ios"
 version = "0.3.0"
-source = "git+https://github.com/gelenmedya/rf-gpui?rev=53f1ec86814bedabd8a926401a0db8a3b95e85cd#53f1ec86814bedabd8a926401a0db8a3b95e85cd"
+source = "git+https://github.com/gelenmedya/rf-gpui?rev=99997d0a547bdcf5295c26cd5b29f4f0e21166e0#99997d0a547bdcf5295c26cd5b29f4f0e21166e0"
 dependencies = [
  "anyhow",
  "block2 0.6.2",
@@ -3022,7 +3029,7 @@ dependencies = [
 [[package]]
 name = "gpui_platform_linux"
 version = "0.3.0"
-source = "git+https://github.com/gelenmedya/rf-gpui?rev=53f1ec86814bedabd8a926401a0db8a3b95e85cd#53f1ec86814bedabd8a926401a0db8a3b95e85cd"
+source = "git+https://github.com/gelenmedya/rf-gpui?rev=99997d0a547bdcf5295c26cd5b29f4f0e21166e0#99997d0a547bdcf5295c26cd5b29f4f0e21166e0"
 dependencies = [
  "accesskit",
  "accesskit_unix",
@@ -3064,7 +3071,7 @@ dependencies = [
 [[package]]
 name = "gpui_platform_macos"
 version = "0.3.0"
-source = "git+https://github.com/gelenmedya/rf-gpui?rev=53f1ec86814bedabd8a926401a0db8a3b95e85cd#53f1ec86814bedabd8a926401a0db8a3b95e85cd"
+source = "git+https://github.com/gelenmedya/rf-gpui?rev=99997d0a547bdcf5295c26cd5b29f4f0e21166e0#99997d0a547bdcf5295c26cd5b29f4f0e21166e0"
 dependencies = [
  "accesskit",
  "accesskit_macos",
@@ -3104,7 +3111,7 @@ dependencies = [
 [[package]]
 name = "gpui_platform_web"
 version = "0.3.0"
-source = "git+https://github.com/gelenmedya/rf-gpui?rev=53f1ec86814bedabd8a926401a0db8a3b95e85cd#53f1ec86814bedabd8a926401a0db8a3b95e85cd"
+source = "git+https://github.com/gelenmedya/rf-gpui?rev=99997d0a547bdcf5295c26cd5b29f4f0e21166e0#99997d0a547bdcf5295c26cd5b29f4f0e21166e0"
 dependencies = [
  "anyhow",
  "async-channel",
@@ -3133,7 +3140,7 @@ dependencies = [
 [[package]]
 name = "gpui_platform_windows"
 version = "0.3.0"
-source = "git+https://github.com/gelenmedya/rf-gpui?rev=53f1ec86814bedabd8a926401a0db8a3b95e85cd#53f1ec86814bedabd8a926401a0db8a3b95e85cd"
+source = "git+https://github.com/gelenmedya/rf-gpui?rev=99997d0a547bdcf5295c26cd5b29f4f0e21166e0#99997d0a547bdcf5295c26cd5b29f4f0e21166e0"
 dependencies = [
  "accesskit",
  "accesskit_windows",
@@ -3165,7 +3172,7 @@ dependencies = [
 [[package]]
 name = "gpui_refineable"
 version = "0.3.0"
-source = "git+https://github.com/gelenmedya/rf-gpui?rev=53f1ec86814bedabd8a926401a0db8a3b95e85cd#53f1ec86814bedabd8a926401a0db8a3b95e85cd"
+source = "git+https://github.com/gelenmedya/rf-gpui?rev=99997d0a547bdcf5295c26cd5b29f4f0e21166e0#99997d0a547bdcf5295c26cd5b29f4f0e21166e0"
 dependencies = [
  "gpui_derive_refineable",
 ]
@@ -3173,7 +3180,7 @@ dependencies = [
 [[package]]
 name = "gpui_renderer_d3d11"
 version = "0.3.0"
-source = "git+https://github.com/gelenmedya/rf-gpui?rev=53f1ec86814bedabd8a926401a0db8a3b95e85cd#53f1ec86814bedabd8a926401a0db8a3b95e85cd"
+source = "git+https://github.com/gelenmedya/rf-gpui?rev=99997d0a547bdcf5295c26cd5b29f4f0e21166e0#99997d0a547bdcf5295c26cd5b29f4f0e21166e0"
 dependencies = [
  "anyhow",
  "etagere",
@@ -3189,7 +3196,7 @@ dependencies = [
 [[package]]
 name = "gpui_renderer_metal"
 version = "0.3.0"
-source = "git+https://github.com/gelenmedya/rf-gpui?rev=53f1ec86814bedabd8a926401a0db8a3b95e85cd#53f1ec86814bedabd8a926401a0db8a3b95e85cd"
+source = "git+https://github.com/gelenmedya/rf-gpui?rev=99997d0a547bdcf5295c26cd5b29f4f0e21166e0#99997d0a547bdcf5295c26cd5b29f4f0e21166e0"
 dependencies = [
  "anyhow",
  "block2 0.6.2",
@@ -3211,7 +3218,7 @@ dependencies = [
 [[package]]
 name = "gpui_renderer_wgpu"
 version = "0.3.0"
-source = "git+https://github.com/gelenmedya/rf-gpui?rev=53f1ec86814bedabd8a926401a0db8a3b95e85cd#53f1ec86814bedabd8a926401a0db8a3b95e85cd"
+source = "git+https://github.com/gelenmedya/rf-gpui?rev=99997d0a547bdcf5295c26cd5b29f4f0e21166e0#99997d0a547bdcf5295c26cd5b29f4f0e21166e0"
 dependencies = [
  "anyhow",
  "bytemuck",
@@ -3238,7 +3245,7 @@ dependencies = [
 [[package]]
 name = "gpui_scheduler"
 version = "0.3.0"
-source = "git+https://github.com/gelenmedya/rf-gpui?rev=53f1ec86814bedabd8a926401a0db8a3b95e85cd#53f1ec86814bedabd8a926401a0db8a3b95e85cd"
+source = "git+https://github.com/gelenmedya/rf-gpui?rev=99997d0a547bdcf5295c26cd5b29f4f0e21166e0#99997d0a547bdcf5295c26cd5b29f4f0e21166e0"
 dependencies = [
  "async-task",
  "backtrace",
@@ -3253,7 +3260,7 @@ dependencies = [
 [[package]]
 name = "gpui_shared_string"
 version = "0.3.0"
-source = "git+https://github.com/gelenmedya/rf-gpui?rev=53f1ec86814bedabd8a926401a0db8a3b95e85cd#53f1ec86814bedabd8a926401a0db8a3b95e85cd"
+source = "git+https://github.com/gelenmedya/rf-gpui?rev=99997d0a547bdcf5295c26cd5b29f4f0e21166e0#99997d0a547bdcf5295c26cd5b29f4f0e21166e0"
 dependencies = [
  "schemars",
  "serde",
@@ -3263,7 +3270,7 @@ dependencies = [
 [[package]]
 name = "gpui_sum_tree"
 version = "0.3.0"
-source = "git+https://github.com/gelenmedya/rf-gpui?rev=53f1ec86814bedabd8a926401a0db8a3b95e85cd#53f1ec86814bedabd8a926401a0db8a3b95e85cd"
+source = "git+https://github.com/gelenmedya/rf-gpui?rev=99997d0a547bdcf5295c26cd5b29f4f0e21166e0#99997d0a547bdcf5295c26cd5b29f4f0e21166e0"
 dependencies = [
  "heapless 0.9.4",
  "rayon",
@@ -3272,7 +3279,7 @@ dependencies = [
 [[package]]
 name = "gpui_util"
 version = "0.3.0"
-source = "git+https://github.com/gelenmedya/rf-gpui?rev=53f1ec86814bedabd8a926401a0db8a3b95e85cd#53f1ec86814bedabd8a926401a0db8a3b95e85cd"
+source = "git+https://github.com/gelenmedya/rf-gpui?rev=99997d0a547bdcf5295c26cd5b29f4f0e21166e0#99997d0a547bdcf5295c26cd5b29f4f0e21166e0"
 dependencies = [
  "anyhow",
  "log",
@@ -3282,7 +3289,7 @@ dependencies = [
 
 [[package]]
 name = "gpustress"
-version = "1.3.4"
+version = "1.3.5"
 dependencies = [
  "windows",
 ]
@@ -3811,7 +3818,7 @@ dependencies = [
  "image-webp",
  "moxcms",
  "num-traits",
- "png 0.18.1",
+ "png",
  "qoi",
  "ravif",
  "rayon",
@@ -3830,12 +3837,6 @@ dependencies = [
  "byteorder-lite",
  "quick-error",
 ]
-
-[[package]]
-name = "imagesize"
-version = "0.14.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "09e54e57b4c48b40f7aec75635392b12b3421fa26fe8b4332e63138ed278459c"
 
 [[package]]
 name = "imagesize"
@@ -5015,7 +5016,7 @@ dependencies = [
  "mac-notification-sys",
  "serde",
  "tauri-winrt-notification",
- "zbus 6.6.0",
+ "zbus 6.9.0",
 ]
 
 [[package]]
@@ -5499,7 +5500,7 @@ dependencies = [
  "serde_bytes",
  "sha2 0.11.3",
  "subtle",
- "zbus 6.6.0",
+ "zbus 6.9.0",
  "zeroize",
  "zgvariant",
 ]
@@ -5719,7 +5720,7 @@ version = "4.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d354a98a3d1251555de99e8fdd8afda05573c31b82f59063a7b0a29b5527f120"
 dependencies = [
- "base64 0.23.1",
+ "base64",
  "serde_core",
 ]
 
@@ -5903,24 +5904,11 @@ version = "1.10.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cb7a42747bbcc4374e6922a15040dccacf720e4ce48a77e668f7116b9aa19a0a"
 dependencies = [
- "base64 0.23.1",
+ "base64",
  "indexmap",
  "quick-xml 0.42.0",
  "serde",
  "time",
-]
-
-[[package]]
-name = "png"
-version = "0.17.16"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "82151a2fc869e011c153adc57cf2789ccb8d9906ce52c0b39a6b5697749d7526"
-dependencies = [
- "bitflags 1.3.2",
- "crc32fast",
- "fdeflate",
- "flate2",
- "miniz_oxide 0.8.9",
 ]
 
 [[package]]
@@ -6119,15 +6107,6 @@ dependencies = [
  "rand_xorshift",
  "regex-syntax",
  "unarray",
-]
-
-[[package]]
-name = "psd"
-version = "0.3.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9a25f9b8cfffd65d911baf31a033239f7a0facb755faa2481575b70db5dc9195"
-dependencies = [
- "thiserror 1.0.69",
 ]
 
 [[package]]
@@ -6565,23 +6544,6 @@ checksum = "19b30a45b0cd0bcca8037f3d0dc3421eaf95327a17cad11964fb8179b4fc4832"
 
 [[package]]
 name = "resvg"
-version = "0.46.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b563218631706d614e23059436526d005b50ab5f2d506b55a17eb65c5eb83419"
-dependencies = [
- "gif",
- "image-webp",
- "log",
- "pico-args",
- "rgb",
- "svgtypes",
- "tiny-skia 0.11.4",
- "usvg 0.46.0",
- "zune-jpeg",
-]
-
-[[package]]
-name = "resvg"
 version = "0.51.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "30b1d5d388d99fc4d575e4bb7c649638990e4468b1f4ac17ac6a92f974f96851"
@@ -6593,14 +6555,14 @@ dependencies = [
  "pico-args",
  "rgb",
  "svgtypes",
- "tiny-skia 0.12.0",
- "usvg 0.51.0",
+ "tiny-skia",
+ "usvg",
  "zune-jpeg",
 ]
 
 [[package]]
 name = "rf-app"
-version = "1.3.4"
+version = "1.3.5"
 dependencies = [
  "anyhow",
  "ashpd",
@@ -6619,9 +6581,9 @@ dependencies = [
  "mail-parser",
  "memchr",
  "parking_lot 0.12.5",
- "png 0.18.1",
+ "png",
  "raw-window-handle",
- "resvg 0.46.0",
+ "resvg",
  "rf-archive",
  "rf-convert",
  "rf-core",
@@ -6647,12 +6609,13 @@ dependencies = [
  "velopack",
  "windows",
  "windows-registry",
+ "zeroize",
  "zstd",
 ]
 
 [[package]]
 name = "rf-archive"
-version = "1.3.4"
+version = "1.3.5"
 dependencies = [
  "anyhow",
  "bzip2",
@@ -6670,13 +6633,14 @@ dependencies = [
  "sevenz-rust2",
  "tar",
  "windows",
+ "zeroize",
  "zip",
  "zstd",
 ]
 
 [[package]]
 name = "rf-convert"
-version = "1.3.4"
+version = "1.3.5"
 dependencies = [
  "anyhow",
  "calamine",
@@ -6688,7 +6652,7 @@ dependencies = [
  "jxl-oxide",
  "lofty",
  "markdown",
- "png 0.18.1",
+ "png",
  "rf-jxl",
  "roxmltree 0.20.0",
  "rust_xlsxwriter",
@@ -6702,7 +6666,7 @@ dependencies = [
 
 [[package]]
 name = "rf-core"
-version = "1.3.4"
+version = "1.3.5"
 dependencies = [
  "anyhow",
  "chardetng",
@@ -6712,6 +6676,7 @@ dependencies = [
  "memchr",
  "parking_lot 0.12.5",
  "proptest",
+ "rayon",
  "regex",
  "serde",
  "serde_json",
@@ -6721,7 +6686,7 @@ dependencies = [
 
 [[package]]
 name = "rf-dialog"
-version = "1.3.4"
+version = "1.3.5"
 dependencies = [
  "embed-resource",
  "serde",
@@ -6732,7 +6697,7 @@ dependencies = [
 
 [[package]]
 name = "rf-elevate"
-version = "1.3.4"
+version = "1.3.5"
 dependencies = [
  "embed-resource",
  "rayon",
@@ -6741,7 +6706,7 @@ dependencies = [
 
 [[package]]
 name = "rf-glass"
-version = "1.3.4"
+version = "1.3.5"
 dependencies = [
  "crossbeam-channel",
  "log",
@@ -6752,7 +6717,7 @@ dependencies = [
 
 [[package]]
 name = "rf-i18n"
-version = "1.3.4"
+version = "1.3.5"
 dependencies = [
  "flate2",
  "log",
@@ -6765,7 +6730,7 @@ dependencies = [
 
 [[package]]
 name = "rf-jxl"
-version = "1.3.4"
+version = "1.3.5"
 dependencies = [
  "image",
  "jxl-image-rs-integration",
@@ -6775,7 +6740,7 @@ dependencies = [
 
 [[package]]
 name = "rf-launcher"
-version = "1.3.4"
+version = "1.3.5"
 dependencies = [
  "anyhow",
  "embed-resource",
@@ -6785,7 +6750,7 @@ dependencies = [
 
 [[package]]
 name = "rf-linux"
-version = "1.3.4"
+version = "1.3.5"
 dependencies = [
  "anyhow",
  "chrono",
@@ -6797,7 +6762,7 @@ dependencies = [
  "log",
  "md-5 0.10.6",
  "parking_lot 0.12.5",
- "png 0.18.1",
+ "png",
  "rayon",
  "rf-convert",
  "rf-core",
@@ -6814,7 +6779,7 @@ dependencies = [
 
 [[package]]
 name = "rf-nearby"
-version = "1.3.4"
+version = "1.3.5"
 dependencies = [
  "anyhow",
  "blake3",
@@ -6834,7 +6799,7 @@ dependencies = [
 
 [[package]]
 name = "rf-player"
-version = "1.3.4"
+version = "1.3.5"
 dependencies = [
  "anyhow",
  "fast_image_resize",
@@ -6851,7 +6816,7 @@ dependencies = [
 
 [[package]]
 name = "rf-settings"
-version = "1.3.4"
+version = "1.3.5"
 dependencies = [
  "dirs",
  "gpui",
@@ -6868,7 +6833,7 @@ dependencies = [
 
 [[package]]
 name = "rf-shellguard"
-version = "1.3.4"
+version = "1.3.5"
 dependencies = [
  "embed-resource",
  "windows",
@@ -6876,11 +6841,11 @@ dependencies = [
 
 [[package]]
 name = "rf-startup"
-version = "1.3.4"
+version = "1.3.5"
 
 [[package]]
 name = "rf-ui"
-version = "1.3.4"
+version = "1.3.5"
 dependencies = [
  "data-url",
  "gpui",
@@ -6891,7 +6856,7 @@ dependencies = [
 
 [[package]]
 name = "rf-win"
-version = "1.3.4"
+version = "1.3.5"
 dependencies = [
  "anyhow",
  "blake3",
@@ -6907,10 +6872,9 @@ dependencies = [
  "md-5 0.10.6",
  "notify",
  "parking_lot 0.12.5",
- "png 0.18.1",
- "psd",
+ "png",
  "rayon",
- "resvg 0.46.0",
+ "resvg",
  "rf-convert",
  "rf-core",
  "rf-glass",
@@ -7152,7 +7116,7 @@ dependencies = [
 
 [[package]]
 name = "rustdecoder"
-version = "1.3.4"
+version = "1.3.5"
 dependencies = [
  "crc32fast",
  "flate2",
@@ -7265,24 +7229,6 @@ name = "rustversion"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
-
-[[package]]
-name = "rustybuzz"
-version = "0.20.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fd3c7c96f8a08ee34eff8857b11b49b07d71d1c3f4e88f8a88d4c9e9f90b1702"
-dependencies = [
- "bitflags 2.13.2",
- "bytemuck",
- "core_maths",
- "log",
- "smallvec",
- "ttf-parser",
- "unicode-bidi-mirroring",
- "unicode-ccc",
- "unicode-properties",
- "unicode-script",
-]
 
 [[package]]
 name = "salsa20"
@@ -8000,8 +7946,6 @@ dependencies = [
 [[package]]
 name = "symphonia-codec-aac"
 version = "0.5.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4c263845aa86881416849c1729a54c7f55164f8b96111dba59de46849e73a790"
 dependencies = [
  "lazy_static",
  "log",
@@ -8352,21 +8296,6 @@ dependencies = [
 
 [[package]]
 name = "tiny-skia"
-version = "0.11.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "83d13394d44dae3207b52a326c0c85a8bf87f1541f23b0d143811088497b09ab"
-dependencies = [
- "arrayref",
- "arrayvec",
- "bytemuck",
- "cfg-if",
- "log",
- "png 0.17.16",
- "tiny-skia-path 0.11.4",
-]
-
-[[package]]
-name = "tiny-skia"
 version = "0.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "47ffee5eaaf5527f630fb0e356b90ebdec84d5d18d937c5e440350f88c5a91ea"
@@ -8376,19 +8305,8 @@ dependencies = [
  "bytemuck",
  "cfg-if",
  "log",
- "png 0.18.1",
- "tiny-skia-path 0.12.0",
-]
-
-[[package]]
-name = "tiny-skia-path"
-version = "0.11.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9c9e7fc0c2e86a30b117d0462aa261b72b7a99b7ebd7deb3a14ceda95c5bdc93"
-dependencies = [
- "arrayref",
- "bytemuck",
- "strict-num",
+ "png",
+ "tiny-skia-path",
 ]
 
 [[package]]
@@ -8610,18 +8528,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5c1cb5db39152898a79168971543b1cb5020dff7fe43c8dc468b0885f5e29df5"
 
 [[package]]
-name = "unicode-bidi-mirroring"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5dfa6e8c60bb66d49db113e0125ee8711b7647b5579dc7f5f19c42357ed039fe"
-
-[[package]]
-name = "unicode-ccc"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ce61d488bcdc9bc8b5d1772c404828b17fc481c0a582b5581e95fb233aef503e"
-
-[[package]]
 name = "unicode-id"
 version = "0.3.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8700,7 +8606,7 @@ version = "3.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e7be76686bdf7198002062423ca0d8cf9b75a27c8e1de804513b97e97b555d9d"
 dependencies = [
- "base64 0.23.1",
+ "base64",
  "flate2",
  "log",
  "percent-encoding",
@@ -8719,7 +8625,7 @@ version = "0.7.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cab9375d563e483ef4fa1268fbd7c0fefc0e39598920872e1e7eff4f05210b57"
 dependencies = [
- "base64 0.23.1",
+ "base64",
  "http",
  "httparse",
  "log",
@@ -8739,43 +8645,17 @@ dependencies = [
 
 [[package]]
 name = "usvg"
-version = "0.46.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e419dff010bb12512b0ae9e3d2f318dfbdf0167fde7eb05465134d4e8756076f"
-dependencies = [
- "base64 0.22.1",
- "data-url",
- "flate2",
- "fontdb",
- "imagesize 0.14.0",
- "kurbo",
- "log",
- "pico-args",
- "roxmltree 0.21.3",
- "rustybuzz",
- "simplecss",
- "siphasher",
- "strict-num",
- "svgtypes",
- "tiny-skia-path 0.11.4",
- "unicode-bidi",
- "unicode-script",
- "unicode-vo",
- "xmlwriter",
-]
-
-[[package]]
-name = "usvg"
 version = "0.51.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "df9fda038c83cfdaa2e872e0ca3256df6e5c31961285e316e642520c66d72074"
 dependencies = [
- "base64 0.23.1",
+ "base64",
  "data-url",
  "filtra_types",
  "flate2",
+ "fontdb 0.24.0",
  "harfrust 0.16.2",
- "imagesize 0.15.0",
+ "imagesize",
  "kurbo",
  "log",
  "pico-args",
@@ -8785,7 +8665,7 @@ dependencies = [
  "skrifa 0.50.0",
  "strict-num",
  "svgtypes",
- "tiny-skia-path 0.12.0",
+ "tiny-skia-path",
  "unicode-bidi",
  "unicode-script",
  "unicode-vo",
@@ -9979,9 +9859,9 @@ dependencies = [
 
 [[package]]
 name = "zbus"
-version = "6.6.0"
+version = "6.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1e0ea2f1a9da0558d47969ca08a4bb5397aa0a2d1e700e599c72f2064b2c0abe"
+checksum = "e4adc72f1c326825fe21d3f56b348c70f0c300910f33154204b9b661f0803142"
 dependencies = [
  "async-trait",
  "bitflags 2.13.2",
@@ -9990,19 +9870,19 @@ dependencies = [
  "hex",
  "libc",
  "ordered-stream",
- "rustix",
  "serde",
  "serde_repr",
- "socket2 0.6.7",
  "tokio",
  "tracing",
  "uds_windows",
  "uuid",
- "windows-sys 0.61.2",
+ "windows-sys 0.101.0",
  "winnow 1.0.5",
- "zbus_macros 6.6.0",
+ "zbus_macros 6.9.0",
  "zbus_utils",
  "zcheapstr",
+ "zocket",
+ "zoter",
  "zruntime",
 ]
 
@@ -10047,9 +9927,9 @@ dependencies = [
 
 [[package]]
 name = "zbus_macros"
-version = "6.6.0"
+version = "6.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f6101224e3a5ff01f23f19510837e30aae926060869781b79f7b230203420c26"
+checksum = "20a1d9475002d1c9c4384c132dc115c530a26780472885d271202e1c7366e375"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -10328,6 +10208,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "zoter"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f443372a23cd604c033c0ada0ac496fab76f72d77bc994ab6a25b71a293bb71b"
+dependencies = [
+ "libc",
+ "tracing",
+ "zocket",
+]
+
+[[package]]
 name = "zruntime"
 version = "0.2.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -10433,8 +10324,3 @@ dependencies = [
  "syn 3.0.10",
  "winnow 1.0.5",
 ]
-
-[[patch.unused]]
-name = "gpui_bench_metrics"
-version = "0.3.0"
-source = "git+https://github.com/gelenmedya/rf-gpui?rev=53f1ec86814bedabd8a926401a0db8a3b95e85cd#53f1ec86814bedabd8a926401a0db8a3b95e85cd"

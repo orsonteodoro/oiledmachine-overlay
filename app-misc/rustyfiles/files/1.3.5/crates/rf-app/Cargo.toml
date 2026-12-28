@@ -2,6 +2,7 @@
 name = "rf-app"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 publish.workspace = true
 
@@ -17,7 +18,9 @@ path = "src/main.rs"
 # (ureq reads only the environment by default; discussion #3759). Without it a system proxy was ignored and the update check never
 # reached GitHub. This reaches Velopack's downloads too (one ureq in the tree).
 # (3.5 only: ureq 3.6 makes rustls use aws-lc-rs, a C library built with cmake, which the ARM64 build cannot assume)
-ureq = { version = "~3.5", features = ["socks-proxy", "win-system-proxy"] }
+# (platform-verifier: the add-on list and the update check ask for the system's certificate check; on Windows Velopack's ureq turned
+# it on, but Velopack is Windows-only, so the Linux build had it off and opening Add-ons ended the program, Discord 2026-12-25)
+ureq = { version = "~3.5", features = ["socks-proxy", "win-system-proxy", "platform-verifier"] }
 sha2.workspace = true
 flate2.workspace = true
 rf-core.workspace = true
@@ -42,20 +45,22 @@ serde.workspace = true
 serde_json.workspace = true
 # font previews and freedesktop SVG icon packs (resvg is already in the tree through rf-win)
 ttf-parser = "0.25"
-resvg = { version = "0.46", default-features = false, features = ["text", "system-fonts", "memmap-fonts", "raster-images"] }
+resvg = { version = "0.51", default-features = false, features = ["text", "system-fonts", "memmap-fonts", "raster-images"] }
 # DirectLook: e-mail (.eml) previews
 mail-parser = "1.0"
 toml.workspace = true
 dirs.workspace = true
-crossbeam-channel.workspace = true
 futures.workspace = true
 image = { workspace = true, features = ["png", "jpeg", "webp"] }
 raw-window-handle.workspace = true
 chrono.workspace = true
 unicode-bidi = "0.3"
 unicode-segmentation = "1"
+# overwrites archive passwords when they are dropped (already in the tree through the archive crates, issue 6264)
+zeroize = "1.9.2"
 
 [target.'cfg(windows)'.dependencies]
+crossbeam-channel.workspace = true
 rf-win.workspace = true
 rf-elevate = { path = "../rf-elevate" }
 # installer and auto-update (GitHub Releases)

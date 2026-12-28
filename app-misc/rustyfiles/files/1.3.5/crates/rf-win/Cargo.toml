@@ -10,9 +10,8 @@ publish.workspace = true
 toml.workspace = true
 image = { workspace = true, features = ["png", "jpeg", "gif", "webp", "bmp", "ico", "tiff", "tga", "qoi", "exr", "hdr", "dds", "pnm"] }
 fast_image_resize = { version = "6.2", features = ["only_u8x4"] }
-resvg = { version = "0.46", default-features = false, features = ["text", "system-fonts", "memmap-fonts", "raster-images"] }
+resvg = { version = "0.51", default-features = false, features = ["text", "system-fonts", "memmap-fonts", "raster-images"] }
 kamadak-exif = "0.6"
-psd = "0.3"
 # design files' own pictures are ZIP entries (CorelDRAW, Krita, Sketch…): see design.rs
 zip.workspace = true
 roxmltree = "0.20"

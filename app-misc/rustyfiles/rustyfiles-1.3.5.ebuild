@@ -11,20 +11,20 @@ EAPI=8
 
 inherit secure-version
 
-CARGO_LOCK_CHECKSUM="7ef52bc72edc50f4fb4e822264fee1e274778100eced37822c482cecbeb10edb246b20151b14b00b8f47f67cd5ae1b33dd0d10ee07828dbcdc8eff8de6cc79fa"
+CARGO_LOCK_CHECKSUM="dd64f6b9053743afd075350a3f89008ef2c9da9e0086ddde75e7860b7510d004aa445e74a29f485f38beb57a0a1ec2aba417199c8be4144595cd6ae89ac57562"
 CFLAGS_HARDENED_USE_CASES="security-critical sensitive-data untrusted-data"
 RUST_MAX_VER="${RUST_LLVM_LIVE_PV}"
 RUST_MIN_VER="${RUST_LLVM_LIVE_PV}"
 RUST_PV="${RUST_MAX_VER}"
 RUSTFLAGS_HARDENED_USE_CASES="security-critical sensitive-data untrusted-data"
 
-RF_GPUI_COMMIT="53f1ec86814bedabd8a926401a0db8a3b95e85cd"
+RF_GPUI_COMMIT="99997d0a547bdcf5295c26cd5b29f4f0e21166e0"
 FILMCRAFT_COMMIT="c2f65871e998cca4700a74dbcf9348cab51fb06b"
 FONT_KIT_COMMIT="94b0f28166665e8fd2f53ff6d268a14955c82269"
 XIM_RS_COMMIT="16f35a2c881b815a2b6cdfd6687988e84f8447d8"
 
 declare -A GIT_CRATES=(
-[accesskit_windows]="https://github.com/gelenmedya/rf-gpui;53f1ec86814bedabd8a926401a0db8a3b95e85cd;rf-gpui-%commit%/compat/accesskit_windows" # 0.35.3
+[accesskit_windows]="https://github.com/gelenmedya/rf-gpui;99997d0a547bdcf5295c26cd5b29f4f0e21166e0;rf-gpui-%commit%/compat/accesskit_windows" # 0.35.3
 [filmcraft-aac]="https://github.com/storytold/filmcraft;c2f65871e998cca4700a74dbcf9348cab51fb06b;filmcraft-%commit%/crates/aac" # 0.8.0
 [filmcraft-ac3]="https://github.com/storytold/filmcraft;c2f65871e998cca4700a74dbcf9348cab51fb06b;filmcraft-%commit%/crates/ac3" # 0.8.0
 [filmcraft-apv]="https://github.com/storytold/filmcraft;c2f65871e998cca4700a74dbcf9348cab51fb06b;filmcraft-%commit%/crates/apv" # 0.8.0
@@ -51,26 +51,25 @@ declare -A GIT_CRATES=(
 [filmcraft-time]="https://github.com/storytold/filmcraft;c2f65871e998cca4700a74dbcf9348cab51fb06b;filmcraft-%commit%/crates/time" # 0.8.0
 [filmcraft-vp8]="https://github.com/storytold/filmcraft;c2f65871e998cca4700a74dbcf9348cab51fb06b;filmcraft-%commit%/crates/vp8" # 0.8.0
 [filmcraft-vp9]="https://github.com/storytold/filmcraft;c2f65871e998cca4700a74dbcf9348cab51fb06b;filmcraft-%commit%/crates/vp9" # 0.8.0
-[gpui]="https://github.com/gelenmedya/rf-gpui;53f1ec86814bedabd8a926401a0db8a3b95e85cd;rf-gpui-%commit%/crates/gpui" # 0.3.0
-[gpui_bench_metrics]="https://github.com/gelenmedya/rf-gpui;53f1ec86814bedabd8a926401a0db8a3b95e85cd;rf-gpui-%commit%/crates/bench_metrics" # 0.3.0
-[gpui_derive_refineable]="https://github.com/gelenmedya/rf-gpui;53f1ec86814bedabd8a926401a0db8a3b95e85cd;rf-gpui-%commit%/crates/refineable/derive_refineable" # 0.3.0
-[gpui_http_client]="https://github.com/gelenmedya/rf-gpui;53f1ec86814bedabd8a926401a0db8a3b95e85cd;rf-gpui-%commit%/crates/http_client" # 0.3.0
-[gpui-macros]="https://github.com/gelenmedya/rf-gpui;53f1ec86814bedabd8a926401a0db8a3b95e85cd;rf-gpui-%commit%/crates/gpui_macros" # 0.3.0
-[gpui_platform]="https://github.com/gelenmedya/rf-gpui;53f1ec86814bedabd8a926401a0db8a3b95e85cd;rf-gpui-%commit%/crates/gpui_platform" # 0.3.0
-[gpui_platform_apple]="https://github.com/gelenmedya/rf-gpui;53f1ec86814bedabd8a926401a0db8a3b95e85cd;rf-gpui-%commit%/crates/gpui_platform_apple" # 0.3.0
-[gpui_platform_ios]="https://github.com/gelenmedya/rf-gpui;53f1ec86814bedabd8a926401a0db8a3b95e85cd;rf-gpui-%commit%/crates/gpui_platform_ios" # 0.3.0
-[gpui_platform_linux]="https://github.com/gelenmedya/rf-gpui;53f1ec86814bedabd8a926401a0db8a3b95e85cd;rf-gpui-%commit%/crates/gpui_platform_linux" # 0.3.0
-[gpui_platform_macos]="https://github.com/gelenmedya/rf-gpui;53f1ec86814bedabd8a926401a0db8a3b95e85cd;rf-gpui-%commit%/crates/gpui_platform_macos" # 0.3.0
-[gpui_platform_web]="https://github.com/gelenmedya/rf-gpui;53f1ec86814bedabd8a926401a0db8a3b95e85cd;rf-gpui-%commit%/crates/gpui_platform_web" # 0.3.0
-[gpui_platform_windows]="https://github.com/gelenmedya/rf-gpui;53f1ec86814bedabd8a926401a0db8a3b95e85cd;rf-gpui-%commit%/crates/gpui_platform_windows" # 0.3.0
-[gpui_refineable]="https://github.com/gelenmedya/rf-gpui;53f1ec86814bedabd8a926401a0db8a3b95e85cd;rf-gpui-%commit%/crates/refineable" # 0.3.0
-[gpui_renderer_d3d11]="https://github.com/gelenmedya/rf-gpui;53f1ec86814bedabd8a926401a0db8a3b95e85cd;rf-gpui-%commit%/crates/gpui_renderer_d3d11" # 0.3.0
-[gpui_renderer_metal]="https://github.com/gelenmedya/rf-gpui;53f1ec86814bedabd8a926401a0db8a3b95e85cd;rf-gpui-%commit%/crates/gpui_renderer_metal" # 0.3.0
-[gpui_renderer_wgpu]="https://github.com/gelenmedya/rf-gpui;53f1ec86814bedabd8a926401a0db8a3b95e85cd;rf-gpui-%commit%/crates/gpui_renderer_wgpu" # 0.3.0
-[gpui_scheduler]="https://github.com/gelenmedya/rf-gpui;53f1ec86814bedabd8a926401a0db8a3b95e85cd;rf-gpui-%commit%/crates/gpui_scheduler" # 0.3.0
-[gpui_shared_string]="https://github.com/gelenmedya/rf-gpui;53f1ec86814bedabd8a926401a0db8a3b95e85cd;rf-gpui-%commit%/crates/gpui_shared_string" # 0.3.0
-[gpui_sum_tree]="https://github.com/gelenmedya/rf-gpui;53f1ec86814bedabd8a926401a0db8a3b95e85cd;rf-gpui-%commit%/crates/sum_tree" # 0.3.0
-[gpui_util]="https://github.com/gelenmedya/rf-gpui;53f1ec86814bedabd8a926401a0db8a3b95e85cd;rf-gpui-%commit%/crates/gpui_util" # 0.3.0
+[gpui]="https://github.com/gelenmedya/rf-gpui;99997d0a547bdcf5295c26cd5b29f4f0e21166e0;rf-gpui-%commit%/crates/gpui" # 0.3.0
+[gpui_derive_refineable]="https://github.com/gelenmedya/rf-gpui;99997d0a547bdcf5295c26cd5b29f4f0e21166e0;rf-gpui-%commit%/crates/refineable/derive_refineable" # 0.3.0
+[gpui_http_client]="https://github.com/gelenmedya/rf-gpui;99997d0a547bdcf5295c26cd5b29f4f0e21166e0;rf-gpui-%commit%/crates/http_client" # 0.3.0
+[gpui-macros]="https://github.com/gelenmedya/rf-gpui;99997d0a547bdcf5295c26cd5b29f4f0e21166e0;rf-gpui-%commit%/crates/gpui_macros" # 0.3.0
+[gpui_platform]="https://github.com/gelenmedya/rf-gpui;99997d0a547bdcf5295c26cd5b29f4f0e21166e0;rf-gpui-%commit%/crates/gpui_platform" # 0.3.0
+[gpui_platform_apple]="https://github.com/gelenmedya/rf-gpui;99997d0a547bdcf5295c26cd5b29f4f0e21166e0;rf-gpui-%commit%/crates/gpui_platform_apple" # 0.3.0
+[gpui_platform_ios]="https://github.com/gelenmedya/rf-gpui;99997d0a547bdcf5295c26cd5b29f4f0e21166e0;rf-gpui-%commit%/crates/gpui_platform_ios" # 0.3.0
+[gpui_platform_linux]="https://github.com/gelenmedya/rf-gpui;99997d0a547bdcf5295c26cd5b29f4f0e21166e0;rf-gpui-%commit%/crates/gpui_platform_linux" # 0.3.0
+[gpui_platform_macos]="https://github.com/gelenmedya/rf-gpui;99997d0a547bdcf5295c26cd5b29f4f0e21166e0;rf-gpui-%commit%/crates/gpui_platform_macos" # 0.3.0
+[gpui_platform_web]="https://github.com/gelenmedya/rf-gpui;99997d0a547bdcf5295c26cd5b29f4f0e21166e0;rf-gpui-%commit%/crates/gpui_platform_web" # 0.3.0
+[gpui_platform_windows]="https://github.com/gelenmedya/rf-gpui;99997d0a547bdcf5295c26cd5b29f4f0e21166e0;rf-gpui-%commit%/crates/gpui_platform_windows" # 0.3.0
+[gpui_refineable]="https://github.com/gelenmedya/rf-gpui;99997d0a547bdcf5295c26cd5b29f4f0e21166e0;rf-gpui-%commit%/crates/refineable" # 0.3.0
+[gpui_renderer_d3d11]="https://github.com/gelenmedya/rf-gpui;99997d0a547bdcf5295c26cd5b29f4f0e21166e0;rf-gpui-%commit%/crates/gpui_renderer_d3d11" # 0.3.0
+[gpui_renderer_metal]="https://github.com/gelenmedya/rf-gpui;99997d0a547bdcf5295c26cd5b29f4f0e21166e0;rf-gpui-%commit%/crates/gpui_renderer_metal" # 0.3.0
+[gpui_renderer_wgpu]="https://github.com/gelenmedya/rf-gpui;99997d0a547bdcf5295c26cd5b29f4f0e21166e0;rf-gpui-%commit%/crates/gpui_renderer_wgpu" # 0.3.0
+[gpui_scheduler]="https://github.com/gelenmedya/rf-gpui;99997d0a547bdcf5295c26cd5b29f4f0e21166e0;rf-gpui-%commit%/crates/gpui_scheduler" # 0.3.0
+[gpui_shared_string]="https://github.com/gelenmedya/rf-gpui;99997d0a547bdcf5295c26cd5b29f4f0e21166e0;rf-gpui-%commit%/crates/gpui_shared_string" # 0.3.0
+[gpui_sum_tree]="https://github.com/gelenmedya/rf-gpui;99997d0a547bdcf5295c26cd5b29f4f0e21166e0;rf-gpui-%commit%/crates/sum_tree" # 0.3.0
+[gpui_util]="https://github.com/gelenmedya/rf-gpui;99997d0a547bdcf5295c26cd5b29f4f0e21166e0;rf-gpui-%commit%/crates/gpui_util" # 0.3.0
 [xim-ctext]="https://github.com/zed-industries/xim-rs;16f35a2c881b815a2b6cdfd6687988e84f8447d8;xim-rs-%commit%/xim-ctext" # 0.3.0
 [xim-parser]="https://github.com/zed-industries/xim-rs;16f35a2c881b815a2b6cdfd6687988e84f8447d8;xim-rs-%commit%/xim-parser" # 0.2.1
 [zed-font-kit]="https://github.com/zed-industries/font-kit;94b0f28166665e8fd2f53ff6d268a14955c82269;font-kit-%commit%" # 0.14.1-zed
@@ -78,33 +77,33 @@ declare -A GIT_CRATES=(
 )
 
 DISABLED_CRATES="
-gpustress-1.3.4
-rf-app-1.3.4
+gpustress-1.3.5
+rf-app-1.3.5
 rf-archive-1.3.1
-rf-archive-1.3.4
-rf-convert-1.3.4
+rf-archive-1.3.5
+rf-convert-1.3.5
 rf-core-1.3.1
-rf-core-1.3.4
-rf-dialog-1.3.4
-rf-elevate-1.3.4
-rf-glass-1.3.4
-rf-i18n-1.3.4
-rf-jxl-1.3.4
-rf-launcher-1.3.4
-rf-linux-1.3.4
+rf-core-1.3.5
+rf-dialog-1.3.5
+rf-elevate-1.3.5
+rf-glass-1.3.5
+rf-i18n-1.3.5
+rf-jxl-1.3.5
+rf-launcher-1.3.5
+rf-linux-1.3.5
 rf-mac-0.8.9
-rf-nearby-1.3.4
-rf-player-1.3.4
-rf-settings-1.3.4
-rf-shellguard-1.3.4
-rf-startup-1.3.4
-rf-ui-1.3.4
-rf-win-1.3.4
-rustdecoder-1.3.4
+rf-nearby-1.3.5
+rf-player-1.3.5
+rf-settings-1.3.5
+rf-shellguard-1.3.5
+rf-startup-1.3.5
+rf-ui-1.3.5
+rf-win-1.3.5
+rustdecoder-1.3.5
 rustyfiles-fuzz-0.0.0
 "
 
-# From "./convert-cargo-lock.sh 1.3.4 1.3.4"
+# From "./convert-cargo-lock.sh 1.3.5 1.3.5"
 CRATES="
 accesskit-0.25.2
 accesskit_atspi_common-0.21.2
@@ -175,7 +174,6 @@ avif-serialize-0.8.9
 av-scenechange-0.14.1
 backtrace-0.3.77
 base16ct-1.0.0
-base64-0.22.1
 base64-0.23.1
 base64ct-1.8.3
 basic-toml-0.1.10
@@ -362,6 +360,7 @@ fnv-1.0.7
 foldhash-0.2.0
 fontconfig-parser-0.5.9
 fontdb-0.23.0
+fontdb-0.24.0
 font-types-0.11.3
 font-types-0.12.7
 foreign-types-0.5.0
@@ -454,7 +453,6 @@ idna-1.1.0
 idna_adapter-1.2.2
 if-addrs-0.13.4
 image-0.25.10
-imagesize-0.14.0
 imagesize-0.15.0
 image-webp-0.2.5
 imgref-1.12.3
@@ -663,7 +661,6 @@ pkcs8-0.11.0
 pkg-config-0.3.34
 plain-0.2.3
 plist-1.10.5
-png-0.17.16
 png-0.18.1
 polling-3.12.0
 pollster-1.0.3
@@ -685,7 +682,6 @@ proc-macro-crate-3.5.0
 profiling-1.0.18
 profiling-procmacros-1.0.18
 proptest-1.12.0
-psd-0.3.5
 pxfm-0.2.1
 qoi-0.4.1
 quick-error-2.0.1
@@ -731,7 +727,6 @@ regex-1.13.2
 regex-automata-0.4.19
 regex-syntax-0.8.12
 renderdoc-sys-1.1.0
-resvg-0.46.0
 resvg-0.51.0
 rfc6979-0.6.0
 rgb-0.8.53
@@ -759,7 +754,6 @@ rustls-platform-verifier-android-0.2.0
 rustls-webpki-0.103.17
 rustversion-1.0.23
 rust_xlsxwriter-0.105.0
-rustybuzz-0.20.1
 salsa20-0.11.0
 same-file-1.0.6
 schannel-0.1.30
@@ -878,9 +872,7 @@ time-0.3.55
 time-core-0.1.9
 time-macros-0.2.32
 tiny-keccak-2.0.2
-tiny-skia-0.11.4
 tiny-skia-0.12.0
-tiny-skia-path-0.11.4
 tiny-skia-path-0.12.0
 tinystr-0.8.5
 tinyvec-1.13.3
@@ -908,8 +900,6 @@ typenum-1.20.1
 uds_windows-1.2.1
 unarray-0.1.4
 unicode-bidi-0.3.18
-unicode-bidi-mirroring-0.4.0
-unicode-ccc-0.4.0
 unicode-id-0.3.7
 unicode-ident-1.0.27
 unicode-linebreak-0.1.5
@@ -934,7 +924,6 @@ ureq-3.5.2
 ureq-proto-0.7.1
 ureq-proto-0.7.2
 url-2.5.9
-usvg-0.46.0
 usvg-0.51.0
 utf8_iter-1.1.0
 utf8parse-0.2.2
@@ -1050,11 +1039,11 @@ yoke-derive-0.8.4
 yuvxyb-0.4.2
 yuvxyb-math-0.1.1
 zbus-5.19.0
-zbus-6.6.0
+zbus-6.9.0
 zbus-lockstep-0.5.2
 zbus-lockstep-macros-0.5.2
 zbus_macros-5.19.0
-zbus_macros-6.6.0
+zbus_macros-6.9.0
 zbus_names-4.3.5
 zbus_utils-6.2.0
 zbus_xml-5.2.1
@@ -1077,6 +1066,7 @@ zlib-rs-0.6.9
 zmij-1.0.23
 zocket-0.2.1
 zopfli-0.8.4
+zoter-0.3.0
 zruntime-0.2.5
 zstd-0.14.4
 zstd-0.14.5
