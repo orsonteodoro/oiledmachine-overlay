@@ -4437,6 +4437,9 @@ apply_oiledmachine_overlay_sed_patchset() {
 einfo "Adding sed patterns for system-abseil-cpp ..."
 	# Obtained from:  grep -r -e "#include \"third_party/abseil-cpp/absl" ./ | cut -f 2 -d ":" | sort | uniq
 		patterns+=(
+	# For the iamf_tools case, it will automatically fall back from #include "absl/algorithm/container.h" to #include <absl/algorithm/container.h>
+
+	# non iamf_tools case
 			-e 's|#include "third_party/abseil-cpp/absl/algorithm/container.h"|#include <absl/algorithm/container.h>|g'
 			-e 's|#include "third_party/abseil-cpp/absl/base/attributes.h"|#include <absl/base/attributes.h>|g'
 			-e 's|#include "third_party/abseil-cpp/absl/base/call_once.h"|#include <absl/base/call_once.h>|g'
@@ -4527,6 +4530,12 @@ einfo "Adding sed patterns for system-flac ..."
 			-e 's|#include "third_party/flac/include/FLAC/stream_decoder.h"|#include <FLAC/stream_decoder.h>|g'
 			-e 's|#include "third_party/flac/include/FLAC/stream_encoder.h"|#include <FLAC/stream_encoder.h>|g'
 			-e 's|#include "third_party/flac/include/FLAC/ordinals.h"|#include <FLAC/ordinals.h>|g'
+		)
+	fi
+	if use system-freetype ; then
+einfo "Adding sed patterns for system-freetype ..."
+		patterns+=(
+			-e 's|#include "third_party/freetype/include/pstables.h"|#include <freetype2/pstables.h>|g'
 		)
 	fi
 	if use system-highway ; then
@@ -4672,6 +4681,7 @@ einfo "Adding sed patterns for system-libvpx ..."
 			-e 's|#include "third_party/libvpx/source/libvpx/vpx/vpx_codec.h"|#include <vpx/vpx_codec.h>|g'
 			-e 's|#include "third_party/libvpx/source/libvpx/vpx/vpx_decoder.h"|#include <vpx/vpx_decoder.h>|g'
 			-e 's|#include "third_party/libvpx/source/libvpx/vpx/vpx_encoder.h"|#include <vpx/vpx_encoder.h>|g'
+			-e 's|#include "third_party/libvpx/source/libvpx/vpx/vpx_ext_ratectrl.h"|#include <vpx/vpx_ext_ratectrl.h>|g'
 			-e 's|#include "third_party/libvpx/source/libvpx/vpx/vpx_frame_buffer.h"|#include <vpx/vpx_frame_buffer.h>|g'
 			-e 's|#include "third_party/libvpx/source/libvpx/vpx/vpx_image.h"|#include <vpx/vpx_image.h>|g'
 			-e 's|#include "third_party/libvpx/source/libvpx/vpx_util/vpx_thread.h"|#include <vpx_util/vpx_thread.h>|g'
@@ -4701,6 +4711,9 @@ einfo "Adding sed patterns for system-openh264 ..."
 	if use system-opus ; then
 einfo "Adding sed patterns for system-opus ..."
 		patterns+=(
+			-e 's|#include "include/opus.h"|#include <opus/opus.h>|g'
+			-e 's|#include "include/opus_defines.h"|#include <opus/opus_defines.h>|g'
+			-e 's|#include "include/opus_types.h"|#include <opus/opus_types.h>|g'
 			-e 's|#include "third_party/opus/src/include/opus.h"|#include <opus/opus.h>|g'
 			-e 's|#include "third_party/opus/src/include/opus_multistream.h"|#include <opus/opus_multistream.h>|g'
 		)
