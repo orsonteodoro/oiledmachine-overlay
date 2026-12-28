@@ -762,6 +762,7 @@ REQUIRED_USE="
 RDEPEND+="
 	>=media-libs/alsa-lib-${ALSA_LIB_PV}:=
 	>=x11-libs/gtk+-${GTK3_PV}:3=[wayland?,X?]
+	virtual/patent-status:*[patent_status_nonfree=]
 	ollama? (
 		>=sci-ml/ollama-${OLLAMA_PV}:=
 	)
