@@ -4534,6 +4534,7 @@ einfo "Adding sed patterns for system-flac ..."
 	fi
 	if use system-freetype ; then
 einfo "Adding sed patterns for system-freetype ..."
+	# Found in third_party/pdfium/core/fxge/freetype/fx_freetype.cpp but not in GH search
 		patterns+=(
 			-e 's|#include "third_party/freetype/include/pstables.h"|#include <freetype2/pstables.h>|g'
 		)
