@@ -1188,7 +1188,7 @@ for x in $(grep -l -e "^DESCRIPTION" $(find . -name "*ebuild")) ; do d=$(cat "${
 | media-video/pipewire | Multimedia processing graphs |
 | media-video/rav1e | The fastest and safest AV1 encoder |
 | media-video/REAL-Video-Enhancer | Interpolate for faster framerates and AI upscale video easily |
-| media-video/rpv | Video player, GPU upscaler & frame interpolation for movies, series & anime on Windows/Linux (no FFmpeg) |
+| media-video/rpv | A video player for movies, series and anime with GPU upscaler and frame interpolation |
 | media-video/video2x | A machine learning based video super resolution and frame interpolation framework |
 | media-video/video2x-qt6 | An AI video upscaler with a graphical user friendly Qt6 frontend |
 | net-dns/avahi | System which facilitates service discovery on a local network |

@@ -568,7 +568,7 @@ SRC_URI+="
 $(cargo_crate_uris ${CRATES})
 "
 
-DESCRIPTION="Video player, GPU upscaler & frame interpolation for movies, series & anime on Windows/Linux (no FFmpeg)"
+DESCRIPTION="A video player for movies, series and anime with GPU upscaler and frame interpolation"
 HOMEPAGE="
 	https://pedronalis.github.io/rpv/
 	https://github.com/pedronalis/rpv
