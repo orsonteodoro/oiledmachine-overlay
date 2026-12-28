@@ -92,9 +92,6 @@ net-libs/nghttp2 mruby
 # Slotted deps not available yet or not planned
 =media-gfx/blender-3.3* rocm_4_3 rocm_4_2 rocm_4_1 rocm_4_0 rocm_3_10 rocm_3_9 rocm_3_8 rocm_3_7 rocm_3_5
 
-# TODO remove - has >=dev-lang/rust{,-bin}-1.82
-www-client/chromium system-toolchain
-
 sys-apps/firejail -suid
 
 >virtual/pillow-10.0.1 pillow-simd
