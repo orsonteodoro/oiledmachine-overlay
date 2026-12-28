@@ -557,11 +557,12 @@ if [[ "${PV}" =~ "9999" ]] ; then
 	inherit git-r3
 	S="${WORKDIR}/${P}"
 else
-	#KEYWORDS="~amd64" # Still testing
+	KEYWORDS="~amd64"
 	S="${WORKDIR}/${MY_PN}-${PV}"
 	SRC_URI+="
 https://github.com/pedronalis/rpv/archive/refs/tags/v${PV}.tar.gz
 	-> ${P}.tar.gz
+https://github.com/pedronalis/rpv/releases/download/v${PV}/rpv-windows-x86_64.zip
 	"
 fi
 SRC_URI+="
@@ -799,6 +800,6 @@ src_install() {
 }
 
 # OILEDMACHINE-OVERLAY-META:  INDEPENDENTLY-CREATED-EBUILD
-# OILEDMACHINE-OVERLAY-TEST:  ?
-# UI load - pass
-# Upscaling - test
+# OILEDMACHINE-OVERLAY-TEST:  PASSED (1.0.0, 20261228), film filter missing
+# UI load - passed
+# Upscaling - passed (subtile difference in A/B comparison because it designed for real time.  The upscale filter is not as strong as the other apps.)
