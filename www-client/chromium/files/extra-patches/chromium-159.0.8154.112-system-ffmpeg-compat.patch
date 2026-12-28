@@ -1,0 +1,39 @@
+--- a/media/filters/ffmpeg_demuxer.cc.orig	2026-12-27 14:55:09.477112366 -0800
++++ b/media/filters/ffmpeg_demuxer.cc	2026-12-27 16:24:04.472197184 -0800
+@@ -119,6 +119,7 @@ static base::TimeDelta ExtractStartTime(
+   if (stream->start_time != kNoFFmpegTimestamp)
+     start_time = ConvertFromTimeBase(stream->time_base, stream->start_time);
+ 
++#if !BUILDFLAG(USE_SYSTEM_FFMPEG)
+   // Next try to use the first DTS value, for codecs where we know PTS == DTS
+   // (excludes all H26x codecs). The start time must be returned in PTS.
+   if (av_stream_get_first_dts(stream) != kNoFFmpegTimestamp &&
+@@ -130,6 +131,7 @@ static base::TimeDelta ExtractStartTime(
+     if (first_pts < start_time)
+       start_time = first_pts;
+   }
++#endif
+ 
+   return start_time;
+ }
+--- a/media/media_options.gni.orig	2026-12-27 14:55:04.961220082 -0800
++++ b/media/media_options.gni	2026-12-27 16:21:39.419402582 -0800
+@@ -135,6 +135,8 @@ declare_args() {
+   # and gpu process for a given platform.
+   enable_gpu_channel_media_capture =
+       is_linux || is_win || is_chromeos || is_apple || is_android || is_fuchsia
++
++  use_system_ffmpeg = false
+ }
+ 
+ # Use another declare_args() to allow dependence on args defined above.
+--- a/media/BUILD.gn.orig	2026-12-27 14:55:20.660845604 -0800
++++ b/media/BUILD.gn	2026-12-27 16:22:48.954245751 -0800
+@@ -72,6 +72,7 @@ buildflag_header("media_buildflags") {
+     "USE_PROPRIETARY_CODECS=$proprietary_codecs",
+     "ENABLE_GPU_CHANNEL_MEDIA_CAPTURE=$enable_gpu_channel_media_capture",
+     "USE_OPENSLES=$media_use_opensles",
++    "USE_SYSTEM_FFMPEG=$use_system_ffmpeg",
+   ]
+ 
+   if (use_linux_video_acceleration) {
