@@ -714,9 +714,16 @@ CARGO_CRATE_LICENSES="
 		all-rights-reserved
 		MIT
 	)
+	(
+		Unicode-3.0
+		|| (
+			Apache-2.0
+			MIT
+		)
+	)
+	0BSD
 	Apache-2.0
 	Apache-2.0-with-LLVM-exceptions
-	0BSD
 	BSD
 	BSD-2
 	CC-BY-3.0
@@ -730,20 +737,93 @@ CARGO_CRATE_LICENSES="
 	Unicode-3.0
 	Unlicense
 	ZLIB
+	|| (
+		0BSD
+		Apache-2.0
+		MIT
+	)
+	|| (
+		Apache-2.0
+		Apache-2.0-with-LLVM-exceptions
+		MIT
+	)
+	|| (
+		Apache-2.0
+		Boost-1.0
+	)
+	|| (
+		Apache-2.0
+		BSD
+	)
+	|| (
+		Apache-2.0
+		BSD-2
+		MIT
+	)
+	|| (
+		Apache-2.0
+		ISC
+		MIT
+	)
+	|| (
+		Apache-2.0
+		GPL-2
+	)
+	|| (
+		Apache-2.0
+		LGPL-2.1+
+		MIT
+	)
+	|| (
+		Apache-2.0
+		MIT
+	)
+	|| (
+		Apache-2.0
+		MIT
+		ZLIB
+	)
+	|| (
+		MIT
+		Unlicense
+	)
 "
 # all-rights-reserved MIT - cargo_home/gentoo/pulldown-cmark-0.13.6/LICENSE
 # Apache-2.0, BSD, CC-BY-3.0, MIT - cargo_home/gentoo/crossbeam-channel-0.5.17/LICENSE-THIRD-PARTY
 # BSD-2 - cargo_home/gentoo/zerocopy-0.8.63/LICENSE-BSD
 # CDLA-Permissive-2.0 - cargo_home/gentoo/webpki-roots-1.0.10/LICENSE
+# Apache-2.0 BSD CC-BY-3.0 MIT - ./cargo_home/gentoo/crossbeam-channel-0.5.17/LICENSE-THIRD-PARTY
 # CC0-1.0 - cargo_home/gentoo/tiny-keccak-2.0.2/LICENSE
 # icu, Unicode-3.0 - cargo_home/gentoo/zerofrom-derive-0.1.8/LICENSE
 # GPL-2 - cargo_home/gentoo/self_cell-1.3.0/LICENSE-GPLv2
 # MPL-2.0 - cargo_home/gentoo/symphonia-codec-alac-0.6.1/LICENSE
+# Apache-2.0, OFL-1.1 - ./cutlass-0.9.2/crates/fonts/assets/NOTICE
+# ( Unicode-3.0 || ( Apache-2.0 MIT ) ),
+#   Apache-2.0,
+#   Boost-1.0 (BSL),
+#   BSD-2
+#   ISC,
+#   MIT,
+#   Unicode-3.0,
+#   ZLIB,
+#   || ( 0BSD Apache-2.0 MIT )
+#   || ( Apache-2.0 BSD ),
+#   || ( Apache-2.0 BSD-2 MIT ),
+#   || ( Apache-2.0 Boost-1.0 ),
+#   || ( Apache-2.0 ISC MIT ),
+#   || ( Apache-2.0 GPL-2 ),
+#   || ( Apache-2.0 LGPL-2.1+ MIT ),
+#   || ( Apache-2.0 MIT ),
+#   || ( Apache-2.0 MIT ZLIB ),
+#   || ( Apache-2.0 Apache-2.0-with-LLVM-exceptions MIT )
+#   || ( MIT Unlicense ) -
+#   ./cutlass-0.9.2/crates/licenses/third_party.json
 # The distro's MIT license template does not have all rights reserved.
 LICENSE="
 	${CARGO_CRATE_LICENSES}
 	Apache-2.0
 	MIT
+	OFL-1.1
 "
 RESTRICT="mirror" # Speed up downloads
 SLOT="0"
