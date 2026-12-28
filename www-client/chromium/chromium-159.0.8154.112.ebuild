@@ -3657,9 +3657,9 @@ ewarn "musl support is untested.  Fork ebuild and modify patches.  Set ALPINE_PA
 	fi
 
 	if _is_system_libcxx ; then
-einfo "C++ Standard Library used as systemwide default:   libc++ (system)"
+einfo "C++ Standard Library used as the systemwide default:   libc++ (system)"
 	else
-ewarn "C++ Standard Library used as systemwide default:   libstdc++ (system)"
+ewarn "C++ Standard Library used as the systemwide default:   libstdc++ (system)"
 	fi
 
 	# Chromium is always built as libc++ to avoid adding libstdc++ compatibility patches.
@@ -7469,7 +7469,7 @@ einfo "C++ Standard Library used to build Chromium:  libc++ (system)"		# The ebu
 ewarn "C++ Standard Library hardening:  Partially hardened to unhardened"
 		myconf_gn+=(
 			"buildconfig_use_custom_libcxx=false"
-			"use_custom_libcxx=false"			# This flag when false uses the system's C++ Standard Library as the default.
+			"use_custom_libcxx=false"				# This flag when false uses the system's C++ Standard Library as the default.
 
 	# Force hardened libc++
 			"use_libcpp_hardening=true"
@@ -7482,7 +7482,7 @@ einfo "C++ Standard Library used to build Chromium:  libc++ (vendored)"
 einfo "C++ Standard Library hardening:  Fully hardened"
 		myconf_gn+=(
 			"buildconfig_use_custom_libcxx=true"
-			"use_custom_libcxx=true"			# This flag when true forces vendored libc++.
+			"use_custom_libcxx=true"				# This flag when true forces vendored libc++.
 			"use_custom_libcxx_for_host=true"
 
 	# libc++ is already hardened enabled by default
