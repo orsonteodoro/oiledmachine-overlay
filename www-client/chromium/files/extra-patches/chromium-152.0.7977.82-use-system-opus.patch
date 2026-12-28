@@ -1,0 +1,34 @@
+--- a/third_party/opus/BUILD.gn.orig	2026-09-08 21:32:23.643791602 -0700
++++ b/third_party/opus/BUILD.gn	2026-09-08 21:37:43.908952302 -0700
+@@ -19,6 +19,10 @@ config("opus_config") {
+   include_dirs = [ "src/include" ]
+ }
+ 
++declare_args() {
++  use_system_opus = false
++}
++
+ config("opus_private_config") {
+   defines = [
+     "OPUS_BUILD",
+@@ -478,10 +482,16 @@ static_library("opus") {
+       "src/silk/x86/main_sse.h",
+       "src/silk/x86/x86_silk_map.c",
+     ]
+-    deps += [
+-      ":opus_avx2",
+-      ":opus_sse41",
+-    ]
++    if (!use_system_opus && use_avx2) {
++      deps += [
++        ":opus_avx2",
++      ]
++    }
++    if (!use_system_opus && use_sse4_1) {
++      deps += [
++        ":opus_sse41",
++      ]
++    }
+   }
+ 
+   if (use_opus_arm_optimization) {

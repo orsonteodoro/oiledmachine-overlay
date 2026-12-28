@@ -4910,7 +4910,7 @@ einfo "V8 version:  ${v8_pv_c1}.${v8_pv_c2}.${v8_pv_c3}.${v8_pv_c4}"
 		"${FILESDIR}/extra-patches/${PN}-153.0.8010.36-optionalize-sanitize-array-bounds.patch"
 		"${FILESDIR}/extra-patches/${PN}-158.0.8127.107-xnnpack-scalar-fallback.patch"
 		"${FILESDIR}/extra-patches/${PN}-144.0.7559.59-pdfium-system-deps.patch"
-		"${FILESDIR}/extra-patches/${PN}-152.0.7977.82-use-system-opus-alt.patch"
+		"${FILESDIR}/extra-patches/${PN}-152.0.7977.82-use-system-opus.patch"
 #		$(use system-libpng && echo "${FILESDIR}/extra-patches/${PN}-144.0.7559.59-libpng-test-only.patch")			# Most already removed upstream
 		"${FILESDIR}/extra-patches/${PN}-159.0.8154.58-optionalize-clang-flags.patch"
 		"${FILESDIR}/extra-patches/${PN}-153.0.8010.36-optionalize-omit-frame-pointer.patch"
@@ -9434,7 +9434,6 @@ ewarn "The system-re2 USE flag is experimental with multislot re2.  Consider dis
 	# See also /usr/share/chromium/159.0.8154.112/sources/build/linux/unbundle/replace_gn_files.py
 	myconf_gn+=(
 	# Set used by distros
-		"media_use_system_opus=$(usex system-opus true false)"			# For media/audio
 		"use_system_ffmpeg=$(usex system-ffmpeg true false)"			# For media
 		"use_system_freetype=$(usex system-freetype true false)"		# For freetype, pdfium, skia, unbundle
 		"use_system_freetype2=$(usex system-freetype true false)"		# For pdfium
@@ -9447,7 +9446,7 @@ ewarn "The system-re2 USE flag is experimental with multislot re2.  Consider dis
 		"use_system_libpng=$(usex system-libpng true false)"			# For pdfium, skia, unbundle
 		"use_system_libtiff=$(usex system-libtiff true false)"			# For pdfium
 #		"use_system_minigbm=$(usex system-minigbm true false)"			# For minigbm, false is production setting on linux which default in build scripts, third_party/minigbm/BUILD.gn
-		"use_system_opus=$(usex system-opus true false)"			# For media, opus
+		"use_system_opus=$(usex system-opus true false)"			# For opus
 #		"use_system_re2=$(usex system-re2 true false)"				# For media, unbundle, missing gn* reference, triggers failure build/linux/unbundle/re2.gn
 		"use_system_zlib=$(usex system-zlib true false)"			# For pdfium, perfetto, skia, unbundle
 
