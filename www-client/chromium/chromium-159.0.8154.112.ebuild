@@ -3657,9 +3657,9 @@ ewarn "musl support is untested.  Fork ebuild and modify patches.  Set ALPINE_PA
 	fi
 
 	if _is_system_libcxx ; then
-einfo "C++ library used as systemwide default:   libc++ (system)"
+einfo "C++ Standard Library used as systemwide default:   libc++ (system)"
 	else
-ewarn "C++ library used as systemwide default:   libstdc++ (system)"
+ewarn "C++ Standard Library used as systemwide default:   libstdc++ (system)"
 	fi
 
 	# Chromium is always built as libc++ to avoid adding libstdc++ compatibility patches.
@@ -7383,6 +7383,12 @@ eerror
 		fi
 	fi
 
+	if use cfi ; then
+einfo "Clang CFI:  Y"
+	else
+einfo "Clang CFI:  N"
+	fi
+
 	if use cet ; then
 		myconf_gn+=(
 			"v8_enable_cet_ibt=$(usex cet true false)"
@@ -7448,22 +7454,22 @@ eerror
 	# Distro notes:
 	#
 	# Use in-tree libc++ (buildtools/third_party/libc++ and buildtools/third_party/libc++abi)
-	# instead of the system C++ library for C++ standard library support.
+	# instead of the system C++ library for C++ Standard Library support.
 	#
 	# libc++ default: true, but let's be explicit (vendored libc++ was forced since 120 ; USE removed 127).
 	#
 	if _is_system_libcxx ; then
-einfo "C++ library used as systemwide default:   libc++ (system)"
+einfo "C++ Standard Library used as the systemwide default:   libc++ (system)"
 	else
-ewarn "C++ library used as systemwide default:   libstdc++ (system)"
+ewarn "C++ Standard Library used as the systemwide default:   libstdc++ (system)"
 	fi
 
 	if use system-clang ; then
-einfo "C++ library used to build Chromium:  libc++ (system)"		# The ebuild will try to build Chromium with -stdlib=libc++.
-ewarn "C++ library hardening:  Partially hardened to unhardened"
+einfo "C++ Standard Library used to build Chromium:  libc++ (system)"		# The ebuild will try to build Chromium with -stdlib=libc++.
+ewarn "C++ Standard Library hardening:  Partially hardened to unhardened"
 		myconf_gn+=(
 			"buildconfig_use_custom_libcxx=false"
-			"use_custom_libcxx=false"			# This flag when false uses the system's C++ standard library as the default.
+			"use_custom_libcxx=false"			# This flag when false uses the system's C++ Standard Library as the default.
 
 	# Force hardened libc++
 			"use_libcpp_hardening=true"
@@ -7472,8 +7478,8 @@ ewarn "C++ library hardening:  Partially hardened to unhardened"
 	#		"use_safe_libstdcxx=false"
 		)
 	else
-einfo "C++ library used to build Chromium:  libc++ (vendored)"
-einfo "C++ library hardening:  Fully hardened"
+einfo "C++ Standard Library used to build Chromium:  libc++ (vendored)"
+einfo "C++ Standard Library hardening:  Fully hardened"
 		myconf_gn+=(
 			"buildconfig_use_custom_libcxx=true"
 			"use_custom_libcxx=true"			# This flag when true forces vendored libc++.
@@ -8051,7 +8057,6 @@ einfo "Detected compiler switch. Disabling LTO."
 	; then
 einfo "Linker:  ThinLTO"
 einfo "LTO:  ON"
-einfo "CFI:  ON"
 		myconf_gn+=(
 			"use_thin_lto=true"
 			"is_cfi=true"
@@ -8063,7 +8068,6 @@ einfo "CFI:  ON"
 	elif (( ${USE_LTO} == 1 )) && tc-is-clang && [[ "${LTO_TYPE}" == "thinlto" ]] ; then
 einfo "Linker:  ThinLTO"
 einfo "LTO:  ON"
-einfo "CFI:  OFF"
 		myconf_gn+=(
 			"use_thin_lto=true"
 			"is_cfi=false"
@@ -8074,7 +8078,6 @@ einfo "CFI:  OFF"
 	elif use mold ; then
 einfo "Linker:  mold"
 einfo "LTO:  OFF"
-einfo "CFI:  OFF"
 		myconf_gn+=(
 			"use_mold=true"
 			"use_thin_lto=false"
@@ -8086,7 +8089,6 @@ einfo "CFI:  OFF"
 	else
 einfo "Linker:  Compiler default"
 einfo "LTO:  OFF"
-einfo "CFI:  OFF"
 		myconf_gn+=(
 			"use_thin_lto=false"
 			"is_cfi=false"
@@ -9109,31 +9111,34 @@ _configure_features() {
 
 	)
 
+einfo "CC:  ${CC}"
+einfo "CXX:  ${CXX}"
+
+	if use official ; then
+einfo "Official settings:  Y"
+	else
+einfo "Official settings:  N"
+	fi
+
 	# [C]
 	local use_unbundler=0
 	if use official ; then
-	# Unbundling or use of system libs weakens the security because it"
-	# removes noexecstack, full RELRO, SSP.
-einfo "C++ library:  libc++ (vendored)"
-einfo "CFI:  Y"
-einfo "Official settings:  Y"
+einfo "DEBUG:  Skipping unbundler for USE=official"
 	elif ! use system-clang && use cfi ; then
-	# Unbundling breaks cfi-icall and cfi-cast.
-	# Cross DSO CFI has a lesser security score than static CFI.
-einfo "C++ library:  libc++ (vendored)"
-einfo "CFI:  Y"
-einfo "Official settings:  N"
+einfo "DEBUG:  Skipping unbundler for vendored C++ and CFI"
 	elif ! use system-clang ; then
-einfo "C++ library:  libc++ (vendored)"
-ewarn "CFI:  N"
-einfo "Official settings:  N"
 		if use force-unbundler ; then
 	# Usually other distros will use the unbundler incorrectly and make it unconditional.
 	# It may cause DoS (Denial of Service) runtime issues that manifest as crashes.
 			use_unbundler=1
+einfo "DEBUG:  Forcing unbundler for vendored C++, USE=force-unbundler"
+		else
+einfo "DEBUG:  Skipping unbundler for vendored C++, USE=-force-unbundler"
 		fi
 	else
-		if ! is_generating_credits ; then
+		if is_generating_credits ; then
+einfo "DEBUG:  Skipping unbundler when generating credits"
+		else
 			local is_mixed_cxx=0
 			local x
 			for x in "${HAS_GLIBCXX[@]/-}" ; do
@@ -9142,20 +9147,8 @@ einfo "Official settings:  N"
 				fi
 			done
 
-			if eselect profile show 2>/dev/null | grep -q "llvm" ; then
-ewarn "C++ library:  libc++ (system)"
-ewarn "CFI:  N"
-einfo "Official settings:  N"
-			elif (( ${is_mixed_cxx} == 0 )) ; then
-ewarn "C++ library:  libc++ (system)"
-ewarn "CFI:  N"
-einfo "Official settings:  N"
-			else
-ewarn "C++ library:  libc++ (system) and libstdc++ (system)"
-ewarn "CFI:  N"
-einfo "Official settings:  N"
-			fi
 			use_unbundler=1
+einfo "DEBUG:  Forcing unbundler for system C++ for unofficial build"
 		fi
 	fi
 
