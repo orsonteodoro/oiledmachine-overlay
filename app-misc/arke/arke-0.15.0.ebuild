@@ -1045,6 +1045,15 @@ CARGO_CRATE_LICENSES="
 	Unicode-3.0
 	Unicode-DFS-2016
 	ZLIB
+	|| (
+		MIT
+		Unlicense
+	)
+	|| (
+		GPL-2+
+		LGPL-2.1+
+		MPL-1.1
+	)
 "
 # all-rights-reserved MIT - cargo_home/gentoo/deflate64-0.1.12/LICENSE
 # all-rights-reserved MIT - cargo_home/gentoo/uds_windows-1.2.1/LICENSE
@@ -1060,8 +1069,11 @@ CARGO_CRATE_LICENSES="
 # icu, Unicode-3.0 - cargo_home/gentoo/zerofrom-derive-0.1.8/LICENSE
 # FTL - cargo_home/gentoo/freetype-sys-0.20.1/freetype2/docs/FTL.TXT
 # GPL-2 - cargo_home/gentoo/freetype-sys-0.20.1/freetype2/docs/GPLv2.TXT
+# GPL-2 - cargo_home/gentoo/spellbook-0.4.2/vendor/en_US/license.txt
 # LGPL-2.1+ - cargo_home/gentoo/wayland-protocols-plasma-0.3.12/plasma-wayland-protocols/LICENSES/LGPL-2.1-or-later.txt
 # MPL-2.0 - cargo_home/gentoo/nucleo-0.5.0/LICENSE
+# || ( MIT Unlicense ) - ./cargo_home/gentoo/jiff-0.2.38/COPYING
+# || ( GPL-2+ LGPL-2.1+ MPL-1.1 ) - cargo_home/gentoo/spellbook-0.4.2/tests/legacy/license.hunspell
 # public-domain - cargo_home/gentoo/tiff-0.11.3/tests/benches/README.md
 # The distro's MIT license template does not have all rights reserved.
 LICENSE="
