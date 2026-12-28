@@ -557,7 +557,7 @@ if [[ "${PV}" =~ "9999" ]] ; then
 	inherit git-r3
 	S="${WORKDIR}/${P}"
 else
-	KEYWORDS="~amd64"
+	#KEYWORDS="~amd64" # Still testing
 	S="${WORKDIR}/${MY_PN}-${PV}"
 	SRC_URI+="
 https://github.com/pedronalis/rpv/archive/refs/tags/v${PV}.tar.gz
@@ -645,6 +645,7 @@ RDEPEND+="
 	>=x11-libs/libXcursor-${LIBXCURSOR_PV}:=
 	>=x11-libs/libxkbcommon-${LIBXKBCOMMON_PV}:=[wayland?,X?]
 	virtual/patent-status:*[patent_status_nonfree=]
+	virtual/vulkan
 "
 DEPEND+="
 	${RDEPEND}
@@ -798,4 +799,6 @@ src_install() {
 }
 
 # OILEDMACHINE-OVERLAY-META:  INDEPENDENTLY-CREATED-EBUILD
-# OILEDMACHINE-OVERLAY-TEST:  PASSED 1.0.0 (20261228)
+# OILEDMACHINE-OVERLAY-TEST:  ?
+# UI load - pass
+# Upscaling - test
