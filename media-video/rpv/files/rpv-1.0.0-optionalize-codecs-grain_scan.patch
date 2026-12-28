@@ -1,0 +1,120 @@
+# This file is based on AI suggested edits.
+--- a/crates/rpv/src/grain_scan.rs.orig	2026-12-27 23:47:44.869148797 -0800
++++ b/crates/rpv/src/grain_scan.rs	2026-12-27 23:48:36.471784752 -0800
+@@ -330,12 +330,17 @@ pub(crate) struct Software {
+     init: Option<rpv_core::Packet>,
+ }
+ enum SoftwareInner {
++    #[cfg(feature = "h264")]
+     H264(Box<rpv_h264sw::Decoder>),
++    #[cfg(feature = "hevc")]
+     Hevc(Box<rpv_hevcsw::Decoder>),
+     Av1(Box<rpv_av1sw::Decoder>),
+     Vp9(Box<rpv_vp9sw::Decoder>),
++    #[cfg(feature = "mpeg2")]
+     Mpeg2(Box<rpv_mpeg2v::Decoder>),
++    #[cfg(feature = "mpeg4")]
+     Mpeg4(Box<rpv_mpeg4v::Decoder>),
++    #[cfg(feature = "vc1")]
+     Vc1(Box<rpv_vc1::Decoder>),
+     Vp8(Box<rpv_vp8::Decoder>),
+ }
+@@ -349,6 +354,7 @@ impl Software {
+         threads: usize,
+     ) -> rpv_core::Result<Self> {
+         let inner = match &info.codec {
++            #[cfg(feature = "h264")]
+             Codec::H264 => {
+                 let mut d = rpv_h264sw::Decoder::new(info)?;
+                 if threads > 1 {
+@@ -356,6 +362,7 @@ impl Software {
+                 }
+                 SoftwareInner::H264(Box::new(d))
+             }
++            #[cfg(feature = "hevc")]
+             Codec::Hevc => {
+                 SoftwareInner::Hevc(Box::new(rpv_hevcsw::Decoder::with_threads(info, threads)?))
+             }
+@@ -371,11 +378,15 @@ impl Software {
+                 d.set_threads(threads);
+                 SoftwareInner::Vp9(Box::new(d))
+             }
++            #[cfg(feature = "mpeg2")]
+             Codec::Mpeg1 | Codec::Mpeg2 => SoftwareInner::Mpeg2(Box::new(
+                 rpv_mpeg2v::Decoder::with_time_base(info.time_base),
+             )),
++            #[cfg(feature = "mpeg4")]
+             Codec::Mpeg4Asp => SoftwareInner::Mpeg4(Box::new(rpv_mpeg4v::Decoder::new())),
++            #[cfg(feature = "vc1")]
+             Codec::Vc1 => SoftwareInner::Vc1(Box::new(rpv_vc1::Decoder::new(info)?)),
++            #[cfg(feature = "vc1")]
+             Codec::Other(name) if name == "wmv3" => {
+                 SoftwareInner::Vc1(Box::new(rpv_vc1::Decoder::new(info)?))
+             }
+@@ -396,27 +407,36 @@ impl Software {
+     }
+     /// The codecs [`Software::new`] takes.
+     pub(crate) fn supports(codec: &Codec) -> bool {
+-        matches!(
+-            codec,
+-            Codec::H264
+-                | Codec::Hevc
+-                | Codec::Av1
+-                | Codec::Vp9
+-                | Codec::Mpeg1
+-                | Codec::Mpeg2
+-                | Codec::Mpeg4Asp
+-                | Codec::Vc1
+-                | Codec::Vp8
+-        ) || matches!(codec, Codec::Other(n) if n == "wmv3")
++        match codec {
++            #[cfg(feature = "h264")]
++            Codec::H264 => true,
++            #[cfg(feature = "hevc")]
++            Codec::Hevc => true,
++            Codec::Av1 | Codec::Vp9 | Codec::Vp8 => true,
++            #[cfg(feature = "mpeg2")]
++            Codec::Mpeg1 | Codec::Mpeg2 => true,
++            #[cfg(feature = "mpeg4")]
++            Codec::Mpeg4Asp => true,
++            #[cfg(feature = "vc1")]
++            Codec::Vc1 => true,
++            #[cfg(feature = "vc1")]
++            Codec::Other(n) if n == "wmv3" => true,
++            _ => false,
++        }
+     }
+     pub(crate) fn decoder(&mut self) -> &mut dyn VideoDecoder {
+         match &mut self.inner {
++            #[cfg(feature = "h264")]
+             SoftwareInner::H264(d) => d.as_mut(),
++            #[cfg(feature = "hevc")]
+             SoftwareInner::Hevc(d) => d.as_mut(),
+             SoftwareInner::Av1(d) => d.as_mut(),
+             SoftwareInner::Vp9(d) => d.as_mut(),
++            #[cfg(feature = "mpeg2")]
+             SoftwareInner::Mpeg2(d) => d.as_mut(),
++            #[cfg(feature = "mpeg4")]
+             SoftwareInner::Mpeg4(d) => d.as_mut(),
++            #[cfg(feature = "vc1")]
+             SoftwareInner::Vc1(d) => d.as_mut(),
+             SoftwareInner::Vp8(d) => d.as_mut(),
+         }
+@@ -432,12 +452,17 @@ impl Software {
+     }
+     pub(crate) fn finish(&mut self) -> rpv_core::Result<()> {
+         match &mut self.inner {
++            #[cfg(feature = "h264")]
+             SoftwareInner::H264(d) => d.finish(),
++            #[cfg(feature = "hevc")]
+             SoftwareInner::Hevc(d) => d.drain(),
+             SoftwareInner::Av1(d) => d.drain(),
+             SoftwareInner::Vp9(d) => d.drain(),
++            #[cfg(feature = "mpeg2")]
+             SoftwareInner::Mpeg2(d) => d.drain(),
++            #[cfg(feature = "mpeg4")]
+             SoftwareInner::Mpeg4(d) => d.drain(),
++            #[cfg(feature = "vc1")]
+             SoftwareInner::Vc1(d) => d.drain(),
+             SoftwareInner::Vp8(_) => Ok(()),
+         }

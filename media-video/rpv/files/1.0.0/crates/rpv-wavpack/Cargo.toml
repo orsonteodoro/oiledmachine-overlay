@@ -1,0 +1,9 @@
+[package]
+name = "rpv-wavpack"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+rpv-core = { path = "../rpv-core" }
+rpv-dsd = { path = "../rpv-dsd" }

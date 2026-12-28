@@ -1,0 +1,18 @@
+[package]
+name = "rpv-nn"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+ash.workspace = true
+miniz_oxide = "0.8"
+rpv-image-vk = { path = "../rpv-image-vk" }
+serde_json = "1"
+
+[build-dependencies]
+miniz_oxide = "0.8"
+naga = { version = "29", features = ["wgsl-in", "spv-out"] }
+
+[dev-dependencies]
+naga = { version = "29", features = ["wgsl-in", "spv-out"] }

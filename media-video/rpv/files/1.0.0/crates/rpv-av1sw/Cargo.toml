@@ -1,0 +1,13 @@
+[package]
+name = "rpv-av1sw"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rpv-image = { path = "../rpv-image" }
+rpv-core = { path = "../rpv-core" }
+rpv-av1 = { path = "../rpv-av1" }
+
+[dev-dependencies]
+rpv-bridge = { path = "../rpv-bridge" }

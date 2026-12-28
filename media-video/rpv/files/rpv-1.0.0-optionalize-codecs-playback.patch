@@ -1,0 +1,690 @@
+# This file is based on AI suggested edits.
+--- a/crates/rpv/src/playback.rs.orig	2026-12-27 04:26:44.000000000 -0800
++++ b/crates/rpv/src/playback.rs	2026-12-28 00:11:19.308457099 -0800
+@@ -1,6 +1,8 @@
+ use crate::playback_audio::Decoder as AudioDecoder;
+ use rpv_core::*;
+-use rpv_vkvideo::{DeviceContext, GpuFrame, VkDecoder};
++use rpv_vkvideo::{DeviceContext, GpuFrame};
++#[cfg(feature = "h264")]
++use rpv_vkvideo::VkDecoder;
+ use std::{
+     collections::VecDeque,
+     path::Path,
+--- a/crates/rpv/src/playback_video_cpu.rs.orig	2026-12-27 04:26:44.000000000 -0800
++++ b/crates/rpv/src/playback_video_cpu.rs	2026-12-27 23:25:24.713802868 -0800
+@@ -44,7 +44,9 @@ impl VideoDecoder for Mjpeg {
+ }
+ impl Native for rpv_vp8::Decoder {}
+ impl Native for rpv_theora::Decoder {}
++#[cfg(feature = "prores")]
+ impl Native for rpv_prores::Decoder {}
++#[cfg(feature = "dnxhd")]
+ impl Native for rpv_dnxhd::Decoder {}
+ impl Native for rpv_vp9sw::Decoder {
+     fn finish(&mut self) -> Result<()> {
+@@ -84,6 +86,7 @@ impl Native for rpv_av1sw::Decoder {
+         rpv_av1sw::Decoder::set_seek_target(self, target);
+     }
+ }
++#[cfg(feature = "h264")]
+ impl Native for rpv_h264sw::Decoder {
+     /// Reports every error still pending from the frame threads at once.
+     fn finish(&mut self) -> Result<()> {
+@@ -110,21 +113,25 @@ impl Native for rpv_h264sw::Decoder {
+         rpv_h264sw::Decoder::set_seek_target(self, target);
+     }
+ }
++#[cfg(feature = "vc1")]
+ impl Native for rpv_vc1::Decoder {
+     fn finish(&mut self) -> Result<()> {
+         self.drain()
+     }
+ }
++#[cfg(feature = "mpeg2")]
+ impl Native for rpv_mpeg2v::Decoder {
+     fn finish(&mut self) -> Result<()> {
+         self.drain()
+     }
+ }
++#[cfg(feature = "mpeg4")]
+ impl Native for rpv_mpeg4v::Decoder {
+     fn finish(&mut self) -> Result<()> {
+         self.drain()
+     }
+ }
++#[cfg(feature = "mpeg4")]
+ impl Native for rpv_mpeg4v::msmpeg4::Decoder {}
+ 
+ /// Feeds `rpv-hevcsw` several access units per call, so pictures that do not
+@@ -132,6 +139,7 @@ impl Native for rpv_mpeg4v::msmpeg4::Dec
+ /// a keyframe (the facade's replay starts at the last one), is sized so its
+ /// output fits the decoder's 64 MiB queue, and a failed batch is replayed
+ /// packet by packet so earlier pictures survive exactly as with single sends.
++#[cfg(feature = "hevc")]
+ struct HevcBatch {
+     inner: rpv_hevcsw::Decoder,
+     pending: Vec<Packet>,
+@@ -151,6 +159,7 @@ const HEVC_SEEK_BATCH: usize = 8;
+ const HEVC_BUDGET: usize = 160 << 20;
+ /// Output bytes one batch may produce, below the budget.
+ const HEVC_BATCH_BYTES: usize = 150 << 20;
++#[cfg(feature = "hevc")]
+ impl HevcBatch {
+     fn new(info: &StreamInfo) -> Result<Self> {
+         // Until a picture reveals the real format, assume 4:4:4 stored in
+@@ -200,6 +209,7 @@ impl HevcBatch {
+         }
+     }
+ }
++#[cfg(feature = "hevc")]
+ impl VideoDecoder for HevcBatch {
+     fn send(&mut self, packet: &Packet) -> Result<()> {
+         if packet.keyframe || self.seek_preview_pending {
+@@ -239,6 +249,7 @@ impl VideoDecoder for HevcBatch {
+         self.inner.flush();
+     }
+ }
++#[cfg(feature = "hevc")]
+ impl Native for HevcBatch {
+     fn finish(&mut self) -> Result<()> {
+         self.submit()?;
+@@ -299,11 +310,13 @@ impl Software {
+     pub fn supports_deferred(info: &StreamInfo) -> Result<bool> {
+         let supported = match &info.codec {
+             Codec::Vp9 => true,
++            #[cfg(feature = "h264")]
+             Codec::H264 => match rpv_h264sw::Decoder::new(info) {
+                 Ok(_) => true,
+                 Err(Error::Unsupported(_)) => false,
+                 Err(e) => return Err(e),
+             },
++            #[cfg(feature = "hevc")]
+             Codec::Hevc => match rpv_hevcsw::Decoder::with_threads(info, 1) {
+                 Ok(_) => true,
+                 Err(Error::Unsupported(_)) => false,
+@@ -326,25 +339,30 @@ impl Software {
+         let decoder: Box<dyn Native> = match &info.codec {
+             Codec::Other(codec) if codec == "mjpeg" => Box::new(Mjpeg(None)),
+             Codec::Vp8 => Box::new(rpv_vp8::Decoder::new()),
++            #[cfg(feature = "mpeg2")]
+             Codec::Mpeg1 | Codec::Mpeg2 => {
+                 Box::new(rpv_mpeg2v::Decoder::with_time_base(info.time_base))
+             }
++            #[cfg(feature = "mpeg4")]
+             Codec::Mpeg4Asp => Box::new(rpv_mpeg4v::Decoder::new()),
+             Codec::Theora => match rpv_theora::Decoder::new(&info.extradata) {
+                 Ok(d) => Box::new(d),
+                 Err(Error::Unsupported(reason)) => return Self::refused(info, &reason),
+                 Err(e) => return Err(e),
+             },
++            #[cfg(feature = "vc1")]
+             Codec::Vc1 => match rpv_vc1::Decoder::new(info) {
+                 Ok(d) => Box::new(d),
+                 Err(Error::Unsupported(reason)) => return Self::refused(info, &reason),
+                 Err(e) => return Err(e),
+             },
++            #[cfg(feature = "vc1")]
+             Codec::Other(name) if name == "wmv3" => match rpv_vc1::Decoder::new(info) {
+                 Ok(d) => Box::new(d),
+                 Err(Error::Unsupported(reason)) => return Self::refused(info, &reason),
+                 Err(e) => return Err(e),
+             },
++            #[cfg(feature = "prores")]
+             Codec::ProRes => Box::new(rpv_prores::Decoder::new()),
+             Codec::Vp9 => {
+                 let mut decoder = rpv_vp9sw::Decoder::new();
+@@ -354,6 +372,7 @@ impl Software {
+             // Progressive 4:2:0/4:2:2/4:4:4 8/10 bit; interlaced or other
+             // out-of-scope pictures and budget limits surface as Unsupported
+             // while decoding and replay into the bridge.
++            #[cfg(feature = "h264")]
+             Codec::H264 => match rpv_h264sw::Decoder::new(info) {
+                 Ok(mut d) => {
+                     d.set_threads(H264_THREADS)?;
+@@ -364,6 +383,7 @@ impl Software {
+             },
+             // Main/Main 10/RExt 8-12 bit; depth, chroma and capacity limits
+             // surface as Unsupported while decoding and replay into the bridge.
++            #[cfg(feature = "hevc")]
+             Codec::Hevc => match HevcBatch::new(info) {
+                 Ok(d) => Box::new(d),
+                 Err(Error::Unsupported(reason)) => return Self::refused(info, &reason),
+@@ -377,12 +397,16 @@ impl Software {
+                 Err(Error::Unsupported(reason)) => return Self::refused(info, &reason),
+                 Err(e) => return Err(e),
+             },
++            #[cfg(feature = "dnxhd")]
+             Codec::Other(name) if name == "dnxhd" => Box::new(rpv_dnxhd::Decoder::new()),
++            #[cfg(feature = "mpeg4")]
+             Codec::Other(name) if name == "flv1" => Box::new(rpv_mpeg4v::Decoder::spark()),
++            #[cfg(feature = "mpeg4")]
+             Codec::Other(name) if matches!(name.as_str(), "h263" | "h263p") => {
+                 Box::new(rpv_mpeg4v::Decoder::new())
+             }
+             // MS-MPEG-4 v1/v2/v3 (MP41/MP42/MP43/DIV3 and relatives).
++            #[cfg(feature = "mpeg4")]
+             Codec::Other(_) if rpv_mpeg4v::msmpeg4::Version::from_codec(&info.codec).is_some() => {
+                 let version = rpv_mpeg4v::msmpeg4::Version::from_codec(&info.codec).unwrap();
+                 match rpv_mpeg4v::msmpeg4::Decoder::new(version, info.width, info.height) {
+@@ -584,6 +608,7 @@ mod tests {
+     /// Recovery restarts at a keyframe exactly when the error can still
+     /// concern a packet before it: reported up to the declared delay after
+     /// that packet, the keyframe's GOP plays; one send later it is skipped.
++    #[cfg(feature = "h264")]
+     #[test]
+     fn recovery_restarts_at_a_keyframe_up_to_the_declared_error_delay() {
+         let (info, mut packets) = oracle::inputs("../test-data/conformance/h264/fate/BA_MW_D.264");
+@@ -688,6 +713,7 @@ mod tests {
+ mod selection {
+     use super::super::oracle;
+     use super::*;
++    #[cfg(feature = "h264")]
+     #[test]
+     fn h264_prefers_the_own_decoder_over_the_bridge() {
+         for path in [
+@@ -698,6 +724,7 @@ mod selection {
+             assert!(Software::new(&info).unwrap().is_native(), "{path}");
+         }
+     }
++    #[cfg(feature = "hevc")]
+     #[test]
+     fn hevc_prefers_the_own_decoder_over_the_bridge() {
+         for path in ["../test-data/hevc.mkv", "../test-data/ts-hevc-ac3.ts"] {
+@@ -705,6 +732,7 @@ mod selection {
+             assert!(Software::new(&info).unwrap().is_native(), "{path}");
+         }
+     }
++    #[cfg(feature = "hevc")]
+     #[test]
+     fn hevc_seek_submits_each_packet_until_the_preview_is_ready() {
+         let (info, packets) = oracle::inputs("../test-data/hevc.mkv");
+--- a/crates/rpv/src/playback_video.rs.orig	2026-12-28 00:30:34.343664623 -0800
++++ b/crates/rpv/src/playback_video.rs	2026-12-28 00:42:41.954705066 -0800
+@@ -118,6 +118,7 @@ fn first_picture_at(
+ enum Decoder {
+     Pending,
+     Cpu(Software),
++    #[cfg(feature = "h264")]
+     Gpu(Box<VkDecoder>),
+ }
+ pub(super) struct Video {
+@@ -258,6 +259,7 @@ impl Video {
+     pub fn backend(&self) -> &'static str {
+         match self.inner {
+             Decoder::Pending => "native",
++            #[cfg(feature = "h264")]
+             Decoder::Gpu(_) => "vulkan",
+             Decoder::Cpu(ref d) if d.is_native() => "native",
+             Decoder::Cpu(_) => "ffmpeg",
+@@ -312,7 +314,8 @@ impl Video {
+         Ok(())
+     }
+     pub fn new(info: &StreamInfo, ctx: Option<&Arc<DeviceContext>>) -> Result<Self> {
+-        let inner = match ctx.map(|ctx| VkDecoder::new(ctx, info)) {
++        #[cfg(feature = "h264")]
++        let inner = match ctx.map(|ctx| VkDecoder::new(ctx, info)) { // line 315
+             Some(Ok(gpu)) => {
+                 eprintln!("rpv: video decoder=Vulkan");
+                 Decoder::Gpu(Box::new(gpu))
+@@ -324,6 +327,11 @@ impl Video {
+             Some(Err(e)) => return Err(e),
+             None => Decoder::Cpu(Software::new(info)?),
+         };
++        #[cfg(not(feature = "h264"))]
++        let inner = {
++            let _ = ctx;
++            Decoder::Cpu(Software::new(info)?)
++        };
+         map_pictures(&inner, info);
+         let video = Self::from_parts(inner, info);
+         eprintln!("rpv: video backend={}", video.backend());
+@@ -335,7 +343,9 @@ impl Video {
+             Software::bridge(info).map_err(|error| crate::ffmpeg::because(error, reason))
+         };
+         let mut cpu = match self.inner {
+-            Decoder::Gpu(_) | Decoder::Pending => Software::new(&self.info)?,
++            #[cfg(feature = "h264")]
++            Decoder::Gpu(_) => Software::new(&self.info)?,
++            Decoder::Pending => Software::new(&self.info)?,
+             Decoder::Cpu(_) => bridge(&self.info, reason)?,
+         };
+         cpu.set_seeking(self.seeking);
+@@ -401,12 +411,18 @@ impl Video {
+             return Ok(());
+         }
+     }
++    fn is_gpu(&self) -> bool {
++        match &self.inner {
++            #[cfg(feature = "h264")]
++            Decoder::Gpu(_) => true,
++            _ => false,
++        }
++    }
+     fn can_fallback(&self) -> bool {
+-        matches!(&self.inner, Decoder::Gpu(_))
+-            || matches!(&self.inner, Decoder::Cpu(d) if d.is_native())
++        self.is_gpu() || matches!(&self.inner, Decoder::Cpu(d) if d.is_native())
+     }
+     fn replay_packet_limit(&self) -> Option<usize> {
+-        if cfg!(feature = "ffmpeg") || matches!(&self.inner, Decoder::Gpu(_)) {
++        if cfg!(feature = "ffmpeg") || self.is_gpu() {
+             Some(16384)
+         } else if let Decoder::Cpu(d) = &self.inner
+             && d.is_native()
+@@ -635,6 +651,7 @@ impl Video {
+         let result = match &mut self.inner {
+             Decoder::Pending => unreachable!(),
+             Decoder::Cpu(d) => d.send(p),
++            #[cfg(feature = "h264")]
+             Decoder::Gpu(d) => d.send(p),
+         };
+         match result {
+@@ -680,6 +697,7 @@ impl Video {
+                 let result = match &mut self.inner {
+                     Decoder::Pending => return Ok(None),
+                     Decoder::Cpu(d) => d.receive().map(|f| f.map(Frame::Cpu)),
++                    #[cfg(feature = "h264")]
+                     Decoder::Gpu(d) => d.receive().map(|f| f.map(Frame::Gpu)),
+                 };
+                 let f = match result {
+@@ -716,6 +734,7 @@ impl Video {
+         let result = match &mut self.inner {
+             Decoder::Pending => return Ok(()),
+             Decoder::Cpu(d) => d.finish(),
++            #[cfg(feature = "h264")]
+             Decoder::Gpu(d) => d.finish(),
+         };
+         match result {
+@@ -745,6 +764,7 @@ impl Video {
+         match &mut self.inner {
+             Decoder::Pending => {}
+             Decoder::Cpu(d) => d.flush(),
++            #[cfg(feature = "h264")]
+             Decoder::Gpu(d) => d.flush(),
+         }
+     }
+--- a/crates/rpv/src/playback_audio.rs.orig	2026-12-28 01:07:06.462809833 -0800
++++ b/crates/rpv/src/playback_audio.rs	2026-12-28 01:07:37.233266979 -0800
+@@ -10,15 +10,23 @@ use rpv_core::*;
+ use std::collections::VecDeque;
+ 
+ enum Inner {
++    #[cfg(feature = "aac")]
+     Aac(Box<rpv_aac::Decoder>),
+     Opus(Box<rpv_opus::Decoder>),
++    #[cfg(feature = "ac3")]
+     Ac3(Box<rpv_ac3::Decoder>),
++    #[cfg(feature = "dts")]
+     Dts(Box<rpv_dts::Decoder>),
++    #[cfg(feature = "truehd")]
+     TrueHd(Box<rpv_truehd::Decoder>),
+     Vorbis(Box<rpv_vorbis::Decoder>),
++    #[cfg(feature = "wma")]
+     Wma(Box<rpv_wma::Decoder>),
++    #[cfg(feature = "wma")]
+     WmaPro(Box<rpv_wma::pro::Decoder>),
++    #[cfg(feature = "wma")]
+     WmaLossless(Box<rpv_wma::lossless::Decoder>),
++    #[cfg(feature = "wma")]
+     WmaVoice(Box<rpv_wma::voice::Decoder>),
+     Native(Box<dyn AudioDecoder>),
+     Bridge(BridgeAudioDecoder),
+@@ -29,15 +37,23 @@ enum Inner {
+ impl Inner {
+     fn decoder(&mut self) -> &mut dyn AudioDecoder {
+         match self {
++            #[cfg(feature = "aac")]
+             Self::Aac(d) => d.as_mut(),
+             Self::Opus(d) => d.as_mut(),
++            #[cfg(feature = "ac3")]
+             Self::Ac3(d) => d.as_mut(),
++            #[cfg(feature = "dts")]
+             Self::Dts(d) => d.as_mut(),
++            #[cfg(feature = "truehd")]
+             Self::TrueHd(d) => d.as_mut(),
+             Self::Vorbis(d) => d.as_mut(),
++            #[cfg(feature = "wma")]
+             Self::Wma(d) => d.as_mut(),
++            #[cfg(feature = "wma")]
+             Self::WmaPro(d) => d.as_mut(),
++            #[cfg(feature = "wma")]
+             Self::WmaLossless(d) => d.as_mut(),
++            #[cfg(feature = "wma")]
+             Self::WmaVoice(d) => d.as_mut(),
+             Self::Native(d) => d.as_mut(),
+             Self::Bridge(d) => d,
+@@ -244,6 +260,7 @@ impl Decoder {
+         coding: AudioCoding,
+     ) -> Result<Inner> {
+         Ok(match &info.codec {
++            #[cfg(feature = "aac")]
+             Codec::Aac => {
+                 let mut decoder = rpv_aac::Decoder::new(info)?;
+                 if at_start && let Some(trim) = trim {
+@@ -264,6 +281,7 @@ impl Decoder {
+                 }
+                 Inner::Opus(Box::new(rpv_opus::Decoder::new(&info)?))
+             }
++            #[cfg(feature = "ac3")]
+             Codec::Ac3 | Codec::Eac3 => Inner::Ac3(Box::new(rpv_ac3::Decoder::new(info)?)),
+             Codec::Flac => Inner::Native(Box::new(rpv_flac::Decoder::new(info)?)),
+             Codec::Mp3 | Codec::Mp2 => {
+@@ -283,24 +301,30 @@ impl Decoder {
+             }
+             Codec::Vorbis => Inner::Vorbis(Box::new(rpv_vorbis::Decoder::new(info)?)),
+             Codec::Alac => Inner::Native(Box::new(rpv_alac::Decoder::new(info)?)),
++            #[cfg(feature = "dts")]
+             Codec::Dts => Inner::Dts(Box::new(rpv_dts::Decoder::new(info)?)),
++            #[cfg(feature = "truehd")]
+             Codec::TrueHd => Inner::TrueHd(Box::new(rpv_truehd::Decoder::new(info)?)),
+             Codec::Pcm => Inner::Native(Box::new(rpv_pcm::Decoder::new(info)?)),
+             Codec::Other(name) if name == "adpcm_ima_wav" || name == "adpcm_ms" => {
+                 Inner::Native(Box::new(rpv_adpcm::Decoder::new(info, coding.block_align)?))
+             }
++            #[cfg(feature = "wma")]
+             Codec::Other(name) if name == "wmav1" || name == "wmav2" => {
+                 Inner::Wma(Box::new(rpv_wma::Decoder::new(info, coding)?))
+             }
+             // Up to 7.1; streams the reference refuses report Unsupported and stay with the
+             // bridge.
++            #[cfg(feature = "wma")]
+             Codec::Other(name) if name == "wmapro" => {
+                 Inner::WmaPro(Box::new(rpv_wma::pro::Decoder::new(info, coding)?))
+             }
++            #[cfg(feature = "wma")]
+             Codec::Other(name) if name == "wmalossless" => {
+                 Inner::WmaLossless(Box::new(rpv_wma::lossless::Decoder::new(info, coding)?))
+             }
+             // Speech only: a stream with music superframes fails per packet, as in FFmpeg.
++            #[cfg(feature = "wma")]
+             Codec::Other(name) if name == "wmavoice" => Inner::WmaVoice(Box::new(
+                 rpv_wma::voice::Decoder::new(info, coding.block_align)?,
+             )),
+@@ -313,6 +337,7 @@ impl Decoder {
+                 Inner::Native(Box::new(rpv_wavpack::Decoder::new(info)?))
+             }
+             // DSF, DSDIFF and DSD in other containers (including multichannel).
++            #[cfg(feature = "dsd")]
+             Codec::Other(name) if name.starts_with("dsd_") => {
+                 Inner::Native(Box::new(rpv_dsd::Decoder::new(info)?))
+             }
+@@ -326,6 +351,7 @@ impl Decoder {
+                 Inner::Native(Box::new(rpv_pcm::Decoder::new(info)?))
+             }
+             // Mono AMR-NB/WB speech; multichannel storage reports Unsupported.
++            #[cfg(feature = "amr")]
+             Codec::Other(name) if name == "amr_nb" || name == "amr_wb" => {
+                 Inner::Native(Box::new(rpv_amr::Decoder::new(info)?))
+             }
+@@ -395,16 +421,23 @@ impl Decoder {
+         self.collect()
+     }
+     fn recover(&mut self) {
++        #[cfg(feature = "amr")]
++        let is_amr = rpv_amr::Band::of(&self.info.codec).is_some();
++        #[cfg(not(feature = "amr"))]
++        let is_amr = false;
++
+         // The WMA decoders drop their bit reservoir themselves and keep the overlap, as
+         // FFmpeg does; a fresh one would lose that overlap and skip more frames of start
+         // delay. AMR, Speex and WMA Voice keep their predictors across a bad frame, as
+         // FFmpeg does, and still hold the frames decoded before it.
+-        let keeps_state = matches!(
+-            self.inner,
+-            Inner::Wma(_) | Inner::WmaPro(_) | Inner::WmaLossless(_) | Inner::WmaVoice(_)
+-        ) || matches!(self.inner, Inner::Native(_))
+-            && (rpv_amr::Band::of(&self.info.codec).is_some()
+-                || rpv_speex::is_speex(&self.info.codec));
++        let is_wma = match self.inner {
++            #[cfg(feature = "wma")]
++            Inner::Wma(_) | Inner::WmaPro(_) | Inner::WmaLossless(_) | Inner::WmaVoice(_) => true,
++            _ => false,
++        };
++        let keeps_state = is_wma
++            || matches!(self.inner, Inner::Native(_))
++            && (is_amr || rpv_speex::is_speex(&self.info.codec));
+         if !keeps_state {
+             if self.backend() == "native"
+                 && let Ok(inner) = Self::native(&self.info, self.trim, false, self.coding)
+@@ -431,20 +464,27 @@ impl Decoder {
+             _ => None,
+         };
+         match &self.inner {
++            #[cfg(feature = "aac")]
+             Inner::Aac(decoder) => Some(decoder.channel_mask()),
++            #[cfg(feature = "ac3")]
+             Inner::Ac3(decoder) => Some(decoder.channel_mask()),
++            #[cfg(feature = "dts")]
+             Inner::Dts(decoder) => Some(decoder.channel_mask()),
++            #[cfg(feature = "truehd")]
+             Inner::TrueHd(decoder) => Some(decoder.channel_mask()),
+             Inner::Opus(decoder) if decoder.head().mapping_family == 255 => None,
+             Inner::Opus(_) => common(),
+             Inner::Vorbis(_) => common(),
+             // Mono or stereo only; WMA Voice is mono.
++            #[cfg(feature = "wma")]
+             Inner::Wma(_) | Inner::WmaVoice(_) => common(),
+             // The extradata's speaker mask; streams without one use the common layouts.
++            #[cfg(feature = "wma")]
+             Inner::WmaPro(decoder) => match decoder.channel_mask() {
+                 0 => common(),
+                 mask => Some(u64::from(mask)),
+             },
++            #[cfg(feature = "wma")]
+             Inner::WmaLossless(decoder) => match decoder.channel_mask() {
+                 0 => common(),
+                 mask => Some(u64::from(mask)),
+@@ -590,16 +630,19 @@ impl Decoder {
+             #[cfg(test)]
+             Inner::Oracle(decoder) => decoder.finish(),
+             // The overlap tail of the last frame, as FFmpeg's drain.
++            #[cfg(feature = "wma")]
+             Inner::Wma(decoder) => {
+                 decoder.finish();
+                 Ok(())
+             }
+             // The frames still in the bit reservoir, as FFmpeg's drain.
++            #[cfg(feature = "wma")]
+             Inner::WmaLossless(decoder) => {
+                 decoder.finish();
+                 Ok(())
+             }
+             // The superframe still in the spillover cache, as FFmpeg's drain.
++            #[cfg(feature = "wma")]
+             Inner::WmaVoice(decoder) => {
+                 decoder.finish();
+                 Ok(())
+@@ -753,6 +796,7 @@ mod tests {
+         }
+     }
+ 
++    #[cfg(feature = "truehd")]
+     #[test]
+     fn truehd_short_final_access_unit_keeps_its_speaker_layout() {
+         let path = Path::new(env!("CARGO_MANIFEST_DIR"))
+@@ -771,6 +815,7 @@ mod tests {
+         assert_eq!(count, 5808);
+     }
+ 
++    #[cfg(feature = "wma")]
+     #[test]
+     fn wma_in_asf_avi_and_matroska_decodes_natively_within_tolerance_of_the_bridge() {
+         let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/audio");
+@@ -819,6 +864,7 @@ mod tests {
+         }
+     }
+ 
++    #[cfg(feature = "wma")]
+     #[test]
+     fn a_corrupt_wma_packet_keeps_the_decoder_state_like_ffmpeg() {
+         let path = Path::new(env!("CARGO_MANIFEST_DIR"))
+@@ -869,6 +915,7 @@ mod tests {
+         assert!(actual == expected);
+     }
+ 
++    #[cfg(feature = "wma")]
+     #[cfg(feature = "ffmpeg")]
+     #[test]
+     fn wma_without_container_parameters_or_with_undefined_layouts_defers_to_the_bridge() {
+@@ -1225,10 +1272,13 @@ mod tests {
+             let mut demux = rpv_mkv::MkvDemuxer::open(&path).unwrap();
+             let stream = demux.streams()[0].clone();
+             let mut decoder: Box<dyn AudioDecoder> = match stream.codec {
++                #[cfg(feature = "ac3")]
+                 Codec::Ac3 => Box::new(rpv_ac3::Decoder::new(&stream).unwrap()),
+                 Codec::Flac => Box::new(rpv_flac::Decoder::new(&stream).unwrap()),
+                 Codec::Mp3 => Box::new(rpv_mp3::Decoder::new(&stream).unwrap()),
++                #[cfg(feature = "dts")]
+                 Codec::Dts => Box::new(rpv_dts::Decoder::new(&stream).unwrap()),
++                #[cfg(feature = "truehd")]
+                 Codec::TrueHd => Box::new(rpv_truehd::Decoder::new(&stream).unwrap()),
+                 _ => unreachable!(),
+             };
+@@ -1276,6 +1326,7 @@ mod tests {
+         assert!(decoder.receive().unwrap().is_none());
+     }
+ 
++    #[cfg(feature = "aac")]
+     #[test]
+     fn overflowing_aac_packet_cannot_leak_samples_into_the_next_packet() {
+         let adts = include_bytes!("../../rpv-aac/tests/data/mono.aac");
+@@ -1326,6 +1377,7 @@ mod tests {
+         }
+     }
+ 
++    #[cfg(feature = "aac")]
+     #[test]
+     fn missing_aac_pts_continue_in_a_non_unit_time_base() {
+         let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/audio/aac.mka");
+@@ -1344,6 +1396,7 @@ mod tests {
+         assert_eq!(decoder.receive().unwrap().unwrap().pts, 1024);
+     }
+ 
++    #[cfg(feature = "aac")]
+     #[test]
+     fn partial_aac_priming_moves_pts_by_the_trimmed_samples() {
+         let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/audio/aac.mka");
+@@ -2127,6 +2180,7 @@ mod tests {
+         }
+     }
+ 
++    #[cfg(feature = "wma")]
+     #[test]
+     fn wma_pro_decodes_natively_within_tolerance_of_the_bridge() {
+         let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../rpv-wma/tests/data");
+@@ -2156,6 +2210,7 @@ mod tests {
+         }
+     }
+ 
++    #[cfg(feature = "wma")]
+     #[test]
+     fn wma_lossless_decodes_natively_and_equals_the_bridge() {
+         let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../rpv-wma/tests/data");
+@@ -2176,6 +2231,7 @@ mod tests {
+         }
+     }
+ 
++    #[cfg(feature = "wma")]
+     #[test]
+     fn wma_voice_decodes_natively_within_tolerance_of_the_bridge() {
+         let path =
+--- a/crates/rpv/src/playback_source.rs.orig	2026-12-28 07:02:06.968143979 -0800
++++ b/crates/rpv/src/playback_source.rs	2026-12-28 07:06:46.573289717 -0800
+@@ -20,8 +20,11 @@ enum Kind {
+     WavPack,
+     Tta,
+     Ape,
++    #[cfg(feature = "amr")]
+     Amr,
++    #[cfg(feature = "dsd")]
+     Dsf,
++    #[cfg(feature = "dsd")]
+     Dff,
+     Flac,
+     Mpa,
+@@ -62,6 +65,23 @@ fn detect(path: &Path) -> Result<Option<
+     } else {
+         initial.to_vec()
+     };
++
++    let detected = None;
++    #[cfg(feature = "amr")]
++    if rpv_amr::is_amr(header) {
++        detected = Some(Kind::Amr)
++    }
++
++    #[cfg(feature = "dsd")]
++    if header.starts_with(b"DSD ") && header.get(4..12) == Some(&28u64.to_le_bytes()) {
++        detected = Some(Kind::Dsf);
++    }
++
++    #[cfg(feature = "dsd")]
++    if header.starts_with(b"FRM8") && header.get(12..16) == Some(b"DSD ") {
++        detected = Some(Kind::Dff);
++    }
++
+     Ok(if audio.starts_with(b"fLaC") {
+         Some(Kind::Flac)
+     } else if header.starts_with(&[0x1a, 0x45, 0xdf, 0xa3]) {
+@@ -74,12 +94,6 @@ fn detect(path: &Path) -> Result<Option<
+         Some(Kind::WavPack)
+     } else if header.starts_with(b"MAC ") {
+         Some(Kind::Ape)
+-    } else if rpv_amr::is_amr(header) {
+-        Some(Kind::Amr)
+-    } else if header.starts_with(b"DSD ") && header.get(4..12) == Some(&28u64.to_le_bytes()) {
+-        Some(Kind::Dsf)
+-    } else if header.starts_with(b"FRM8") && header.get(12..16) == Some(b"DSD ") {
+-        Some(Kind::Dff)
+     } else if header.starts_with(b"FLV") {
+         Some(Kind::Flv)
+     } else if header.starts_with(&[
+@@ -108,7 +122,7 @@ fn detect(path: &Path) -> Result<Option<
+     }) {
+         Some(Kind::Mp4)
+     } else {
+-        None
++        detected
+     })
+ }
+ fn native(kind: Kind, path: &Path) -> Result<Source> {
+@@ -134,8 +148,11 @@ fn native(kind: Kind, path: &Path) -> Re
+         Kind::WavPack => Box::new(rpv_wavpack::WvDemuxer::open(path)?),
+         Kind::Tta => Box::new(rpv_tta::TtaDemuxer::open(path)?),
+         Kind::Ape => Box::new(rpv_ape::ApeDemuxer::open(path)?),
++        #[cfg(feature = "amr")]
+         Kind::Amr => Box::new(rpv_amr::AmrDemuxer::open(path)?),
++        #[cfg(feature = "dsd")]
+         Kind::Dsf => Box::new(rpv_dsd::DsfDemuxer::open(path)?),
++        #[cfg(feature = "dsd")]
+         Kind::Dff => Box::new(rpv_dsd::DffDemuxer::open(path)?),
+         Kind::Flac => Box::new(rpv_flac::FlacDemuxer::open(path)?),
+         Kind::Mpa => Box::new(rpv_mp3::Mp3Demuxer::open(path)?),
+@@ -151,6 +168,7 @@ fn native(kind: Kind, path: &Path) -> Re
+             }
+             Box::new(demux)
+         }
++        _ => return Err(Error::Unsupported("disabled codec".into())),
+     };
+     Ok(Source {
+         demux,
+@@ -322,14 +340,18 @@ pub(super) fn container(path: &Path) ->
+         Kind::WavPack => "WavPack",
+         Kind::Tta => "True Audio",
+         Kind::Ape => "Monkey's Audio",
++        #[cfg(feature = "amr")]
+         Kind::Amr => "AMR",
++        #[cfg(feature = "dsd")]
+         Kind::Dsf => "DSF",
++        #[cfg(feature = "dsd")]
+         Kind::Dff => "DSDIFF",
+         Kind::Flac => "FLAC",
+         Kind::Mpa => "MPEG Audio",
+         Kind::Wav => "WAV",
+         Kind::Aiff => "AIFF",
+         Kind::Raw => return None,
++        _ => return None,
+     })
+ }
+ 

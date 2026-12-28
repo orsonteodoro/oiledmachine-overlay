@@ -1,0 +1,39 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+# Local copy of winit with Windows window-management fixes (see [patch.crates-io]).
+exclude = ["vendor"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.98"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace.dependencies]
+ash = { git = "https://github.com/ash-rs/ash", rev = "8844f6b4eefb16d08cd73c8f3d340e1ac12deb16", default-features = false, features = ["loaded", "debug", "std"] }
+winit = "0.30"
+
+[patch.crates-io]
+# winit 0.30.13 with two Windows fixes in src/platform_impl/windows/event_loop.rs:
+# WM_DPICHANGED applies the suggested rect while dragging or on Windows 11
+# (upstream #4694 and #4341), and WM_NCCALCSIZE no longer clamps a fullscreen
+# window to the work area.
+winit = { path = "vendor/winit-0.30.13" }
+# cpal 0.18.2 with WASAPI process-wide MTA COM initialization and MTA-bound
+# MMDeviceEnumerator creation (cpal#1402 + cpal#1302).
+cpal = { path = "vendor/cpal-0.18.2" }
+
+[profile.release]
+debug = "line-tables-only"
+
+[profile.release.package."*"]
+debug = 0
+
+[profile.dist]
+inherits = "release"
+debug = 0
+strip = "symbols"
+codegen-units = 1
+lto = "fat"

@@ -1,0 +1,13 @@
+[package]
+name = "rpv-vorbis"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+rpv-core = { path = "../rpv-core" }
+rpv-dsp = { path = "../rpv-dsp" }
+
+[dev-dependencies]
+rpv-ogg = { path = "../rpv-ogg" }
+rpv-mkv = { path = "../rpv-mkv" }

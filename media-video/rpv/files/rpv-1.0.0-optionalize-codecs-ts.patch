@@ -1,0 +1,103 @@
+# This file is based on AI suggested edits.
+--- a/crates/rpv-ts/src/raw.rs.orig	2026-12-27 22:41:46.797814084 -0800
++++ b/crates/rpv-ts/src/raw.rs	2026-12-27 22:45:28.991129844 -0800
+@@ -24,7 +24,9 @@ use std::time::Duration;
+ pub enum RawKind {
+     Adts,
+     /// AC-3 or E-AC-3; both share the sync word and the decoder.
++    #[cfg(feature = "ac3")]
+     Ac3,
++    #[cfg(feature = "dts")]
+     Dts,
+ }
+ 
+@@ -60,7 +62,9 @@ const DTS_RATES: [u32; 16] = [
+ fn quick_sync(kind: RawKind, b: &[u8]) -> bool {
+     match kind {
+         RawKind::Adts => b.len() >= 2 && b[0] == 0xff && b[1] & 0xf6 == 0xf0,
++        #[cfg(feature = "ac3")]
+         RawKind::Ac3 => b.starts_with(&[0x0b, 0x77]),
++        #[cfg(feature = "dts")]
+         RawKind::Dts => b.starts_with(&[0x7f, 0xfe, 0x80, 0x01]),
+     }
+ }
+@@ -84,6 +88,7 @@ fn unit(kind: RawKind, b: &[u8]) -> Opti
+                 eac3: false,
+             })
+         }
++        #[cfg(feature = "ac3")]
+         RawKind::Ac3 => {
+             let header = rpv_ac3::parse_header(b).ok()?;
+             (header.frame_size >= 8 && header.sample_rate > 0).then_some(Frame {
+@@ -93,6 +98,7 @@ fn unit(kind: RawKind, b: &[u8]) -> Opti
+                 eac3: header.eac3,
+             })
+         }
++        #[cfg(feature = "dts")]
+         RawKind::Dts => {
+             // FFmpeg rejects core frames shorter than 96 bytes.
+             let size = split::frame_size_for(Kind::Dts, b).filter(|&size| size >= 96)?;
+@@ -110,6 +116,7 @@ fn unit(kind: RawKind, b: &[u8]) -> Opti
+ }
+ 
+ /// Length of the DTS-HD extension substream starting `b`.
++#[cfg(feature = "dts")]
+ fn exss_size(b: &[u8]) -> Option<usize> {
+     if b.get(..4)? != EXSS_SYNC {
+         return None;
+@@ -132,8 +139,9 @@ fn group(kind: RawKind, mut head: impl F
+     let mut frame = unit(kind, &head(0))?;
+     for _ in 0..CONTINUATIONS {
+         let next = head(frame.size);
+-        let extra = match kind {
++        let extra: Option<usize> = match kind { /// line 142
+             RawKind::Adts => None,
++            #[cfg(feature = "ac3")]
+             RawKind::Ac3 => rpv_ac3::parse_header(&next)
+                 .ok()
+                 .filter(|h| h.eac3 && h.frame_type == 1 && h.frame_size >= 8)
+@@ -141,7 +149,9 @@ fn group(kind: RawKind, mut head: impl F
+                     frame.eac3 = true;
+                     h.frame_size
+                 }),
++            #[cfg(feature = "dts")]
+             RawKind::Dts => exss_size(&next),
++            _ => None,
+         };
+         match extra {
+             Some(size) => frame.size += size,
+@@ -219,7 +229,13 @@ fn sniff(input: &mut BufReader<std::fs::
+     let whole = window.len() < PROBE;
+     let zeros = window.iter().take(64).take_while(|&&b| b == 0).count();
+     window.drain(..zeros);
+-    for kind in [RawKind::Adts, RawKind::Ac3, RawKind::Dts] {
++    for kind in vec![
++        RawKind::Adts,
++        #[cfg(feature = "ac3")]
++        RawKind::Ac3,
++        #[cfg(feature = "dts")]
++        RawKind::Dts,
++    ] {
+         let frames = chain(kind, &window, 0);
+         let used: usize = frames.iter().map(|f| f.size).sum();
+         // Every frame of a stream shares the sample rate.
+@@ -275,8 +291,11 @@ impl RawAudioDemuxer {
+         let first = frames[0];
+         let codec = match kind {
+             RawKind::Adts => Codec::Aac,
++            #[cfg(feature = "ac3")]
+             RawKind::Ac3 if frames.iter().any(|f| f.eac3) => Codec::Eac3,
++            #[cfg(feature = "ac3")]
+             RawKind::Ac3 => Codec::Ac3,
++            #[cfg(feature = "dts")]
+             RawKind::Dts => Codec::Dts,
+         };
+         let channels = rpv_probe::probe(&codec, &window).info.channels;
+@@ -540,6 +559,7 @@ mod tests {
+     }
+ 
+     #[test]
++    #[cfg(feature = "dts")]
+     fn extension_substream_sizes() {
+         // Index 0, narrow sizes: header 0x0f + 1, frame 0x1234 + 1.
+         let narrow = [&EXSS_SYNC[..], &[0, 0x01, 0xe2, 0x46, 0x80, 0, 0, 0, 0]].concat();

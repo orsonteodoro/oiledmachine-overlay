@@ -1,0 +1,93 @@
+[package]
+name = "rpv"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[features]
+# FFmpeg as the last resort for formats without a native path, plus the rpv-pktcmp oracle.
+# Off by default: the player then links no libav*/libsw* and refuses those formats cleanly.
+ffmpeg = ["dep:rpv-bridge"]
+
+[[bin]]
+name = "rpv-pktcmp"
+path = "src/bin/rpv-pktcmp.rs"
+required-features = ["ffmpeg"]
+
+[dependencies]
+rpv-image = {path="../rpv-image"}
+rpv-image-vk = {path="../rpv-image-vk"}
+rpv-nn = { path = "../rpv-nn" }
+rpv-still = { path = "../rpv-still" }
+ash.workspace = true
+winit.workspace = true
+rpv-mp4 = { path = "../rpv-mp4" }
+rpv-avi = { path = "../rpv-avi" }
+rpv-mkv = { path = "../rpv-mkv" }
+rpv-ogg = { path = "../rpv-ogg" }
+rpv-ts = { path = "../rpv-ts" }
+rpv-ps = { path = "../rpv-ps" }
+rpv-flv = { path = "../rpv-flv" }
+rpv-asf = { path = "../rpv-asf" }
+rpv-vp8 = { path = "../rpv-vp8" }
+rpv-mpeg2v = { path = "../rpv-mpeg2v" }
+rpv-mpeg4v = { path = "../rpv-mpeg4v" }
+rpv-theora = { path = "../rpv-theora" }
+rpv-prores = { path = "../rpv-prores" }
+rpv-dnxhd = { path = "../rpv-dnxhd" }
+rpv-vc1 = { path = "../rpv-vc1" }
+rpv-vp9sw = { path = "../rpv-vp9sw" }
+rpv-hevcsw = { path = "../rpv-hevcsw" }
+rpv-av1sw = { path = "../rpv-av1sw" }
+rpv-h264sw = { path = "../rpv-h264sw" }
+rpv-vkvideo = { path = "../rpv-vkvideo" }
+rpv-core = { path = "../rpv-core" }
+rpv-bridge = { path = "../rpv-bridge", optional = true }
+rpv-aac = { path = "../rpv-aac" }
+rpv-ac3 = { path = "../rpv-ac3" }
+rpv-adpcm = { path = "../rpv-adpcm" }
+rpv-flac = { path = "../rpv-flac" }
+rpv-mp3 = { path = "../rpv-mp3" }
+rpv-vorbis = { path = "../rpv-vorbis" }
+rpv-opus = { path = "../rpv-opus" }
+rpv-pcm = { path = "../rpv-pcm" }
+rpv-resample = { path = "../rpv-resample" }
+rpv-tta = { path = "../rpv-tta" }
+rpv-wavpack = { path = "../rpv-wavpack" }
+rpv-ape = { path = "../rpv-ape" }
+rpv-dsd = { path = "../rpv-dsd" }
+rpv-wma = { path = "../rpv-wma" }
+rpv-amr = { path = "../rpv-amr" }
+rpv-speex = { path = "../rpv-speex" }
+rpv-alac = { path = "../rpv-alac" }
+rpv-dts = { path = "../rpv-dts" }
+rpv-truehd = { path = "../rpv-truehd" }
+
+rpv-text = { path = "../rpv-text" }
+rpv-ass = { path = "../rpv-ass" }
+rpv-assrender = { path = "../rpv-assrender" }
+rpv-pgs = { path = "../rpv-pgs" }
+rpv-vobsub = { path = "../rpv-vobsub" }
+rpv-dvbsub = { path = "../rpv-dvbsub" }
+rpv-webvtt = { path = "../rpv-webvtt" }
+
+cpal = { version = "0.18", features = ["realtime"] }
+
+[build-dependencies]
+miniz_oxide = "0.8"
+naga = { version = "29", features = ["wgsl-in", "spv-out"] }
+
+[target.'cfg(unix)'.dependencies]
+# `system`: the drop listener shares winit's connection (see dnd.rs).
+wayland-client = { version = "0.31.15", features = ["system"] }
+wayland-protocols = { version = "0.32.13", features = ["client", "staging", "unstable"] }
+libc = "0.2"
+
+[target.'cfg(unix)'.dev-dependencies]
+wayland-server = "0.31"
+wayland-protocols = { version = "0.32.13", features = ["server"] }
+
+[dev-dependencies]
+serde_json = "1"
+# Oracle for the tests, with or without the `ffmpeg` feature.
+rpv-bridge = { path = "../rpv-bridge" }

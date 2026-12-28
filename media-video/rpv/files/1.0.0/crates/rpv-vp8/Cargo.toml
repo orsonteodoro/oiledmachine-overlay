@@ -1,0 +1,11 @@
+[package]
+name = "rpv-vp8"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rpv-core = { path = "../rpv-core" }
+
+[dev-dependencies]
+rpv-bridge = { path = "../rpv-bridge" }

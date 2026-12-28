@@ -1,0 +1,12 @@
+[package]
+name = "rpv-h264sw"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rpv-core = { path = "../rpv-core" }
+rpv-h264 = { path = "../rpv-h264" }
+
+[dev-dependencies]
+rpv-bridge = { path = "../rpv-bridge" }

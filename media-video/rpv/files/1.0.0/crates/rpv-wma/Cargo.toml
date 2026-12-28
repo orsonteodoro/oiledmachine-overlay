@@ -1,0 +1,13 @@
+[package]
+name = "rpv-wma"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+rpv-amr = { path = "../rpv-amr" }
+rpv-core = { path = "../rpv-core" }
+rpv-dsp = { path = "../rpv-dsp" }
+
+[dev-dependencies]
+rpv-asf = { path = "../rpv-asf" }

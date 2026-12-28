@@ -1,0 +1,15 @@
+[package]
+name = "rpv-probe"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+[dependencies]
+rpv-core = { path = "../rpv-core" }
+rpv-image = { path = "../rpv-image" }
+rpv-h264 = { path = "../rpv-h264" }
+rpv-hevc = { path = "../rpv-hevc" }
+rpv-ac3 = { path = "../rpv-ac3" }
+rpv-av1 = { path = "../rpv-av1" }
+rpv-vp9 = { path = "../rpv-vp9" }
+rpv-mkv = { path = "../rpv-mkv" }
+rpv-mp4 = { path = "../rpv-mp4" }

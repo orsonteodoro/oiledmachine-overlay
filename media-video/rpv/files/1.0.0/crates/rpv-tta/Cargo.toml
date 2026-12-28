@@ -1,0 +1,8 @@
+[package]
+name = "rpv-tta"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+rpv-core = { path = "../rpv-core" }

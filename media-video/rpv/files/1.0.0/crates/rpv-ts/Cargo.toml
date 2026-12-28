@@ -1,0 +1,11 @@
+[package]
+name = "rpv-ts"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+[dependencies]
+rpv-core = { path = "../rpv-core" }
+rpv-probe = { path = "../rpv-probe" }
+rpv-ac3 = { path = "../rpv-ac3" }
+[dev-dependencies]
+rpv-bridge = { path = "../rpv-bridge" }

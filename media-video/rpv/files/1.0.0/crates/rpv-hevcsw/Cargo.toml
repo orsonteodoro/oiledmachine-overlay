@@ -1,0 +1,15 @@
+[package]
+name = "rpv-hevcsw"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rpv-core = { path = "../rpv-core" }
+rpv-hevc = { path = "../rpv-hevc" }
+
+[dev-dependencies]
+rpv-bridge = { path = "../rpv-bridge" }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+libc = "0.2"

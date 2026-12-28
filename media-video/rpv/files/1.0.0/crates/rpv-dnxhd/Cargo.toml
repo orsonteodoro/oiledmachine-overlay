@@ -1,0 +1,11 @@
+[package]
+name = "rpv-dnxhd"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rpv-core = { path = "../rpv-core" }
+
+[dev-dependencies]
+rpv-mp4 = { path = "../rpv-mp4" }

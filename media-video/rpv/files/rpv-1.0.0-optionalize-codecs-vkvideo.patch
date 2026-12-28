@@ -1,0 +1,325 @@
+# This file is based on AI suggested edits.
+--- a/crates/rpv-vkvideo/src/lib.rs.orig	2026-12-27 22:09:52.340382972 -0800
++++ b/crates/rpv-vkvideo/src/lib.rs	2026-12-27 22:10:20.320920025 -0800
+@@ -31,6 +31,7 @@ pub struct CodecCaps {
+     pub coincide: bool,
+     pub distinct: bool,
+     pub film_grain: bool,
++    #[cfg(feature = "h264")]
+     pub h264_layout: vk::VideoDecodeH264PictureLayoutFlagsKHR,
+     pub format: vk::Format,
+     pub bitstream_offset_alignment: u64,
+@@ -152,12 +153,14 @@ pub fn probe(
+         }
+         let mut codecs = Vec::new();
+         let candidates = [
++            #[cfg(feature = "h264")]
+             (
+                 Codec::H264,
+                 khr::video_decode_h264::NAME,
+                 vk::VideoCodecOperationFlagsKHR::DECODE_H264,
+                 vec![(66, 8), (77, 8), (100, 8)],
+             ),
++            #[cfg(feature = "hevc")]
+             (
+                 Codec::Hevc,
+                 khr::video_decode_h265::NAME,
+@@ -191,11 +194,13 @@ pub fn probe(
+             }
+             let before = codecs.len();
+             for (profile, depth) in profiles {
++                #[cfg(feature = "h264")]
+                 let mut h264 = vk::VideoDecodeH264ProfileInfoKHR::default()
+                     .std_profile_idc(profile)
+                     .picture_layout(
+                         vk::VideoDecodeH264PictureLayoutFlagsKHR::INTERLACED_INTERLEAVED_LINES,
+                     );
++                #[cfg(feature = "hevc")]
+                 let mut h265 =
+                     vk::VideoDecodeH265ProfileInfoKHR::default().std_profile_idc(profile);
+                 let mut av1 = vk::VideoDecodeAV1ProfileInfoKHR::default()
+@@ -213,7 +218,9 @@ pub fn probe(
+                     .luma_bit_depth(bits)
+                     .chroma_bit_depth(bits);
+                 p = match codec {
++                    #[cfg(feature = "h264")]
+                     Codec::H264 => p.push(&mut h264),
++                    #[cfg(feature = "hevc")]
+                     Codec::Hevc => p.push(&mut h265),
+                     Codec::Av1 => p.push(&mut av1),
+                     _ => p.push(&mut vp9),
+@@ -228,6 +235,7 @@ pub fn probe(
+                     unified_layouts,
+                     force_mode,
+                 );
++                #[cfg(feature = "h264")]
+                 if codec == Codec::H264 && found.is_none() {
+                     h264.picture_layout = vk::VideoDecodeH264PictureLayoutFlagsKHR::PROGRESSIVE;
+                     let p = vk::VideoProfileInfoKHR::default()
+@@ -248,7 +256,10 @@ pub fn probe(
+                     );
+                 }
+                 if let Some(mut caps) = found {
+-                    caps.h264_layout = h264.picture_layout;
++                    #[cfg(feature = "h264")]
++                    {
++                        caps.h264_layout = h264.picture_layout;
++                    }
+                     // Film grain is a separate AV1 profile capability, requiring distinct output.
+                     if codec == Codec::Av1 {
+                         av1.film_grain_support = vk::TRUE;
+@@ -322,13 +333,17 @@ fn query_profile(
+     force_mode: Option<OutputMode>,
+ ) -> Option<CodecCaps> {
+     let mut decode = vk::VideoDecodeCapabilitiesKHR::default();
++    #[cfg(feature = "h264")]
+     let mut h264 = vk::VideoDecodeH264CapabilitiesKHR::default();
++    #[cfg(feature = "hevc")]
+     let mut h265 = vk::VideoDecodeH265CapabilitiesKHR::default();
+     let mut av1 = vk::VideoDecodeAV1CapabilitiesKHR::default();
+     let mut vp9 = vk::VideoDecodeVP9CapabilitiesKHR::default();
+     let mut caps = vk::VideoCapabilitiesKHR::default().push(&mut decode);
+     caps = match codec {
++        #[cfg(feature = "h264")]
+         Codec::H264 => caps.push(&mut h264),
++        #[cfg(feature = "hevc")]
+         Codec::Hevc => caps.push(&mut h265),
+         Codec::Av1 => caps.push(&mut av1),
+         _ => caps.push(&mut vp9),
+@@ -363,6 +378,7 @@ fn query_profile(
+         coincide: false,
+         distinct: false,
+         film_grain: false,
++        #[cfg(feature = "h264")]
+         h264_layout: vk::VideoDecodeH264PictureLayoutFlagsKHR::PROGRESSIVE,
+         format,
+         bitstream_offset_alignment: caps.min_bitstream_buffer_offset_alignment,
+@@ -374,7 +390,9 @@ fn query_profile(
+             .contains(vk::VideoCapabilityFlagsKHR::SEPARATE_REFERENCE_IMAGES),
+     };
+     result.max_level = match result.codec {
++        #[cfg(feature = "h264")]
+         Codec::H264 => Some(h264.max_level_idc),
++        #[cfg(feature = "hevc")]
+         Codec::Hevc => Some(h265.max_level_idc),
+         Codec::Av1 => Some(av1.max_level),
+         _ => None,
+@@ -1198,7 +1216,9 @@ mod tests {
+     }
+ }
+ 
++#[cfg(feature = "h264")]
+ mod decoder;
++#[cfg(feature = "h264")]
+ pub use decoder::VkDecoder;
+ 
+ mod validate;
+@@ -1212,14 +1232,18 @@ mod session;
+ 
+ mod validation_layer;
+ 
++#[cfg(feature = "h264")]
+ mod missing;
+ 
+ mod recovery;
+ 
+ mod av1_session;
+ mod av1_validate;
++#[cfg(feature = "hevc")]
+ mod hevc_decoder;
++#[cfg(feature = "hevc")]
+ mod hevc_session;
++#[cfg(feature = "hevc")]
+ mod hevc_validate;
+ mod video_session;
+ 
+--- a/crates/rpv-vkvideo/src/compression.rs.orig	2026-12-27 22:09:52.368528122 -0800
++++ b/crates/rpv-vkvideo/src/compression.rs	2026-12-27 22:10:20.321363640 -0800
+@@ -1,6 +1,7 @@
+ //! Picture metadata attachment shared with the CPU-only session tests.
+ use rpv_core::VideoMetadata;
+ 
++#[cfg(feature = "h264")]
+ pub(crate) fn h264(
+     mut metadata: VideoMetadata,
+     params: &rpv_h264::Params,
+@@ -9,6 +10,8 @@ pub(crate) fn h264(
+     metadata.quantizer = picture.quantizer(&params.pps);
+     metadata
+ }
++
++#[cfg(feature = "hevc")]
+ pub(crate) fn hevc(
+     mut metadata: VideoMetadata,
+     params: &rpv_hevc::Params,
+@@ -17,6 +20,7 @@ pub(crate) fn hevc(
+     metadata.quantizer = picture.quantizer(&params.sps, &params.pps);
+     metadata
+ }
++
+ pub(crate) fn av1(
+     mut metadata: VideoMetadata,
+     params: &rpv_av1::Params,
+--- a/crates/rpv-vkvideo/src/session.rs.orig	2026-12-27 22:09:52.368745336 -0800
++++ b/crates/rpv-vkvideo/src/session.rs	2026-12-27 22:18:13.635528184 -0800
+@@ -6,9 +6,11 @@ use crate::{
+ };
+ use ash::{vk, vk::TaggedStructure};
+ use rpv_core::{ColorInfo, Error, Result};
++#[cfg(feature = "h264")]
+ use rpv_h264::{Params, Picture};
+ use std::sync::Arc;
+ pub(crate) const MAX_BITSTREAM: usize = 64 * 1024 * 1024;
++#[cfg(feature = "h264")]
+ pub(crate) fn capabilities(ctx: &DeviceContext, p: &Params) -> Result<CodecCaps> {
+     validate::h264_params(p)?;
+     let c = ctx
+@@ -49,27 +51,32 @@ pub(crate) fn capabilities(ctx: &DeviceC
+     }
+     Ok(c)
+ }
++#[cfg(feature = "h264")]
+ pub(crate) fn extent(p: &Params) -> vk::Extent2D {
+     vk::Extent2D {
+         width: p.sps.width_mbs * 16,
+         height: p.sps.height_map_units * 16 * if p.sps.frame_only { 1 } else { 2 },
+     }
+ }
++#[cfg(feature = "h264")]
+ pub(crate) struct Session {
+     gpu: crate::video_session::VideoSession,
+     pub params: Params,
+ }
++#[cfg(feature = "h264")]
+ impl std::ops::Deref for Session {
+     type Target = crate::video_session::VideoSession;
+     fn deref(&self) -> &Self::Target {
+         &self.gpu
+     }
+ }
++#[cfg(feature = "h264")]
+ impl std::ops::DerefMut for Session {
+     fn deref_mut(&mut self) -> &mut Self::Target {
+         &mut self.gpu
+     }
+ }
++#[cfg(feature = "h264")]
+ pub(crate) fn pool_layers(p: &Params) -> u32 {
+     let sps_dpb = p
+         .sps
+@@ -78,6 +85,7 @@ pub(crate) fn pool_layers(p: &Params) ->
+         .map_or(p.sps.max_refs, |v| v.max_dpb.max(p.sps.max_refs)) as u32;
+     crate::video_session::dpb_pool_layers(rpv_core::Codec::H264, Some(sps_dpb))
+ }
++#[cfg(feature = "h264")]
+ impl Session {
+     pub fn new(ctx: &Arc<DeviceContext>, params: Params) -> Result<Self> {
+         let caps = capabilities(ctx, &params)?;
+@@ -326,7 +334,7 @@ impl Session {
+     }
+ }
+ 
+-#[cfg(test)]
++#[cfg(all(test, feature = "h264"))]
+ mod tests {
+     use super::*;
+     use rpv_core::{Demuxer, StreamKind};
+--- a/crates/rpv-vkvideo/src/validate.rs.orig	2026-12-27 22:09:52.381396074 -0800
++++ b/crates/rpv-vkvideo/src/validate.rs	2026-12-27 22:10:20.321787063 -0800
+@@ -1,4 +1,5 @@
+ use rpv_core::{Error, Result};
++#[cfg(feature = "h264")]
+ use rpv_h264::{Params, Picture};
+ 
+ pub(crate) struct Limits {
+@@ -6,6 +7,7 @@ pub(crate) struct Limits {
+     pub slots: u32,
+     pub refs: u32,
+ }
++#[cfg(feature = "h264")]
+ pub(crate) fn h264_picture(
+     p: &Picture,
+     limits: &Limits,
+@@ -102,6 +104,7 @@ pub(crate) fn h264_picture(
+     }
+     Ok(())
+ }
++#[cfg(feature = "h264")]
+ fn h264_lists_complete(
+     slice: &rpv_h264::syntax::Slice,
+     params: &Params,
+@@ -185,6 +188,7 @@ fn h264_lists_complete(
+     }
+     Ok(())
+ }
++#[cfg(feature = "h264")]
+ pub(crate) fn h264_params(p: &Params) -> Result<()> {
+     if p.pps.groups > 1 {
+         return Err(Error::Unsupported("H.264 FMO slice groups".into()));
+@@ -198,7 +202,7 @@ pub(crate) fn h264_params(p: &Params) ->
+     Ok(())
+ }
+ 
+-#[cfg(test)]
++#[cfg(all(test, feature = "h264"))]
+ mod tests {
+     use super::*;
+     use ash::vk::native as s;
+--- a/crates/rpv-vkvideo/src/video_session.rs.orig	2026-12-27 04:26:44.000000000 -0800
++++ b/crates/rpv-vkvideo/src/video_session.rs	2026-12-27 22:41:01.813053561 -0800
+@@ -20,6 +20,7 @@ pub(crate) fn profile<T>(caps: &CodecCap
+         .luma_bit_depth(depth)
+         .chroma_bit_depth(depth);
+     match caps.codec {
++        #[cfg(feature = "h264")]
+         Codec::H264 => {
+             let mut codec = vk::VideoDecodeH264ProfileInfoKHR::default()
+                 .std_profile_idc(caps.profile)
+@@ -28,6 +29,7 @@ pub(crate) fn profile<T>(caps: &CodecCap
+                 .video_codec_operation(vk::VideoCodecOperationFlagsKHR::DECODE_H264)
+                 .push(&mut codec))
+         }
++        #[cfg(feature = "hevc")]
+         Codec::Hevc => {
+             let mut codec =
+                 vk::VideoDecodeH265ProfileInfoKHR::default().std_profile_idc(caps.profile);
+@@ -69,7 +71,10 @@ struct RingSlot {
+ /// starving playback leases when 3-field BWDIF retains the previous frame.
+ pub(crate) fn dpb_pool_layers(codec: Codec, sps_dpb: Option<u32>) -> u32 {
+     match codec {
+-        Codec::H264 | Codec::Hevc => sps_dpb.unwrap_or(16).saturating_add(18).clamp(22, 34),
++        #[cfg(feature = "h264")]
++        Codec::H264 => sps_dpb.unwrap_or(16).saturating_add(18).clamp(22, 34),
++        #[cfg(feature = "hevc")]
++        Codec::Hevc => sps_dpb.unwrap_or(16).saturating_add(18).clamp(22, 34),
+         Codec::Av1 | Codec::Vp9 => 24,
+         _ => 22,
+     }
+@@ -787,12 +792,21 @@ mod tests {
+ 
+     #[test]
+     fn dpb_pool_layers_right_sizes_by_codec_and_sps_depth() {
+-        assert_eq!(dpb_pool_layers(Codec::H264, Some(1)), 22);
+-        assert_eq!(dpb_pool_layers(Codec::H264, Some(4)), 22);
+-        assert_eq!(dpb_pool_layers(Codec::Hevc, Some(8)), 26);
+-        assert_eq!(dpb_pool_layers(Codec::Hevc, Some(12)), 30);
+-        assert_eq!(dpb_pool_layers(Codec::Hevc, Some(16)), 34);
+-        assert_eq!(dpb_pool_layers(Codec::H264, Some(20)), 34);
++        #[cfg(feature = "h264")]
++        {
++            assert_eq!(dpb_pool_layers(Codec::H264, Some(1)), 22);
++            assert_eq!(dpb_pool_layers(Codec::H264, Some(4)), 22);
++        }
++        #[cfg(feature = "hevc")]
++        {
++            assert_eq!(dpb_pool_layers(Codec::Hevc, Some(8)), 26);
++            assert_eq!(dpb_pool_layers(Codec::Hevc, Some(12)), 30);
++            assert_eq!(dpb_pool_layers(Codec::Hevc, Some(16)), 34);
++        }
++        #[cfg(feature = "h264")]
++        {
++            assert_eq!(dpb_pool_layers(Codec::H264, Some(20)), 34);
++        }
+         assert_eq!(dpb_pool_layers(Codec::Av1, None), 24);
+         assert_eq!(dpb_pool_layers(Codec::Vp9, None), 24);
+     }

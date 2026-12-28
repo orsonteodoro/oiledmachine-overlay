@@ -1,0 +1,12 @@
+[package]
+name = "rpv-webvtt"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rpv-core = { path = "../rpv-core" }
+
+[dev-dependencies]
+rpv-ass = { path = "../rpv-ass" }
+rpv-mkv = { path = "../rpv-mkv" }

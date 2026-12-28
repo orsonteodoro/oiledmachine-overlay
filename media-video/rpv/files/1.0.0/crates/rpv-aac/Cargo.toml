@@ -1,0 +1,13 @@
+[package]
+name = "rpv-aac"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+rpv-core = { path = "../rpv-core" }
+rpv-dsp = { path = "../rpv-dsp" }
+
+[dev-dependencies]
+rpv-mp4 = { path = "../rpv-mp4" }
+rpv-mkv = { path = "../rpv-mkv" }

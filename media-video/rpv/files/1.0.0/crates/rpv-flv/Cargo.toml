@@ -1,0 +1,12 @@
+[package]
+name = "rpv-flv"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+rpv-core = { path = "../rpv-core" }
+rpv-probe = { path = "../rpv-probe" }
+
+[dev-dependencies]
+rpv-bridge = { path = "../rpv-bridge" }

@@ -1,0 +1,10 @@
+[package]
+name = "rpv-mkv"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+[dependencies]
+rpv-core = { path = "../rpv-core" }
+miniz_oxide = "0.8"
+[dev-dependencies]
+rpv-bridge = { path = "../rpv-bridge" }

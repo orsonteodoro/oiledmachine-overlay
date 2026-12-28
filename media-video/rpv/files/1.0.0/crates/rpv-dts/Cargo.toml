@@ -1,0 +1,12 @@
+[package]
+name = "rpv-dts"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+rpv-core = { path = "../rpv-core" }
+
+[dev-dependencies]
+rpv-mkv = { path = "../rpv-mkv" }
+rpv-ts = { path = "../rpv-ts" }

@@ -1,0 +1,152 @@
+# This file is based on AI suggested edits.
+diff '--color=auto' -urp rpv-1.0.0.orig/crates/rpv/Cargo.toml rpv-1.0.0/crates/rpv/Cargo.toml
+--- rpv-1.0.0.orig/crates/rpv/Cargo.toml	2026-12-27 04:26:44.000000000 -0800
++++ rpv-1.0.0/crates/rpv/Cargo.toml	2026-12-27 21:03:00.039969085 -0800
+@@ -8,6 +8,21 @@ publish.workspace = true
+ # FFmpeg as the last resort for formats without a native path, plus the rpv-pktcmp oracle.
+ # Off by default: the player then links no libav*/libsw* and refuses those formats cleanly.
+ ffmpeg = ["dep:rpv-bridge"]
++default = []
++aac = ["dep:rpv-aac", "rpv-probe/aac"]
++ac3 = ["dep:rpv-ac3", "rpv-probe/ac3", "rpv-ts/ac3"]
++amr = ["dep:rpv-amr"]
++dnxhd = ["dep:rpv-dnxhd"]
++dsd = ["dep:rpv-dsd"]
++dts = ["dep:rpv-dts", "rpv-probe/dts", "rpv-ts/dts"]
++h264 = ["dep:rpv-h264sw", "rpv-probe/h264", "rpv-vkvideo/h264"]
++hevc = ["dep:rpv-hevcsw", "rpv-probe/hevc", "rpv-vkvideo/hevc"]
++mpeg2 = ["dep:rpv-mpeg2v", "rpv-probe/mpeg2"]
++mpeg4 = ["dep:rpv-mpeg4v"]
++prores = ["dep:rpv-prores"]
++truehd = ["dep:rpv-truehd"]
++vc1 = ["dep:rpv-vc1"]
++wma = ["dep:rpv-wma"]
+ 
+ [[bin]]
+ name = "rpv-pktcmp"
+@@ -30,21 +45,21 @@ rpv-ps = { path = "../rpv-ps" }
+ rpv-flv = { path = "../rpv-flv" }
+ rpv-asf = { path = "../rpv-asf" }
+ rpv-vp8 = { path = "../rpv-vp8" }
+-rpv-mpeg2v = { path = "../rpv-mpeg2v" }
+-rpv-mpeg4v = { path = "../rpv-mpeg4v" }
++rpv-mpeg2v = { path = "../rpv-mpeg2v", optional = true }
++rpv-mpeg4v = { path = "../rpv-mpeg4v", optional = true }
+ rpv-theora = { path = "../rpv-theora" }
+-rpv-prores = { path = "../rpv-prores" }
+-rpv-dnxhd = { path = "../rpv-dnxhd" }
+-rpv-vc1 = { path = "../rpv-vc1" }
++rpv-prores = { path = "../rpv-prores", optional = true }
++rpv-dnxhd = { path = "../rpv-dnxhd", optional = true }
++rpv-vc1 = { path = "../rpv-vc1", optional = true }
+ rpv-vp9sw = { path = "../rpv-vp9sw" }
+-rpv-hevcsw = { path = "../rpv-hevcsw" }
++rpv-hevcsw = { path = "../rpv-hevcsw", optional = true }
+ rpv-av1sw = { path = "../rpv-av1sw" }
+-rpv-h264sw = { path = "../rpv-h264sw" }
++rpv-h264sw = { path = "../rpv-h264sw", optional = true }
+ rpv-vkvideo = { path = "../rpv-vkvideo" }
+ rpv-core = { path = "../rpv-core" }
+ rpv-bridge = { path = "../rpv-bridge", optional = true }
+-rpv-aac = { path = "../rpv-aac" }
+-rpv-ac3 = { path = "../rpv-ac3" }
++rpv-aac = { path = "../rpv-aac", optional = true }
++rpv-ac3 = { path = "../rpv-ac3", optional = true }
+ rpv-adpcm = { path = "../rpv-adpcm" }
+ rpv-flac = { path = "../rpv-flac" }
+ rpv-mp3 = { path = "../rpv-mp3" }
+@@ -55,18 +70,19 @@ rpv-resample = { path = "../rpv-resample
+ rpv-tta = { path = "../rpv-tta" }
+ rpv-wavpack = { path = "../rpv-wavpack" }
+ rpv-ape = { path = "../rpv-ape" }
+-rpv-dsd = { path = "../rpv-dsd" }
+-rpv-wma = { path = "../rpv-wma" }
+-rpv-amr = { path = "../rpv-amr" }
++rpv-dsd = { path = "../rpv-dsd", optional = true }
++rpv-wma = { path = "../rpv-wma", optional = true }
++rpv-amr = { path = "../rpv-amr", optional = true }
+ rpv-speex = { path = "../rpv-speex" }
+ rpv-alac = { path = "../rpv-alac" }
+-rpv-dts = { path = "../rpv-dts" }
+-rpv-truehd = { path = "../rpv-truehd" }
++rpv-dts = { path = "../rpv-dts", optional = true }
++rpv-truehd = { path = "../rpv-truehd", optional = true }
+ 
+ rpv-text = { path = "../rpv-text" }
+ rpv-ass = { path = "../rpv-ass" }
+ rpv-assrender = { path = "../rpv-assrender" }
+ rpv-pgs = { path = "../rpv-pgs" }
++rpv-probe = { path = "../rpv-probe" }
+ rpv-vobsub = { path = "../rpv-vobsub" }
+ rpv-dvbsub = { path = "../rpv-dvbsub" }
+ rpv-webvtt = { path = "../rpv-webvtt" }
+diff '--color=auto' -urp rpv-1.0.0.orig/crates/rpv-probe/Cargo.toml rpv-1.0.0/crates/rpv-probe/Cargo.toml
+--- rpv-1.0.0.orig/crates/rpv-probe/Cargo.toml	2026-12-27 04:26:44.000000000 -0800
++++ rpv-1.0.0/crates/rpv-probe/Cargo.toml	2026-12-27 21:01:02.061546366 -0800
+@@ -6,10 +6,19 @@ publish.workspace = true
+ [dependencies]
+ rpv-core = { path = "../rpv-core" }
+ rpv-image = { path = "../rpv-image" }
+-rpv-h264 = { path = "../rpv-h264" }
+-rpv-hevc = { path = "../rpv-hevc" }
+-rpv-ac3 = { path = "../rpv-ac3" }
++rpv-h264 = { path = "../rpv-h264", optional = true }
++rpv-hevc = { path = "../rpv-hevc", optional = true }
++rpv-ac3 = { path = "../rpv-ac3", optional = true }
+ rpv-av1 = { path = "../rpv-av1" }
+ rpv-vp9 = { path = "../rpv-vp9" }
+ rpv-mkv = { path = "../rpv-mkv" }
+ rpv-mp4 = { path = "../rpv-mp4" }
++
++[features]
++default = []
++aac = []
++ac3 = ["dep:rpv-ac3"]
++dts = []
++h264 = ["dep:rpv-h264"]
++hevc = ["dep:rpv-hevc"]
++mpeg2 = []
+diff '--color=auto' -urp rpv-1.0.0.orig/crates/rpv-ts/Cargo.toml rpv-1.0.0/crates/rpv-ts/Cargo.toml
+--- rpv-1.0.0.orig/crates/rpv-ts/Cargo.toml	2026-12-27 04:26:44.000000000 -0800
++++ rpv-1.0.0/crates/rpv-ts/Cargo.toml	2026-12-27 21:01:02.061738891 -0800
+@@ -6,6 +6,11 @@ publish.workspace = true
+ [dependencies]
+ rpv-core = { path = "../rpv-core" }
+ rpv-probe = { path = "../rpv-probe" }
+-rpv-ac3 = { path = "../rpv-ac3" }
++rpv-ac3 = { path = "../rpv-ac3", optional = true }
+ [dev-dependencies]
+ rpv-bridge = { path = "../rpv-bridge" }
++
++[features]
++default = []
++ac3 = ["rpv-ac3", "rpv-probe/ac3"]
++dts = []
+diff '--color=auto' -urp rpv-1.0.0.orig/crates/rpv-vkvideo/Cargo.toml rpv-1.0.0/crates/rpv-vkvideo/Cargo.toml
+--- rpv-1.0.0.orig/crates/rpv-vkvideo/Cargo.toml	2026-12-27 04:26:44.000000000 -0800
++++ rpv-1.0.0/crates/rpv-vkvideo/Cargo.toml	2026-12-27 21:01:02.061922959 -0800
+@@ -7,6 +7,9 @@ publish.workspace = true
+ [features]
+ # Validation binaries that compare against the FFmpeg bridge; off by default so the library does not link libav.
+ tools = ["dep:rpv-bridge", "dep:rpv-ts"]
++default = []
++h264 = ["dep:rpv-h264"]
++hevc = ["dep:rpv-hevc"]
+ 
+ [dependencies]
+ rpv-image = { path = "../rpv-image" }
+@@ -14,12 +17,12 @@ rpv-image-vk = { path = "../rpv-image-vk
+ rpv-nn = { path = "../rpv-nn" }
+ ash.workspace = true
+ rpv-core = { path = "../rpv-core" }
+-rpv-h264 = { path = "../rpv-h264" }
++rpv-h264 = { path = "../rpv-h264", optional = true }
+ rpv-bridge = { path = "../rpv-bridge", optional = true }
+ rpv-ts = { path = "../rpv-ts", optional = true }
+ rpv-mkv = { path = "../rpv-mkv" }
+ rpv-mp4 = { path = "../rpv-mp4" }
+-rpv-hevc = { path = "../rpv-hevc" }
++rpv-hevc = { path = "../rpv-hevc", optional = true }
+ rpv-av1 = { path = "../rpv-av1" }
+ rpv-vp9 = { path = "../rpv-vp9" }
+ 

@@ -1,0 +1,11 @@
+[package]
+name = "rpv-amr"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+rpv-core = { path = "../rpv-core" }
+
+[dev-dependencies]
+rpv-mp4 = { path = "../rpv-mp4" }

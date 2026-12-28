@@ -1,0 +1,16 @@
+[package]
+name = "rpv-vp9sw"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+rpv-core = { path = "../rpv-core" }
+rpv-vp9 = { path = "../rpv-vp9" }
+ash.workspace = true
+
+[dev-dependencies]
+rpv-bridge = { path = "../rpv-bridge" }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+libc = "0.2"

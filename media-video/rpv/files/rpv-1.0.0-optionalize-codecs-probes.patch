@@ -1,0 +1,63 @@
+# This file is based on AI suggested edits.
+--- a/crates/rpv-probe/src/lib.rs.orig	2026-12-27 04:26:44.000000000 -0800
++++ b/crates/rpv-probe/src/lib.rs	2026-12-27 21:19:47.313490190 -0800
+@@ -61,11 +61,18 @@ pub struct Probe {
+ pub fn probe(codec: &Codec, data: &[u8]) -> Probe {
+     let data = &data[..data.len().min(DATA_LIMIT)];
+     match codec {
++        #[cfg(feature = "h264")]
+         Codec::H264 => video(h264_sps(data)),
++        #[cfg(feature = "hevc")]
+         Codec::Hevc => video(hevc_sps(data)),
+-        Codec::Mpeg1 | Codec::Mpeg2 => video(mpeg_video(data)),
++        Codec::Mpeg1 => video(mpeg_video(data)),
++        #[cfg(feature = "mpeg2")]
++        Codec::Mpeg2 => video(mpeg_video(data)),
++        #[cfg(feature = "aac")]
+         Codec::Aac => aac(data),
++        #[cfg(feature = "ac3")]
+         Codec::Ac3 | Codec::Eac3 => ac3(data),
++        #[cfg(feature = "dts")]
+         Codec::Dts => dts(data),
+         Codec::Mp2 | Codec::Mp3 => mpeg_audio(data),
+         Codec::Other(name) if name == "mp1" || name == "mp2" || name == "mp3" => mpeg_audio(data),
+@@ -114,6 +121,7 @@ fn find_start_code(data: &[u8]) -> Optio
+     data.windows(3).position(|window| window == [0, 0, 1])
+ }
+ 
++#[cfg(feature = "h264")]
+ fn h264_sps(data: &[u8]) -> Option<(u32, u32)> {
+     let mut size = None;
+     each_nal(data, |nal| {
+@@ -131,6 +139,7 @@ fn h264_sps(data: &[u8]) -> Option<(u32,
+     size
+ }
+ 
++#[cfg(feature = "hevc")]
+ fn hevc_sps(data: &[u8]) -> Option<(u32, u32)> {
+     let mut size = None;
+     each_nal(data, |nal| {
+@@ -180,6 +189,7 @@ fn channels_for_config(config: u32) -> O
+     })
+ }
+ 
++#[cfg(feature = "aac")]
+ fn aac(data: &[u8]) -> Probe {
+     if let Some(info) = adts(data).or_else(|| latm(data)) {
+         return Probe { info, codec: None };
+@@ -272,6 +282,7 @@ fn latm_config(data: &[u8]) -> Option<In
+     first
+ }
+ 
++#[cfg(feature = "ac3")]
+ fn ac3(data: &[u8]) -> Probe {
+     let Some(at) = data.windows(2).position(|window| window == [0x0b, 0x77]) else {
+         return Probe::default();
+@@ -296,6 +307,7 @@ const DTS_RATES: [u32; 16] = [
+ ];
+ const DTS_CHANNELS: [u16; 16] = [1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 6, 7, 8, 8];
+ 
++#[cfg(feature = "dts")]
+ fn dts(data: &[u8]) -> Probe {
+     let Some(header) = dts_core(data) else {
+         return Probe::default();
