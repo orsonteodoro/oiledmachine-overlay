@@ -1160,6 +1160,10 @@ CARGO_CRATE_LICENSES="
 	Unicode-3.0
 	Unicode-DFS-2016
 	ZLIB
+	|| (
+		MIT
+		Unlicense
+	)
 "
 # Apache-2.0, BSD, CC-BY-3.0, MIT - cargo_home/gentoo/crossbeam-channel-0.5.17/LICENSE-THIRD-PARTY
 # all-rights-reserved MIT - cargo_home/gentoo/deflate64-0.1.12/LICENSE
@@ -1168,6 +1172,7 @@ CARGO_CRATE_LICENSES="
 # bzip2 - cargo_home/gentoo/libbz2-rs-sys-0.2.6/LICENSE
 # BSD-1 - cargo_home/gentoo/fiat-crypto-0.3.0/LICENSE-BSD-1
 # BSD-2 - cargo_home/gentoo/rav1e-0.8.1/LICENSE
+# CC0-1.0, OFL-1.1, public-domain, || ( Apache-2.0 MIT ) ./filmcraft-c2f65871e998cca4700a74dbcf9348cab51fb06b/NOTICE
 # CDLA-Permissive-2.0 - cargo_home/gentoo/webpki-roots-1.0.12/LICENSE
 # custom - cargo_home/gentoo/wayland-protocols-plasma-0.3.12/plasma-wayland-protocols/LICENSES/MIT-CMU.txt
 # FTL - cargo_home/gentoo/freetype-sys-0.20.1/freetype2/docs/FTL.TXT
@@ -1177,6 +1182,7 @@ CARGO_CRATE_LICENSES="
 # MPL-2.0 - cargo_home/gentoo/cbindgen-0.29.4/LICENSE
 # public-domain - cargo_home/gentoo/tiff-0.11.3/tests/benches/README.md
 # Unicode-3.0 - cargo_home/gentoo/zerofrom-derive-0.1.8/LICENSE
+# || ( MIT Unlicense ) - cargo_home/gentoo/byteorder-1.5.1/COPYING
 # The distro's MIT license template does not have all rights reserved.
 FONT_LICENSES="
 	ISC
