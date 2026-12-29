@@ -1,0 +1,11 @@
+--- a/third_party/blink/renderer/platform/wtf/text/string_impl.cc.orig	2026-12-28 15:14:43.998390755 -0800
++++ b/third_party/blink/renderer/platform/wtf/text/string_impl.cc	2026-12-28 16:50:33.339028718 -0800
+@@ -66,7 +66,7 @@ namespace {
+     (U_ICU_VERSION_MAJOR_NUM == 78 && \
+      (U_ICU_VERSION_MINOR_NUM > 2 ||  \
+       (U_ICU_VERSION_MINOR_NUM == 2 && U_ICU_VERSION_PATCHLEVEL_NUM > 0)))
+-#error \
++#warning \
+     "ICU has been updated past 78.2.0. Check if ICU-23485 (_cmpFold " \
+     "surrogate rewind) is fixed; if so, remove the "                  \
+     "DeprecatedEqualIgnoringCase unpaired-surrogate workaround "      \

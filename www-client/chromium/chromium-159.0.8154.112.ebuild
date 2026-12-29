@@ -4993,6 +4993,7 @@ einfo "Removing SupportedLaneCount"
 		$(use system-clang || echo "${FILESDIR}/extra-patches/${PN}-159.0.8154.107-vendored-clang-paths.patch")
 		"${FILESDIR}/extra-patches/${PN}-159.0.8154.112-system-ffmpeg-compat.patch"
 		"${FILESDIR}/extra-patches/${PN}-159.0.8154.112-use-system-libcxx.patch"
+		"${FILESDIR}/extra-patches/${PN}-159.0.8154.112-icu-downgrade-check-to-warning.patch"
 	)
 }
 
