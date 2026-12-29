@@ -630,7 +630,7 @@ IUSE+="
 ${NON_FREE_CODECS[@]/#/-}
 ${PATENT_STATUS[@]}
 doc wayland X
-ebuild_revision_1
+ebuild_revision_2
 "
 REQUIRED_USE="
 	!patent_status_nonfree? (
@@ -742,7 +742,7 @@ src_configure() {
 	local x
 	for x in "${NON_FREE_CODECS[@]}" ; do
 		if use "${x}" ; then
-			extra_args+=(
+			myfeatures+=(
 				$(usev "${x}")
 			)
 		fi
