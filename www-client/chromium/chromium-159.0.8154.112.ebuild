@@ -2625,9 +2625,10 @@ is_debug_flags() {
 }
 
 pre_build_checks() {
+ewarn "32 GiB of RAM + swap is required."
 	# Check build requirements: bugs #471810, #541816, #914220
 	if use official ; then
-	# https://github.com/chromium/chromium/blob/159.0.8154.112/docs/linux/build_instructions.md#system-requirements
+	# https://github.com/chromium/chromium/blob/159.0.8154.112/docs/linux/build_instructions.md
 		CHECKREQS_DISK_BUILD="100G"
 		CHECKREQS_MEMORY="16G"
 	else
@@ -2664,6 +2665,29 @@ einfo
 	# This is a nice idea but doesn't help noobs.
 ewarn "Set CHECKREQS_DONOTHING=1 to bypass build requirements not met check"
 	check-reqs_pkg_setup
+
+	# AI generated section.
+	# Only enforce when LTO or CFI is enabled (adjust USE flags to match your ebuild)
+	if use lto || use cfi ; then
+		if [[ -r "/proc/meminfo" ]]; then
+	# MemTotal and SwapTotal are reported in KiB
+	# 32 GiB = 32 * 1024 * 1024 = 33554432 KiB
+			local mem_total swap_total total_kib
+			mem_total=$(awk '/^MemTotal:/ {print $2}' "/proc/meminfo")
+			swap_total=$(awk '/^SwapTotal:/ {print $2}' "/proc/meminfo")
+			total_kib=$(( ${mem_total:-0} + ${swap_total:-0} ))
+
+			if (( total_kib < 33554432 )); then
+				local total_gib=$(( total_kib / 1024 / 1024 ))
+ewarn "Building Chromium with LTO/CFI requires at least 32 GiB of total memory (RAM + swap)."
+ewarn "Detected approximately ${total_gib} GiB total (${mem_total} KiB RAM + ${swap_total} KiB swap)."
+				if [[ -z ${CHECKREQS_DONOTHING} ]]; then
+eerror "Insufficient total memory (RAM + swap) for LTO/CFI build. Add swap or set CHECKREQS_DONOTHING=1."
+					die
+				fi
+			fi
+		fi
+	fi
 }
 
 get_olast() {
@@ -7468,7 +7492,7 @@ einfo "Estimated security scores for Chromium built with libc++ versus libstdc++
 einfo
 einfo "| Configuration                                | Score      | Criticality          | Notes                                                                                                    |"
 einfo "|----------------------------------------------|------------|----------------------|----------------------------------------------------------------------------------------------------------|"
-einfo "| Chromium built with libc++ with Clang CFI    | 9 - 9.5    | Security-critical    | Typical for USE=official, +1 hr increase; mitigates OOBR (ID), OOBW (MC -> RCE/ACE), UB, IV, SO, HO, ROP |"
+einfo "| Chromium built with libc++ with Clang CFI    | 9 - 9.5    | Security-critical    | Typical for USE=official, +8 hr increase; mitigates OOBR (ID), OOBW (MC -> RCE/ACE), UB, IV, SO, HO, ROP |"
 einfo "| Chromium built with libc++ without Clang CFI | 6.5 - 7.5  | Balanced             | Typical for USE=-official; mitigates OOBR (ID), OOBW (MC -> RCE/ACE), UB, IV, SO, HO                     |"
 einfo "| Chromium built with libstdc++                | 2.0 - 5.0  | Performance-critical | Unsupported, unmitigated                                                                                 |"
 einfo
