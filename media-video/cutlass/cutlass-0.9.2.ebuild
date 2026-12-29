@@ -909,23 +909,24 @@ src_configure() {
 	rustflags-hardened_append						# For CET/Retpoline, int overflow mitigation
 	RUSTFLAGS+=" -Z allow-partial-mitigations=stack-protector"		# Make error non-fatal
 	export RUSTFLAGS
+
+	local myfeatures=()
+
+	local x
+	for x in "${NON_FREE_CODECS[@]}" ; do
+		if use "${x}" ; then
+			myfeatures+=(
+				$(usev "${x}")
+			)
+		fi
+	done
+
 	cargo_src_configure
 }
 
 src_compile() {
 	cd "${S}" || die
-	local extra_args=()
-
-	local x
-	for x in "${NON_FREE_CODECS[@]}" ; do
-		if use "${x}" ; then
-			extra_args+=(
-				"--features" "${x}"
-			)
-		fi
-	done
-
-	cargo_src_compile -p "cutlass" --features "public-release" "${extra_args[@]}"
+	cargo_src_compile -p "cutlass" --features "public-release"
 }
 
 src_install() {
