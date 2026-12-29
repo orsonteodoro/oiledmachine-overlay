@@ -7443,6 +7443,16 @@ einfo "Clang CFI:  N"
 		append_all $(test-flags-CXX "-fno-allow-store-data-races")
 	fi
 
+einfo
+einfo "Estimated security scores for ${PN} built with libc++ versus libstdc++."
+einfo
+einfo "| Configuration                             | Score      | Criticality          | Notes                                              |"
+einfo "|-------------------------------------------|------------|----------------------|----------------------------------------------------|"
+einfo "| ${PN} built with libc++ with Clang CFI    | 9 - 9.5    | Security-critical    | Typical for USE=official, Clang CFI needs LTO also |"
+einfo "| ${PN} built with libc++ without Clang CFI | 6.5 - 7.5  | Balanced             | Typical for USE=-official to speed up build times  |"
+einfo "| ${PN} built with libstdc++                | 2.0 - 5.0  | Performance-critical | Unsupported                                        |"
+einfo
+
 	#
 	# oiledmachine-overlay notes:
 	#
