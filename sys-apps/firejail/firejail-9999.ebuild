@@ -316,7 +316,7 @@ ${LLVM_COMPAT[@]/#/llvm_slot_}
 -apparmor +chroot clang contrib +dbusproxy +file-transfer +globalcfg
 landlock +network +private-home -selinux +suid
 test-profiles test-x11 +userns vanilla wrapper X xephyr xcsecurity xvfb
-ebuild_revision_154
+ebuild_revision_155
 "
 REQUIRED_USE+="
 	!test
@@ -1833,7 +1833,7 @@ cat <<EOF > "${ED}/usr/local/${folder}/${wrapper_name}" || die
 
 if [[ "\${EUID}" == "0" || "\${EUID}" == "250" ]] ; then
 	"${exe_path}" "\$@"
-elif [[ -n "\${DISPLAY}" ]] ; then
+elif [[ -n "\${DISPLAY}" && -z "${WAYLAND_DISPLAY}" ]] ; then
 	exec firejail ${all_args_x11[@]} "${exe_path}" ${exe_x11_args[@]} "\$@"
 else
 	exec firejail ${all_args_wayland[@]} "${exe_path}" ${exe_wayland_args[@]} "\$@"
@@ -1857,7 +1857,7 @@ fi
 
 if [[ "\${EUID}" == "0" || "\${EUID}" == "250" ]] ; then
 	"${exe_path}" "\$@"
-elif [[ -n "\${DISPLAY}" ]] ; then
+elif [[ -n "\${DISPLAY}" && -z "${WAYLAND_DISPLAY}" ]] ; then
 	xhost +si:localuser:\${USER}
 	exec firejail ${all_args_x11[@]} --env=XAUTHORITY="\${_XAUTHORITY}" "${exe_path}" ${exe_x11_args[@]} "\$@"
 else
