@@ -3759,9 +3759,9 @@ einfo "Start time:  "$(date)
 	copy_sources_method_0() {
 	# Without progress indicator
 		if [[ "${DOWNLOAD_FLAVOR}" == "tarball-lite" ]] ; then
-ewarn "This recursive copy will take ~35 minutes on HDD, ~10 minutes on SATA SSD, ~4 minutes on NVMe SSD." # Dec 2026
+ewarn "This recursive copy will take ~70 minutes on laptop HDD, ~35 minutes on desktop HDD, ~10 minutes on SATA SSD, ~4 minutes on NVMe SSD." # Dec 2026
 		elif [[ "${DOWNLOAD_FLAVOR}" =~ ("depot_tools"|"tarball-full") ]] ; then
-ewarn "This recursive copy will take ~106 minutes on HDD, ~20 minutes on SATA SSD, ~8 minutes on NVMe SSD." # Dec 2026, estimate
+ewarn "This recursive copy will take ~212 minutes on laptop HDD, ~106 minutes on desktop HDD, ~20 minutes on SATA SSD, ~8 minutes on NVMe SSD." # Dec 2026, estimate
 		fi
 		time cp -aT "${CHROMIUM_SOURCES_PREFIX}" "${S}" || die
 	}
@@ -3769,9 +3769,9 @@ ewarn "This recursive copy will take ~106 minutes on HDD, ~20 minutes on SATA SS
 	copy_sources_method_1() {
 	# With progress percent, transfer speed, ETA (Estimated Time of Arrival)
 		if [[ "${DOWNLOAD_FLAVOR}" == "tarball-lite" ]] ; then
-ewarn "This recursive copy will take ~23 minutes on HDD, ~4 minutes on SATA SSD, ~2 minutes on NVMe SSD." # Dec 2026
+ewarn "This recursive copy will take ~46 minutes on laptop HDD, ~23 minutes on desktop HDD, ~4 minutes on SATA SSD, ~2 minutes on NVMe SSD." # Dec 2026
 		elif [[ "${DOWNLOAD_FLAVOR}" =~ ("depot_tools"|"tarball-full") ]] ; then
-ewarn "This recursive copy will take ~70 minutes on HDD, ~8 minutes on SATA SSD, ~4 minutes on NVMe SSD." # Dec 2026
+ewarn "This recursive copy will take ~140 minutes on laptop HDD, ~70 minutes on desktop HDD, ~8 minutes on SATA SSD, ~4 minutes on NVMe SSD." # Dec 2026
 		fi
 		time rsync -a --info=progress2 --no-inc-recursive \
 			"${CHROMIUM_SOURCES_PREFIX}/" "${S}/" \
@@ -4780,9 +4780,9 @@ einfo "Adding sed patterns for system-zstd ..."
 	if [[ ${#patterns[@]} -gt 0 ]]; then
 ewarn "Attempting to replace #include \"vendored-path\" with #include <system-path> for system-* USE flags ..."
 		if [[ "${DOWNLOAD_FLAVOR}" == "tarball-lite" ]] ; then
-ewarn "This sed replace will take ~11 minutes on HDD, ~1 minutes on SATA SSD, ~0.38 minutes on NVMe SSD." # Dec 2026
+ewarn "This sed replace will take ~22 minutes on laptop HDD, ~11 minutes on desktop HDD, ~1 minutes on SATA SSD, ~0.38 minutes on NVMe SSD." # Dec 2026
 		elif [[ "${DOWNLOAD_FLAVOR}" =~ ("depot_tools"|"tarball-full") ]] ; then
-ewarn "This sed replace will take ~34 minutes on HDD, ~2 minutes on SATA SSD, ~0.75 minutes on NVMe SSD." # Dec 2026, estimate
+ewarn "This sed replace will take ~68 minutes on laptop HDD, ~34 minutes on desktop HDD, ~2 minutes on SATA SSD, ~0.75 minutes on NVMe SSD." # Dec 2026, estimate
 		fi
 einfo "Start time:  "$(date)
 		time find . -type f \( -name '*.cc' -o -name '*.h' -o -name '*.gn' -o -name '*.gni' \) \
@@ -7464,13 +7464,13 @@ einfo "Clang CFI:  N"
 	fi
 
 einfo
-einfo "Estimated security scores for ${PN} built with libc++ versus libstdc++."
+einfo "Estimated security scores for Chromium built with libc++ versus libstdc++."
 einfo
-einfo "| Configuration                             | Score      | Criticality          | Notes                                                                                    |"
-einfo "|-------------------------------------------|------------|----------------------|------------------------------------------------------------------------------------------|"
-einfo "| ${PN} built with libc++ with Clang CFI    | 9 - 9.5    | Security-critical    | Typical for USE=official, mitigates OOBR (ID), OOBW (MC -> RCE/ACE), UB, IV, SO, HO, ROP |"
-einfo "| ${PN} built with libc++ without Clang CFI | 6.5 - 7.5  | Balanced             | Typical for USE=-official, mitigates OOBR (ID), OOBW (MC -> RCE/ACE), UB, IV, SO, HO     |"
-einfo "| ${PN} built with libstdc++                | 2.0 - 5.0  | Performance-critical | Unsupported                                                                              |"
+einfo "| Configuration                                | Score      | Criticality          | Notes                                                                                                    |"
+einfo "|----------------------------------------------|------------|----------------------|----------------------------------------------------------------------------------------------------------|"
+einfo "| Chromium built with libc++ with Clang CFI    | 9 - 9.5    | Security-critical    | Typical for USE=official, +1 hr increase; mitigates OOBR (ID), OOBW (MC -> RCE/ACE), UB, IV, SO, HO, ROP |"
+einfo "| Chromium built with libc++ without Clang CFI | 6.5 - 7.5  | Balanced             | Typical for USE=-official; mitigates OOBR (ID), OOBW (MC -> RCE/ACE), UB, IV, SO, HO                     |"
+einfo "| Chromium built with libstdc++                | 2.0 - 5.0  | Performance-critical | Unsupported, unmitigated                                                                                 |"
 einfo
 
 	#
