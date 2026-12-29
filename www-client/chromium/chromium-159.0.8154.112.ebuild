@@ -2625,7 +2625,6 @@ is_debug_flags() {
 }
 
 pre_build_checks() {
-ewarn "32 GiB of RAM + swap is required."
 	# Check build requirements: bugs #471810, #541816, #914220
 	if use official ; then
 	# https://github.com/chromium/chromium/blob/159.0.8154.112/docs/linux/build_instructions.md
