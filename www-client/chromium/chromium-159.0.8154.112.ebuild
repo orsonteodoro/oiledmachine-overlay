@@ -1212,53 +1212,53 @@ PGO_LLVM_SUPPORTED_VERSIONS=(
 # More sensitive to ABI breakage
 HAS_GLIBCXX=(
 	# Package				# Security-critical criticality		CFLAGS_HARDENED_USE_CASES	# Notes
-	"-system-abseil-cpp"			# S1					untrusted-data			# Missing package
-	"-system-double-conversion"		# S2					sensitive-data
-	"-system-flatbuffers"			# S1					untrusted-data
-	"-system-highway"			# S2					sensitive-data
-	"-system-icu"				# S1					untrusted-data
-	"-system-jsoncpp"			# S1					untrusted-data
-	"-system-libyuv"			# S1					untrusted-data
-	"-system-openh264"			# S0					security-critical		# TODO dedupe/simplify *DEPENDs
-	"-system-re2"				# S1					untrusted-data
-	"-system-simdutf"			# S2					sensitive-data
-	"-system-snappy"			# S2					sensitive-data
-	"-system-woff2"				# S0					security-critical
-	"-system-spirv-tools"			# S1					untrusted-data
-	"-system-vulkan-memory-allocator"	# S1/S2					untrusted-data, sensitive-data	# TODO verify GLIBCXX
+	"-system-abseil-cpp"			# S1					untrusted-data			# 92.5% C++
+	"-system-double-conversion"		# S2					sensitive-data			# 100% C++
+	"-system-flatbuffers"			# S1					untrusted-data			# 38.8% C++
+	"-system-highway"			# S2					sensitive-data			# 97.4% C++
+	"-system-icu"				# S1					untrusted-data			# 43.9% C++
+	"-system-jsoncpp"			# S1					untrusted-data			# 81.1% C++
+	"-system-libyuv"			# S1					untrusted-data			# 97.5% C++
+	"-system-openh264"			# S0					security-critical		# 60.4% C++, TODO dedupe/simplify *DEPENDs
+	"-system-re2"				# S1					untrusted-data			# 90.7% C++
+	"-system-simdutf"			# S2					sensitive-data			# 70.3% C++
+	"-system-snappy"			# S2					sensitive-data			# 88.4% C++
+	"-system-woff2"				# S0					security-critical		# 93.6% C++
+	"-system-spirv-headers"			# S3					sensitive-data			# 28.4% C++, header only package
+	"-system-spirv-tools"			# S1					untrusted-data			# 94.5% C++
+	"-system-vulkan-memory-allocator"	# S1/S2					untrusted-data, sensitive-data	# 38.8% C++, TODO verify GLIBCXX
 )
 
 # Does not have GLIBCXX symbol indicating C lang
 # Less sensitive to ABI breakage
 HAS_NO_GLIBCXX=(
-	# Package				# Security-critical criticality		CFLAGS_HARDENED_USE_CASES	# Notes
-	"-system-brotli"			# S0					security-critical
-	"-system-crc32c"			# S2					sensitive-data
-	"-system-dav1d"				# S0					security-critical
-	"-system-ffmpeg"			# S0					security-critical		# TODO dedupe/simplify *DEPENDs
-	"-system-flac"				# S0					security-critical
-	"-system-fontconfig"			# S1					untrusted-data
-	"-system-freetype"			# S0					security-critical
-	"-system-harfbuzz"			# S0					security-critical
-	"-system-lcms"				# S0/S1					security-critical, untrusted-data
-	"-system-libaom"			# S0					security-critical
-	"-system-libjpeg-turbo"			# S0					security-critical
-	"-system-libopenjpeg"			# S0					security-critical
-	"-system-libpng"			# S0					security-critical
-	"-system-libtiff"			# S0					security-critical
-	"-system-libusb"			# S0					security-critical
-	"-system-libvpx"			# S0					security-critical
-	"-system-libwebp"			# S0					security-critical
-	"-system-libxml"			# S1					untrusted-data
+	# Package				# Security-critical criticality		CFLAGS_HARDENED_USE_CASES		# Notes
+	"-system-brotli"			# S0					security-critical			# 0% C++
+	"-system-crc32c"			# S2					sensitive-data				# 74.1% C++
+	"-system-dav1d"				# S0					security-critical			# 0% C++
+	"-system-ffmpeg"			# S0					security-critical			# 0.3% C++, TODO dedupe/simplify *DEPENDs
+	"-system-flac"				# S0					security-critical			# 13% C++
+	"-system-fontconfig"			# S1					untrusted-data				# 1.5% C++
+	"-system-freetype"			# S0					security-critical			# 0% C++
+	"-system-harfbuzz"			# S0					security-critical			# 73.2% C++
+	"-system-lcms"				# S0/S1					security-critical, untrusted-data	# 3.3% C++
+	"-system-libaom"			# S0					security-critical			# 10% C++
+	"-system-libjpeg-turbo"			# S0					security-critical			# 0% C++
+	"-system-libopenjpeg"			# S0					security-critical			# 9.3% C++
+	"-system-libpng"			# S0					security-critical			# 0% C++
+	"-system-libtiff"			# S0					security-critical			# 43.8% C++
+	"-system-libusb"			# S0					security-critical			# 4.3% C++
+	"-system-libvpx"			# S0					security-critical			# 12.3% C++
+	"-system-libwebp"			# S0					security-critical			# 18.5% C++
+	"-system-libxml"			# S1					untrusted-data				# 3.9% C++
 	"-system-libxnvctrl"			# S3/S4					sensitive-data
-	"-system-libxslt"			# S1					untrusted-data
-	"-system-minigbm"			# S0/S1					security-critical, untrusted-data
-	"-system-opus"				# S0					security-critical		# TODO dedupe/simplify *DEPENDs
-	"-system-protobuf"			# S0/S1					security-critical, untrusted-data
-	"-system-spirv-headers"			# S3					sensitive-data
-	"-system-sqlite"			# S0/S1					security-critical, untrusted-data
-	"-system-zlib"				# S0					security-critical
-	"-system-zstd"				# S0					security-critical
+	"-system-libxslt"			# S1					untrusted-data				# 0% C++
+	"-system-minigbm"			# S0/S1					security-critical, untrusted-data	# 25.6% C++
+	"-system-opus"				# S0					security-critical			# 0% C++, TODO dedupe/simplify *DEPENDs
+	"-system-protobuf"			# S0/S1					security-critical, untrusted-data	# 37.1% C++
+	"-system-sqlite"			# S0/S1					security-critical, untrusted-data	# 0% C++
+	"-system-zlib"				# S0					security-critical			# 2% C++
+	"-system-zstd"				# S0					security-critical			# 11.6% C++
 )
 
 SYSTEM_IUSE=(
@@ -3662,8 +3662,13 @@ einfo "C++ Standard Library used as the systemwide default:   libc++ (system)"
 ewarn "C++ Standard Library used as the systemwide default:   libstdc++ (system)"
 	fi
 
-	# Chromium is always built as libc++ to avoid adding libstdc++ compatibility patches.
-	# The project to maintain Chromium libstdc++ (stha09/chromium-patches) is abandoned.
+	#
+	# Chromium is always built as libc++ to avoid adding libstdc++
+	# compatibility patches.  The project to maintain Chromium libstdc++
+	# (stha09/chromium-patches) was abandoned.
+	#
+	# The check is typically done in build scripts configure time, but
+	# preform the check early to avoid time penalty.
 	if _is_system_libstdcxx ; then
 		if use system-abseil-cpp ; then
 eerror "${PN^} is always built with libc++."
@@ -3671,11 +3676,25 @@ eerror "You cannot mix the systemwide libstdc++ with libc++ used to build ${CATE
 eerror "The system-abseil-cpp USE flag must be disabled for ${CATEGORY}/${PN}."
 			die
 		fi
+		if use system-icu ; then
+	# Avoid linker type of error:
+	# mold: warning: undefined symbol: icu::UnicodeString::doAppend(std::__Cr::basic_string_view<char16_t, std::__Cr::char_traits<char16_t> >)
+eerror "${PN^} is always built with libc++."
+eerror "You cannot mix the systemwide libstdc++ with libc++ used to build ${CATEGORY}/${PN}[system-icu]."
+eerror "The system-icu USE flag must be disabled for ${CATEGORY}/${PN}."
+		fi
 		if use system-re2 ; then
 eerror "${PN^} is always built with libc++."
 eerror "You cannot mix the systemwide libstdc++ with libc++ used to build ${CATEGORY}/${PN}[system-re2]."
 eerror "The system-re2 USE flag must be disabled for ${CATEGORY}/${PN}."
 			die
+		fi
+		if use system-simdutf ; then
+	# Avoid linker type of error:
+	# mold: warning: undefined symbol: simdutf::atomic_binary_to_base64(char const*, unsigned long, char*, simdutf::base64_options)
+eerror "${PN^} is always built with libc++."
+eerror "You cannot mix the systemwide libstdc++ with libc++ used to build ${CATEGORY}/${PN}[system-simdutf]."
+eerror "The system-simdutf USE flag must be disabled for ${CATEGORY}/${PN}."
 		fi
 	fi
 }
