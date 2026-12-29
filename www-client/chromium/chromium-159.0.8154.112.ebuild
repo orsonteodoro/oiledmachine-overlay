@@ -2667,7 +2667,7 @@ ewarn "Set CHECKREQS_DONOTHING=1 to bypass build requirements not met check"
 
 	# AI generated section.
 	# Only enforce when LTO or CFI is enabled (adjust USE flags to match your ebuild)
-	if use lto || use cfi ; then
+	if is-flagq '-flto*' || use cfi ; then
 		if [[ -r "/proc/meminfo" ]]; then
 	# MemTotal and SwapTotal are reported in KiB
 	# 32 GiB = 32 * 1024 * 1024 = 33554432 KiB
