@@ -1216,7 +1216,7 @@ HAS_GLIBCXX=(
 	"-system-woff2"				# S0					security-critical		# 93.6% C++
 	"-system-spirv-headers"			# S3					sensitive-data			# 28.4% C++, header only package
 	"-system-spirv-tools"			# S1					untrusted-data			# 94.5% C++
-	"-system-vulkan-memory-allocator"	# S1/S2					untrusted-data, sensitive-data	# 38.8% C++, TODO verify GLIBCXX
+	"-system-vulkan-memory-allocator"	# S1/S2					untrusted-data, sensitive-data	# 38.8% C++, header only package
 )
 
 # Does not have GLIBCXX symbol indicating C lang
