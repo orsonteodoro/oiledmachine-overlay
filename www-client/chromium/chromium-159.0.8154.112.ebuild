@@ -2649,6 +2649,7 @@ _get_total_disk_size() {
 }
 
 pre_build_checks() {
+	# Last updated:  159.0.8154.112 (Dec 29, 2026)
 	# 1.8 GiB - vendored toolchain
 	# 28 GiB - sources (tarball-full decompressed)
 	# Check build requirements: bugs #471810, #541816, #914220
