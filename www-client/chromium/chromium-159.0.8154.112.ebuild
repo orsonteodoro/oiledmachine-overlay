@@ -9384,7 +9384,7 @@ ewarn "Unbundling libs and lowering security"
 	if use bindist ; then
 		myconf_gn+=(
 	# Build ffmpeg as an external component (libffmpeg.so) that we can remove / substitute
-			"is_component_ffmpeg=false"
+			"is_component_ffmpeg=true"
 		)
 	fi
 
