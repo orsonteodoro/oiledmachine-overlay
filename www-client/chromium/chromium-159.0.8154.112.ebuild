@@ -239,7 +239,6 @@ ARCH_PATCHSET=${ARCH_PATCHSET:-1}
 COPIUM_PATCHSET=${COPIUM_PATCHSET:-1}
 DEBIAN_PATCHSET=${DEBIAN_PATCHSET:-1}
 GENTOO_PATCHSET=${GENTOO_PATCHSET:-1}
-MJ_PATCHSET=${MJ_PATCHSET:-1} # DEPRECATED.  Used as the Gentoo patchset at M152 and earlier.
 OILEDMACHINE_OVERLAY_PATCHSET=${OILEDMACHINE_OVERLAY_PATCHSET:-1}
 OPENPOWER_PATCHSET=${OPENPOWER_PATCHSET:-0}
 EXTERNAL_V8=${EXTERNAL_V8:-0} # For faster updates but not really compatible
@@ -326,8 +325,6 @@ FEDORA_PATCHSET_BRANCH="rawhide"							# Use only the version with similar versi
 FEDORA_PATCHSET_VER="159.0.8154.107"
 FEDORA_PATCHSET_COMMIT="efb43388a0a24f614b1d35243c1e9f2888fdc5eb"
 GCC_PV="10.2.1" # Minimum
-MJ_PATCHSET_VER="151"
-MJ_PATCHSET_REV="3"
 OPENPOWER_PATCHES_COMMIT="fccedec8b13e2b874cda5746097065dac26286a2" # Same as latest for the chromium-156 branch
 UNGOOGLED_CHROMIUM_VER="159.0.8154.112-1"
 
@@ -1405,28 +1402,6 @@ else
 fi
 
 
-#
-# DEPRECATED, move some patches to files folder.
-#
-# For V8 CFI fix, module-sysroot, cross-compile, LLVM < 23, ppc64le, Rust, toolchain,
-# mold support, cross compile, unbundling (system-zlib, system-icu, system-go,
-# system-node)
-#
-# oiledmachine-overlay plans:  We delete/dedupe most of patches except for
-# multislot and G23 system deps compatibility then move patches to files dir,
-# but rely on Arch/Debian patchsets as fallback for Linux compatibility and
-# build fixes.
-#
-if [[ "${MJ_PATCHSET}" == "1" ]] ; then
-	MJ_PATCHSET_URI="
-https://gitlab.com/Matt.Jolly/chromium-patches/-/archive/${MJ_PATCHSET_VER}-${MJ_PATCHSET_REV}/chromium-patches-${MJ_PATCHSET_VER}-${MJ_PATCHSET_REV}.tar.gz
-	-> chromium-matt-jolly-patches-${MJ_PATCHSET_VER}-${MJ_PATCHSET_REV}.tar.gz
-	"
-else
-	MJ_PATCHSET_URI="
-	"
-fi
-
 if [[ "${OPENPOWER_PATCHSET}" == "1" ]] ; then
 	OPENPOWER_PATCHSET_URI="
 https://gitlab.raptorengineering.com/raptor-engineering-public/chromium/openpower-patches/-/archive/${OPENPOWER_PATCHES_COMMIT}/openpower-patches-${OPENPOWER_PATCHES_COMMIT}.tar.gz
@@ -1451,7 +1426,6 @@ SRC_URI+="
 	${ARCH_PATCHSET_URI}
 	${COPIUM_PATCHSET_URI}
 	${DEBIAN_PATCHSET_URI}
-	${MJ_PATCHSET_URI}
 	${OPENPOWER_PATCHSET_URI}
 	${V8_URI}
 	test? (
@@ -3559,24 +3533,6 @@ ewarn
 	fi
 	strip-unsupported-flags
 
-	if [[ "${MJ_PATCHSET}" == "1" ]] && ver_test "${PV%%.*}" "-ne" "${MJ_PATCHSET_VER}" ; then # This line is always false, deadcode
-		if tc-is-gcc ; then
-eerror
-eerror "GCC is disallowed.  Still waiting for the GCC patchset."
-eerror
-eerror "Switch to clang, or use the older ebuild if GCC is preferred at the"
-eerror "cost of security."
-eerror
-eerror "Using GCC will be allowed for this build when the minor version is"
-eerror "is exactly equal (==) as expected."
-eerror
-eerror "Current minor version:   ${PV##*.}"
-eerror "Expected minor version:  == ${MJ_PATCHSET_VER}"
-eerror
-			die
-		fi
-	fi
-
 	if [[ "${MAINTENANCE_MODE}" == "1" ]] ; then
 		if [[ -z "${MY_OVERLAY_DIR}" ]] ; then
 # For updating license file
@@ -3775,9 +3731,6 @@ src_unpack() {
 	if [[ "${DEBIAN_PATCHSET}" == "1" ]] ; then
 		unpack "chromium-debian-patchset-${DEBIAN_PATCHSET_VER}-${DEBIAN_PATCHSET_REV}${DEBIAN_PATCHSET_TAG}.tar.gz"
 	fi
-	if [[ "${MJ_PATCHSET}" == "1" ]] ; then # G23 patchset
-		unpack "chromium-matt-jolly-patches-${MJ_PATCHSET_VER}-${MJ_PATCHSET_REV}.tar.gz"
-	fi
 	if [[ "${OPENPOWER_PATCHSET}" == "1" ]] ; then
 		unpack "chromium-openpower-patches-${OPENPOWER_PATCHES_COMMIT:0:7}.tar.gz"
 	fi
@@ -3922,8 +3875,10 @@ is_generating_credits() {
 	fi
 }
 
-# sed patches
+# sed based patches
 apply_gentoo_patchset_1() {
+	[[ "${GENTOO_PATCHSET}" == "1" ]] || return
+
 	# So many fontconfig magic numbers to cover
 	# TODO: once upstream roll to 2.18.2+ set that as our minimum and remove this logic.
 	# <=2.17.1 -> 9
@@ -3947,6 +3902,7 @@ apply_gentoo_patchset_1() {
 		die "Failed to set fontconfig cache magic in generate_fontconfig_caches.cc"
 }
 
+# sed based patch
 change_rustfmt_suffix() {
 	use system-rust || return
 	[[ -z "${RUST_SLOT}" ]] && die "QA:  RUST_SLOT is not initalized."
@@ -3964,10 +3920,12 @@ change_rustfmt_suffix() {
 		|| die "Failed to update rustfmt path"
 }
 
-# sed/awk patches
-apply_gentoo_patchset_2() {
-	remove_compiler_builtins
-	change_rustfmt_suffix
+# sed/AWK based patches
+apply_gentoo_patchset_3() {
+	[[ "${GENTOO_PATCHSET}" == "1" ]] || return
+
+	remove_compiler_builtins	# AWK based patch
+	change_rustfmt_suffix		# Sed based patch
 }
 
 apply_alpine_patchset() {
@@ -4394,57 +4352,21 @@ einfo "Applying the Fedora patchset ..."
 	)
 }
 
-# TODO:  Dedupe the patch overlap and remove this function while keeping necessary G23 distro mods.
-# We can _drop most of the unique patches_ and keep only the necessary to build.
+# Deprecated.  Only the minset required for this distro build.
 # Dropping these patches will reduce the maintenance cost big time.
 # The goal is to offload patching to other patchsets to reduce maintenance cost.
-apply_mj_patchset() {
-	[[ "${MJ_PATCHSET}" == "1" ]] || return
-einfo "Applying the MJ patchset (Gentoo patchset) ..."
+apply_gentoo_patchset_2() {
+	[[ "${GENTOO_PATCHSET}" == "1" ]] || return
+einfo "Applying the Gentoo patchset ..."
 
-	# Generated from:  find /var/tmp/portage/www-client/chromium-159.0.8154.112/work/chromium-patches-151-3/ -name "*.patch" | sort -V
-	local base_path="${WORKDIR}/chromium-patches-${MJ_PATCHSET_VER}-${MJ_PATCHSET_REV}"
 	PATCHES+=(
-$(use system-zlib && echo "${base_path}/common/cr109-system-zlib.patch")							# Unique patch
-#$(use system-icu && echo "${base_path}/common/cr131-unbundle-icu-target.patch")						# Unique patch, avoid declaring twice
-#"${base_path}/common/cr138-nodejs-version-check.patch"										# Using Arch chromium-138-nodejs-version-check.patch instead
-#"${base_path}/common/cr144-glibc-2.43.patch"											# Using Arch chromium-145-fix-SYS_SECCOMP.patch instead
-#"${base_path}/common/cr145-oauth2-client-switches.patch"									# Using Arch use-oauth2-client-switches-as-default.patch instead
-#$((in_iuse ungoogled-chromium && use ungoogled-chromium) || echo "${base_path}/common/cr145-revert-to-rollup-wasm.patch")	# Using Debian rollup.patch instead
-"${base_path}/common/cr148-v8-fix-cfi-sanitizer-set-death-callback.patch"							# Unique patch
-#"${base_path}/common/cr149-channel-aware-build.patch"										# Unique patch, dropping patch
-#"${base_path}/common/cr151-metric-histogram-non-git.patch"									# Unique patch, dropping patch, already applied upstream, a compatibility check for older gn build
-"${base_path}/common/cross-compile.patch"											# Unique patch
+		"${FILESDIR}/mj-patchset/cr148-v8-fix-cfi-sanitizer-set-death-callback.patch"
+		"${FILESDIR}/mj-patchset/cross-compile.patch"
+		"${FILESDIR}/mj-patchset/cr146-empty-parsed_rustc_args.patch"
+		$(use system-clang && echo "${FILESDIR}/${PN}-157.0.8103.78-bindgen-libclang-paths.patch")
+		$(use system-clang && echo "${FILESDIR}/${PN}-157.0.8103.78-fix-rust-2-oxidize-harder.patch")
+		"${FILESDIR}/mj-patchset/${PN}-151.0.7922.108-dawn-system-go.patch"
 	)
-
-	if use system-clang ; then
-		if use ppc64 && [[ "${CHOST}" =~ "powerpc64le" ]] ; then
-			PATCHES+=(
-#"${base_path}/ppc64le/cr151-ppc64-libpng.patch"										# Unique patch, skipped, already disabled optimization
-#"${base_path}/ppc64le/libpng-pdfium-compile-98.patch"										# Unique patch, skipped, already disabled optimization
-#"${base_path}/ppc64le/rust-clanglib.patch"											# Using Debian rust-clanglib.patch instead
-			)
-		fi
-
-		PATCHES+=(
-"${base_path}/toolchain/cr146-empty-parsed_rustc_args.patch"									# Unique patch
-#"${base_path}/toolchain/cr149-bindgen-libclang-paths.patch"									# Unique patch.  Updated in chromium-158.0.8127.36-bindgen-libclang-paths.patch
-#"${base_path}/toolchain/cr149-fix-rust.patch"											# Using copium cr149-rust-toolchain-var.patch instead
-#"${base_path}/toolchain/cr149-fix-rust-2-oxidize-harder.patch"									# Unique patch.  Updated in chromium-158.0.8127.36-fix-rust-2-oxidize-harder.patch
-#"${base_path}/toolchain/cr150-compiler.patch"											# Dropping patch, oiledmachine-overlay patch used instead
-"${FILESDIR}/extra-patches/${PN}-151.0.7922.108-dawn-system-go.patch"								# Unique patch, same as cr151-dawn-system-go.patch but with updated context
-#"${FILESDIR}/extra-patches/${PN}-151.0.7922.108-mold-unbundle.patch"								# Unique patch, same as cr151-mold-unbundle.patch; Dropped.  Used the one in oiledmachine-overlay.
-		)
-
-	# The Clang patches are disabled because the ebuild assumes the system
-	# compiler slot is the same as vendored compiler slot to reduce patching
-	# and avoid mispatches and the expensive unpack penalty.
-		PATCHES+=(
-#"${base_path}/llvm/lt-23/cr147-disable-fno-lifetime-dse.patch"									# Using Debian patch clang22.patch instead
-#"${base_path}/llvm/lt-23/cr149-ubsan-feature.patch"										# Using Debian patch ignore-for-ubsan.patch instead
-#"${base_path}/llvm/lt-23/cr151-fdiagnostics-show-inlining-chain.patch"								# Using Debian clang22.patch instead
-		)
-	fi
 }
 
 apply_openpower_patchset() {
@@ -5061,8 +4983,6 @@ einfo "Removing SupportedLaneCount"
 		|| die
 
 	PATCHES+=(
-		$(use system-clang && echo "${FILESDIR}/extra-patches/${PN}-157.0.8103.78-bindgen-libclang-paths.patch")
-		$(use system-clang && echo "${FILESDIR}/extra-patches/${PN}-157.0.8103.78-fix-rust-2-oxidize-harder.patch")
 		"${FILESDIR}/extra-patches/${PN}-158.0.8127.107-fix-unbundle.patch"
 		#"${FILESDIR}/extra-patches/${PN}-158.0.8127.107-simdutf-binary_to_base64.patch" # File removed
 		"${FILESDIR}/extra-patches/${PN}-159.0.8154.58-zstd-missing-headers.patch"
@@ -5625,8 +5545,8 @@ src_prepare() {
 	apply_arch_patchset
 	apply_debian_patchset
 	apply_gentoo_patchset_1
-	apply_mj_patchset # TODO:  Remove
 	apply_gentoo_patchset_2
+	apply_gentoo_patchset_3
 	apply_openpower_patchset
 	apply_fedora_patchset
 	# TODO:  If build breakage, get https://github.com/obentoo/bentoo/blob/master/www-client/chromium/files/chromium-155-devtools-tsc-binary-via-node.patch
