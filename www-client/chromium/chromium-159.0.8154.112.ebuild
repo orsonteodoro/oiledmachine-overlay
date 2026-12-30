@@ -6333,8 +6333,9 @@ ewarn "Disabling alloc token which decreases security, removing mitigation for t
 	fi
 
 	if use system-clang ; then
+		local libdir=$(get_libdir)
 		myconf_gn+=(
-			"llvm_libdir=\"$(get_libdir)\""
+			"llvm_libdir=\"${libdir}\""
 		)
 	fi
 
@@ -6472,7 +6473,8 @@ get_rust_base_path() {
 get_bindgen_libclang_path() {
 	[[ -z "${LLVM_SLOT}" ]] && die "QA:  LLVM_SLOT not initalized."
 	if use system-clang ; then
-		echo "${BROOT}/usr/lib/llvm/${LLVM_SLOT}/$(get_libdir)"
+		local libdir=$(get_libdir)
+		echo "${BROOT}/usr/lib/llvm/${LLVM_SLOT}/${libdir}"
 	else
 		echo "${BROOT}${CHROMIUM_TOOLCHAIN_PREFIX}/clang/lib/clang/${LLVM_VENDORED_SLOT}/lib"
 	fi
@@ -9885,14 +9887,16 @@ einfo "mksnapshot:  OFF (Optimizing for build speed)"
 
 	# Generate support files (desktop file, manpage, etc.)
 	# See: #684550 #706786 #968958
+	local libdir=$(get_libdir)
 	"${EPYTHON}" "${FILESDIR}/generate-support-files.py" \
-		--installdir "/usr/$(get_libdir)/chromium-browser" \
+		--installdir "/usr/${libdir}/chromium-browser" \
 			|| die "Failed to generate support files"
 }
 
 _src_install() {
+	local libdir=$(get_libdir)
 	local browser_suffix=$(get_browser_suffix)
-	local CHROMIUM_HOME="/usr/$(get_libdir)/chromium-browser${browser_suffix}"
+	local CHROMIUM_HOME="/usr/${libdir}/chromium-browser${browser_suffix}"
 	exeinto "${CHROMIUM_HOME}"
 	doexe "out/Release/chrome"
 
@@ -9990,7 +9994,7 @@ _src_install() {
 		local ffmpeg_suffix=$(usex ffmpeg-chromium ".${PV%%\.*}" "")
 		dosym \
 			"../chromium/libffmpeg.so${ffmpeg_suffix}" \
-			"/usr/$(get_libdir)/chromium-browser/libffmpeg.so"
+			"/usr/${libdir}/chromium-browser/libffmpeg.so"
 	fi
 
 	# oiledmachine-overlay notes - dropped section.  Bindist is static or vendored.
