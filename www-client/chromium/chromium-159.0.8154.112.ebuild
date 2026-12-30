@@ -2668,9 +2668,9 @@ pre_build_checks() {
 			workdir_gib="${sources_gib}"
 		else
 		# The sources and toolchain are disjoint and must be added.
-			sources_gib="28"
+			sources_gib="6.5"											# Estimated, TODO update
 			vendored_toolchain_gib="1.8"
-			workdir_gib=$(python -c "import math;print(math.ceil(${sources_gib} + ${vendored_toolchain_gib}))")	# ~30 GiB
+			workdir_gib=$(python -c "import math;print(math.ceil(${sources_gib} + ${vendored_toolchain_gib}))")
 		fi
 
 	# out/ size (LTO only) = 25 - 40 GiB
