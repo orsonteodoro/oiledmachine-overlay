@@ -1759,10 +1759,13 @@ fi
 #     "//third_party/re2",
 #     ^------------------
 #
+# Chromium never generates VulkanMemoryAllocator.so when unbundled, so forced disabled.
+#
 REQUIRED_USE+="
 	${PATENT_USE_FLAGS}
 	${PYTHON_REQUIRED_USE}
 	!system-rust
+	!system-vulkan-memory-allocator
 	!headless (
 		extensions
 		pdf
