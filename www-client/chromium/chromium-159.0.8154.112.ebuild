@@ -1765,7 +1765,6 @@ REQUIRED_USE+="
 	${PATENT_USE_FLAGS}
 	${PYTHON_REQUIRED_USE}
 	!system-rust
-	!system-vulkan-memory-allocator
 	!headless (
 		extensions
 		pdf
@@ -6118,6 +6117,9 @@ einfo "Unbundling third party internal libraries and packages ..."
 			|| die
 	fi
 
+	if use system-vulkan-memory-allocator ; then
+		eapply "${FILESDIR}/extra-patches/chromium-159.0.8154.112-fix-unbundle-vulkan-memory-allocator.patch"
+	fi
 	prepare_symlinks_post
 
 	if ! is_generating_credits ; then

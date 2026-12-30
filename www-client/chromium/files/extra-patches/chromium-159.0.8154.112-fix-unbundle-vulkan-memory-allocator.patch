@@ -1,0 +1,55 @@
+# AI generated suggested fix
+--- a/build/linux/unbundle/vulkan_memory_allocator.gn.orig	2026-12-29 16:58:16.830509034 -0800
++++ b/build/linux/unbundle/vulkan_memory_allocator.gn	2026-12-30 04:28:42.366415301 -0800
+@@ -1,7 +1,23 @@
+ config("vulkan_memory_allocator_config") {
+-  libs = [ "VulkanMemoryAllocator" ]
++  defines = [
++    "VMA_DYNAMIC_VULKAN_FUNCTIONS=0",
++    "VMA_STATIC_VULKAN_FUNCTIONS=0",
++  ]
++  include_dirs = [
++    # Use "/usr/include/vma" instead if find returned /usr/include/vma/vk_mem_alloc.h
++    "/usr/include",
++    "//third_party/vulkan-headers/src/include",
++  ]
+ }
+ 
+ source_set("vulkan_memory_allocator") {
++  # Replace "vma.cc" with the .cc file in third_party/vulkan_memory_allocator/
++  # (or create a 2-line vma.cc containing: #define VMA_IMPLEMENTATION \n #include <vk_mem_alloc.h>)
++  sources = [
++    "vma.cc",
++  ]
++  defines = [
++    "VMA_IMPLEMENTATION",
++  ]
+   public_configs = [ ":vulkan_memory_allocator_config" ]
+ }
+--- a/third_party/vulkan_memory_allocator/BUILD.gn.orig	2026-12-29 17:14:30.802268292 -0800
++++ b/third_party/vulkan_memory_allocator/BUILD.gn	2026-12-30 04:28:40.478447578 -0800
+@@ -1,7 +1,23 @@
+ config("vulkan_memory_allocator_config") {
+-  libs = [ "VulkanMemoryAllocator" ]
++  defines = [
++    "VMA_DYNAMIC_VULKAN_FUNCTIONS=0",
++    "VMA_STATIC_VULKAN_FUNCTIONS=0",
++  ]
++  include_dirs = [
++    # Use "/usr/include/vma" instead if find returned /usr/include/vma/vk_mem_alloc.h
++    "/usr/include",
++    "//third_party/vulkan-headers/src/include",
++  ]
+ }
+ 
+ source_set("vulkan_memory_allocator") {
++  # Replace "vma.cc" with the .cc file in third_party/vulkan_memory_allocator/
++  # (or create a 2-line vma.cc containing: #define VMA_IMPLEMENTATION \n #include <vk_mem_alloc.h>)
++  sources = [
++    "vma.cc",
++  ]
++  defines = [
++    "VMA_IMPLEMENTATION",
++  ]
+   public_configs = [ ":vulkan_memory_allocator_config" ]
+ }
