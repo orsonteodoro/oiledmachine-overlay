@@ -2631,10 +2631,10 @@ _check_total_memory() {
 
 		if (( actual_total_kib < ${expected_total_kib} )); then
 			local actual_total_gib=$(( actual_total_kib / 1024 / 1024 ))
-ewarn "Building Chromium with LTO/CFI requires at least 32 GiB of total memory (RAM + swap)."
+ewarn "${message}"
 ewarn "Detected approximately ${total_gib} GiB total (${mem_total} KiB RAM + ${swap_total} KiB swap)."
 			if [[ -z ${CHECKREQS_DONOTHING} ]]; then
-eerror "Insufficient total memory (RAM + swap) for LTO/CFI build."
+eerror "Insufficient total memory (RAM + swap)."
 eerror "Add swap or set CHECKREQS_DONOTHING=1."
 				die
 			fi
