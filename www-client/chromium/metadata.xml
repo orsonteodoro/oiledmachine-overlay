@@ -383,7 +383,7 @@ www-client/chromium -abi_x86_64 -abi_x86_32 -abi_x86_x32 -abi_mips_n64 -abi_ppc_
   |--------------------|---------------|--------------|----------|----------------------------------------------------------------|
   | Chrome             | Y             | Y            | Y        | Y (Password breach check [3])                                  |
   | Chromium           | N             | Optional     | Y        | Y                                                              |
-  | ungoogled-chromium | N             | N            | N        | N                                                              |
+  | ungoogled-chromium | N             | N [4]        | N [4]    | N                                                              |
   | Cromite            | N             | N            | N        | N                                                              |
   | Tor Browser        | N             | N            | N        | N                                                              |
 
@@ -399,6 +399,7 @@ www-client/chromium -abi_x86_64 -abi_x86_32 -abi_x86_x32 -abi_mips_n64 -abi_ppc_
     [1] https://github.com/chromium/chromium/tree/master/tools/perf/benchmarks
     [2] https://chromium.googlesource.com/catapult/+/HEAD/telemetry/README.md
     [3] https://security.googleblog.com/2019/12/better-password-protections-in-chrome.html
+    [4] Safe Browsing is removed for AI/ML based protection
 
 
   Proposals for next ebuild change(s):

@@ -5121,6 +5121,7 @@ _apply_ungoogled_chromium_patches() {
 apply_ungoogled_chromium_patchset() {
 	if in_iuse "ungoogled-chromium" && use ungoogled-chromium ; then
 einfo "Applying the ungoogled-chromium patchset ..."
+ewarn "Safe Browsing:  N"
 	else
 		return
 	fi
