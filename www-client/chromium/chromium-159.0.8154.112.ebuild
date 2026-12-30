@@ -28,8 +28,8 @@ EAPI=8
 #
 # | Provider name             | URI                                                                                       | Notes                                                                                       |
 # | --------------------------|-------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
-# | Arch Linux (rolling)      | https://gitlab.archlinux.org/archlinux/packaging/packages/chromium                        | Used for configure time or build time fixes                                                 |
 # | Alpine (rolling, Edge)    | https://github.com/alpinelinux/aports/tree/master/community/chromium                      | Used for musl support                                                                       |
+# | Arch Linux (rolling)      | https://gitlab.archlinux.org/archlinux/packaging/packages/chromium                        | Used for configure time or build time fixes                                                 |
 # | copium                    | https://codeberg.org/selfisekai/copium                                                    | Used for build time fixes in C/C++ sources and musl fixes                                   |
 # | Cromite                   | https://github.com/uazo/cromite                                                           | Used for improving privacy                                                                  |
 # | Debian (rolling, Sid)     | https://salsa.debian.org/chromium-team/chromium                                           | Used for system-libs support, LoongArch support                                             |
@@ -4433,6 +4433,9 @@ $(use system-zlib && echo "${base_path}/common/cr109-system-zlib.patch")							#
 #"${FILESDIR}/extra-patches/${PN}-151.0.7922.108-mold-unbundle.patch"								# Unique patch, same as cr151-mold-unbundle.patch; Dropped.  Used the one in oiledmachine-overlay.
 		)
 
+	# The Clang patches are disabled because the ebuild assumes the system
+	# compiler slot is the same as vendored compiler slot to reduce patching
+	# and avoid mispatches and the expensive unpack penalty.
 		PATCHES+=(
 #"${base_path}/llvm/lt-23/cr147-disable-fno-lifetime-dse.patch"									# Using Debian patch clang22.patch instead
 #"${base_path}/llvm/lt-23/cr149-ubsan-feature.patch"										# Using Debian patch ignore-for-ubsan.patch instead
