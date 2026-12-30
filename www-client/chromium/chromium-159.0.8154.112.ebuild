@@ -4363,8 +4363,8 @@ einfo "Applying the Gentoo patchset ..."
 		"${FILESDIR}/mj-patchset/cr148-v8-fix-cfi-sanitizer-set-death-callback.patch"
 		"${FILESDIR}/mj-patchset/cross-compile.patch"
 		"${FILESDIR}/mj-patchset/cr146-empty-parsed_rustc_args.patch"
-		$(use system-clang && echo "${FILESDIR}/mj-patchset/${PN}-157.0.8103.78-bindgen-libclang-paths.patch")
-		$(use system-clang && echo "${FILESDIR}/mj-patchset/${PN}-157.0.8103.78-fix-rust-2-oxidize-harder.patch")
+		$(use system-rust && echo "${FILESDIR}/mj-patchset/${PN}-157.0.8103.78-bindgen-libclang-paths.patch")
+		$(use system-rust && echo "${FILESDIR}/mj-patchset/${PN}-157.0.8103.78-fix-rust-2-oxidize-harder.patch")
 		"${FILESDIR}/mj-patchset/${PN}-151.0.7922.108-dawn-system-go.patch"
 	)
 }
