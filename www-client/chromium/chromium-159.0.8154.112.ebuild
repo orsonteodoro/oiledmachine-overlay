@@ -2564,9 +2564,9 @@ is_using_lld() {
 
 _system_toolchain_checks() {
 	if [[ "${MERGE_TYPE}" != "binary" ]]; then
-	# The pre_build_checks are all about compilation resources, no need to
+	# The _check_ram_and_storage_space are all about compilation resources, no need to
 	# run it for a binpkg.
-		pre_build_checks
+		_check_ram_and_storage_space
 
 		if tc-is-gcc && ! ver_test "$(gcc-version)" -ge "${GCC_PV}" ; then
 eerror "At least gcc ${GCC_PV} is required"
@@ -2618,7 +2618,7 @@ eerror "Add swap or set CHECKREQS_DONOTHING=1."
 	fi
 }
 
-_get_total_disk_size() {
+_get_total_storage_size() {
 	local workdir_gib="${1}"
 	local out_gib="${2}"
 	# It must be doubled for (ED_size + slack_size) + out_size
@@ -2627,7 +2627,7 @@ _get_total_disk_size() {
 	python -c "import math;print(math.ceil(${workdir_gib} + (2 * ${out_gib})))"
 }
 
-pre_build_checks() {
+_check_ram_and_storage_space() {
 	# Last updated:  159.0.8154.112 (Dec 29, 2026)
 	# 1.8 GiB - vendored toolchain
 	# 28 GiB - sources (tarball-full decompressed)
@@ -2666,7 +2666,7 @@ pre_build_checks() {
 	# Similar to minimal or fastest build time
 			out_gib=15												# 39 - 58 GiB total disk
 		fi
-		CHECKREQS_DISK_BUILD=$(_get_total_disk_size ${workdir_gib} ${out_gib})"G"
+		CHECKREQS_DISK_BUILD=$(_get_total_storage_size ${workdir_gib} ${out_gib})"G"
 		CHECKREQS_MEMORY="8G" # RAM not total memory
 
 		if is_debug_flags && (( ${out_gib} < 100 )) ; then
@@ -2674,7 +2674,7 @@ pre_build_checks() {
 	# out/ size (component) = 85 - 120 GiB
 	# out/ size (static) = 100 - 140 GiB
 			out_gib=100
-			CHECKREQS_DISK_BUILD=$(_get_total_disk_size ${workdir_gib} ${out_gib})"G"				# 209 - 228 GiB total disk
+			CHECKREQS_DISK_BUILD=$(_get_total_storage_size ${workdir_gib} ${out_gib})"G"				# 209 - 228 GiB total disk
 		fi
 	fi
 
@@ -2718,11 +2718,11 @@ usex_flag() {
 }
 
 pkg_pretend() {
-	pre_build_checks
+	_check_ram_and_storage_space
 	if [[ "${MERGE_TYPE}" != "binary" ]]; then
-	# The pre_build_checks are all about compilation resources, no need to
+	# The _check_ram_and_storage_space are all about compilation resources, no need to
 	# run it for a binpkg
-		pre_build_checks
+		_check_ram_and_storage_space
 	fi
 
 	if use headless ; then
@@ -3470,7 +3470,7 @@ einfo "Security announcement date:  ${MITIGATION_DATE}"
 einfo "Security fixes applied:  ${MITIGATION_URI}"
 	fi
 	vf_show
-	pre_build_checks
+	_check_ram_and_storage_space
 
 	if is-flagq '-Oshit' && ! use official ; then
 einfo "Detected -Oshit in cflags."
