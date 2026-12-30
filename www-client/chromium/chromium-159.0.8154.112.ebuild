@@ -3877,9 +3877,11 @@ is_generating_credits() {
 	fi
 }
 
-# sed based patches
+# test_fonts compatibility for system's Fontconfig
 apply_gentoo_patchset_1() {
 	[[ "${GENTOO_PATCHSET}" == "1" ]] || return
+
+	use system-fontconfig || return
 
 	# So many fontconfig magic numbers to cover
 	# TODO: once upstream roll to 2.18.2+ set that as our minimum and remove this logic.
@@ -3905,7 +3907,7 @@ apply_gentoo_patchset_1() {
 		|| die "Failed to set fontconfig cache magic in generate_fontconfig_caches.cc"
 }
 
-# sed based patch
+# For compatibility with system's rustfmt
 change_rustfmt_suffix() {
 	use system-rust || return
 	[[ -z "${RUST_SLOT}" ]] && die "QA:  RUST_SLOT is not initalized."
@@ -3923,12 +3925,10 @@ change_rustfmt_suffix() {
 		|| die "Failed to update rustfmt path"
 }
 
-# sed/AWK based patches
+# compiler/toolchain patches
 apply_gentoo_patchset_3() {
 	[[ "${GENTOO_PATCHSET}" == "1" ]] || return
-
-	remove_compiler_builtins	# AWK based patch
-	change_rustfmt_suffix		# Sed based patch
+	change_rustfmt_suffix
 }
 
 apply_alpine_patchset() {
@@ -4371,7 +4371,8 @@ einfo "Applying the Gentoo patchset ..."
 		"${FILESDIR}/mj-patchset/cr146-empty-parsed_rustc_args.patch"
 		$(use system-rust && echo "${FILESDIR}/mj-patchset/${PN}-157.0.8103.78-bindgen-libclang-paths.patch")
 		$(use system-rust && echo "${FILESDIR}/mj-patchset/${PN}-157.0.8103.78-fix-rust-2-oxidize-harder.patch")
-		$(use system-go && "${FILESDIR}/mj-patchset/${PN}-151.0.7922.108-dawn-system-go.patch")
+		$(use system-go && echo "${FILESDIR}/mj-patchset/${PN}-151.0.7922.108-dawn-system-go.patch")
+		$(use system-clang && "${FILESDIR}/extra-patches/${PN}-159.0.8154.112-drop-compiler-builtins-for-system-clang.patch")
 	)
 }
 
@@ -5327,61 +5328,6 @@ eerror
 
 }
 
-remove_compiler_builtins() {
-	use system-clang || return
-
-	# We can't use the bundled compiler builtins with the system toolchain
-	# We used to `grep` then `sed`, but it was indirect. Combining the two into a single
-	# `awk` command is more efficient and lets us document the logic more clearly.
-
-	local pattern='    configs += [ "//build/config/clang:compiler_builtins" ]'
-	local target='build/config/compiler/BUILD.gn'
-
-	local tmpfile
-	tmpfile=$(mktemp) || die "Failed to create temporary file."
-
-	if awk -v pat="${pattern}" '
-	BEGIN {
-		match_found = 0
-	}
-
-	# If the delete countdown is active, decrement it and skip to the next line.
-	d > 0 { d--; next }
-
-	# If the current line matches the pattern ...
-	$0 == pat {
-		match_found = 1   # ... set our flag to true.
-		d = 2             # Set delete counter for this line and the next two.
-		prev = ""         # Clear the buffered previous line so it is not printed.
-		next
-	}
-
-	# For any other line, print the buffered previous line.
-	NR > 1 { print prev }
-
-	# Buffer the current line to be printed on the next cycle.
-	{ prev = $0 }
-
-	END {
-		# Print the last line if it was not part of a deleted block.
-		if (d == 0) { print prev }
-
-		# If the pattern was never found, exit with a failure code.
-		if (match_found == 0) {
-		exit 1
-		}
-	}
-	' "${target}" > "${tmpfile}"; then
-		# AWK SUCCEEDED (exit code 0): The pattern was found and edited.
-		# This is to avoid gawk's `-i inplace` option which users complain about.
-		mv "${tmpfile}" "${target}"
-	else
-		# AWK FAILED (exit code 1): The pattern was not found.
-		rm -f "${tmpfile}"
-		die "Awk patch failed: Pattern not found in ${target}."
-	fi
-}
-
 _keeplibs_usex() {
 	local cond="${1}"
 	local left="${2}"
@@ -6043,9 +5989,6 @@ einfo "Unbundling third party internal libraries and packages ..."
 			|| die
 	fi
 
-	if use system-vulkan-memory-allocator ; then
-		eapply "${FILESDIR}/extra-patches/chromium-159.0.8154.112-fix-unbundle-vulkan-memory-allocator.patch"
-	fi
 	prepare_symlinks_post
 
 	if ! is_generating_credits ; then
@@ -6408,7 +6351,7 @@ ewarn "Disabling alloc token which decreases security, removing mitigation for t
 
 	if use system-go ; then
 		myconf_gn+=(
-			"tint_use_system_go=true"
+			"tint_use_system_go=true"		# A custom flag associated with the chromium-*-dawn-system-go.patch
 		)
 	fi
 
@@ -6452,7 +6395,7 @@ ewarn "Disabling alloc token which decreases security, removing mitigation for t
 	# build/config/clang/BUILD.gn
 	# build/config/clang/clang.gni
 	#
-		"use_clang_modules=false"		# M141 enables this for the linux platform by default.
+		"use_clang_modules=false"			# M141 enables this for the linux platform by default.
 		"clang_use_raw_ptr_plugin=false"
 		"enable_check_raw_ptr_fields=false"
 		"enable_check_raw_ref_fields=false"
@@ -8976,6 +8919,13 @@ EOF
 
 }
 
+_apply_replace_gn_files_fixes() {
+	_add_abseil_cpp_stubs
+	if use system-vulkan-memory-allocator ; then
+		eapply "${FILESDIR}/extra-patches/chromium-159.0.8154.112-fix-unbundle-vulkan-memory-allocator.patch"
+	fi
+}
+
 _configure_features() {
 	# Bug 491582.
 	export TMPDIR="${WORKDIR}/temp"
@@ -9185,7 +9135,8 @@ ewarn "Unbundling libs and lowering security"
 			"${gn_system_libraries[@]}" \
 			|| die "Failed to replace GN files for system libraries"
 	fi
-	_add_abseil_cpp_stubs
+
+	_apply_replace_gn_files_fixes
 
 	# TODO 131: The above call clobbers `enable_freetype = true` in the freetype gni file
 	# drop the last line, then append the freetype line and a new curly brace to end the block
