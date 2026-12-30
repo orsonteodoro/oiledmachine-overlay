@@ -2650,7 +2650,7 @@ _get_total_disk_size() {
 
 pre_build_checks() {
 	# 1.8 GiB - vendored toolchain
-	# 28 GiB - sources
+	# 28 GiB - sources (tarball-full decompressed)
 	# Check build requirements: bugs #471810, #541816, #914220
 	if use official ; then
 	# https://github.com/chromium/chromium/blob/159.0.8154.112/docs/linux/build_instructions.md
@@ -2663,11 +2663,11 @@ pre_build_checks() {
 		local out_gib
 
 		if [[ "${DOWNLOAD_FLAVOR}" =~ ("tarball-full"|"depot_tools") ]] ; then
-		# These flavors already have the toolchains in third_party.
+	# These flavors already have the toolchains in third_party.
 			sources_gib="28"
 			workdir_gib="${sources_gib}"
 		else
-		# The sources and toolchain are disjoint and must be added.
+	# The sources and toolchain are disjoint and must be added.
 			sources_gib="6.5"											# Estimated, TODO update
 			vendored_toolchain_gib="1.8"
 			workdir_gib=$(python -c "import math;print(math.ceil(${sources_gib} + ${vendored_toolchain_gib}))")
