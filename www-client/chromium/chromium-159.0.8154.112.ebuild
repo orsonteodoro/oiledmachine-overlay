@@ -2618,13 +2618,14 @@ eerror "Add swap or set CHECKREQS_DONOTHING=1."
 	fi
 }
 
-_get_total_storage_size() {
+_get_total_storage_space() {
 	local workdir_gib="${1}"
 	local out_gib="${2}"
 	# It must be doubled for (ED_size + slack_size) + out_size
 	# ED_size = 410 MiB exact or simply 1 GiB
 	# slack_size = patch_size + tempfiles_size.  The unpacked patchsets total is around 179 MiB.
-	# disk_total = WORKDIR_size + out_size + slack_size + ED_size
+	# WORKDIR_size = sources_size + out_size + slack_size
+	# disk_total = WORKDIR_size + ED_size
 	python -c "import math;print(math.ceil(${workdir_gib} + ${out_gib} + 1))"
 }
 
@@ -2642,18 +2643,16 @@ _check_ram_and_storage_space() {
 	else
 		local sources_gib
 		local vendored_toolchain_gib
-		local workdir_gib
 		local out_gib
 
 		if [[ "${DOWNLOAD_FLAVOR}" =~ ("tarball-full"|"depot_tools") ]] ; then
 	# These flavors already have the toolchains in third_party.
 			sources_gib="28"
-			workdir_gib="${sources_gib}"
 		else
 	# The sources and toolchain are disjoint and must be added.
 			sources_gib="6.5"											# Estimated, TODO update
 			vendored_toolchain_gib="1.8"
-			workdir_gib=$(python -c "import math;print(math.ceil(${sources_gib} + ${vendored_toolchain_gib}))")
+			sources_gib=$(python -c "import math;print(math.ceil(${sources_gib} + ${vendored_toolchain_gib}))")
 		fi
 
 	# out/ size (LTO only) = 25 - 40 GiB
@@ -2669,7 +2668,7 @@ _check_ram_and_storage_space() {
 	# Similar to minimal or fastest build time
 			out_gib=15												# 23 - 44 GiB total disk space
 		fi
-		CHECKREQS_DISK_BUILD=$(_get_total_storage_size ${workdir_gib} ${out_gib})"G"					# ${T} size, assuming 1 partition
+		CHECKREQS_DISK_BUILD=$(_get_total_storage_space ${sources_gib} ${out_gib})"G"					# ${T} size, assuming 1 partition
 		CHECKREQS_MEMORY="8G"												# RAM not total memory
 
 		if is_debug_flags && (( ${out_gib} < 100 )) ; then
@@ -2677,7 +2676,7 @@ _check_ram_and_storage_space() {
 	# out/ size (component) = 85 - 120 GiB
 	# out/ size (static) = 100 - 140 GiB
 			out_gib=100
-			CHECKREQS_DISK_BUILD=$(_get_total_storage_size ${workdir_gib} ${out_gib})"G"				# 108 - 129 GiB total disk space
+			CHECKREQS_DISK_BUILD=$(_get_total_storage_space ${sources_gib} ${out_gib})"G"				# 108 - 129 GiB total disk space
 		fi
 	fi
 
