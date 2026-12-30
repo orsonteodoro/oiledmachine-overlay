@@ -4360,7 +4360,7 @@ apply_gentoo_patchset_2() {
 einfo "Applying the Gentoo patchset ..."
 
 	PATCHES+=(
-		"${FILESDIR}/mj-patchset/cr148-v8-fix-cfi-sanitizer-set-death-callback.patch"
+		"${FILESDIR}/mj-patchset/cr148-v8-fix-cfi-sanitizer-set-death-callback.patch"					# Fix for USE=test, may drop since USE=test is not used in this overlay
 		"${FILESDIR}/mj-patchset/cross-compile.patch"
 		"${FILESDIR}/mj-patchset/cr146-empty-parsed_rustc_args.patch"
 		$(use system-rust && echo "${FILESDIR}/mj-patchset/${PN}-157.0.8103.78-bindgen-libclang-paths.patch")
