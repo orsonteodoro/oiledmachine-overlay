@@ -2626,7 +2626,7 @@ _get_total_storage_space() {
 	# slack_size = patch_size + tempfiles_size.  The unpacked patchsets total is around 179 MiB.
 	# WORKDIR_size = sources_size + out_size + slack_size
 	# disk_total = WORKDIR_size + ED_size
-	python -c "import math;print(math.ceil(${workdir_gib} + ${out_gib} + ${ed_gib}))"
+	python -c "import math;print(math.ceil(${sources_gib} + ${out_gib} + ${ed_gib}))"
 }
 
 _check_ram_and_storage_space() {
