@@ -2621,7 +2621,9 @@ eerror "Add swap or set CHECKREQS_DONOTHING=1."
 _get_total_disk_size() {
 	local workdir_gib="${1}"
 	local out_gib="${2}"
-	# Must be doubled for slack space + copy into ${ED}.
+	# It must be doubled for (ED_size + slack_size) + out_size
+	# slack_size = patch_size + tempfiles_size
+	# disk_total = WORKDIR_size + out_size + slack_size + ED_size
 	python -c "import math;print(math.ceil(${workdir_gib} + (2 * ${out_gib})))"
 }
 
@@ -2659,10 +2661,10 @@ pre_build_checks() {
 	# out/ size (PGO with 2 phase build) = 45 - 65 GiB
 		if is-flagq '-flto*' ; then
 	# Similar to official build
-			out_gib=25												# ~55 GiB total disk
+			out_gib=25												# 59 - 78 GiB total disk
 		else
-	# Similar to minimal or fastest build
-			out_gib=15												# ~45 GiB total disk
+	# Similar to minimal or fastest build time
+			out_gib=15												# 39 - 58 GiB total disk
 		fi
 		CHECKREQS_DISK_BUILD=$(_get_total_disk_size ${workdir_gib} ${out_gib})"G"
 		CHECKREQS_MEMORY="8G" # RAM not total memory
@@ -2672,7 +2674,7 @@ pre_build_checks() {
 	# out/ size (component) = 85 - 120 GiB
 	# out/ size (static) = 100 - 140 GiB
 			out_gib=100
-			CHECKREQS_DISK_BUILD=$(_get_total_disk_size ${workdir_gib} ${out_gib})"G"				# ~130 GiB total disk
+			CHECKREQS_DISK_BUILD=$(_get_total_disk_size ${workdir_gib} ${out_gib})"G"				# 209 - 228 GiB total disk
 		fi
 	fi
 
