@@ -4352,7 +4352,7 @@ einfo "Applying the Fedora patchset ..."
 	)
 }
 
-# Deprecated.  Only the minset required for this distro build.
+# Deprecated.  Only the minset required for this distro build is kept.
 # Dropping these patches will reduce the maintenance cost big time.
 # The goal is to offload patching to other patchsets to reduce maintenance cost.
 apply_gentoo_patchset_2() {
