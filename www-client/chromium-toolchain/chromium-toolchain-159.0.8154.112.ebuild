@@ -431,6 +431,16 @@ eerror
 	fi
 }
 
+_check_disk_space() {
+	# Last updated:  159.0.8154.112 (Dec 29, 2026)
+	CHECKREQS_DISK_BUILD="2G"
+	check-reqs_pkg_setup
+}
+
+pkg_pretend() {
+	_check_disk_space
+}
+
 pkg_setup() {
 	dhms_start
 	python-single-r1_pkg_setup
@@ -445,10 +455,7 @@ pkg_setup() {
 	if use system-clang ; then
 		verify_clang
 	fi
-
-	# Last updated:  159.0.8154.112 (Dec 29, 2026)
-	CHECKREQS_DISK_BUILD="2G"
-	check-reqs_pkg_setup
+	_check_disk_space
 }
 
 src_unpack() {

@@ -68,9 +68,7 @@ BDEPEND+="
 "
 DOCS=( )
 
-pkg_setup() {
-	dhms_start
-
+_check_disk_space() {
 	# Last updated:  159.0.8154.112 (Dec 29, 2026)
 	if [[ "${DOWNLOAD_FLAVOR}" =~ ("tarball-full"|"depot_tools") ]] ; then
 		CHECKREQS_DISK_BUILD="28G"
@@ -78,6 +76,16 @@ pkg_setup() {
 		CHECKREQS_DISK_BUILD="7G"
 	fi
 	check-reqs_pkg_setup
+}
+
+pkg_pretend() {
+	_check_disk_space
+}
+
+pkg_setup() {
+	dhms_start
+
+	_check_disk_space
 
 	if [[ "${DOWNLOAD_FLAVOR}" =~ ("depot_tools") ]] ; then
 		sandbox-changes_no_network_sandbox "For downloading depot_tools and the Chromium source code"
