@@ -2645,7 +2645,8 @@ eerror "Add swap or set CHECKREQS_DONOTHING=1."
 _get_total_disk_size() {
 	local workdir_gib="${1}"
 	local out_gib="${2}"
-	python -c "import math;print(math.ceil(${workdir_gib} + ${out_gib}))"
+	# Must be doubled for slack space + copy into ${ED}.
+	python -c "import math;print(math.ceil(${workdir_gib} + (2 * ${out_gib})))"
 }
 
 pre_build_checks() {
