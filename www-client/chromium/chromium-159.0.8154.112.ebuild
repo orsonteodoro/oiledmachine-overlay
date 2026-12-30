@@ -441,13 +441,6 @@ declare -A CFLAGS_RDEPEND=(
 	["media-libs/dav1d"]=">=;-O2" # -O0 skippy, -O1 faster but blurry, -Os blurry still, -O2 not blurry
 )
 
-DISK_BASE=24
-declare -A DISK_BUILD
-DISK_BUILD["debug"]=$((${DISK_BASE} + 13))
-DISK_BUILD["pgo"]=$((${DISK_BASE} + 8))
-DISK_BUILD["lto"]=$((${DISK_BASE} + 9))
-DISK_BUILD["fallback"]=$((${DISK_BASE} + 1))
-
 # LANGS obtainable from:
 # src="./build/config/locales.gni"
 # s=$(grep -n "all_chrome_locales =" "${src}" | cut -f 1 -d ":") ; \
@@ -2624,40 +2617,72 @@ is_debug_flags() {
 	is-flagq '-g?(gdb)?([1-9])'
 }
 
+# Partially AI generated section.
+_check_total_memory() {
+	local expected_total_kib="${1}"
+	local message="${2}"
+	if use kernel_linux ; then
+	# MemTotal and SwapTotal are reported in KiB
+	# 32 GiB = 32 * 1024 * 1024 = 33554432 KiB
+		local mem_total swap_total actual_total_kib
+		mem_total=$(free | grep "Mem:" | sed -E -e "s|[[:space:]]+| |g" | cut -f 2 -d " ")
+		swap_total=$(free | grep "Swap:" | sed -E -e "s|[[:space:]]+| |g" | cut -f 2 -d " ")
+		actual_total_kib=$(( ${mem_total:-0} + ${swap_total:-0} ))
+
+		if (( actual_total_kib < ${expected_total_kib} )); then
+			local actual_total_gib=$(( actual_total_kib / 1024 / 1024 ))
+ewarn "Building Chromium with LTO/CFI requires at least 32 GiB of total memory (RAM + swap)."
+ewarn "Detected approximately ${total_gib} GiB total (${mem_total} KiB RAM + ${swap_total} KiB swap)."
+			if [[ -z ${CHECKREQS_DONOTHING} ]]; then
+eerror "Insufficient total memory (RAM + swap) for LTO/CFI build."
+eerror "Add swap or set CHECKREQS_DONOTHING=1."
+				die
+			fi
+		fi
+	fi
+}
+
+_get_total_disk_size() {
+	local workdir_gib="${1}"
+	local out_gib="${2}"
+	python -c "import math;print(math.ceil(${workdir_gib} + ${out_gib}))"
+}
+
 pre_build_checks() {
+	# 1.8 GiB - vendored toolchain
+	# 28 GiB - sources
 	# Check build requirements: bugs #471810, #541816, #914220
 	if use official ; then
 	# https://github.com/chromium/chromium/blob/159.0.8154.112/docs/linux/build_instructions.md
 		CHECKREQS_DISK_BUILD="100G"
 		CHECKREQS_MEMORY="16G"
 	else
-		if is_debug_flags ; then
-			CHECKREQS_DISK_BUILD="${DISK_BUILD[debug]}G"
-			CHECKREQS_MEMORY="16G" # Same as above link
-		elif use pgo ; then
-			CHECKREQS_DISK_BUILD="${DISK_BUILD[pgo]}G"
-			CHECKREQS_MEMORY="12G"
-		elif is-flagq '-flto*' ; then
-			CHECKREQS_DISK_BUILD="${DISK_BUILD[lto]}G"
-			CHECKREQS_MEMORY="12G"
+		local sources_gib="28"
+		local vendored_toolchain_gib="1.8"
+		local workdir_gib=$(python -c "import math;print(math.ceil(${sources_gib} + ${vendored_toolchain_gib}))")	# ~30 GiB
+		local out_gib
+
+	# out/ size (minimal) = 15 - 22 GiB
+	# out/ size (official, symbols) = 45 - 75 GiB
+	# out/ size (official, no symbols) = 25 - 35 GiB
+	# out/ size (LTO only) = 25 - 40 GiB
+	# out/ size (PGO only) = 20 - 30 GiB
+		if is-flagq '-flto*' ; then
+	# Similar to official build
+			out_gib=25												# ~55 GiB total disk
 		else
-			CHECKREQS_DISK_BUILD="${DISK_BUILD[fallback]}G"
-			CHECKREQS_MEMORY="12G"
+	# Similar to minimal or fastest build
+			out_gib=15												# ~45 GiB total disk
 		fi
-		if ! has_zswap ; then
-	# Calculate uncompressed memory requirements
-local python_script=\
-"import math ; "\
-"v=${CHECKREQS_MEMORY/G}*2.1875 ; "\
-"print( math.ceil(v/4) * 4 )"
-				total_memory_without_zswap=$(python -c "${python_script}")"G"
-einfo
-einfo "Detected zswap off.  Total memory required:"
-einfo
-einfo "With zswap:\t${CHECKREQS_MEMORY}"
-einfo "Without zswap:\t${total_memory_without_zswap}"
-einfo
-			CHECKREQS_MEMORY="${total_memory_without_zswap}"
+		CHECKREQS_DISK_BUILD=$(_get_total_disk_size ${workdir_gib} ${out_gib})"G"
+		CHECKREQS_MEMORY="8G" # RAM not total memory
+
+		if is_debug_flags && (( ${out_gib} < 100 )) ; then
+	# Minimal debug only build
+	# out/ size (component) = 85 - 120 GiB
+	# out/ size (static) = 100 - 140 GiB
+			out_gib=100
+			CHECKREQS_DISK_BUILD=$(_get_total_disk_size ${workdir_gib} ${out_gib})"G"				# ~130 GiB total disk
 		fi
 	fi
 
@@ -2665,27 +2690,18 @@ einfo
 ewarn "Set CHECKREQS_DONOTHING=1 to bypass build requirements not met check"
 	check-reqs_pkg_setup
 
-	# AI generated section.
-	# Only enforce when LTO or CFI is enabled (adjust USE flags to match your ebuild)
-	if is-flagq '-flto*' || use cfi ; then
-		if [[ -r "/proc/meminfo" ]]; then
-	# MemTotal and SwapTotal are reported in KiB
-	# 32 GiB = 32 * 1024 * 1024 = 33554432 KiB
-			local mem_total swap_total total_kib
-			mem_total=$(awk '/^MemTotal:/ {print $2}' "/proc/meminfo")
-			swap_total=$(awk '/^SwapTotal:/ {print $2}' "/proc/meminfo")
-			total_kib=$(( ${mem_total:-0} + ${swap_total:-0} ))
-
-			if (( total_kib < 33554432 )); then
-				local total_gib=$(( total_kib / 1024 / 1024 ))
-ewarn "Building Chromium with LTO/CFI requires at least 32 GiB of total memory (RAM + swap)."
-ewarn "Detected approximately ${total_gib} GiB total (${mem_total} KiB RAM + ${swap_total} KiB swap)."
-				if [[ -z ${CHECKREQS_DONOTHING} ]]; then
-eerror "Insufficient total memory (RAM + swap) for LTO/CFI build. Add swap or set CHECKREQS_DONOTHING=1."
-					die
-				fi
-			fi
-		fi
+	_check_total_memory $((16 * 1024 * 1024 )) "Building Chromium with minimal settings requires at least 16 GiB of total memory (RAM + swap)."
+	if is-flagq '-flto*' ; then
+		_check_total_memory $((32 * 1024 * 1024)) "Building Chromium with LTO requires at least 32 GiB of total memory (RAM + swap)."
+	fi
+	if use cfi ; then
+		_check_total_memory $((32 * 1024 * 1024 )) "Building Chromium with USE=cfi requires at least 32 GiB of total memory (RAM + swap)."
+	fi
+	if use debug ; then
+		_check_total_memory $((32 * 1024 * 1024 )) "Building Chromium with USE=debug requires at least 32 GiB of total memory (RAM + swap)."
+	fi
+	if use official ; then
+		_check_total_memory $((64 * 1024 * 1024 )) "Building Chromium with USE=official requires at least 64 GiB of total memory (RAM + swap)."
 	fi
 }
 
@@ -4388,8 +4404,8 @@ $(use system-zlib && echo "${base_path}/common/cr109-system-zlib.patch")							#
 	if use system-clang ; then
 		if use ppc64 && [[ "${CHOST}" =~ "powerpc64le" ]] ; then
 			PATCHES+=(
-"${base_path}/ppc64le/cr151-ppc64-libpng.patch"											# Unique patch
-"${base_path}/ppc64le/libpng-pdfium-compile-98.patch"										# Unique patch
+#"${base_path}/ppc64le/cr151-ppc64-libpng.patch"										# Unique patch, skipped, already disabled optimization
+#"${base_path}/ppc64le/libpng-pdfium-compile-98.patch"										# Unique patch, skipped, already disabled optimization
 #"${base_path}/ppc64le/rust-clanglib.patch"											# Using Debian rust-clanglib.patch instead
 			)
 		fi
