@@ -2657,10 +2657,21 @@ pre_build_checks() {
 		CHECKREQS_DISK_BUILD="100G"
 		CHECKREQS_MEMORY="16G"
 	else
-		local sources_gib="28"
-		local vendored_toolchain_gib="1.8"
-		local workdir_gib=$(python -c "import math;print(math.ceil(${sources_gib} + ${vendored_toolchain_gib}))")	# ~30 GiB
+		local sources_gib
+		local vendored_toolchain_gib
+		local workdir_gib
 		local out_gib
+
+		if [[ "${DOWNLOAD_FLAVOR}" =~ ("tarball-full"|"depot_tools") ]] ; then
+		# These flavors already have the toolchains in third_party.
+			sources_gib="28"
+			workdir_gib="${sources_gib}"
+		else
+		# The sources and toolchain are disjoint and must be added.
+			sources_gib="28"
+			vendored_toolchain_gib="1.8"
+			workdir_gib=$(python -c "import math;print(math.ceil(${sources_gib} + ${vendored_toolchain_gib}))")	# ~30 GiB
+		fi
 
 	# out/ size (LTO only) = 25 - 40 GiB
 	# out/ size (Minimal) = 15 - 22 GiB
