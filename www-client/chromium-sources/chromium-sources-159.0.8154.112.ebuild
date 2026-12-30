@@ -31,8 +31,7 @@ PYTHON_COMPAT=( "python3_11" ) # See https://chromium.googlesource.com/chromium/
 # Proprietary platform support
 # Testing support (apache-linux, blink web tests, test samples, fuzzing data)
 
-inherit dhms
-
+inherit check-reqs dhms
 
 KEYWORDS="~amd64 ~arm64 ~ppc64"
 S="${WORKDIR}"
@@ -71,6 +70,15 @@ DOCS=( )
 
 pkg_setup() {
 	dhms_start
+
+	# Last updated:  159.0.8154.112 (Dec 29, 2026)
+	if [[ "${DOWNLOAD_FLAVOR}" =~ ("tarball-full"|"depot_tools") ]] ; then
+		CHECKREQS_DISK_BUILD="28G"
+	else
+		CHECKREQS_DISK_BUILD="7G"
+	fi
+	check-reqs_pkg_setup
+
 	if [[ "${DOWNLOAD_FLAVOR}" =~ ("depot_tools") ]] ; then
 		sandbox-changes_no_network_sandbox "For downloading depot_tools and the Chromium source code"
 		python-single-r1_pkg_setup
