@@ -2662,11 +2662,12 @@ pre_build_checks() {
 		local workdir_gib=$(python -c "import math;print(math.ceil(${sources_gib} + ${vendored_toolchain_gib}))")	# ~30 GiB
 		local out_gib
 
-	# out/ size (minimal) = 15 - 22 GiB
-	# out/ size (official, symbols) = 45 - 75 GiB
-	# out/ size (official, no symbols) = 25 - 35 GiB
 	# out/ size (LTO only) = 25 - 40 GiB
-	# out/ size (PGO only) = 20 - 30 GiB
+	# out/ size (Minimal) = 15 - 22 GiB
+	# out/ size (Official, symbols) = 45 - 75 GiB
+	# out/ size (Official, no symbols) = 25 - 35 GiB
+	# out/ size (PGO with prebuilt profile) = 20 - 30 GiB
+	# out/ size (PGO with 2 phase build) = 45 - 65 GiB
 		if is-flagq '-flto*' ; then
 	# Similar to official build
 			out_gib=25												# ~55 GiB total disk
