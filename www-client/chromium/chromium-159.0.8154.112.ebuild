@@ -3895,13 +3895,14 @@ apply_gentoo_patchset_1() {
 
 	sed -E -i \
 		-e "s#(fb5c91b2895aa445d23aebf7f9e2189c-le64\.cache-)(9|10|11|12)#\1${fontconfig_cache_magic}#g" \
-		third_party/test_fonts/fontconfig/BUILD.gn || die "Failed to set fontconfig cache magic in BUILD.gn"
+		"third_party/test_fonts/fontconfig/BUILD.gn" \
+		|| die "Failed to set fontconfig cache magic in BUILD.gn"
 
 	sed -E -i \
 		-e "s#(kCacheKey \+ \"/-le64\.cache-)(9|10|11|12)(\")#\1${fontconfig_cache_magic}\3#g" \
 		-e "s#(kCacheKey \+ \"-le64\.cache-)(9|10|11|12)(\")#\1${fontconfig_cache_magic}\3#g" \
-		third_party/test_fonts/fontconfig/generate_fontconfig_caches.cc || \
-		die "Failed to set fontconfig cache magic in generate_fontconfig_caches.cc"
+		"third_party/test_fonts/fontconfig/generate_fontconfig_caches.cc" \
+		|| die "Failed to set fontconfig cache magic in generate_fontconfig_caches.cc"
 }
 
 # sed based patch
@@ -4361,13 +4362,16 @@ apply_gentoo_patchset_2() {
 	[[ "${GENTOO_PATCHSET}" == "1" ]] || return
 einfo "Applying the Gentoo patchset ..."
 
+	# For the original patching logic and ebuild before deleted, see also
+	# https://github.com/gentoo/gentoo/blob/35b72d3bd058eae4a340612e4ee7ead671bfaad5/www-client/chromium/chromium-151.0.7922.108.ebuild
+
 	PATCHES+=(
 		"${FILESDIR}/mj-patchset/cr148-v8-fix-cfi-sanitizer-set-death-callback.patch"					# Fix for USE=test, may drop since USE=test is not used in this overlay
 		"${FILESDIR}/mj-patchset/cross-compile.patch"
 		"${FILESDIR}/mj-patchset/cr146-empty-parsed_rustc_args.patch"
 		$(use system-rust && echo "${FILESDIR}/mj-patchset/${PN}-157.0.8103.78-bindgen-libclang-paths.patch")
 		$(use system-rust && echo "${FILESDIR}/mj-patchset/${PN}-157.0.8103.78-fix-rust-2-oxidize-harder.patch")
-		"${FILESDIR}/mj-patchset/${PN}-151.0.7922.108-dawn-system-go.patch"
+		$(use system-go && "${FILESDIR}/mj-patchset/${PN}-151.0.7922.108-dawn-system-go.patch")
 	)
 }
 
@@ -6400,6 +6404,12 @@ ewarn "Disabling alloc token which decreases security, removing mitigation for t
 				"clang_version=${clang_full_pv}"
 			)
 		fi
+	fi
+
+	if use system-go ; then
+		myconf_gn+=(
+			"tint_use_system_go=true"
+		)
 	fi
 
 	# We don't use the same clang version as upstream, and with -Werror
