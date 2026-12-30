@@ -19,7 +19,7 @@
 +  # Replace "vma.cc" with the .cc file in third_party/vulkan_memory_allocator/
 +  # (or create a 2-line vma.cc containing: #define VMA_IMPLEMENTATION \n #include <vk_mem_alloc.h>)
 +  sources = [
-+    "vma.cc",
++    "vma.cpp",
 +  ]
 +  defines = [
 +    "VMA_IMPLEMENTATION",
@@ -46,7 +46,7 @@
 +  # Replace "vma.cc" with the .cc file in third_party/vulkan_memory_allocator/
 +  # (or create a 2-line vma.cc containing: #define VMA_IMPLEMENTATION \n #include <vk_mem_alloc.h>)
 +  sources = [
-+    "vma.cc",
++    "vma.cpp",
 +  ]
 +  defines = [
 +    "VMA_IMPLEMENTATION",
