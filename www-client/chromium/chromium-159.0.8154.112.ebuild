@@ -2622,20 +2622,23 @@ _get_total_storage_size() {
 	local workdir_gib="${1}"
 	local out_gib="${2}"
 	# It must be doubled for (ED_size + slack_size) + out_size
+	# ED_size = 410 MiB exact or simply 1 GiB
 	# slack_size = patch_size + tempfiles_size
 	# disk_total = WORKDIR_size + out_size + slack_size + ED_size
-	python -c "import math;print(math.ceil(${workdir_gib} + (2 * ${out_gib})))"
+	python -c "import math;print(math.ceil(${workdir_gib} + ${out_gib} + 1))"
 }
 
 _check_ram_and_storage_space() {
 	# Last updated:  159.0.8154.112 (Dec 29, 2026)
 	# 1.8 GiB - vendored toolchain
 	# 28 GiB - sources (tarball-full decompressed)
+	# 410 MiB - install (estimate based on -bin package)
 	# Check build requirements: bugs #471810, #541816, #914220
+	CHECKREQS_DISK_USR="410M"		# Install size
 	if use official ; then
 	# https://github.com/chromium/chromium/blob/159.0.8154.112/docs/linux/build_instructions.md
-		CHECKREQS_DISK_BUILD="100G"
-		CHECKREQS_MEMORY="16G"
+		CHECKREQS_DISK_BUILD="100G"	# ${T} size
+		CHECKREQS_MEMORY="16G"		# RAM
 	else
 		local sources_gib
 		local vendored_toolchain_gib
@@ -2661,20 +2664,20 @@ _check_ram_and_storage_space() {
 	# out/ size (PGO with 2 phase build) = 45 - 65 GiB
 		if is-flagq '-flto*' ; then
 	# Similar to official build
-			out_gib=25												# 59 - 78 GiB total disk
+			out_gib=25												# 33 - 54 GiB total disk space
 		else
 	# Similar to minimal or fastest build time
-			out_gib=15												# 39 - 58 GiB total disk
+			out_gib=15												# 23 - 44 GiB total disk space
 		fi
-		CHECKREQS_DISK_BUILD=$(_get_total_storage_size ${workdir_gib} ${out_gib})"G"
-		CHECKREQS_MEMORY="8G" # RAM not total memory
+		CHECKREQS_DISK_BUILD=$(_get_total_storage_size ${workdir_gib} ${out_gib})"G"					# ${T} size, assuming 1 partition
+		CHECKREQS_MEMORY="8G"												# RAM not total memory
 
 		if is_debug_flags && (( ${out_gib} < 100 )) ; then
 	# Minimal debug only build
 	# out/ size (component) = 85 - 120 GiB
 	# out/ size (static) = 100 - 140 GiB
 			out_gib=100
-			CHECKREQS_DISK_BUILD=$(_get_total_storage_size ${workdir_gib} ${out_gib})"G"				# 209 - 228 GiB total disk
+			CHECKREQS_DISK_BUILD=$(_get_total_storage_size ${workdir_gib} ${out_gib})"G"				# 108 - 129 GiB total disk space
 		fi
 	fi
 
