@@ -13,7 +13,7 @@ EAPI=8
 # To obtain expected file count numbers, use
 # `USE="-system-clang -system-rust" ebuild chromium-toolchain-159.0.8154.112.ebuild digest clean unpack prepare compile install merge`
 
-inherit dhms secure-version
+inherit check-reqs dhms secure-version
 
 PYTHON_COMPAT=( "python3_"{13..14} ) # D13 (3.13), U26 (3.14)
 
@@ -445,6 +445,10 @@ pkg_setup() {
 	if use system-clang ; then
 		verify_clang
 	fi
+
+	# Last updated:  159.0.8154.112 (Dec 29, 2026)
+	CHECKREQS_DISK_BUILD="2G"
+	check-reqs_pkg_setup
 }
 
 src_unpack() {
