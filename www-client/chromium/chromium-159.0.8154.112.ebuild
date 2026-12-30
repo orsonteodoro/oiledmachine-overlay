@@ -2619,13 +2619,14 @@ eerror "Add swap or set CHECKREQS_DONOTHING=1."
 }
 
 _get_total_storage_space() {
-	local workdir_gib="${1}"
-	local out_gib="${2}"
+	local sources_gib=${1}
+	local out_gib=${2}
+	local ed_gib=1
 	# ED_size = 410 MiB exact or simply 1 GiB
 	# slack_size = patch_size + tempfiles_size.  The unpacked patchsets total is around 179 MiB.
 	# WORKDIR_size = sources_size + out_size + slack_size
 	# disk_total = WORKDIR_size + ED_size
-	python -c "import math;print(math.ceil(${workdir_gib} + ${out_gib} + 1))"
+	python -c "import math;print(math.ceil(${workdir_gib} + ${out_gib} + ${ed_gib}))"
 }
 
 _check_ram_and_storage_space() {
