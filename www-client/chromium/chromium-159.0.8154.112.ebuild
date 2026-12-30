@@ -2621,7 +2621,6 @@ eerror "Add swap or set CHECKREQS_DONOTHING=1."
 _get_total_storage_space() {
 	local workdir_gib="${1}"
 	local out_gib="${2}"
-	# It must be doubled for (ED_size + slack_size) + out_size
 	# ED_size = 410 MiB exact or simply 1 GiB
 	# slack_size = patch_size + tempfiles_size.  The unpacked patchsets total is around 179 MiB.
 	# WORKDIR_size = sources_size + out_size + slack_size
