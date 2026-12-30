@@ -2623,7 +2623,7 @@ _get_total_storage_size() {
 	local out_gib="${2}"
 	# It must be doubled for (ED_size + slack_size) + out_size
 	# ED_size = 410 MiB exact or simply 1 GiB
-	# slack_size = patch_size + tempfiles_size
+	# slack_size = patch_size + tempfiles_size.  The unpacked patchsets total is around 179 MiB.
 	# disk_total = WORKDIR_size + out_size + slack_size + ED_size
 	python -c "import math;print(math.ceil(${workdir_gib} + ${out_gib} + 1))"
 }
@@ -4375,7 +4375,7 @@ einfo "Applying the Gentoo patchset ..."
 		$(use system-rust && echo "${FILESDIR}/mj-patchset/${PN}-157.0.8103.78-bindgen-libclang-paths.patch")
 		$(use system-rust && echo "${FILESDIR}/mj-patchset/${PN}-157.0.8103.78-fix-rust-2-oxidize-harder.patch")
 		$(use system-go && echo "${FILESDIR}/mj-patchset/${PN}-151.0.7922.108-dawn-system-go.patch")
-		$(use system-clang && "${FILESDIR}/extra-patches/${PN}-159.0.8154.112-drop-compiler-builtins-for-system-clang.patch")
+		$(use system-clang && echo "${FILESDIR}/extra-patches/${PN}-159.0.8154.112-drop-compiler-builtins-for-system-clang.patch")
 	)
 }
 
