@@ -7427,7 +7427,7 @@ einfo "ROP = Return Oriented Programming"
 einfo "SB = Security Bypass"
 einfo "SO = Stack Buffer Overflow"
 einfo "UB = Undefined Behavior"
-einfo "-> = Leads to"
+einfo "-> = May lead to"
 einfo
 
 	#
