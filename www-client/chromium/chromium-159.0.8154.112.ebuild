@@ -1199,39 +1199,16 @@ PGO_LLVM_SUPPORTED_VERSIONS=(
 )
 
 #
-# libc++ hardened extensive mode or extra UB checks or validations apply to
-# these patterns:
-#
-# #include <array>
-# #include <algorithm>
-# #include <memory>
-# #include <string> but not <cstring> primitives (not all of these: std::memcpy, std::memmove, std::memset, std::strcpy, std::strlen)
-# #include <span>
-# #include <vector>
-# std::array
-# std::allocator::deallocate()
-# std::char_traits : copy(), move(), assign(), compare(), length()
-# std::construct_at()
-# std::destroy_at()
-# std::copy()
-# std::copy_n()
-# std::copy_backward()
-# std::move()
-# std::pointer_traits : operator[], front(), back(), first(), last(), pointer_to
-# std::span : operator[], front(), back(), first(), last()
-# std::shared_ptr : operator*, operator->
-# std::string : ctor, substr(), remove_prefix(), remove_suffix(), copy(), front(), back(), pop_back(), operator[]
-# std::string_view : ctor, substr(), remove_prefix(), remove_suffix(), copy(), front(), back(), pop_back(), operator[]
-# std::uninitialized_copy()
-# std::uninitialized_fill()
-# std::uninitialized_move()
-# std::unique_ptr : operator*, operator->
-# std::vector
-# dereferencing empty std::optional objects
+# See https://libcxx.llvm.org/Hardening.html
 #
 # The above are specific examples of iterators, bounds checks, and
 # locations where undefined behavior or out-of-bounds read/write/access
-# may occur.
+# may occur with -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_EXTENSIVE.
+#
+# Use `grep -E -r -e "(<algorithm>|<array>|<bit>|<deque>|<expected>|<forward_list>|<list>|<mdspan>|<memory>|<numeric>|<optional>|<span>|<string>\
+#|<string_view>|<unordered_map>|<unordered_set>|<unordered_multimap>|<unordered_multiset>|<variant>|<valarray>|<vector>|<wstring>|\
+#)" third_party/libyuv`
+# example to find if the C++ package needs to be in secure-cxx.
 #
 # If it contains the above then the system-* USE flag should be added as
 # disabled to the secure-cxx section if it is an unbundled lib (but not for
