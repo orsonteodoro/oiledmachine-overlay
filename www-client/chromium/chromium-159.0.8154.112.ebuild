@@ -1229,6 +1229,10 @@ PGO_LLVM_SUPPORTED_VERSIONS=(
 # std::vector
 # dereferencing empty std::optional objects
 #
+# The above are specific examples of iterators, bounds checks, and
+# locations where undefined behavior or out-of-bounds read/write/access
+# may occur.
+#
 # If it contains the above then the system-* USE flag should be added as
 # disabled to the secure-cxx section if it is an unbundled lib (but not for
 # built-in units used as wrappers) to take advantage of the mitigation.
