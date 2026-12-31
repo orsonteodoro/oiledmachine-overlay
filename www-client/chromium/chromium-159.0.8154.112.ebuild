@@ -9035,8 +9035,18 @@ ewarn "The system-ffmpeg USE flag is experimental with multislot ffmpeg.  Consid
 
 	local ffmpeg_libdir=$(pkg-config --variable=libdir libavcodec)
 
-	for gn_file in "build/linux/unbundle/ffmpeg.gn" "third_party/ffmpeg/BUILD.gn" ; do
-		[[ -f "${gn_file}" ]] && sed -i "/pkg_config(\"system_ffmpeg\") {/a \  ldflags = [ \"-Wl,-rpath,${ffmpeg_libdir}\" ]" "${gn_file}"
+	local L=(
+		"build/linux/unbundle/ffmpeg.gn"
+		"third_party/ffmpeg/BUILD.gn"
+	)
+	local gn_file
+	for gn_file in "${L[@]}" ; do
+		if [[ -f "${gn_file}" ]] ; then
+			sed -i \
+				-e "/pkg_config(\"system_ffmpeg\") {/a \  ldflags = [ \"-Wl,-rpath,${ffmpeg_libdir}\" ]" \
+				"${gn_file}" \
+				|| die
+		fi
 	done
 }
 
