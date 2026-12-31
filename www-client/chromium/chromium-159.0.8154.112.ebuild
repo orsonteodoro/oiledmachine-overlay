@@ -332,6 +332,7 @@ CRUBIT_COMMIT="6cdbd6b427cbaf539e32c84d8df42a4830981304" # See https://github.co
 GN_VER="0.2616"
 ESBUILD_VER="0.28.2" # third_party/devtools-frontend/src/node_modules/esbuild/package.json
 ROLLUP_WASM_NODE_VER="4.63.1" # third_party/chromium-bidi/node_modules/@rollup/wasm-node/package.json
+SIMDUTF_PV="9.6.0" # Replacing the old vendored 7.x copy.
 TEST_FONT="9c07d19d9c5ee1ff94f717e6fb17e0c8c354e6f9" # https://github.com/chromium/chromium/blob/159.0.8154.112/DEPS#L3151 at object_name row
 TYPESCRIPT_VER="7.0.2" # third_party/typescript/linux-amd64/src/package.json
 QT6_VER="${QTBASE_6_PV}"
@@ -1459,6 +1460,8 @@ SRC_URI+="
 https://chromium-fonts.storage.googleapis.com/${TEST_FONT}
         -> chromium-testfonts-${TEST_FONT:0:10}.tar.gz
 	)
+https://github.com/simdutf/simdutf/releases/download/v${SIMDUTF_PV}/singleheader.zip
+	-> simdutf-singleheader-${SIMDUTF_PV}.zip
 "
 
 LICENSE=""
@@ -1714,7 +1717,9 @@ UNDEFINED_SYMBOLS_USE=(
 	"system-re2"
 
 	# mold: warning: undefined symbol: simdutf::atomic_binary_to_base64(char const*, unsigned long, char*, simdutf::base64_options)
-	# The system's simdutf is missing the newer atomic base64 APIs.
+	# The system's simdutf is missing the atomic base64 APIs.
+	# The vendored copy of simdutf (7.x) is older than the system's (9.x).
+	# When USE=-official, src_unpack will replace the 7.x with 9.x.
 	"system-simdutf"
 
 	# mold: warning: undefined symbol: woff2::WOFF2StringOut::WOFF2StringOut(std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char> >*)
@@ -3845,7 +3850,6 @@ ewarn "This recursive copy will take ~140 minutes on laptop HDD, ~70 minutes on 
 
 	copy_sources_method_1
 
-
 einfo "End time:  "$(date)
 	export PATH="${CHROMIUM_TOOLCHAIN_PREFIX}/gn/out:${PATH}" # Adds gn to PATH.
 
@@ -3868,6 +3872,22 @@ einfo "Removing some dirs to mimic tarball-lite to reduce ebuild changes ..."
 		if use system-rust ; then
 			rm -rf "${S}/third_party/rust-toolchain" || true
 		fi
+	fi
+
+	if ! use official ; then
+	# simdutf 7.x -> 9.x update
+	# Mitigate HO, OF, IV
+einfo "Updating to simdutf ${SIMDUTF_PV} ..."
+		local simdutf_basedir="${WORKDIR}/simdutf-singleheader-${SIMDUTF_PV}"
+		mkdir -p "${simdutf_basedir}" || true
+		pushd "${simdutf_basedir}" >dev/null 2>&1 || die
+			unpack "simdutf-singleheader-${SIMDUTF_PV}.zip"
+		popd >dev/null 2>&1 || die
+		cp -a \
+			"${simdutf_basedir}/simdutf.h" \
+			"${simdutf_basedir}/simdutf.cpp" \
+			"${S}/third_party/simdutf" \
+			|| die
 	fi
 
 einfo "Preparing Rust now to download Crubit in unpack phase ..."
