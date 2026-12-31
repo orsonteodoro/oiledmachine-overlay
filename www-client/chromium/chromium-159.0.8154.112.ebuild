@@ -3751,34 +3751,36 @@ ewarn "C++ Standard Library used as the systemwide default:   libstdc++ (system)
 	#
 	# The check is typically done in build scripts configure time, but
 	# preform the check early to avoid time penalty.
-	if _is_system_libstdcxx ; then
-		if use system-abseil-cpp ; then
-eerror "${PN^} is always built with libc++."
-eerror "You cannot mix the systemwide libstdc++ with libc++ used to build ${CATEGORY}/${PN}[system-abseil-cpp]."
-eerror "The system-abseil-cpp USE flag must be disabled for ${CATEGORY}/${PN}."
-			die
-		fi
-		if use system-icu ; then
-	# Avoid linker type of error:
+	#
+	# The only ones allowed undefined symbols are the SIMD functions if the code is unreachable and guarded.
+	#
+	# These are unconditional because of the __Cr namespace that is lacking in the system's version.
+	#
+	local undefined_symbols_list=(
+		"system-abseil-cpp"
+
 	# mold: warning: undefined symbol: icu::UnicodeString::doAppend(std::__Cr::basic_string_view<char16_t, std::__Cr::char_traits<char16_t> >)
-eerror "${PN^} is always built with libc++."
-eerror "You cannot mix the systemwide libstdc++ with libc++ used to build ${CATEGORY}/${PN}[system-icu]."
-eerror "The system-icu USE flag must be disabled for ${CATEGORY}/${PN}."
-		fi
-		if use system-re2 ; then
-eerror "${PN^} is always built with libc++."
-eerror "You cannot mix the systemwide libstdc++ with libc++ used to build ${CATEGORY}/${PN}[system-re2]."
-eerror "The system-re2 USE flag must be disabled for ${CATEGORY}/${PN}."
+		"system-icu"
+
+		"system-re2"
+
+	# mold: warning: undefined symbol: simdutf::atomic_binary_to_base64(char const*, unsigned long, char*, simdutf::base64_options)
+	# The system's simdutf is missing the newer atomic base64 APIs.
+		"system-simdutf"
+
+	# mold: warning: undefined symbol: woff2::WOFF2StringOut::WOFF2StringOut(std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char> >*)
+		"system-woff2"
+
+	# mold: warning: undefined symbol: spvtools::Optimizer::SetMessageConsumer(std::__Cr::function<void (spv_message_level_t, char const*, spv_position_t const&, char const*)>)
+		"system-spirv-tools"
+	)
+	local x
+	for x in "${undefined_symbols_list[@]}" ; do
+		if use "${x}" ; then
+eerror "The ${x} USE flag must be disabled for ${CATEGORY}/${PN} to avoid load time error."
 			die
 		fi
-		if use system-simdutf ; then
-	# Avoid linker type of error:
-	# mold: warning: undefined symbol: simdutf::atomic_binary_to_base64(char const*, unsigned long, char*, simdutf::base64_options)
-eerror "${PN^} is always built with libc++."
-eerror "You cannot mix the systemwide libstdc++ with libc++ used to build ${CATEGORY}/${PN}[system-simdutf]."
-eerror "The system-simdutf USE flag must be disabled for ${CATEGORY}/${PN}."
-		fi
-	fi
+	done
 }
 
 src_unpack() {
