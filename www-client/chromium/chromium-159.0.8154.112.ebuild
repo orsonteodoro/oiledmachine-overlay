@@ -1198,15 +1198,48 @@ PGO_LLVM_SUPPORTED_VERSIONS=(
 	"${LLVM_VENDORED_SLOT}.0.0"
 )
 
-# Has GLIBCXX symbol indicating C++
-# More sensitive to ABI breakage
 #
-# libc++ hardened extensive mode applies to std::array, std::span, std::string,
-# std::string_view, std::vector, front(), back(), pop_back(), dereferencing
-# empty std::optional objects.  The extra UB checks/validations also apply.
-# Keep the list below in sync with secure-cxx section if they benefit from
-# extensive mode or the extra UB checks in libc++ in the secure-cxx section in
-# REQUIRED_USE.  Mitigates ACE, ID, MC, OOBR, OOBW, OOBA, RCE, SBE.
+# libc++ hardened extensive mode or extra UB checks or validations apply to
+# these patterns:
+#
+# #include <array>
+# #include <algorithm>
+# #include <memory>
+# #include <string> but not <cstring> primitives (not all of these: std::memcpy, std::memmove, std::memset, std::strcpy, std::strlen)
+# #include <span>
+# #include <vector>
+# std::array
+# std::allocator::deallocate()
+# std::char_traits : copy(), move(), assign(), compare(), length()
+# std::construct_at()
+# std::destroy_at()
+# std::copy()
+# std::copy_n()
+# std::copy_backward()
+# std::move()
+# std::pointer_traits : operator[], front(), back(), first(), last(), pointer_to
+# std::span : operator[], front(), back(), first(), last()
+# std::shared_ptr : operator*, operator->
+# std::string : ctor, substr(), remove_prefix(), remove_suffix(), copy(), front(), back(), pop_back(), operator[]
+# std::string_view : ctor, substr(), remove_prefix(), remove_suffix(), copy(), front(), back(), pop_back(), operator[]
+# std::uninitialized_copy()
+# std::uninitialized_fill()
+# std::uninitialized_move()
+# std::unique_ptr : operator*, operator->
+# std::vector
+# dereferencing empty std::optional objects
+#
+# If it contains the above then the system-* USE flag should be added as
+# disabled to the secure-cxx section if it is an unbundled lib (but not for
+# built-in units used as wrappers) to take advantage of the mitigation.
+#
+# Keep the list below in sync with secure-cxx section if they benefit
+# in the secure-cxx section in REQUIRED_USE.
+# Mitigates ACE, ID, MC, OOBR, OOBW, OOBA, RCE, SBE.
+#
+# HAS_CXX was formerly HAS_GLIBCXX.
+# The GLIBCXX symbol indicates the so file is C++, but if missing it can still be C++.
+# It is more sensitive to ABI breakage.
 #
 HAS_CXX=(
 	# Package				# Security-critical criticality		CFLAGS_HARDENED_USE_CASES		# Notes
@@ -1219,7 +1252,7 @@ HAS_CXX=(
 	"-system-jsoncpp"			# S1					untrusted-data				# 81.1% C++, contains #include <vector>
 	"-system-libyuv"			# S1					untrusted-data				# 97.5% C++, does not require hardened C++
 	"-system-minigbm"			# S0/S1					security-critical, untrusted-data	# 25.6% C++, contains #include <array> but only for cros builds
-	"-system-openh264"			# S0					security-critical			# 60.4% C++, contains #include <vector> and #include <string> for tests, unused arches, console but not in lib;
+	"-system-openh264"			# S0					security-critical			# 60.4% C++, secure-cxx patterns above are not yet found in in lib portion
 																# TODO dedupe/simplify *DEPENDs
 	"-system-protobuf"			# S0/S1					security-critical, untrusted-data	# 37.1% C++, contains #include <vector>
 	"-system-re2"				# S1					untrusted-data				# 90.7% C++, contains #include <vector>
