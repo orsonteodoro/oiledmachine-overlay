@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -33,13 +33,9 @@ SLOT="0/${PV}"
 KEYWORDS="~amd64 ~arm ~arm64 ~loong ~riscv ~x86"
 IUSE="
 static-libs test
-ebuild_revision_10
+ebuild_revision_1
 "
-RESTRICT="
-	!test? (
-		test
-	)
-"
+RESTRICT="!test? ( test )"
 
 pkg_setup() {
 	libcxx-slot_verify
