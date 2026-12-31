@@ -7407,11 +7407,11 @@ einfo "Clang CFI:  N"
 einfo
 einfo "Estimated security scores for Chromium built with libc++ versus libstdc++."
 einfo
-einfo "| Configuration                                | Score      | Criticality          | Notes                                                                                                                               |"
-einfo "|----------------------------------------------|------------|----------------------|-------------------------------------------------------------------------------------------------------------------------------------|"
-einfo "| Chromium built with libc++ with Clang CFI    | 9 - 9.5    | Security-critical    | Typical for USE=official; adds 8 hr to build; mitigates HO, IV -> OOBA -> SB, NPD -> UB -> SB, OOBR (ID), OOBW (MC -> ACE/RCE), ROP, SO |"
-einfo "| Chromium built with libc++ without Clang CFI | 6.5 - 7.5  | Balanced             | Typical for USE=-official; mitigates HO, IV -> OOBA -> SB, NPD -> UB -> SB, OOBR (ID), OOBW (MC -> ACE/RCE), SO                     |"
-einfo "| Chromium built with libstdc++                | 2.0 - 5.0  | Performance-critical | Unsupported, unmitigated                                                                                                            |"
+einfo "| Configuration                                | Score      | Criticality          | Notes                                                                                                                                    |"
+einfo "|----------------------------------------------|------------|----------------------|------------------------------------------------------------------------------------------------------------------------------------------|"
+einfo "| Chromium built with libc++ with Clang CFI    | 9 - 9.5    | Security-critical    | Typical for USE=official; adds 8 hrs to build; mitigates HO, IV -> OOBA -> SB, NPD -> UB -> SB, OOBR (ID), OOBW (MC -> ACE/RCE), ROP, SO |"
+einfo "| Chromium built with libc++ without Clang CFI | 6.5 - 7.5  | Balanced             | Typical for USE=-official; mitigates HO, IV -> OOBA -> SB, NPD -> UB -> SB, OOBR (ID), OOBW (MC -> ACE/RCE), SO                          |"
+einfo "| Chromium built with libstdc++                | 2.0 - 5.0  | Performance-critical | Unsupported, unmitigated                                                                                                                 |"
 einfo
 einfo "ACE = Arbitrary Code Execution"
 einfo "HO = Heap Buffer Overflow"
