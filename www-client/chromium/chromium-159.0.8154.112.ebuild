@@ -7407,11 +7407,25 @@ einfo "Clang CFI:  N"
 einfo
 einfo "Estimated security scores for Chromium built with libc++ versus libstdc++."
 einfo
-einfo "| Configuration                                | Score      | Criticality          | Notes                                                                                                    |"
-einfo "|----------------------------------------------|------------|----------------------|----------------------------------------------------------------------------------------------------------|"
-einfo "| Chromium built with libc++ with Clang CFI    | 9 - 9.5    | Security-critical    | Typical for USE=official, +8 hr increase; mitigates OOBR (ID), OOBW (MC -> RCE/ACE), UB, IV, SO, HO, ROP |"
-einfo "| Chromium built with libc++ without Clang CFI | 6.5 - 7.5  | Balanced             | Typical for USE=-official; mitigates OOBR (ID), OOBW (MC -> RCE/ACE), UB, IV, SO, HO                     |"
-einfo "| Chromium built with libstdc++                | 2.0 - 5.0  | Performance-critical | Unsupported, unmitigated                                                                                 |"
+einfo "| Configuration                                | Score      | Criticality          | Notes                                                                                                           |"
+einfo "|----------------------------------------------|------------|----------------------|-----------------------------------------------------------------------------------------------------------------|"
+einfo "| Chromium built with libc++ with Clang CFI    | 9 - 9.5    | Security-critical    | Typical for USE=official, +8 hr increase; mitigates OOBR (ID), OOBW (MC -> RCE/ACE), NPD -> UB, IV, SO, HO, ROP |"
+einfo "| Chromium built with libc++ without Clang CFI | 6.5 - 7.5  | Balanced             | Typical for USE=-official; mitigates OOBR (ID), OOBW (MC -> RCE/ACE), UB, IV, SO, HO                            |"
+einfo "| Chromium built with libstdc++                | 2.0 - 5.0  | Performance-critical | Unsupported, unmitigated                                                                                        |"
+einfo
+einfo "ACE = Arbitrary Code Execution"
+einfo "HO = Heap Buffer Overflow"
+einfo "ID = Information Disclosure"
+einfo "IV = Insufficient Validation"
+einfo "MC = Memory Corruption"
+einfo "NPD = Null Pointer Dereference"
+einfo "OOBR = Out Of Bounds Read"
+einfo "OOBW = Out Of Bounds Write"
+einfo "RCE = Remote Code Execution"
+einfo "ROP = Return Oriented Programming"
+einfo "SO = Stack Buffer Overflow"
+einfo "UB = Undefined Behavior"
+einfo "-> = Leads to"
 einfo
 
 	#
