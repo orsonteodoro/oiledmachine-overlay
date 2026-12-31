@@ -863,9 +863,8 @@ www-client/chromium -abi_x86_64 -abi_x86_32 -abi_x86_x32 -abi_mips_n64 -abi_ppc_
     </flag>
     <flag name="secure-cxx">
       Force vendored C++ libraries to be protected under libc++ hardened extensive
-      mode to mitigate against information disclosure, or memory corruption that
-      leads to arbitrary code execution or remote code execution, or undefined
-      behavior that leads to security bypass.
+      mode for mitigation.  Disabling will degrade security maybe leading to
+      information disclosure, code execution, security bypass, or sandbox escape.
     </flag>
     <flag name="suid">
       Build the SUID sandbox, which is only needed on CONFIG_USER_NS=n kernels
