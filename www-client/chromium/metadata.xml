@@ -862,9 +862,9 @@ www-client/chromium -abi_x86_64 -abi_x86_32 -abi_x86_x32 -abi_mips_n64 -abi_ppc_
       <pkg>media-video/pipewire</pkg>
     </flag>
     <flag name="secure-cxx">
-      Force vendored libraries for mitigation (ACE, ID, MC, OOBR, OOBW, OOBA,
-      RCE) with hardened libc++ for packages that use std::array, std::span,
-      std::string, std::string_view, std::vector.
+      Force vendored libraries for mitigation against ACE, ID, MC, OOBR, OOBW,
+      OOBA, RCE with hardened libc++ for packages that use std::array,
+      std::span, std::string, std::string_view, std::vector.
     </flag>
     <flag name="suid">
       Build the SUID sandbox, which is only needed on CONFIG_USER_NS=n kernels
