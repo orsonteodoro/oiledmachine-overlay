@@ -1200,6 +1200,11 @@ PGO_LLVM_SUPPORTED_VERSIONS=(
 
 # Has GLIBCXX symbol indicating C++
 # More sensitive to ABI breakage
+#
+# libc++ hardened extensive mode applies to std::array, std::span, std::string,
+# std::string_view, std::vector, front(), back(), pop_back(), dereferencing
+# empty std::optional objects.  Mitigates ACE, ID, MC, OOBR, OOBW, OOBA, RCE.
+#
 HAS_CXX=(
 	# Package				# Security-critical criticality		CFLAGS_HARDENED_USE_CASES		# Notes
 	"-system-abseil-cpp"			# S1					untrusted-data				# 92.5% C++, contains #include <vector>
@@ -2018,6 +2023,9 @@ REQUIRED_USE+="
 	pgo? (
 		official
 	)
+	screencast? (
+		wayland
+	)
 	secure-cxx? (
 		!system-abseil-cpp
 		!system-crc32c
@@ -2034,9 +2042,6 @@ REQUIRED_USE+="
 		!system-spirv-headers
 		!system-spirv-tools
 		!system-woff2
-	)
-	screencast? (
-		wayland
 	)
 	test? (
 		!system-flatbuffers
