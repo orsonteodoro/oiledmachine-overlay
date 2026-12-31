@@ -4774,7 +4774,7 @@ ewarn "This sed replace will take ~22 minutes on laptop HDD, ~11 minutes on desk
 ewarn "This sed replace will take ~68 minutes on laptop HDD, ~34 minutes on desktop HDD, ~2 minutes on SATA SSD, ~0.75 minutes on NVMe SSD." # Dec 2026, estimate
 		fi
 einfo "Start time:  "$(date)
-		time find . -type f \( -name '*.cc' -o -name '*.h' -o -name '*.gn' -o -name '*.gni' \) \
+		time find . -type f \( -name '*.cc' -o -name '*.cpp' -o -name '*.h' -o -name '*.gn' -o -name '*.gni' \) \
 			-exec sed -i "${patterns[@]}" {} + || die
 einfo "End time:  "$(date)
 	fi
