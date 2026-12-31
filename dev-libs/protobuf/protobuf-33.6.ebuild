@@ -184,6 +184,12 @@ einfo "Detected compiler switch.  Disabling LTO."
 	fi
 	cflags-hardened_append
 
+# Prevent with GCC 15.3.0:
+# src/google/protobuf/generated_message_tctable_lite.cc:2625:43: error: cannot tail-call: call and return value are different
+#  2625 |             PROTOBUF_MUSTTAIL return Error(PROTOBUF_TC_PARAM_NO_DATA_PASS);
+#       |                                      ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+	filter-flags "-fno-tree-dce"
+
 	# Shared libs only
 	local with_static_libs="ON"
 

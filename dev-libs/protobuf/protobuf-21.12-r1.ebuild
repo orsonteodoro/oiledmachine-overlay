@@ -203,6 +203,9 @@ einfo "Detected compiler switch.  Disabling LTO."
 	fi
 	cflags-hardened_append
 
+# Prevent issue with GCC 15.3.0:
+	filter-flags "-fno-tree-dce"
+
 	# Shared libs only
 	local with_static_libs="ON"
 
