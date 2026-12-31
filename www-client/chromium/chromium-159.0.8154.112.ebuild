@@ -1253,7 +1253,7 @@ HAS_CXX=(
 	"-system-flatbuffers"			# S1					untrusted-data				# 38.8% C++, contains #include <vector>
 	"-system-harfbuzz"			# S0					security-critical			# 73.2% C++, C++ is only used for command line tools and tests but not lib
 																# While there is no benefit for hardened libc++ for HarfBuzz,
-																# we want to use the mitigated ICU dependency.
+																# we want to use the mitigated ICU dependency to follow the secure by default policy.
 																# The vendored HarfBuzz resolves to mitigated vendored ICU.
 																# The system HarfBuzz resolves to unmitgated system ICU.
 	"-system-highway"			# S2					sensitive-data				# 97.4% C++, contains #include <vector>
