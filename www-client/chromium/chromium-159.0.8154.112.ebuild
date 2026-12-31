@@ -1211,7 +1211,8 @@ HAS_CXX=(
 	"-system-jsoncpp"			# S1					untrusted-data				# 81.1% C++, contains #include <vector>
 	"-system-libyuv"			# S1					untrusted-data				# 97.5% C++, does not require hardened C++
 	"-system-minigbm"			# S0/S1					security-critical, untrusted-data	# 25.6% C++, contains #include <array> but only for cros builds
-	"-system-openh264"			# S0					security-critical			# 60.4% C++, contains #include <vector> for tests only, TODO dedupe/simplify *DEPENDs
+	"-system-openh264"			# S0					security-critical			# 60.4% C++, contains #include <vector> and #include <string> for tests, unused arches, console but not in lib;
+																# TODO dedupe/simplify *DEPENDs
 	"-system-protobuf"			# S0/S1					security-critical, untrusted-data	# 37.1% C++, contains #include <vector>
 	"-system-re2"				# S1					untrusted-data				# 90.7% C++, contains #include <vector>
 	"-system-simdutf"			# S2					sensitive-data				# 70.3% C++, contains #include <vector>
