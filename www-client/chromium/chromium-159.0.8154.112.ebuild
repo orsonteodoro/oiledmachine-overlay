@@ -1203,7 +1203,10 @@ PGO_LLVM_SUPPORTED_VERSIONS=(
 #
 # libc++ hardened extensive mode applies to std::array, std::span, std::string,
 # std::string_view, std::vector, front(), back(), pop_back(), dereferencing
-# empty std::optional objects.  Mitigates ACE, ID, MC, OOBR, OOBW, OOBA, RCE.
+# empty std::optional objects.  The extra UB checks/validations also apply.
+# Keep the list below in sync with secure-cxx section if they benefit from
+# extensive mode or the extra UB checks in libc++ in the secure-cxx section in
+# REQUIRED_USE.  Mitigates ACE, ID, MC, OOBR, OOBW, OOBA, RCE, SBE.
 #
 HAS_CXX=(
 	# Package				# Security-critical criticality		CFLAGS_HARDENED_USE_CASES		# Notes

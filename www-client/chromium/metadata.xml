@@ -442,11 +442,12 @@ www-client/chromium -abi_x86_64 -abi_x86_32 -abi_x86_x32 -abi_mips_n64 -abi_ppc_
       compromised execution integrity by crashing the process before running
       attacker's code.
 
-                        | CF edge type | Estimated performance slowdown | Mitigated attack vectors | Attack difficulty | Report prevalence | Programming equivalent
-      cfi-cast          | -            | 1.01 - 1.05                    | CE                       | Medium            | Most              | dynamic_cast in C++
-      cfi-icall         | forward      | 1.05 - 1.10                    | CE, PE                   | Medium            | Moderate          | Function pointer call in C or C++
-      cfi-vcall         | forward      | 1.05 - 1.15                    | CE, PE                   | Easy              | Most              | Virtual function call in C++
-      shadow-call-stack | backward     | 1.01 - 1.03                    | CE, PE                   | Hard              | Least             | Function return in C or C++
+      | Implementation    | CF edge type | Estimated performance slowdown | Mitigated attack vectors | Attack difficulty | Report prevalence | Programming equivalent             |
+      |-------------------|--------------|--------------------------------|--------------------------|-------------------|-------------------|------------------------------------|
+      | cfi-cast          | -            | 1.01 - 1.05                    | CE                       | Medium            | Most              | dynamic_cast in C++                |
+      | cfi-icall         | forward      | 1.05 - 1.10                    | CE, PE                   | Medium            | Moderate          | Function pointer call in C or C++  |
+      | cfi-vcall         | forward      | 1.05 - 1.15                    | CE, PE                   | Easy              | Most              | Virtual function call in C++       |
+      | shadow-call-stack | backward     | 1.01 - 1.03                    | CE, PE                   | Hard              | Least             | Function return in C or C++        |
 
       CE = Arbitrary Code Execution
       PE = Privilege Escalation
@@ -862,9 +863,10 @@ www-client/chromium -abi_x86_64 -abi_x86_32 -abi_x86_x32 -abi_mips_n64 -abi_ppc_
       <pkg>media-video/pipewire</pkg>
     </flag>
     <flag name="secure-cxx">
-      Force vendored C++ libraries to be protected under libc++ hardened extensive
-      mode for mitigation.  Disabling will degrade security maybe leading to
-      information disclosure, code execution, security bypass, or sandbox escape.
+      Force vendored C++ libraries to be protected under libc++ hardened
+      extensive mode and extra UB checks/validation for mitigation.  Disabling
+      will degrade security maybe leading to information disclosure, code
+      execution, security bypass, or sandbox escape.
     </flag>
     <flag name="suid">
       Build the SUID sandbox, which is only needed on CONFIG_USER_NS=n kernels
