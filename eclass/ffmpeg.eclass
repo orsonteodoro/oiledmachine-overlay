@@ -167,7 +167,7 @@ eerror "No multislot FFmpeg found.  Using monoslot FFmpeg."
 	PATH=$(echo "${PATH}" | tr ":" $'\n' | sed -e "\|/usr/lib/ffmpeg/|d" | tr $'\n' ":")
 	PKG_CONFIG_PATH=$(echo "${PKG_CONFIG_PATH}" | tr ":" $'\n' | sed -e "\|/usr/lib/ffmpeg/|d" | tr $'\n' ":")
 
-	export LD_LIBRARY_PATH="${ESYSROOT}/usr/lib/ffmpeg/${_FFMPEG_SLOT}/${libdir}/pkgconfig:${LD_LIBRARY_PATH}"
+	export LD_LIBRARY_PATH="${ESYSROOT}/usr/lib/ffmpeg/${_FFMPEG_SLOT}/${libdir}:${LD_LIBRARY_PATH}"
 	export PATH="${ESYSROOT}/usr/lib/ffmpeg/${_FFMPEG_SLOT}/bin:${PATH}"
 	export PKG_CONFIG_PATH="${ESYSROOT}/usr/lib/ffmpeg/${_FFMPEG_SLOT}/${libdir}/pkgconfig:${PKG_CONFIG_PATH}"
 }
