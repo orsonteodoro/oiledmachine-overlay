@@ -1740,6 +1740,8 @@ UNDEFINED_SYMBOLS_USE=(
 	"system-woff2"
 
 	# mold: warning: undefined symbol: spvtools::Optimizer::SetMessageConsumer(std::__Cr::function<void (spv_message_level_t, char const*, spv_position_t const&, char const*)>)
+	# These two are always enabled/disabled together for version alignment.
+	"system-spirv-headers"
 	"system-spirv-tools"
 )
 
@@ -2121,6 +2123,18 @@ REQUIRED_USE+="
 		!system-spirv-headers
 		!system-spirv-tools
 		!system-woff2
+	)
+	!system-spirv-headers? (
+		!system-spirv-headers
+	)
+	!system-spirv-tools? (
+		!system-spirv-tools
+	)
+	system-spirv-headers? (
+		system-spirv-headers
+	)
+	system-spirv-tools? (
+		system-spirv-tools
 	)
 	test? (
 		!system-flatbuffers
