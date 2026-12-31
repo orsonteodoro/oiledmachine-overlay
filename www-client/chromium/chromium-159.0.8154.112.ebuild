@@ -2290,7 +2290,7 @@ COMMON_SNAPSHOT_DEPEND="
 		>=dev-libs/double-conversion-${DOUBLE_CONVERSION_PV}:=[${MULTILIB_USEDEP}]
 	)
 	system-flatbuffers? (
-		~dev-libs/flatbuffers-25.9.23:=
+		>=dev-libs/flatbuffers-25.9.23:=
 	)
 	system-fontconfig? (
 		>=media-libs/fontconfig-${FONTCONFIG_PV}:=[${MULTILIB_USEDEP}]
@@ -4591,7 +4591,10 @@ einfo "Adding sed patterns for system-double-conversion ..."
 einfo "Adding sed patterns for system-flatbuffers ..."
 		patterns+=(
 			-e 's|#include "third_party/flatbuffers/src/include/flatbuffers/flatbuffers.h"|#include <flatbuffers/flatbuffers.h>|g'
+			-e 's|#include "third_party/flatbuffers/src/include/flatbuffers/flexbuffers.h"|#include <flatbuffers/flexbuffers.h>|g'
 			-e 's|#include "third_party/flatbuffers/src/include/flatbuffers/util.h"|#include <flatbuffers/util.h>|g'
+			-e 's|#include "third_party/flatbuffers/src/include/flatbuffers/verifier.h"|#include <flatbuffers/verifier.h>|g'
+			#-e 's|#include "third_party/flatbuffers/src/tests/monster_test_generated.h"|#include <FIXME>|g'				# Missing monster_test_generated.h in system's flatbuffers for USE=test
 		)
 	fi
 	if use system-ffmpeg ; then
