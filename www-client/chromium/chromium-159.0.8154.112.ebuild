@@ -1729,8 +1729,12 @@ UNDEFINED_SYMBOLS_USE=(
 	# mold: warning: undefined symbol: icu::UnicodeString::doAppend(std::__Cr::basic_string_view<char16_t, std::__Cr::char_traits<char16_t> >)
 	"system-icu"
 
-	# TODO:  verify, but it should be enabled anyways.
-	#"system-re2"
+	# Avoid early compile check:
+# Usage of the system libre2.so is not supported with use_custom_libcxx=true because the library's interface relies on libstdc++'s std::string and std::vector.
+# See //content/test/BUILD.gn:2038:5: which caused the file to be included.
+#     "//third_party/re2",
+#     ^------------------
+	"system-re2"
 
 	# mold: warning: undefined symbol: simdutf::atomic_binary_to_base64(char const*, unsigned long, char*, simdutf::base64_options)
 	# The system's simdutf is missing the newer atomic base64 APIs.
@@ -1810,14 +1814,6 @@ fi
 # The system-re2 (which may be built with libstdc++) cannot be used with
 # vendored Clang (which the configuation/ebuild is simplified to just using
 # libc++) for the following reason:
-#
-# ERROR at //third_party/re2/BUILD.gn:9:1: Assertion failed.
-# assert(!use_custom_libcxx,
-# ^-----
-# Usage of the system libre2.so is not supported with use_custom_libcxx=true because the library's interface relies on libstdc++'s std::string and std::vector.
-# See //gpu/BUILD.gn:665:5: which caused the file to be included.
-#     "//third_party/re2",
-#     ^------------------
 #
 # Chromium never generates VulkanMemoryAllocator.so when unbundled, so forced disabled.
 #
@@ -9573,7 +9569,7 @@ ewarn "The system-re2 USE flag is experimental with multislot re2.  Consider dis
 	# Perfetto is used for tracing for both telemetry and debugging.
 		#"perfetto_use_system_expat=false"					# default false, flag exists in third_party/perfetto
 		#"perfetto_use_system_linenoise=false"					# default false, flag exists in third_party/perfetto
-#		"perfetto_use_system_protobuf=$(usex system-protobuf true false)"	# default false, flag exists in third_party/perfetto but commented out because maybe build issue
+		"perfetto_use_system_protobuf=$(usex system-protobuf true false)"	# default false, flag exists in third_party/perfetto but was commented out because maybe build issue
 		"perfetto_use_system_re2=$(usex system-re2 true false)"			# default false, flag exists in third_party/perfetto
 		"perfetto_use_system_sqlite=$(usex system-sqlite true false)"		# default false, flag exists in third_party/perfetto
 		"perfetto_use_system_zlib=$(usex system-zlib true false)"		# default false, flag exists in third_party/perfetto
