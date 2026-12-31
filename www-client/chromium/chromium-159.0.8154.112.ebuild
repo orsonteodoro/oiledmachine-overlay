@@ -1200,55 +1200,55 @@ PGO_LLVM_SUPPORTED_VERSIONS=(
 
 # Has GLIBCXX symbol indicating C++
 # More sensitive to ABI breakage
-HAS_GLIBCXX=(
-	# Package				# Security-critical criticality		CFLAGS_HARDENED_USE_CASES	# Notes
-	"-system-abseil-cpp"			# S1					untrusted-data			# 92.5% C++
-	"-system-double-conversion"		# S2					sensitive-data			# 100% C++
-	"-system-flatbuffers"			# S1					untrusted-data			# 38.8% C++
-	"-system-highway"			# S2					sensitive-data			# 97.4% C++
-	"-system-icu"				# S1					untrusted-data			# 43.9% C++
-	"-system-jsoncpp"			# S1					untrusted-data			# 81.1% C++
-	"-system-libyuv"			# S1					untrusted-data			# 97.5% C++
-	"-system-openh264"			# S0					security-critical		# 60.4% C++, TODO dedupe/simplify *DEPENDs
-	"-system-re2"				# S1					untrusted-data			# 90.7% C++
-	"-system-simdutf"			# S2					sensitive-data			# 70.3% C++
-	"-system-snappy"			# S2					sensitive-data			# 88.4% C++
-	"-system-woff2"				# S0					security-critical		# 93.6% C++
-	"-system-spirv-headers"			# S3					sensitive-data			# 28.4% C++, header only package
-	"-system-spirv-tools"			# S1					untrusted-data			# 94.5% C++
-	"-system-vulkan-memory-allocator"	# S1/S2					untrusted-data, sensitive-data	# 38.8% C++, header only package
+HAS_CXX=(
+	# Package				# Security-critical criticality		CFLAGS_HARDENED_USE_CASES		# Notes
+	"-system-abseil-cpp"			# S1					untrusted-data				# 92.5% C++, contains #include <vector>
+	"-system-crc32c"			# S2					sensitive-data				# 74.1% C++, contains #include <string> and uses std::string
+	"-system-double-conversion"		# S2					sensitive-data				# 100% C++, does not require hardened C++
+	"-system-flatbuffers"			# S1					untrusted-data				# 38.8% C++, contains #include <vector>
+	"-system-highway"			# S2					sensitive-data				# 97.4% C++, contains #include <vector>
+	"-system-icu"				# S1					untrusted-data				# 43.9% C++, contains #include <string_view>
+	"-system-jsoncpp"			# S1					untrusted-data				# 81.1% C++, contains #include <vector>
+	"-system-libyuv"			# S1					untrusted-data				# 97.5% C++, does not require hardened C++
+	"-system-minigbm"			# S0/S1					security-critical, untrusted-data	# 25.6% C++, contains #include <array> but only for cros builds
+	"-system-openh264"			# S0					security-critical			# 60.4% C++, contains #include <vector> for tests only, TODO dedupe/simplify *DEPENDs
+	"-system-protobuf"			# S0/S1					security-critical, untrusted-data	# 37.1% C++, contains #include <vector>
+	"-system-re2"				# S1					untrusted-data				# 90.7% C++, contains #include <vector>
+	"-system-simdutf"			# S2					sensitive-data				# 70.3% C++, contains #include <vector>
+	"-system-snappy"			# S2					sensitive-data				# 88.4% C++, contains #include <vector>
+	"-system-woff2"				# S0					security-critical			# 93.6% C++, contains #include <vector>
+	"-system-spirv-headers"			# S3					sensitive-data				# 28.4% C++, contains #include <vector>, header only package
+	"-system-spirv-tools"			# S1					untrusted-data				# 94.5% C++, contains #include <vector>
+	"-system-vulkan-memory-allocator"	# S1/S2					untrusted-data, sensitive-data		# 38.8% C++, header only package, does not require hardened C++
 )
 
 # Does not have GLIBCXX symbol indicating C lang
 # Less sensitive to ABI breakage
-HAS_NO_GLIBCXX=(
+HAS_NO_CXX=(
 	# Package				# Security-critical criticality		CFLAGS_HARDENED_USE_CASES		# Notes
 	"-system-brotli"			# S0					security-critical			# 0% C++
-	"-system-crc32c"			# S2					sensitive-data				# 74.1% C++
 	"-system-dav1d"				# S0					security-critical			# 0% C++
 	"-system-ffmpeg"			# S0					security-critical			# 0.3% C++, TODO dedupe/simplify *DEPENDs
-	"-system-flac"				# S0					security-critical			# 13% C++
-	"-system-fontconfig"			# S1					untrusted-data				# 1.5% C++
+	"-system-flac"				# S0					security-critical			# 13% C++, does not require hardened C++
+	"-system-fontconfig"			# S1					untrusted-data				# 1.5% C++, does not require hardened C++
 	"-system-freetype"			# S0					security-critical			# 0% C++
-	"-system-harfbuzz"			# S0					security-critical			# 73.2% C++
-	"-system-lcms"				# S0/S1					security-critical, untrusted-data	# 3.3% C++
-	"-system-libaom"			# S0					security-critical			# 10% C++
+	"-system-harfbuzz"			# S0					security-critical			# 73.2% C++, C++ is only used for command line tools and tests but not lib
+	"-system-lcms"				# S0/S1					security-critical, untrusted-data	# 3.3% C++, does not require hardened C++
+	"-system-libaom"			# S0					security-critical			# 10% C++, C++ is only used for testing, fuzzing, tools
 	"-system-libjpeg-turbo"			# S0					security-critical			# 0% C++
-	"-system-libopenjpeg"			# S0					security-critical			# 9.3% C++
+	"-system-libopenjpeg"			# S0					security-critical			# 9.3% C++, does not require hardened C++
 	"-system-libpng"			# S0					security-critical			# 0% C++
-	"-system-libtiff"			# S0					security-critical			# 43.8% C++
-	"-system-libusb"			# S0					security-critical			# 4.3% C++
-	"-system-libvpx"			# S0					security-critical			# 12.3% C++
-	"-system-libwebp"			# S0					security-critical			# 18.5% C++
-	"-system-libxml"			# S1					untrusted-data				# 3.9% C++
+	"-system-libtiff"			# S0					security-critical			# 43.8% C++, does not require hardened C++
+	"-system-libusb"			# S0					security-critical			# 4.3% C++, does not require hardened C++
+	"-system-libvpx"			# S0					security-critical			# 12.3% C++, C++ is only used for tests and fuzzer only
+	"-system-libwebp"			# S0					security-critical			# 18.5% C++, C++ is only used for fuzzer and tests only
+	"-system-libxml"			# S1					untrusted-data				# 3.9% C++, contains #include <vector>, but the AI said it is not required because the C++ is a wrapper
 	"-system-libxnvctrl"			# S3/S4					sensitive-data
 	"-system-libxslt"			# S1					untrusted-data				# 0% C++
-	"-system-minigbm"			# S0/S1					security-critical, untrusted-data	# 25.6% C++
 	"-system-opus"				# S0					security-critical			# 0% C++, TODO dedupe/simplify *DEPENDs
-	"-system-protobuf"			# S0/S1					security-critical, untrusted-data	# 37.1% C++
 	"-system-sqlite"			# S0/S1					security-critical, untrusted-data	# 0% C++
-	"-system-zlib"				# S0					security-critical			# 2% C++
-	"-system-zstd"				# S0					security-critical			# 11.6% C++
+	"-system-zlib"				# S0					security-critical			# 2% C++, C++ is only used in contrib but not used in lib
+	"-system-zstd"				# S0					security-critical			# 11.6% C++, C++ is only used in contrib but contrib is not used
 )
 
 SYSTEM_IUSE=(
@@ -1560,8 +1560,8 @@ ${SYSTEM_IUSE[@]}
 +encode +extensions ffmpeg-chromium firejail -force-unbundler -gtk3 -gtk4
 -gwp-asan -hangouts -headless +hidpi +jit +js-type-check +kerberos +miracleptr
 mold +mpris -official +partitionalloc pax-kernel +pdf pic +pgo +plugins
-+pulseaudio +reporting-api -qt6 +rar +screencast selinux systemd test
-+v8-snapshot +wayland +webassembly -widevine +X
++pulseaudio +reporting-api -qt6 +rar +screencast +secure-cxx selinux
+systemd test +v8-snapshot +wayland +webassembly -widevine +X
 ebuild_revision_46
 "
 # What is considered a proprietary codec can be found at:
@@ -2016,6 +2016,23 @@ REQUIRED_USE+="
 	)
 	pgo? (
 		official
+	)
+	secure-cxx? (
+		!system-abseil-cpp
+		!system-crc32c
+		!system-flatbuffers
+		!system-harfbuzz
+		!system-highway
+		!system-jsoncpp
+		!system-icu
+		!system-libxml
+		!system-protobuf
+		!system-re2
+		!system-simdutf
+		!system-snappy
+		!system-spirv-headers
+		!system-spirv-tools
+		!system-woff2
 	)
 	screencast? (
 		wayland
@@ -3598,7 +3615,7 @@ einfo "CXX:  ${CXX}"
 	libstdcxx-slot_verify
 
 	local x
-	for x in "${HAS_GLIBCXX[@]/-}" ; do
+	for x in "${HAS_CXX[@]/-}" ; do
 		if use "${x}" ; then
 	# It is possible for package to not be CFI protected.
 			if eselect profile show 2>/dev/null | grep -q "llvm" ; then
@@ -3609,7 +3626,7 @@ ewarn "Enabling ${x} could weaken the security or have C++ library compatibility
 		fi
 	done
 
-	for x in "${HAS_NO_GLIBCXX[@]/-}" ; do
+	for x in "${HAS_NO_CXX[@]/-}" ; do
 		if use "${x}" ; then
 ewarn "Enabling ${x} could weaken the security."
 		fi
@@ -5606,7 +5623,7 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/angle/src/third_party/ceval"
 		"third_party/angle/src/third_party/libxnvctrl"
 		"third_party/angle/src/third_party/volk"
-		"third_party/angle/third_party/libdrm"								# Do not prune with or without system-libdrm.  system-libdrm needs third_party/libdrm/src/gen_table_fourcc.py
+		"third_party/angle/third_party/libdrm"										# Do not prune with or without system-libdrm.  system-libdrm needs third_party/libdrm/src/gen_table_fourcc.py
 		"third_party/anonymous_tokens"
 		"third_party/apple_apsl"
 		"third_party/axe-core"
@@ -5649,7 +5666,7 @@ elog "Removing bundled binaries from source tree ..."
 		$(_keeplibs_usex system-dav1d '' 'third_party/dav1d')
 		"third_party/dawn"
 		"third_party/dawn/third_party/gn/webgpu-cts"
-		"third_party/dawn/third_party/libdrm"								# Do not prune with or without system-libdrm.  system-libdrm needs third_party/libdrm/src/gen_table_fourcc.py
+		"third_party/dawn/third_party/libdrm"										# Do not prune with or without system-libdrm.  system-libdrm needs third_party/libdrm/src/gen_table_fourcc.py
 		"third_party/dawn/third_party/OpenGL-Registry"
 		"third_party/dawn/third_party/renderdoc"
 		"third_party/dawn/third_party/webgpu-headers"
@@ -5744,7 +5761,7 @@ elog "Removing bundled binaries from source tree ..."
 		$(_keeplibs_usex system-libaom '' 'third_party/libaom/source/libaom/third_party/fastfeat')
 		$(_keeplibs_usex system-libaom '' 'third_party/libaom/source/libaom/third_party/x86inc')
 		"third_party/libc++"
-		"third_party/libdrm"										# Do not prune with or without system-libdrm.  system-libdrm needs third_party/libdrm/src/gen_table_fourcc.py
+		"third_party/libdrm"												# Do not prune with or without system-libdrm.  system-libdrm needs third_party/libdrm/src/gen_table_fourcc.py
 		"third_party/libgav1"
 		"third_party/libjingle"
 		$(_keeplibs_usex system-libjpeg-turbo '' 'third_party/libjpeg_turbo')
@@ -5757,7 +5774,7 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/libtess2/src/Include"
 		"third_party/libtess2/src/Source"
 		"third_party/liburlpattern"
-		$(_keeplibs_usex system-libusb '' "third_party/libusb")						# Needs vendored interrupt.h for macos build
+		$(_keeplibs_usex system-libusb '' "third_party/libusb")								# Needs vendored interrupt.h for macos build
 		"third_party/libva_protected_content"
 		$(_keeplibs_usex system-libvpx '' 'third_party/libvpx')
 		$(_keeplibs_usex system-libvpx '' 'third_party/libvpx/source/libvpx/third_party/x86inc')
@@ -5772,7 +5789,7 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/lit"
 		"third_party/llvm-libc"
 		"third_party/llvm-libc/src/shared/"
-		$(_keeplibs_usex system-clang '' 'third_party/llvm-libclang')					# Allow vendored prebuilt libclang.so for vendored-clang.
+		$(_keeplibs_usex system-clang '' 'third_party/llvm-libclang')							# Allow vendored prebuilt libclang.so for vendored-clang.
 		"third_party/lottie"
 		"third_party/lss"
 		"third_party/lzma_sdk"
@@ -8966,9 +8983,9 @@ _configure_features() {
 	# Use system-provided libraries.
 	# TODO: freetype -- remove sources
 	# (https://bugs.chromium.org/p/pdfium/issues/detail?id=733).
-	# TODO: use_system_hunspell (upstream changes needed).
-	# TODO: use_system_protobuf (bug #525560).
-	# TODO: use_system_sqlite (http://crbug.com/22208).
+	# TODO: use_system_hunspell (upstream changes needed).  No such flag.
+	# TODO: use_system_protobuf (bug #525560).  No such flag.
+	# TODO: use_system_sqlite (http://crbug.com/22208).  No such flag.
 
 	# libevent: https://bugs.gentoo.org/593458
 	# [B] all of gn_system_libraries set
@@ -9138,7 +9155,7 @@ einfo "DEBUG:  Skipping unbundler when generating credits"
 		else
 			local is_mixed_cxx=0
 			local x
-			for x in "${HAS_GLIBCXX[@]/-}" ; do
+			for x in "${HAS_CXX[@]/-}" ; do
 				if use "${x}" ; then
 					is_mixed_cxx=1
 				fi
@@ -9461,9 +9478,15 @@ ewarn "The system-re2 USE flag is experimental with multislot re2.  Consider dis
 #		"use_system_libwayland=false"
 #		"use_system_libsync=false"
 #		"use_system_xcode=false"
-#		"perfetto_use_system_protobuf=$(usex system-protobuf true false)"
-		"perfetto_use_system_sqlite=$(usex system-sqlite true false)"
-		"perfetto_use_system_zlib=$(usex system-zlib true false)"
+
+	# Perfetto is used for tracing for both telemetry and debugging.
+		#"perfetto_use_system_expat=false"					# default false, flag exists in third_party/perfetto
+		#"perfetto_use_system_linenoise=false"					# default false, flag exists in third_party/perfetto
+#		"perfetto_use_system_protobuf=$(usex system-protobuf true false)"	# default false, flag exists in third_party/perfetto but commented out because maybe build issue
+		"perfetto_use_system_re2=$(usex system-re2 true false)"			# default false, flag exists in third_party/perfetto
+		"perfetto_use_system_sqlite=$(usex system-sqlite true false)"		# default false, flag exists in third_party/perfetto
+		"perfetto_use_system_zlib=$(usex system-zlib true false)"		# default false, flag exists in third_party/perfetto
+		"perfetto_use_system_zstd=$(usex system-zstd true false)"		# default false, flag exists in third_party/perfetto
 
 		"skia_use_freetype_zlib_bundled=$(usex !system-zlib true false)"
 
