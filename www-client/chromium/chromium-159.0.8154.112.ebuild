@@ -1251,6 +1251,11 @@ HAS_CXX=(
 	"-system-crc32c"			# S2					sensitive-data				# 74.1% C++, contains #include <string> and uses std::string
 	"-system-double-conversion"		# S2					sensitive-data				# 100% C++, does not require hardened C++
 	"-system-flatbuffers"			# S1					untrusted-data				# 38.8% C++, contains #include <vector>
+	"-system-harfbuzz"			# S0					security-critical			# 73.2% C++, C++ is only used for command line tools and tests but not lib
+																# While there is no benefit for hardened libc++ for HarfBuzz,
+																# we want to use the mitigated ICU dependency.
+																# The vendored HarfBuzz resolves to mitigated vendored ICU.
+																# The system HarfBuzz resolves to unmitgated system ICU.
 	"-system-highway"			# S2					sensitive-data				# 97.4% C++, contains #include <vector>
 	"-system-icu"				# S1					untrusted-data				# 43.9% C++, contains #include <string_view>
 	"-system-jsoncpp"			# S1					untrusted-data				# 81.1% C++, contains #include <vector>
@@ -1278,7 +1283,6 @@ HAS_NO_CXX=(
 	"-system-flac"				# S0					security-critical			# 13% C++, does not require hardened C++
 	"-system-fontconfig"			# S1					untrusted-data				# 1.5% C++, does not require hardened C++
 	"-system-freetype"			# S0					security-critical			# 0% C++
-	"-system-harfbuzz"			# S0					security-critical			# 73.2% C++, C++ is only used for command line tools and tests but not lib
 	"-system-lcms"				# S0/S1					security-critical, untrusted-data	# 3.3% C++, does not require hardened C++
 	"-system-libaom"			# S0					security-critical			# 10% C++, C++ is only used for testing, fuzzing, tools
 	"-system-libjpeg-turbo"			# S0					security-critical			# 0% C++
