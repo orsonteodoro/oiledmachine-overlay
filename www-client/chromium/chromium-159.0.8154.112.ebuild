@@ -1709,6 +1709,40 @@ DISTRO_REQUIRE_USE="
 #  needs //base/allocator/partition_allocator:partition_alloc(//build/toolchain/linux:clang_x64)
 #
 
+#
+# Chromium is always built as libc++ to avoid adding libstdc++
+# compatibility patches.  The project to maintain Chromium libstdc++
+# (stha09/chromium-patches) was abandoned.
+#
+# The check is typically done in build scripts configure time, but
+# preform the check early to avoid time penalty.
+#
+# The only ones allowed undefined symbols are the SIMD functions if the code is unreachable and guarded.
+#
+# These are unconditional because of the __Cr namespace that is lacking in the system's version.
+# It is to avoid a load time error that will likely prevent the browser to load.
+#
+UNDEFINED_SYMBOLS_USE=(
+	# mold: warning: undefined symbol: absl::log_internal::LogMessage::operator<<(std::__Cr::basic_string_view<char, std::__Cr::char_traits<char> >)
+	"system-abseil-cpp"
+
+	# mold: warning: undefined symbol: icu::UnicodeString::doAppend(std::__Cr::basic_string_view<char16_t, std::__Cr::char_traits<char16_t> >)
+	"system-icu"
+
+	# TODO:  verify, but it should be enabled anyways.
+	#"system-re2"
+
+	# mold: warning: undefined symbol: simdutf::atomic_binary_to_base64(char const*, unsigned long, char*, simdutf::base64_options)
+	# The system's simdutf is missing the newer atomic base64 APIs.
+	"system-simdutf"
+
+	# mold: warning: undefined symbol: woff2::WOFF2StringOut::WOFF2StringOut(std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char> >*)
+	"system-woff2"
+
+	# mold: warning: undefined symbol: spvtools::Optimizer::SetMessageConsumer(std::__Cr::function<void (spv_message_level_t, char const*, spv_position_t const&, char const*)>)
+	"system-spirv-tools"
+)
+
 LIBCXX_REQUIRED_USE=(
 	# Add C++ libraries here
 	"!system-abseil-cpp"			# Vendored required to build chrome, mksnapshot
@@ -1788,6 +1822,7 @@ fi
 REQUIRED_USE+="
 	${PATENT_USE_FLAGS}
 	${PYTHON_REQUIRED_USE}
+	${UNDEFINED_SYMBOLS_USE[@]/#/!}
 	!system-rust
 	!headless (
 		extensions
@@ -3743,44 +3778,6 @@ einfo "C++ Standard Library used as the systemwide default:   libc++ (system)"
 	else
 ewarn "C++ Standard Library used as the systemwide default:   libstdc++ (system)"
 	fi
-
-	#
-	# Chromium is always built as libc++ to avoid adding libstdc++
-	# compatibility patches.  The project to maintain Chromium libstdc++
-	# (stha09/chromium-patches) was abandoned.
-	#
-	# The check is typically done in build scripts configure time, but
-	# preform the check early to avoid time penalty.
-	#
-	# The only ones allowed undefined symbols are the SIMD functions if the code is unreachable and guarded.
-	#
-	# These are unconditional because of the __Cr namespace that is lacking in the system's version.
-	#
-	local undefined_symbols_list=(
-		"system-abseil-cpp"
-
-	# mold: warning: undefined symbol: icu::UnicodeString::doAppend(std::__Cr::basic_string_view<char16_t, std::__Cr::char_traits<char16_t> >)
-		"system-icu"
-
-		"system-re2"
-
-	# mold: warning: undefined symbol: simdutf::atomic_binary_to_base64(char const*, unsigned long, char*, simdutf::base64_options)
-	# The system's simdutf is missing the newer atomic base64 APIs.
-		"system-simdutf"
-
-	# mold: warning: undefined symbol: woff2::WOFF2StringOut::WOFF2StringOut(std::__Cr::basic_string<char, std::__Cr::char_traits<char>, std::__Cr::allocator<char> >*)
-		"system-woff2"
-
-	# mold: warning: undefined symbol: spvtools::Optimizer::SetMessageConsumer(std::__Cr::function<void (spv_message_level_t, char const*, spv_position_t const&, char const*)>)
-		"system-spirv-tools"
-	)
-	local x
-	for x in "${undefined_symbols_list[@]}" ; do
-		if use "${x}" ; then
-eerror "The ${x} USE flag must be disabled for ${CATEGORY}/${PN} to avoid load time error."
-			die
-		fi
-	done
 }
 
 src_unpack() {
