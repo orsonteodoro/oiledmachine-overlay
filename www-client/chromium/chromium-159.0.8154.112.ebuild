@@ -2290,7 +2290,7 @@ COMMON_SNAPSHOT_DEPEND="
 		>=dev-libs/double-conversion-${DOUBLE_CONVERSION_PV}:=[${MULTILIB_USEDEP}]
 	)
 	system-flatbuffers? (
-		>=dev-libs/flatbuffers-25.9.23:=
+		>=dev-libs/flatbuffers-${FLATBUFFERS_PV}:=
 	)
 	system-fontconfig? (
 		>=media-libs/fontconfig-${FONTCONFIG_PV}:=[${MULTILIB_USEDEP}]
