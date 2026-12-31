@@ -104,7 +104,7 @@ eerror "QA:  Set either OPENTELEMETRY_PV or OPENTELEMETRY_SLOT"
 	PATH=$(echo "${PATH}" | tr ":" $'\n' | sed -e "\|/usr/lib/opentelemetry/|d" | tr $'\n' ":")
 	PYTHONPATH=$(echo "${PYTHONPATH}" | tr ":" $'\n' | sed -e "\|/usr/lib/opentelemetry/|d" | tr $'\n' ":")
 
-	export LD_LIBRARY_PATH="${ESYSROOT}/usr/lib/opentelemetry/${_OPENTELEMETRY_SLOT}/${libdir}/pkgconfig:${LD_LIBRARY_PATH}"
+	export LD_LIBRARY_PATH="${ESYSROOT}/usr/lib/opentelemetry/${_OPENTELEMETRY_SLOT}/${libdir}:${LD_LIBRARY_PATH}"
 	export PATH="${ESYSROOT}/usr/lib/opentelemetry/${_OPENTELEMETRY_SLOT}/bin:${PATH}"
 	export PKG_CONFIG_PATH="${ESYSROOT}/usr/lib/opentelemetry/${_OPENTELEMETRY_SLOT}/${libdir}/pkgconfig:${PKG_CONFIG_PATH}"
 	export PYTHONPATH="${ESYSROOT}/usr/lib/opentelemetry/${_OPENTELEMETRY_SLOT}/lib/${EPYTHON}/site-packages:${PYTHONPATH}"
