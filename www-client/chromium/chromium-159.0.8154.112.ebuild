@@ -9007,10 +9007,32 @@ EOF
 
 }
 
+_system_ffmpeg_inject_rpath() {
+	# Proposed fix to:
+# [44988/54704] python3.13 ../../build/gn_run_binary.py generate_colors_info gen/chrome/browser/new_tab_page/chrome_colors/generated_colors_info.h
+# [44989/54704] python3.13 ../../build/gn_run_binary.py ./v8_context_snapshot_generator --snapshot_blob=snapshot_blob.bin --output_file=v8_context_snapshot.bin
+# FAILED: [code=127] v8_context_snapshot.bin
+# python3.13 ../../build/gn_run_binary.py ./v8_context_snapshot_generator --snapshot_blob=snapshot_blob.bin --output_file=v8_context_snapshot.bin
+# ././v8_context_snapshot_generator: error while loading shared libraries: libavcodec.so.63: cannot open shared object file: No such file or directory
+# ./v8_context_snapshot_generator failed with exit code 127
+
+ewarn "The system-ffmpeg USE flag is experimental with multislot ffmpeg.  Consider disabling the ffmpeg USE flag if it fails."
+	ffmpeg_src_configure
+
+	local ffmpeg_libdir=$(pkg-config --variable=libdir libavcodec)
+
+	for gn_file in "build/linux/unbundle/ffmpeg.gn" "third_party/ffmpeg/BUILD.gn" ; do
+		[[ -f "${gn_file}" ]] && sed -i "/pkg_config(\"system_ffmpeg\") {/a \  ldflags = [ \"-Wl,-rpath,${ffmpeg_libdir}\" ]" "${gn_file}"
+	done
+}
+
 _apply_replace_gn_files_fixes() {
 	_add_abseil_cpp_stubs
 	if use system-vulkan-memory-allocator ; then
 		eapply "${FILESDIR}/extra-patches/chromium-159.0.8154.112-fix-unbundle-vulkan-memory-allocator.patch"
+	fi
+	if use system-ffmpeg ; then
+		_system_ffmpeg_inject_rpath
 	fi
 }
 
@@ -9491,11 +9513,6 @@ ewarn "Unbundling libs and lowering security"
 	fi
 
 	# Moved abseil-cpp_src_configure earlier
-
-	if use system-ffmpeg ; then
-ewarn "The system-ffmpeg USE flag is experimental with multislot ffmpeg.  Consider disabling the ffmpeg USE flag if it fails."
-		ffmpeg_src_configure
-	fi
 
 	if use system-re2 ; then
 ewarn "The system-re2 USE flag is experimental with multislot re2.  Consider disabling the system-re2 USE flag if it fails."
