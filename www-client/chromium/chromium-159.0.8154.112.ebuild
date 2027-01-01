@@ -391,7 +391,6 @@ CHKL_TIMESTAMPS=(
 	"media-libs/flac-9999"
 	"media-libs/freetype-9999"
 	"media-libs/harfbuzz-9999"
-	"media-libs/lcms-9999"
 	"media-libs/libaom-9999"
 	"media-libs/libjpeg-turbo-9999"
 	"media-libs/libpulse-9999"
@@ -1243,7 +1242,6 @@ HAS_NO_CXX=(
 	"-system-flac"				# S0					security-critical			# 13% C++, does not require hardened C++
 	"-system-fontconfig"			# S1					untrusted-data				# 1.5% C++, does not require hardened C++
 	"-system-freetype"			# S0					security-critical			# 0% C++
-	"-system-lcms"				# S0/S1					security-critical, untrusted-data	# 3.3% C++, does not require hardened C++
 	"-system-libaom"			# S0					security-critical			# 10% C++, C++ is only used for testing, fuzzing, tools
 	"-system-libjpeg-turbo"			# S0					security-critical			# 0% C++
 	"-system-libopenjpeg"			# S0					security-critical			# 9.3% C++, does not require hardened C++
@@ -1312,7 +1310,6 @@ SYSTEM_IUSE=(
 	# pdfium deps
 	"-system-libtiff"			# S0					security-critical
 	"-system-libopenjpeg"			# S0					security-critical
-	"-system-lcms"				# S0/S1					security-critical, untrusted-data
 
 	# system-minigbm is allowed for desktop Linux.
 	# libgbm is provided by media-libs/mesa.
@@ -2319,9 +2316,6 @@ COMMON_SNAPSHOT_DEPEND="
 	)
 	system-jsoncpp? (
 		>=dev-libs/jsoncpp-${JSONCPP_PV}:=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP}]
-	)
-	system-lcms? (
-		>=media-libs/lcms-${LCMS_PV}:=[${MULTILIB_USEDEP}]
 	)
 	system-libaom? (
 		>=media-libs/libaom-${LIBAOM_PV}:=[${MULTILIB_USEDEP}]
@@ -3364,7 +3358,6 @@ verify_compiler_flags_hardening() {
 		"system-icu:dev-libs/icu:sensitive-data"							# PII
 		"system-jsoncpp:dev-libs/jsoncpp:untrusted-data"
 		"system-libaom:media-libs/libaom:sensitive-data,untrusted-data"					# PII
-		"system-lcms:media-libs/lcms:untrusted-data"							# Processes untrusted ICC profiles from PDFs
 		"system-libjpeg-turbo:media-libs/libjpeg-turbo:sensitive-data,untrusted-data"			# PII
 		"system-libopenjpeg:media-libs/openjpeg:untrusted-data"
 		"system-libpng:media-libs/libpng:sensitive-data,untrusted-data"					# PII
@@ -5012,7 +5005,6 @@ einfo "V8 version:  ${v8_pv_c1}.${v8_pv_c2}.${v8_pv_c3}.${v8_pv_c4}"
 		"${FILESDIR}/extra-patches/${PN}-143.0.7499.192-custom-march.patch"
 		"${FILESDIR}/extra-patches/${PN}-153.0.8010.36-optionalize-sanitize-array-bounds.patch"
 		"${FILESDIR}/extra-patches/${PN}-158.0.8127.107-xnnpack-scalar-fallback.patch"
-		"${FILESDIR}/extra-patches/${PN}-144.0.7559.59-pdfium-system-deps.patch"
 		"${FILESDIR}/extra-patches/${PN}-152.0.7977.82-use-system-opus.patch"
 #		$(use system-libpng && echo "${FILESDIR}/extra-patches/${PN}-144.0.7559.59-libpng-test-only.patch")			# Most already removed upstream
 		"${FILESDIR}/extra-patches/${PN}-159.0.8154.58-optionalize-clang-flags.patch"
@@ -9456,7 +9448,6 @@ ewarn "The system-re2 USE flag is experimental with multislot re2.  Consider dis
 		"use_system_freetype=$(usex system-freetype true false)"			# For freetype, pdfium, skia, unbundle
 		"use_system_freetype2=$(usex system-freetype true false)"			# For pdfium
 		"use_system_harfbuzz=$(usex system-harfbuzz true false)"			# For freetype, harfbuzz-ng, skia, unbundle; See dependency logic in third_party/BUILD.gn
-		"use_system_lcms2=$(usex system-lcms true false)"				# For pdfium
 		"use_system_libdrm=false"							# For libdrm, unbundle, system-libdrm is not supported for linux
 		"use_system_libffi=true"							# For libffi, use always shared since libffi_pic.a is not available on distro.  See build/config/linux/libffi/BUILD.gn
 		"use_system_libjpeg=$(usex system-libjpeg-turbo true false)"			# For angle, libjpeg, pdfium, unbundle
