@@ -1,5 +1,5 @@
 # Copyright 2024-2025 Orson Teodoro <orsonteodoro@hotmail.com>
-# Copyright 2012-2025 Gentoo Authors
+# Copyright 2012-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
