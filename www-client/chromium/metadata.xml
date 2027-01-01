@@ -803,7 +803,7 @@ www-client/chromium -abi_x86_64 -abi_x86_32 -abi_x86_x32 -abi_mips_n64 -abi_ppc_
     </flag>
     <flag name="mold">
       Use the mold linker to decrease linking times.  Using mold will degrade
-      the security by skipping the Whole Program Devirtualization.
+      the security by avoiding Whole Program Devirtualization (WPD).
     </flag>
     <flag name="mpris">
       Enable support for MPRIS to control playback and view information about
