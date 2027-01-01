@@ -9064,10 +9064,8 @@ _configure_features() {
 	fi
 
 	# Use system-provided libraries.
-	# TODO: freetype -- remove sources
-	# (https://bugs.chromium.org/p/pdfium/issues/detail?id=733).
+	# SKIP: use_system_protobuf (bug #525560).  No such flag.  Vendored required for protobuf.
 	# TODO: use_system_hunspell (upstream changes needed).  No such flag.
-	# use_system_protobuf (bug #525560) skipped.  No such flag.  Vendored required for protobuf.
 	# TODO: use_system_sqlite (http://crbug.com/22208).  No such flag.
 
 	# libevent: https://bugs.gentoo.org/593458
