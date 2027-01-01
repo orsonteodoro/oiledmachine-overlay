@@ -1557,6 +1557,9 @@ SLOT="0"
 # Upstream uses proprietary codecs ON
 
 # Most option defaults are based on build files.
+# Disabled by default official to avoid non-free components (e.g. proprietary codecs).
+# Disabled by default expensive optimizations (mksnapshot, lto, cfi) for faster build speed.
+# Disabled by default pgo because it assumes the official USE flag.
 IUSE+="
 ${CPU_FLAGS_ARM[@]/#/cpu_flags_arm_}
 ${CPU_FLAGS_LOONG[@]/#/cpu_flags_loong_}
@@ -1569,10 +1572,10 @@ ${IUSE_CODECS[@]}
 ${LLVM_COMPAT[@]/#/llvm_slot_}
 ${PATENT_STATUS[@]}
 ${SYSTEM_IUSE[@]}
-+accessibility bindist bluetooth +cfi -cet +cups +css-hyphen -debug -drumbrake
++accessibility bindist bluetooth -cfi -cet +cups +css-hyphen -debug -drumbrake
 +encode +extensions ffmpeg-chromium firejail -force-unbundler -gtk3 -gtk4
--gwp-asan -hangouts -headless +hidpi +jit +js-type-check +kerberos +lto +miracleptr
-+mksnapshot mold +mpris -official +partitionalloc pax-kernel +pdf pic +pgo +plugins
+-gwp-asan -hangouts -headless +hidpi +jit +js-type-check +kerberos -lto +miracleptr
+-mksnapshot mold +mpris -official +partitionalloc pax-kernel +pdf pic -pgo +plugins
 +pulseaudio +reporting-api -qt6 +rar +screencast +secure-cxx selinux
 systemd test +v8-snapshot +wayland +webassembly -widevine +X
 ebuild_revision_46
