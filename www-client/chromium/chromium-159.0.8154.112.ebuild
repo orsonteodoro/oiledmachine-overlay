@@ -1802,6 +1802,21 @@ REQUIRED_USE+="
 	${PYTHON_REQUIRED_USE}
 	${UNDEFINED_SYMBOLS_USE[@]/#/!}
 	!system-rust
+	partitionalloc
+	?? (
+		gtk3
+		gtk4
+	)
+	?? (
+		ffmpeg-chromium
+		system-ffmpeg
+	)
+	^^ (
+		${GCC_COMPAT[@]}
+	)
+	^^ (
+		${LLVM_COMPAT[@]/#/llvm_slot_}
+	)
 	!headless (
 		extensions
 		pdf
@@ -1811,20 +1826,8 @@ REQUIRED_USE+="
 			X
 		)
 	)
-	?? (
-		gtk3
-		gtk4
-	)
-	?? (
-		ffmpeg-chromium
-		system-ffmpeg
-	)
-	partitionalloc
-	^^ (
-		${GCC_COMPAT[@]}
-	)
-	^^ (
-		${LLVM_COMPAT[@]/#/llvm_slot_}
+	!kernel_linux? (
+		!system-minigbm
 	)
 	amd64? (
 		cpu_flags_x86_sse2
@@ -2016,7 +2019,6 @@ REQUIRED_USE+="
 	)
 	kernel_Darwin? (
 		!system-libusb
-		!system-minigbm
 	)
 	lto? (
 		!mold
@@ -2060,7 +2062,6 @@ REQUIRED_USE+="
 		plugins
 		reporting-api
 		screencast
-		system-minigbm
 		vaapi
 		vaapi-hevc
 		vorbis
@@ -2078,6 +2079,12 @@ REQUIRED_USE+="
 		arm64? (
 			cpu_flags_arm_bti
 			cpu_flags_arm_pac
+		)
+		kernel_linux? (
+			system-minigbm
+		)
+		!kernel_linux? (
+			!system-minigbm
 		)
 	)
 	pdf? (
