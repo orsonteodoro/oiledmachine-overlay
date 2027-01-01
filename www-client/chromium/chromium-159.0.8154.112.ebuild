@@ -353,7 +353,6 @@ CHKL_TIMESTAMPS=(
 	"dev-cpp/abseil-cpp-99999999"
 	"dev-cpp/highway-9999"
 	"dev-cpp/simdutf-9999"
-	"dev-db/sqlite-9999"
 	"media-libs/alsa-lib-9999"
 	"media-libs/fontconfig-9999"
 	"dev-lang/go-9999"
@@ -1258,7 +1257,6 @@ HAS_NO_CXX=(
 	"-system-libxnvctrl"			# S3/S4					sensitive-data
 	"-system-libxslt"			# S1					untrusted-data				# 0% C++
 	"-system-opus"				# S0					security-critical			# 0% C++, TODO dedupe/simplify *DEPENDs
-	"-system-sqlite"			# S0/S1					security-critical, untrusted-data	# 0% C++
 	"-system-zlib"				# S0					security-critical			# 2% C++, C++ is only used in contrib but not used in lib
 	"-system-zstd"				# S0					security-critical			# 11.6% C++, C++ is only used in contrib but contrib is not used
 )
@@ -1316,9 +1314,6 @@ SYSTEM_IUSE=(
 
 	# For distro desktop version
 	"-system-minigbm"			# S0/S1					security-critical, untrusted-data
-
-	# perfetto deps
-	"-system-sqlite"			# S0/S1					security-critical, untrusted-data
 
 	# compilers
 	"-system-clang"				# S0/S1					security-critical
@@ -2364,9 +2359,6 @@ COMMON_SNAPSHOT_DEPEND="
 	system-spirv-tools? (
 		>=dev-util/spirv-tools-${SPIRV_TOOLS_PV}:=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP}]
 	)
-	system-sqlite? (
-		>=dev-db/sqlite-${SQLITE_PV}:=[${MULTILIB_USEDEP}]
-	)
 	system-vulkan-memory-allocator? (
 		>=media-libs/VulkanMemoryAllocator-${VULKANMEMORYALLOCATOR_PV}:=
 	)
@@ -3375,7 +3367,6 @@ verify_compiler_flags_hardening() {
 		"system-simdutf:dev-cpp/simdutf:attack-surface-risk,untrusted-data"
 		"system-snappy:app-arch/snappy:sensitive-data,untrusted-data"					# PII
 		"system-spirv-tools:dev-util/spirv-tools:untrusted-data"					# Website shaders for WebGPU and WebGL
-		"system-sqlite:dev-db/sqlite:sensitive-data,untrusted-data"					# Browsing history, cookies, session tokens, credentials
 		"system-woff2:media-libs/woff2:untrusted-data"
 		"system-zlib:virtual/zlib:untrusted-data"
 		"system-zstd:app-arch/zstd:untrusted-data"
@@ -5896,7 +5887,7 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/polymer"
 		"third_party/private_membership"
 		"third_party/private-join-and-compute"
-		"third_party/protobuf"												# Vendored required
+		"third_party/protobuf"												# Vendored required to avoid building sources and has no replace_gn_files.py reference
 		"third_party/protobuf/third_party/utf8_range"									# Vendored required
 		"third_party/pthreadpool"
 		"third_party/puffin"
@@ -5936,7 +5927,7 @@ elog "Removing bundled binaries from source tree ..."
 		$(_keeplibs_usex system-snappy '' 'third_party/snappy')
 		$(_keeplibs_usex system-spirv-headers '' 'third_party/spirv-headers')
 		$(_keeplibs_usex system-spirv-tools '' 'third_party/spirv-tools')
-		'third_party/sqlite'												# Vendored required
+		'third_party/sqlite'												# Vendored required and has no replace_gn_files.py reference
 		"third_party/swiftshader"
 		"third_party/swiftshader/third_party/astc-encoder"
 		"third_party/swiftshader/third_party/llvm-subzero"
@@ -8380,9 +8371,9 @@ einfo "CFI:  N"
 	fi
 
 	if use mksnapshot || use lto || use cfi ; then
-einfo "Expensive optimizations:  ON"
+einfo "Expensive optimizations:  Y"
 	else
-einfo "Expensive optimizations:  OFF"
+einfo "Expensive optimizations:  N"
 	fi
 
 	#
@@ -8974,9 +8965,9 @@ _configure_features() {
 	fi
 
 	# Use system-provided libraries.
-	# SKIP: use_system_protobuf (bug #525560).  No such flag.  Vendored is required for protobuf which is built from source, so no portability issue.
+	# SKIP: use_system_protobuf (bug #525560).  No such flag.  Vendored is required in keep keeplibs.  It is built from source, so it has no portability issue.
+	# SKIP: use_system_sqlite (http://crbug.com/22208).  No such flag.  Vendored is required in keeplibs.
 	# TODO: use_system_hunspell (upstream changes needed).  No such flag.
-	# TODO: use_system_sqlite (http://crbug.com/22208).  No such flag.
 
 	# libevent: https://bugs.gentoo.org/593458
 	# [B] all of gn_system_libraries set
@@ -9470,7 +9461,7 @@ ewarn "The system-re2 USE flag is experimental with multislot re2.  Consider dis
 		#"perfetto_use_system_linenoise=false"					# default false, flag exists in third_party/perfetto
 		"perfetto_use_system_protobuf=false"					# default false, flag exists in third_party/perfetto, vendored required because it is not listed in unbundle/replace_gn_files.py.
 		"perfetto_use_system_re2=$(usex system-re2 true false)"			# default false, flag exists in third_party/perfetto
-		"perfetto_use_system_sqlite=$(usex system-sqlite true false)"		# default false, flag exists in third_party/perfetto
+		"perfetto_use_system_sqlite=false"					# default false, flag exists in third_party/perfetto
 		"perfetto_use_system_zlib=$(usex system-zlib true false)"		# default false, flag exists in third_party/perfetto
 		"perfetto_use_system_zstd=$(usex system-zstd true false)"		# default false, flag exists in third_party/perfetto
 
