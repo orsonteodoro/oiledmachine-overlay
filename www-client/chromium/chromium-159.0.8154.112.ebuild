@@ -5887,7 +5887,7 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/polymer"
 		"third_party/private_membership"
 		"third_party/private-join-and-compute"
-		"third_party/protobuf"												# Vendored required to avoid building sources, lacks replace_gn_files.py reference
+		"third_party/protobuf"												# Vendored required to avoid building sources, lacks unbundle/replace_gn_files.py reference
 		"third_party/protobuf/third_party/utf8_range"									# Vendored required
 		"third_party/pthreadpool"
 		"third_party/puffin"
@@ -5927,7 +5927,7 @@ elog "Removing bundled binaries from source tree ..."
 		$(_keeplibs_usex system-snappy '' 'third_party/snappy')
 		$(_keeplibs_usex system-spirv-headers '' 'third_party/spirv-headers')
 		$(_keeplibs_usex system-spirv-tools '' 'third_party/spirv-tools')
-		'third_party/sqlite'												# Vendored required, lacks replace_gn_files.py reference
+		'third_party/sqlite'												# Vendored required, lacks unbundle/replace_gn_files.py reference
 		"third_party/swiftshader"
 		"third_party/swiftshader/third_party/astc-encoder"
 		"third_party/swiftshader/third_party/llvm-subzero"
@@ -8969,7 +8969,7 @@ _configure_features() {
 	#
 	# oilemachine-overlay:  Keep all vendored since they are listed as
 	# unconditional in keeplibs and have no references in
-	# replace_gn_files.py.
+	# unbundle/replace_gn_files.py.
 	#
 	# SKIP:  use_system_hunspell (upstream changes needed).  No such flag.  Vendored is required in keeplibs.
 	# SKIP:  use_system_protobuf (bug #525560).  No such flag.  Vendored is required in keep keeplibs.  It is built from source, so it has no portability issue.
@@ -9440,21 +9440,21 @@ ewarn "The system-re2 USE flag is experimental with multislot re2.  Consider dis
 	# See also /usr/share/chromium/159.0.8154.112/sources/build/linux/unbundle/replace_gn_files.py
 	myconf_gn+=(
 	# Set used by distros
-		"use_system_ffmpeg=$(usex system-ffmpeg true false)"			# For media
-		"use_system_freetype=$(usex system-freetype true false)"		# For freetype, pdfium, skia, unbundle
-		"use_system_freetype2=$(usex system-freetype true false)"		# For pdfium
-		"use_system_harfbuzz=$(usex system-harfbuzz true false)"		# For freetype, harfbuzz-ng, skia, unbundle; See dependency logic in third_party/BUILD.gn
-		"use_system_lcms2=$(usex system-lcms true false)"			# For pdfium
-		"use_system_libdrm=false"						# For libdrm, unbundle, system-libdrm is not supported for linux
-		"use_system_libffi=true"						# For libffi, use always shared since libffi_pic.a is not available on distro, build/config/linux/libffi/BUILD.gn
-		"use_system_libjpeg=$(usex system-libjpeg-turbo true false)"		# For angle, libjpeg, pdfium, unbundle
-		"use_system_libopenjpeg2=$(usex system-libopenjpeg true false)"		# For pdfium
-		"use_system_libpng=$(usex system-libpng true false)"			# For pdfium, skia, unbundle
-		"use_system_libtiff=$(usex system-libtiff true false)"			# For pdfium
-#		"use_system_minigbm=$(usex system-minigbm true false)"			# For minigbm, false is production setting on linux which default in build scripts, third_party/minigbm/BUILD.gn
-		"use_system_opus=$(usex system-opus true false)"			# For opus
-#		"use_system_re2=$(usex system-re2 true false)"				# For media, unbundle, missing gn* reference, triggers failure build/linux/unbundle/re2.gn
-		"use_system_zlib=$(usex system-zlib true false)"			# For pdfium, perfetto, skia, unbundle
+		"use_system_ffmpeg=$(usex system-ffmpeg true false)"				# For media
+		"use_system_freetype=$(usex system-freetype true false)"			# For freetype, pdfium, skia, unbundle
+		"use_system_freetype2=$(usex system-freetype true false)"			# For pdfium
+		"use_system_harfbuzz=$(usex system-harfbuzz true false)"			# For freetype, harfbuzz-ng, skia, unbundle; See dependency logic in third_party/BUILD.gn
+		"use_system_lcms2=$(usex system-lcms true false)"				# For pdfium
+		"use_system_libdrm=false"							# For libdrm, unbundle, system-libdrm is not supported for linux
+		"use_system_libffi=true"							# For libffi, use always shared since libffi_pic.a is not available on distro, build/config/linux/libffi/BUILD.gn
+		"use_system_libjpeg=$(usex system-libjpeg-turbo true false)"			# For angle, libjpeg, pdfium, unbundle
+		"use_system_libopenjpeg2=$(usex system-libopenjpeg true false)"			# For pdfium
+		"use_system_libpng=$(usex system-libpng true false)"				# For pdfium, skia, unbundle
+		"use_system_libtiff=$(usex system-libtiff true false)"				# For pdfium
+#		"use_system_minigbm=$(usex system-minigbm true false)"				# For minigbm, false is production setting on linux which default in build scripts, third_party/minigbm/BUILD.gn
+		"use_system_opus=$(usex system-opus true false)"				# For opus
+#		"use_system_re2=$(usex system-re2 true false)"					# For media, unbundle, missing gn* reference, triggers failure build/linux/unbundle/re2.gn
+		"use_system_zlib=$(usex system-zlib true false)"				# For pdfium, perfetto, skia, unbundle
 
 	# Available options but not used across distros.
 	# Build files equivalent defaults are listed below.
@@ -9465,28 +9465,31 @@ ewarn "The system-re2 USE flag is experimental with multislot re2.  Consider dis
 
 	# Perfetto is used for tracing for both telemetry and debugging.
 	# These flags are allowed conditional if listed in replace_gn_files.py.
-		#"perfetto_use_system_expat=false"					# default false, flag exists in third_party/perfetto
-		#"perfetto_use_system_linenoise=false"					# default false, flag exists in third_party/perfetto
-		#"perfetto_use_system_protobuf=false"					# default false, flag exists in third_party/perfetto, vendored required because it is not listed in unbundle/replace_gn_files.py.
-		"perfetto_use_system_re2=$(usex system-re2 true false)"			# default false, flag exists in third_party/perfetto
-		#"perfetto_use_system_sqlite=false"					# default false, flag exists in third_party/perfetto
-		"perfetto_use_system_zlib=$(usex system-zlib true false)"		# default false, flag exists in third_party/perfetto
-		"perfetto_use_system_zstd=$(usex system-zstd true false)"		# default false, flag exists in third_party/perfetto
-
-		"skia_use_freetype_zlib_bundled=$(usex !system-zlib true false)"
-
-	# No vendor lib
-		"skia_use_system_harfbuzz=true"
-		"skia_use_system_expat=true"
-		"skia_use_system_freetype2=true"
-		"skia_use_system_icu=true"
-		"skia_use_system_libjpeg_turbo=true"
-		"skia_use_system_libpng=true"
-		"skia_use_system_libwebp=true"
-		"skia_use_system_zlib=true"
+		#"perfetto_use_system_expat=false"						# Default false, flag exists in third_party/perfetto
+		#"perfetto_use_system_linenoise=false"						# Default false, flag exists in third_party/perfetto
+		#"perfetto_use_system_protobuf=false"						# Default false, flag exists in third_party/perfetto, vendored required because it is not listed in unbundle/replace_gn_files.py.
+		"perfetto_use_system_re2=$(usex system-re2 true false)"				# Default false, flag exists in third_party/perfetto
+		#"perfetto_use_system_sqlite=false"						# Default false, flag exists in third_party/perfetto
+		"perfetto_use_system_zlib=$(usex system-zlib true false)"			# Default false, flag exists in third_party/perfetto
+		"perfetto_use_system_zstd=$(usex system-zstd true false)"			# Default false, flag exists in third_party/perfetto
 
 	# Workarounds
 #		"enable_perfetto_zlib=false"
+
+	# These found in third_party/skia/third_party/<package-name>/BUILD.gn.
+	# For USE=-official, we will allow to try to dedupe if listed in unbundle/replace_gn_files.py.
+		"skia_use_system_harfbuzz=$(usex system-harfbuzz true false)"			# Default true for official build, default false otherwise
+		#"skia_use_system_expat=true"							# Default true for official build, default false otherwise
+		#"skia_use_system_lua=true"							# Default true for official build, default false otherwise
+		"skia_use_system_freetype2=$(usex system-freetype true false)"			# Default true for official build, default false otherwise
+		"skia_use_system_icu=$(usex system-icu true false)"				# Default true for official build, default false otherwise
+		"skia_use_system_libjpeg_turbo=$(usex system-libjpeg-turbo true false)"		# Default true for official build, default false otherwise
+		"skia_use_system_libpng=$(usex system-libpng true false)"			# Default true for official build, default false otherwise
+		"skia_use_system_libwebp=$(usex system-zlib true false)"			# Default true for official build, default false otherwise
+		"skia_use_system_zlib=$(usex system-zlib true false)"				# Default true for official build, default false otherwise
+
+	# Referenced in third_party/skia/third_party/freetype2/BUILD.gn
+		"skia_use_freetype_zlib_bundled=$(usex !system-zlib true false)"		# Default false for official build, default true otherwise
 	)
 
 	sed -i -e "s|//gn:system_zlib_config|:system_zlib_config|g" \
