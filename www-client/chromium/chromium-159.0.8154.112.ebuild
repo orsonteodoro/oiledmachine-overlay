@@ -3880,9 +3880,9 @@ einfo "Removing some dirs to mimic tarball-lite to reduce ebuild changes ..."
 einfo "Updating to simdutf ${SIMDUTF_PV} ..."
 		local simdutf_basedir="${WORKDIR}/simdutf-singleheader-${SIMDUTF_PV}"
 		mkdir -p "${simdutf_basedir}" || true
-		pushd "${simdutf_basedir}" >dev/null 2>&1 || die
+		pushd "${simdutf_basedir}" >/dev/null 2>&1 || die
 			unpack "simdutf-singleheader-${SIMDUTF_PV}.zip"
-		popd >dev/null 2>&1 || die
+		popd >/dev/null 2>&1 || die
 		cp -a \
 			"${simdutf_basedir}/simdutf.h" \
 			"${simdutf_basedir}/simdutf.cpp" \
