@@ -1,0 +1,17 @@
+--- a/pnpm-workspace.yaml.orig	2026-09-23 13:55:48.000000000 -0700
++++ b/pnpm-workspace.yaml	2026-10-01 01:54:32.047361694 -0700
+@@ -24,3 +24,14 @@ peerDependencyRules:
+         'nx-electron@22.0.0>@nx/workspace': '23.2.1'
+         'ngx-indexed-db@22.0.0>@angular/common': '22.1.6'
+         'ngx-indexed-db@22.0.0>@angular/core': '22.1.6'
++
++#minimumReleaseAge: 4320
++#minimumReleaseAgeIgnoreMissingTime: false
++#minimumReleaseAgeStrict: true
++minimumReleaseAgeExclude:
++    - 'electron@@NODE_24_ELECTRON_PV@'
++    - 'sharp@@NODE_SHARP_PV@'
++
++overrides:
++    'electron': '@NODE_24_ELECTRON_PV@'
++    'sharp': '@NODE_SHARP_PV@'

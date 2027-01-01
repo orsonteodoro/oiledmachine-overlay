@@ -1,0 +1,6 @@
+lintv.jpeg
+Obtained from https://perchance.org/
+See https://perchance.org/terms-of-service
+my prompt:   a creature that a penguin in anime style. the creature is wearing many antennas in the shape of a crown on it. the tv is large and the penguin face inside the tv projected like a fisheye.
+internal prompt:   a creature that a penguin in anime style. the creature is wearing many antennas in the shape of a crown on it. the tv is large and the penguin face inside the tv projected like a fisheye., creative icon, flat style icon, masterpiece, high resolution, crisp, beautiful composition and color choice, beautiful flat painted style, behance contest-winner, award winning icon illustration, 8k, best quality
+Assigned image license:  WTFPL-2
