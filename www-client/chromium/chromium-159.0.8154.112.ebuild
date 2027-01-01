@@ -1333,7 +1333,7 @@ SYSTEM_IUSE=(
 # Rust needs LLVM 22, but LLVM 23 is not allowed in rust.eclass
 # We avoid inheriting llvm and rust because the custom rust eclass mod breaks with LLVM 23 present in LLVM_COMPAT.
 inherit abseil-cpp cflags-depends cflags-hardened check-compiler-switch
-inherit check-linker check-reqs chkl chromium-2 dhms dep-prepare desktop edo
+inherit check-reqs chkl chromium-2 dhms dep-prepare desktop edo
 inherit flag-o-matic flag-o-matic-om git-r3 lcnr libcxx-slot libstdcxx-slot
 inherit linux-info multilib-minimal multiprocessing ninja-utils node pax-utils
 inherit python-single-r1 re2 readme.gentoo-r1 rustflags-hardened sandbox-changes
