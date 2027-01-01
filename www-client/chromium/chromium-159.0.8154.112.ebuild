@@ -1579,7 +1579,7 @@ ${SYSTEM_IUSE[@]}
 -mksnapshot mold +mpris -official +partitionalloc pax-kernel +pdf pic -pgo +plugins
 +pulseaudio +reporting-api -qt6 +rar +screencast +secure-cxx selinux
 systemd test +v8-snapshot +wayland +webassembly -widevine +X
-ebuild_revision_46
+ebuild_revision_47
 "
 # What is considered a proprietary codec can be found at:
 #
@@ -7999,12 +7999,7 @@ einfo "Detected compiler switch.  The lto USE flag must be disabled."
 	# =============================================================================
 
 	# 1. Highest Priority: ThinLTO + Clang CFI (Security-critical configuation)
-	if \
-		[[ ${ENABLE_FULL_OPTIMIZATION} -eq 1 ]] && \
-		use lto && \
-		tc-is-clang && \
-		use cfi \
-	; then
+	if tc-is-clang && use lto && use cfi ; then
 einfo "Linker:  ThinLTO"
 einfo "LTO:  ON"
 		myconf_gn+=(
@@ -8015,7 +8010,7 @@ einfo "LTO:  ON"
 		use_thinlto=1
 
 	# 2. ThinLTO only (Inside or outside expensive optimization window)
-	elif use lto && tc-is-clang ; then
+	elif tc-is-clang && use lto ; then
 einfo "Linker:  ThinLTO"
 einfo "LTO:  ON"
 		myconf_gn+=(
