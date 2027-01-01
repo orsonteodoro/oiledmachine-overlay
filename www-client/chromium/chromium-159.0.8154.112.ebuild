@@ -9038,10 +9038,8 @@ ewarn "The system-ffmpeg USE flag is experimental with multislot ffmpeg.  Consid
 	local gn_file
 	for gn_file in "${L[@]}" ; do
 		if [[ -f "${gn_file}" ]] ; then
-			sed -i \
-				-e "/pkg_config(\"system_ffmpeg\") {/a \  ldflags = [ \"-Wl,-rpath,${ffmpeg_libdir}\" ]" \
-				"${gn_file}" \
-				|| die
+			sed -i "/source_set(\"ffmpeg\") {/i config(\"ffmpeg_rpath\") {\n  ldflags = [ \"-Wl,-rpath,${ffmpeg_libdir}\" ]\n}\n" "${gn_file}" || die
+			sed -i 's/public_configs = \[ ":system_ffmpeg" \]/public_configs = [ ":system_ffmpeg", ":ffmpeg_rpath" ]/' "${gn_file}" || die
 		fi
 	done
 }
