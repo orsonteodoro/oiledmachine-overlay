@@ -2016,6 +2016,7 @@ REQUIRED_USE+="
 	)
 	kernel_Darwin? (
 		!system-libusb
+		!system-minigbm
 	)
 	lto? (
 		!mold
