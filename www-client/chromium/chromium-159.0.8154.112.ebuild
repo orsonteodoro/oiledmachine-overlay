@@ -7992,7 +7992,7 @@ einfo "Detected compiler switch.  The lto USE flag must be disabled."
 	# 1. Highest Priority: ThinLTO + Clang CFI (Security-critical configuation)
 	if tc-is-clang && use lto && use cfi ; then
 einfo "Linker:  ThinLTO"
-einfo "LTO:  ON"
+einfo "LTO:  Y"
 		myconf_gn+=(
 			"use_thin_lto=true"
 			"is_cfi=true"
@@ -8003,7 +8003,7 @@ einfo "LTO:  ON"
 	# 2. ThinLTO only (Inside or outside expensive optimization window)
 	elif tc-is-clang && use lto ; then
 einfo "Linker:  ThinLTO"
-einfo "LTO:  ON"
+einfo "LTO:  Y"
 		myconf_gn+=(
 			"use_thin_lto=true"
 			"is_cfi=false"
@@ -8013,7 +8013,7 @@ einfo "LTO:  ON"
 	# 3. Mold (Performance is a secondary priority)
 	elif use mold ; then
 einfo "Linker:  mold"
-einfo "LTO:  OFF"
+einfo "LTO:  N"
 		myconf_gn+=(
 			"use_mold=true"
 			"use_thin_lto=false"
@@ -8024,7 +8024,7 @@ einfo "LTO:  OFF"
 	# 4. Fallback: No LTO
 	else
 einfo "Linker:  Compiler default"
-einfo "LTO:  OFF"
+einfo "LTO:  N"
 		myconf_gn+=(
 			"use_thin_lto=false"
 			"is_cfi=false"
@@ -9794,7 +9794,7 @@ einfo "RUSTFLAGS:  ${RUSTFLAGS}"
 	popd >/dev/null 2>&1 || die
 
 	if use mksnapshot && use v8-snapshot ; then
-einfo "mksnapshot:  ON (Optimizing for load time)"
+einfo "mksnapshot:  Y (Optimizing for load time)"
 	# Build mksnapshot and pax-mark it.
 		local x
 		for x in "mksnapshot" "v8_context_snapshot_generator" "code_cache_generator" ; do
@@ -9811,7 +9811,7 @@ einfo "mksnapshot:  ON (Optimizing for load time)"
 			fi
 		done
 	else
-einfo "mksnapshot:  OFF (Optimizing for build speed)"
+einfo "mksnapshot:  N (Optimizing for build speed)"
 	fi
 
 	# Even though ninja autodetects number of CPUs, we respect user's
