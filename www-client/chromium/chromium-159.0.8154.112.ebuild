@@ -8003,7 +8003,7 @@ _configure_linker() {
 
 	filter-lto
 
-	if check-compiler-switch_is_flavor_slot_changed ; then
+	if check-compiler-switch_is_flavor_slot_changed && use lto ; then
 einfo "Detected compiler switch.  The lto USE flag must be disabled."
 		die
 	fi
