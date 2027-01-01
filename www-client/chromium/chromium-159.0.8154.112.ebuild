@@ -1222,7 +1222,6 @@ HAS_CXX=(
 	"-system-icu"				# S1					untrusted-data				# 43.9% C++, contains #include <string_view>
 	"-system-jsoncpp"			# S1					untrusted-data				# 81.1% C++, contains #include <vector>
 	"-system-libyuv"			# S1					untrusted-data				# 97.5% C++, does not require hardened C++
-	"-system-minigbm"			# S0/S1					security-critical, untrusted-data	# 25.6% C++, contains #include <array> but only for cros builds
 	"-system-openh264"			# S0					security-critical			# 60.4% C++, secure-cxx patterns above are not yet found in in lib portion
 																# TODO dedupe/simplify *DEPENDs
 	"-system-re2"				# S1					untrusted-data				# 90.7% C++, contains #include <vector>
@@ -1256,11 +1255,14 @@ HAS_NO_CXX=(
 	"-system-libxml"			# S1					untrusted-data				# 3.9% C++, contains #include <vector>, but the AI said it is not required because the C++ is a wrapper
 	"-system-libxnvctrl"			# S3/S4					sensitive-data
 	"-system-libxslt"			# S1					untrusted-data				# 0% C++
+	"-system-minigbm"			# S0/S1					security-critical, untrusted-data	# 25.6% C++, contains #include <array> but only for cros builds
 	"-system-opus"				# S0					security-critical			# 0% C++, TODO dedupe/simplify *DEPENDs
 	"-system-zlib"				# S0					security-critical			# 2% C++, C++ is only used in contrib but not used in lib
 	"-system-zstd"				# S0					security-critical			# 11.6% C++, C++ is only used in contrib but contrib is not used
 )
 
+# For this ebuild fork, only toolchain and unbundle/replace_gn_files.py packages are allowed system-*.
+# For the edge cases, we use the default settings to avoid the unpack time cost penalty.
 SYSTEM_IUSE=(
 	# S0 - Critical, Full RCE
 	# S1 - Medium, Sandboxed RCE
@@ -1268,7 +1270,7 @@ SYSTEM_IUSE=(
 	# S3 - Low, ID or DoS
 	# S4 - Performance critical (outside threat model)
 
-	# Deps for unbundle
+	# Deps for unbundle/replace_gn_files.py
 	# Package				# Security-critical criticality		CFLAGS_HARDENED_USE_CASES	# Notes
 	"-system-abseil-cpp"			# S1					untrusted-data			# Missing package
 	"-system-brotli"			# S0					security-critical
@@ -1312,8 +1314,9 @@ SYSTEM_IUSE=(
 	"-system-libopenjpeg"			# S0					security-critical
 	"-system-lcms"				# S0/S1					security-critical, untrusted-data
 
-	# For distro desktop version
-	"-system-minigbm"			# S0/S1					security-critical, untrusted-data
+	# system-minigbm is allowed for desktop Linux.
+	# libgbm is provided by media-libs/mesa.
+	#"-system-minigbm"			# S0/S1					security-critical, untrusted-data
 
 	# compilers
 	"-system-clang"				# S0/S1					security-critical
@@ -1567,7 +1570,7 @@ ${CPU_FLAGS_X86[@]/#/cpu_flags_x86_}
 ${IUSE_CODECS[@]}
 ${LLVM_COMPAT[@]/#/llvm_slot_}
 ${PATENT_STATUS[@]}
-${SYSTEM_IUSE[@]}
+${SYSTEM_IUSE[@]} +system-minigbm
 +accessibility bindist bluetooth -cfi -cet +cups +css-hyphen -debug -drumbrake
 +encode +extensions ffmpeg-chromium firejail -force-unbundler -gtk3 -gtk4
 -gwp-asan -hangouts -headless +hidpi +jit +js-type-check +kerberos -lto +miracleptr
@@ -2056,6 +2059,7 @@ REQUIRED_USE+="
 		plugins
 		reporting-api
 		screencast
+		system-minigbm
 		vaapi
 		vaapi-hevc
 		vorbis
@@ -9446,12 +9450,12 @@ ewarn "The system-re2 USE flag is experimental with multislot re2.  Consider dis
 		"use_system_harfbuzz=$(usex system-harfbuzz true false)"			# For freetype, harfbuzz-ng, skia, unbundle; See dependency logic in third_party/BUILD.gn
 		"use_system_lcms2=$(usex system-lcms true false)"				# For pdfium
 		"use_system_libdrm=false"							# For libdrm, unbundle, system-libdrm is not supported for linux
-		"use_system_libffi=true"							# For libffi, use always shared since libffi_pic.a is not available on distro, build/config/linux/libffi/BUILD.gn
+		"use_system_libffi=true"							# For libffi, use always shared since libffi_pic.a is not available on distro.  See build/config/linux/libffi/BUILD.gn
 		"use_system_libjpeg=$(usex system-libjpeg-turbo true false)"			# For angle, libjpeg, pdfium, unbundle
 		"use_system_libopenjpeg2=$(usex system-libopenjpeg true false)"			# For pdfium
 		"use_system_libpng=$(usex system-libpng true false)"				# For pdfium, skia, unbundle
 		"use_system_libtiff=$(usex system-libtiff true false)"				# For pdfium
-#		"use_system_minigbm=$(usex system-minigbm true false)"				# For minigbm, false is production setting on linux which default in build scripts, third_party/minigbm/BUILD.gn
+#		"use_system_minigbm=$(usex system-minigbm true false)"				# For minigbm, true is the default production setting on desktop Linux in third_party/minigbm/BUILD.gn
 		"use_system_opus=$(usex system-opus true false)"				# For opus
 #		"use_system_re2=$(usex system-re2 true false)"					# For media, unbundle, missing gn* reference, triggers failure build/linux/unbundle/re2.gn
 		"use_system_zlib=$(usex system-zlib true false)"				# For pdfium, perfetto, skia, unbundle
