@@ -248,7 +248,6 @@ PPC64_PATCHSET_PROVIDER=${PPC64_PATCHSET_PROVIDER:-"debian"} # Valid values debi
 inherit secure-version
 
 ABSEIL_CPP_SLOT="20261103"
-ALLOW_MKSNAPSHOT=1 # Ebuild maintainer value.  Setting to a value other than 1 is untested.
 CFI_CAST=0 # Global variable
 CFI_ICALL=0 # Global variable
 CFI_VCALL=0 # Global variable
@@ -271,17 +270,14 @@ DOWNLOAD_FLAVOR="tarball-full" # tarball-lite, tarball-full, depot_tools; Same a
 # tarball-full - both system-clang and vendored-clang allowed.
 DISABLE_AUTOFORMATTING="yes"
 DISTRIBUTED_BUILD=0 # Global variable
-ENABLE_FULL_OPTIMIZATION=1 # Global variable
 FIND_NODE_FILES=${FIND_NODE_FILES:-0}
 LIBCXX_USEDEP_SKIP=1
 LLVM_SLOT="" # Global variable
-LTO_TYPE="" # Global variable
 NABIS=0 # Global variable
 NODE_SLOT="24"
 OSHIT_OPTIMIZED=0 # Global variable
 PYTHON_COMPAT=( "python3_"{13..14} ) # Same as llvm-core/chromium[${PYTHON_SINGLE_USEDEP}]
 PYTHON_REQ_USE="xml(+)"
-USE_LTO=0 # Global variable
 RE2_SLOT="20250814"
 # https://github.com/chromium/chromium/blob/159.0.8154.112/tools/rust/update_rust.py#L37 \
 # grep 'RUST_REVISION = ' ${S}/tools/rust/update_rust.py -A1 | cut -c 17- # \
@@ -296,17 +292,6 @@ RUSTFLAGS_HARDENED_USE_CASES="copy-paste-password jit network scripting security
 SHADOW_CALL_STACK=0 # Global variable
 WEB_KERNEL_CONFIG_CHECK_LANDLOCK=1
 WEB_KERNEL_CONFIG_CHECK_YAMA=1
-
-# Default:  Allow expensive hardening and optimization between 19-29 of each month after billing time.
-: ${CHROMIUM_LTO_CFI_START:=19}
-: ${CHROMIUM_LTO_CFI_END:=29}
-: ${BUILD_TIME_TOLERANCE:=2.0}     # Only used as fallback / manual override
-
-# Allow user override via make.conf or package.env
-if [[ -n "${CHROMIUM_LTO_CFI_WINDOW}" ]]; then
-    CHROMIUM_LTO_CFI_START=${CHROMIUM_LTO_CFI_WINDOW%-*}
-    CHROMIUM_LTO_CFI_END=${CHROMIUM_LTO_CFI_WINDOW#*-}
-fi
 
 inherit multilib-build
 
@@ -1586,8 +1571,8 @@ ${PATENT_STATUS[@]}
 ${SYSTEM_IUSE[@]}
 +accessibility bindist bluetooth +cfi -cet +cups +css-hyphen -debug -drumbrake
 +encode +extensions ffmpeg-chromium firejail -force-unbundler -gtk3 -gtk4
--gwp-asan -hangouts -headless +hidpi +jit +js-type-check +kerberos +miracleptr
-mold +mpris -official +partitionalloc pax-kernel +pdf pic +pgo +plugins
+-gwp-asan -hangouts -headless +hidpi +jit +js-type-check +kerberos +lto +miracleptr
++mksnapshot mold +mpris -official +partitionalloc pax-kernel +pdf pic +pgo +plugins
 +pulseaudio +reporting-api -qt6 +rar +screencast +secure-cxx selinux
 systemd test +v8-snapshot +wayland +webassembly -widevine +X
 ebuild_revision_46
@@ -2046,6 +2031,7 @@ REQUIRED_USE+="
 		libaom
 		llvm_slot_${LLVM_VENDORED_SLOT}
 		miracleptr
+		mksnapshot
 		mpris
 		openh264
 		opus
@@ -2646,8 +2632,11 @@ python_check_deps() {
 is_using_lld() {
 	# #641556: Force lld for lto and pgo builds, otherwise disable
 	# #918897: Temporary hack w/ use arm64
-	# oiledmachine-overlay:  dropped use lto
-	use pgo || use arm64
+	if use lto || use pgo || use arm64 ; then
+		return 0
+	else
+		return 1
+	fi
 }
 
 _system_toolchain_checks() {
@@ -2749,7 +2738,7 @@ _check_ram_and_storage_space() {
 	# out/ size (Official, no symbols) = 25 - 35 GiB
 	# out/ size (PGO with prebuilt profile) = 20 - 30 GiB
 	# out/ size (PGO with 2 phase build) = 45 - 65 GiB
-		if is-flagq '-flto*' ; then
+		if use lto ; then
 	# Similar to official build
 			out_gib=25												# 33 - 54 GiB total disk space
 		else
@@ -2773,7 +2762,7 @@ ewarn "Set CHECKREQS_DONOTHING=1 to bypass build requirements not met check"
 	check-reqs_pkg_setup
 
 	_check_total_memory $((16 * 1024 * 1024 )) "Building Chromium with minimal settings requires at least 16 GiB of total memory (RAM + swap)."
-	if is-flagq '-flto*' ; then
+	if use lto ; then
 		_check_total_memory $((32 * 1024 * 1024)) "Building Chromium with LTO requires at least 32 GiB of total memory (RAM + swap)."
 	fi
 	if use cfi ; then
@@ -6589,7 +6578,7 @@ einfo "Using the system toolchain"
 		)
 	fi
 
-	if is-flagq '-flto' || tc-is-clang ; then
+	if use lto ; then
 		AR="llvm-ar"
 		NM="llvm-nm"
 		if tc-is-cross-compiler ; then
@@ -7026,7 +7015,7 @@ ewarn "You are using official settings.  For strong hardening, disable this USE 
 				"use_rust_fortify_source_level=3"
 				"use_fortify_source_integrity_loss_mitigation_level=1"
 			)
-			if (( ${USE_LTO} == 1 )) ; then
+			if use lto ; then
 				myconf_gn+=(
 					"use_fortify_source_integrity_loss_mitigation_for_lto=true"
 				)
@@ -7037,7 +7026,7 @@ ewarn "You are using official settings.  For strong hardening, disable this USE 
 				"use_rust_fortify_source_level=2"
 				"use_fortify_source_integrity_loss_mitigation_level=1"
 			)
-			if (( ${USE_LTO} == 1 )) ; then
+			if use lto ; then
 				myconf_gn+=(
 					"use_fortify_source_integrity_loss_mitigation_for_lto=true"
 				)
@@ -7279,7 +7268,7 @@ ewarn "For proper hardening, disable the pgo USE flag."
 				"use_cfi_icall=false"
 			)
 		fi
-	elif [[ "${ENABLE_FULL_OPTIMIZATION}" == "1" ]] && use cfi ; then
+	elif use cfi ; then
 		local f
 		local F=(
 			"cfi-derived-cast"
@@ -7387,32 +7376,6 @@ ewarn "For proper hardening, disable the pgo USE flag."
 	strip-flag-value "cfi-icall"
 	strip-flag-value "cfi-derived-cast"
 	strip-flag-value "cfi-unrelated-cast"
-
-	local expected_lto_type="thinlto"
-	if [[ "${myconf_gn}" =~ "is_cfi=true" ]] ; then
-		if ! [[ "${LTO_TYPE}" =~ ("${expected_lto_type}") ]] ; then
-	# Build scripts can only use ThinLTO for CFI.
-eerror
-eerror "CFI requires ThinLTO."
-eerror
-eerror "Contents of ${BROOT}/etc/portage/env/thinlto.conf:"
-eerror
-eerror "CFLAGS=\"\${CFLAGS} -flto=thin\""
-eerror "CXXFLAGS=\"\${CXXFLAGS} -flto=thin\""
-eerror "LDFLAGS=\"\${LDFLAGS} -fuse-ld=lld\""
-eerror
-eerror
-eerror "You must apply one of the above linkers to the following file:"
-eerror
-eerror "Contents of ${BROOT}/etc/portage/package.env"
-eerror "www-client/chromium thinlto.conf"
-eerror
-eerror "Expected LTO type:  ${expected_lto_type}"
-eerror "Actual LTO type:    ${LTO_TYPE}"
-eerror
-			die
-		fi
-	fi
 
 	if use cfi ; then
 einfo "Clang CFI:  Y"
@@ -7997,122 +7960,29 @@ _configure_performance_simd(){
 	fi
 }
 
-get_drive_type() {
-	local nprocs=$(get_nproc) # It is the same as the number of cores.
-	local block_dev_path=$(df "${WORKDIR}" | tail -n 1 | cut -f 1 -d " ")
-	local dev_name=$(basename "${block_dev_path}")
-	if [[ ! -e "/sys/block/${dev_name}/queue/rotational" ]] ; then
-ewarn "Did not detect block device backing ${WORKDIR}"
-		echo "hdd"
-		return
-	fi
-	local block_status=$(cat "/sys/block/${dev_name}/queue/rotational") # 0 = SSD, 1 = HDD
-	if [[ "${block_status}" == "0" ]] ; then
-		echo "ssd"
-	else
-		echo "hdd"
-	fi
-}
-
-# Deadcode
-chromium_lto_build_allowed() {
-	local tolerance=${1:-${BUILD_TIME_TOLERANCE:-2.0}}
-
-	# Inside optimization window we accept higher cost → always allow
-	if [[ ${ENABLE_FULL_OPTIMIZATION} -eq 1 ]] ; then
-einfo "chromium_lto_build_allowed(): ALLOWED (inside optimization window - full opt accepted)"
-		return 0
-	fi
-
-	# Outside window → apply cost check (fast build mode)
-	local cores=$(get_nproc)
-	local storage=$(get_drive_type)
-
-	local base_hours=0
-
-	if use mold ; then
-		base_hours=$(( cores >= 16 ? 3.5 : cores >= 8 ? 6 : 11 ))
-	elif (( ${USE_LTO} == 1 )); then
-		base_hours=$(( cores >= 16 ? 4.5 : cores >= 8 ? 7.5 : 13 ))
-	else
-		base_hours=$(( cores >= 16 ? 2 : cores >= 8 ? 4 : 9 ))
-	fi
-
-	[[ "${storage}" == "hdd" ]] && base_hours=$(( base_hours * 13 / 10 ))
-
-	local allowed=$(awk -v base="${base_hours}" -v tol="${tolerance}" '
-		BEGIN { print (base <= tol) ? 0 : 1 }
-	')
-
-	if (( allowed == 0 )) ; then
-einfo "chromium_lto_build_allowed(): ALLOWED (est. ${base_hours} hrs <= ${tolerance} hrs)"
-		return 0
-	else
-einfo "chromium_lto_build_allowed(): DENIED (est. ${base_hours} hrs > ${tolerance} hrs)"
-		return 1
-	fi
-}
-
-get_current_month() {
-	date +%-b
-}
-
-get_current_day() {
-	date +%-d
-}
-
-is_in_optimization_window() {
-	local day=$(get_current_day)
-	(( day >= CHROMIUM_LTO_CFI_START && day <= CHROMIUM_LTO_CFI_END ))
-}
-
 _configure_linker() {
-	# =============================================================================
-	# === Optimization Window Decision ===========================================
-	# =============================================================================
-
-	local month=$(get_current_month)
-	local day=$(get_current_day)
-einfo "Full optimization days:  ${month} ${CHROMIUM_LTO_CFI_START}-${CHROMIUM_LTO_CFI_END}"
-einfo "Current day:  ${month} ${day}"
-	if is_in_optimization_window || use official ; then
-		ENABLE_FULL_OPTIMIZATION=1
-einfo "Expensive optimizations:  ON"
-	else
-		ENABLE_FULL_OPTIMIZATION=0
-einfo "Expensive optimizations:  OFF"
-	fi
-
 	# =============================================================================
 	# === Basic Setup & Safety ===================================================
 	# =============================================================================
 
 	local use_thinlto=0
 
-	if is-flagq '-flto' || is-flagq '-flto=*' ; then
-		USE_LTO=1
-	fi
+	filter-lto
 
 	if check-compiler-switch_is_flavor_slot_changed ; then
-einfo "Detected compiler switch. Disabling LTO."
-		filter-lto
-		USE_LTO=0
+einfo "Detected compiler switch.  The lto USE flag must be disabled."
+		die
 	fi
 
 	# =============================================================================
 	# === Linker Priority Logic ==================================================
 	# =============================================================================
 
-	if [[ -z "${LTO_TYPE}" ]] ; then
-		LTO_TYPE=$(check-linker_get_lto_type)
-	fi
-
 	# 1. Highest Priority: ThinLTO + Clang CFI (Security-critical configuation)
 	if \
 		[[ ${ENABLE_FULL_OPTIMIZATION} -eq 1 ]] && \
-		(( ${USE_LTO} == 1 )) && \
+		use lto && \
 		tc-is-clang && \
-		[[ "${LTO_TYPE}" == "thinlto" ]] && \
 		use cfi \
 	; then
 einfo "Linker:  ThinLTO"
@@ -8125,7 +7995,7 @@ einfo "LTO:  ON"
 		use_thinlto=1
 
 	# 2. ThinLTO only (Inside or outside expensive optimization window)
-	elif (( ${USE_LTO} == 1 )) && tc-is-clang && [[ "${LTO_TYPE}" == "thinlto" ]] ; then
+	elif use lto && tc-is-clang ; then
 einfo "Linker:  ThinLTO"
 einfo "LTO:  ON"
 		myconf_gn+=(
@@ -8475,6 +8345,31 @@ ewarn "The v8 sandbox is not supported for 32-bit.  Consider using 64-bit only t
 }
 
 _configure_optimization_level() {
+	if use mksnapshot ; then
+einfo "mksnapshot:  Y"
+	else
+einfo "mksnapshot:  N"
+	fi
+
+	# LTO is always ThinLTO in this ebuild fork.
+	if use lto ; then
+einfo "LTO:  Y"
+	else
+einfo "LTO:  N"
+	fi
+
+	if use cfi ; then
+einfo "CFI:  Y"
+	else
+einfo "CFI:  N"
+	fi
+
+	if use mksnapshot || use lto || use cfi ; then
+einfo "Expensive optimizations:  ON"
+	else
+einfo "Expensive optimizations:  OFF"
+	fi
+
 	#
 	# Oflag and or compiler flag requirements:
 	#
@@ -9815,46 +9710,6 @@ _get_s() {
 	fi
 }
 
-# =============================================================================
-# === check_mksnapshot_benefit() =============================================
-# =============================================================================
-
-check_mksnapshot_benefit() {
-	# Debug override
-	# return 0
-
-	# User explicitly disabled mksnapshot
-	if [[ "${ALLOW_MKSNAPSHOT}" == "0" ]]; then
-		einfo "check_mksnapshot_benefit(): Disabled by ALLOW_MKSNAPSHOT=0"
-		return 1
-	fi
-
-	# User explicitly forced it on
-	if [[ "${ALLOW_MKSNAPSHOT_USER}" == "1" ]]; then
-einfo "check_mksnapshot_benefit(): Forced enabled by ALLOW_MKSNAPSHOT_USER=1"
-		return 0
-	elif [[ "${ALLOW_MKSNAPSHOT_USER}" == "0" ]]; then
-einfo "check_mksnapshot_benefit(): Forced disabled by ALLOW_MKSNAPSHOT_USER=0"
-		return 1
-	fi
-
-	# Official builds always get full optimization
-	if use official ; then
-einfo "check_mksnapshot_benefit(): Enabled (official build)"
-		return 0
-	fi
-
-	# === Main Policy ===
-	# Only perform expensive mksnapshot when we are in full optimization mode
-	if [[ ${ENABLE_FULL_OPTIMIZATION} -eq 1 ]]; then
-einfo "check_mksnapshot_benefit(): Enabled (inside optimization window → full opt)"
-		return 0
-	else
-einfo "check_mksnapshot_benefit(): Skipped (outside optimization window → fast build)"
-		return 1
-	fi
-}
-
 get_flavor() {
 	local flavor_name="chromium"
 	if in_iuse "cromite" && use cromite ; then
@@ -9932,7 +9787,7 @@ einfo "RUSTFLAGS:  ${RUSTFLAGS}"
 		edo install -Dm755 -t "${S}/third_party/rust-toolchain/crubit/bin/" "target/release/cc_bindings_from_rs"
 	popd >/dev/null 2>&1 || die
 
-	if check_mksnapshot_benefit && use v8-snapshot ; then
+	if use mksnapshot && use v8-snapshot ; then
 einfo "mksnapshot:  ON (Optimizing for load time)"
 	# Build mksnapshot and pax-mark it.
 		local x
