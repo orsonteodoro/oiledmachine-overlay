@@ -8964,14 +8964,21 @@ _configure_features() {
 			|| die
 	fi
 
-	# Use system-provided libraries.
-	# SKIP: use_system_protobuf (bug #525560).  No such flag.  Vendored is required in keep keeplibs.  It is built from source, so it has no portability issue.
-	# SKIP: use_system_sqlite (http://crbug.com/22208).  No such flag.  Vendored is required in keeplibs.
-	# TODO: use_system_hunspell (upstream changes needed).  No such flag.
+	#
+	# Distro:  Use system-provided libraries.
+	#
+	# oilemachine-overlay:  Keep all vendored since they are listed as
+	# unconditional in keeplibs and have no references in
+	# replace_gn_files.py.
+	#
+	# SKIP:  use_system_hunspell (upstream changes needed).  No such flag.  Vendored is required in keeplibs.
+	# SKIP:  use_system_protobuf (bug #525560).  No such flag.  Vendored is required in keep keeplibs.  It is built from source, so it has no portability issue.
+	# SKIP:  use_system_sqlite (http://crbug.com/22208).  No such flag.  Vendored is required in keeplibs.
+	#
 
-	# libevent: https://bugs.gentoo.org/593458
-	# [B] all of gn_system_libraries set
-	# List obtained from /usr/share/chromium/159.0.8154.112/sources/build/linux/unbundle/
+	# libevent:  https://bugs.gentoo.org/593458
+	# [B] All of gn_system_libraries references can be obtained from
+	# /usr/share/chromium/159.0.8154.112/sources/build/linux/unbundle/
 	local gn_system_libraries=(
 		$(use system-abseil-cpp && echo "
 			absl_algorithm
