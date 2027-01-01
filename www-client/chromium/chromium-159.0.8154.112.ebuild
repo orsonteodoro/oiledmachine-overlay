@@ -2019,6 +2019,9 @@ REQUIRED_USE+="
 	kernel_Darwin? (
 		!system-libusb
 	)
+	lto? (
+		!mold
+	)
 	miracleptr? (
 		partitionalloc
 	)
