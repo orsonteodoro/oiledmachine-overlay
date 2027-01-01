@@ -9464,11 +9464,12 @@ ewarn "The system-re2 USE flag is experimental with multislot re2.  Consider dis
 #		"use_system_xcode=false"
 
 	# Perfetto is used for tracing for both telemetry and debugging.
+	# These flags are allowed conditional if listed in replace_gn_files.py.
 		#"perfetto_use_system_expat=false"					# default false, flag exists in third_party/perfetto
 		#"perfetto_use_system_linenoise=false"					# default false, flag exists in third_party/perfetto
-		"perfetto_use_system_protobuf=false"					# default false, flag exists in third_party/perfetto, vendored required because it is not listed in unbundle/replace_gn_files.py.
+		#"perfetto_use_system_protobuf=false"					# default false, flag exists in third_party/perfetto, vendored required because it is not listed in unbundle/replace_gn_files.py.
 		"perfetto_use_system_re2=$(usex system-re2 true false)"			# default false, flag exists in third_party/perfetto
-		"perfetto_use_system_sqlite=false"					# default false, flag exists in third_party/perfetto
+		#"perfetto_use_system_sqlite=false"					# default false, flag exists in third_party/perfetto
 		"perfetto_use_system_zlib=$(usex system-zlib true false)"		# default false, flag exists in third_party/perfetto
 		"perfetto_use_system_zstd=$(usex system-zstd true false)"		# default false, flag exists in third_party/perfetto
 
