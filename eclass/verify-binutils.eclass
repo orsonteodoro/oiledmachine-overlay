@@ -1,5 +1,5 @@
-# Copyright 2024-2025 Orson Teodoro <orsonteodoro@hotmail.com>
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 2024-2026 Orson Teodoro <orsonteodoro@hotmail.com>
+# Copyright 1999-2026 Gentoo Authors
 # @ECLASS: verify-binutils.eclass
 # @MAINTAINER: Orson Teodoro <orsonteodoro@hotmail.com>
 # @SUPPORTED_EAPIS: 7 8 9
