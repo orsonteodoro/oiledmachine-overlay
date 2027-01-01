@@ -8974,7 +8974,7 @@ _configure_features() {
 	fi
 
 	# Use system-provided libraries.
-	# SKIP: use_system_protobuf (bug #525560).  No such flag.  Vendored required for protobuf.
+	# SKIP: use_system_protobuf (bug #525560).  No such flag.  Vendored is required for protobuf which is built from source, so no portability issue.
 	# TODO: use_system_hunspell (upstream changes needed).  No such flag.
 	# TODO: use_system_sqlite (http://crbug.com/22208).  No such flag.
 
