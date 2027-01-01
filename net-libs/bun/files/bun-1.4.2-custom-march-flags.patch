@@ -1,0 +1,20 @@
+--- a/scripts/build/flags.ts.orig	2026-09-04 18:37:39.000000000 -0700
++++ b/scripts/build/flags.ts	2026-09-11 15:38:20.354392746 -0700
+@@ -53,7 +53,7 @@ export const cpuTargetFlags: Flag[] = [
+     desc: "Target Apple M1 (works on all Apple Silicon)",
+   },
+   {
+-    flag: ["-march=armv8-a+crc", "-mtune=ampere1"],
++    flag: @LINUX_ARM64_CFLAGS@,
+     when: c => (c.linux || c.freebsd) && c.arm64 && c.abi !== "android",
+     desc: "ARM64 Linux/FreeBSD: ARMv8-A base + CRC, tuned for Ampere (Graviton-like)",
+   },
+@@ -68,7 +68,7 @@ export const cpuTargetFlags: Flag[] = [
+     desc: "ARM64 Windows: clang-cl prefix required (/clang: passes to clang)",
+   },
+   {
+-    flag: "-march=nehalem",
++    flag: @LINUX_AMD64_CFLAGS@,
+     when: c => c.x64,
+     desc: "x64: Nehalem (2008) — no AVX, broadest compatibility",
+   },
