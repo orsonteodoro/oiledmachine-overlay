@@ -353,6 +353,7 @@ CHKL_TIMESTAMPS=(
 	"dev-cpp/abseil-cpp-99999999"
 	"dev-cpp/highway-9999"
 	"dev-cpp/simdutf-9999"
+	"dev-db/sqlite-9999"
 	"media-libs/alsa-lib-9999"
 	"media-libs/fontconfig-9999"
 	"dev-lang/go-9999"
@@ -1315,6 +1316,7 @@ SYSTEM_IUSE=(
 	"-system-zstd"				# S0					security-critical
 
 	# pdfium deps
+	"-system-sqlite"			# S0/S1					security-critical, untrusted-data       # 0% C++
 	"-system-libtiff"			# S0					security-critical
 	"-system-libopenjpeg"			# S0					security-critical
 	"-system-lcms"				# S0/S1					security-critical, untrusted-data
@@ -2376,6 +2378,9 @@ COMMON_SNAPSHOT_DEPEND="
 	system-spirv-tools? (
 		>=dev-util/spirv-tools-${SPIRV_TOOLS_PV}:=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP}]
 	)
+	system-sqlite? (
+		>=dev-db/sqlite-${SQLITE_PV}:=[${MULTILIB_USEDEP}]
+	)
 	system-vulkan-memory-allocator? (
 		>=media-libs/VulkanMemoryAllocator-${VULKANMEMORYALLOCATOR_PV}:=
 	)
@@ -3384,6 +3389,7 @@ verify_compiler_flags_hardening() {
 		"system-simdutf:dev-cpp/simdutf:attack-surface-risk,untrusted-data"
 		"system-snappy:app-arch/snappy:sensitive-data,untrusted-data"					# PII
 		"system-spirv-tools:dev-util/spirv-tools:untrusted-data"					# Website shaders for WebGPU and WebGL
+		"system-sqlite:dev-db/sqlite:sensitive-data,untrusted-data"					# Browsing history, cookies, session tokens, credentials
 		"system-woff2:media-libs/woff2:untrusted-data"
 		"system-zlib:virtual/zlib:untrusted-data"
 		"system-zstd:app-arch/zstd:untrusted-data"
@@ -5890,7 +5896,7 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/pdfium/third_party/agg23"
 		"third_party/pdfium/third_party/bigint"
 		$(_keeplibs_usex system-freetype '' 'third_party/pdfium/third_party/freetype')
-		$(_keeplibs_usex system-lcms 'third_party/pdfium/third_party/lcms')										# Vendored required
+		$(_keeplibs_usex system-lcms 'third_party/pdfium/third_party/lcms')						# Vendored may be required, lacks unbundle/replace_gn_files.py reference, trying to unvendor because it is not C++
 		$(_keeplibs_usex system-libopenjpeg '' 'third_party/pdfium/third_party/libopenjpeg')
 		$(_keeplibs_usex system-libtiff '' 'third_party/pdfium/third_party/libtiff')
 		"third_party/perfetto"
@@ -5904,7 +5910,7 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/polymer"
 		"third_party/private_membership"
 		"third_party/private-join-and-compute"
-		"third_party/protobuf"												# Vendored required to avoid building sources, lacks unbundle/replace_gn_files.py reference
+		"third_party/protobuf"												# Vendored required to avoid building sources and avoid C++ symbol issues, lacks unbundle/replace_gn_files.py reference
 		"third_party/protobuf/third_party/utf8_range"									# Vendored required
 		"third_party/pthreadpool"
 		"third_party/puffin"
@@ -5944,7 +5950,7 @@ elog "Removing bundled binaries from source tree ..."
 		$(_keeplibs_usex system-snappy '' 'third_party/snappy')
 		$(_keeplibs_usex system-spirv-headers '' 'third_party/spirv-headers')
 		$(_keeplibs_usex system-spirv-tools '' 'third_party/spirv-tools')
-		'third_party/sqlite'												# Vendored required, lacks unbundle/replace_gn_files.py reference
+		$(_keeplibs_usex system-sqlite 'third_party/sqlite')								# Vendored may be required, lacks unbundle/replace_gn_files.py reference, trying to unvendor because it is not C++
 		"third_party/swiftshader"
 		"third_party/swiftshader/third_party/astc-encoder"
 		"third_party/swiftshader/third_party/llvm-subzero"
@@ -9486,7 +9492,7 @@ ewarn "The system-re2 USE flag is experimental with multislot re2.  Consider dis
 		#"perfetto_use_system_linenoise=false"						# Default false, flag exists in third_party/perfetto
 		#"perfetto_use_system_protobuf=false"						# Default false, flag exists in third_party/perfetto, vendored required because it is not listed in unbundle/replace_gn_files.py.
 		"perfetto_use_system_re2=$(usex system-re2 true false)"				# Default false, flag exists in third_party/perfetto
-		#"perfetto_use_system_sqlite=false"						# Default false, flag exists in third_party/perfetto
+		"perfetto_use_system_sqlite=$(usex system-sqlite true false)"			# Default false, flag exists in third_party/perfetto
 		"perfetto_use_system_zlib=$(usex system-zlib true false)"			# Default false, flag exists in third_party/perfetto
 		"perfetto_use_system_zstd=$(usex system-zstd true false)"			# Default false, flag exists in third_party/perfetto
 
