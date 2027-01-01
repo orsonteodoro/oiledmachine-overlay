@@ -40,7 +40,7 @@ PYTHON_PIP_PV=${PYTHON_PIP_PV:-"26.2.2"}
 PYTHON_PIXI_PV=${PYTHON_PIXI_PV:-"0.82.1"}
 PYTHON_SELENIUM_PV=${PYTHON_SELENIUM_PV:-"4.44.0"}
 PYTHON_SIGSTORE_PV=${PYTHON_SIGSTORE_PV:-"4.5.1"}
-PYTHON_UV_PV=${PYTHON_UV_PV:-"0.13.4"}
+PYTHON_UV_PV=${PYTHON_UV_PV:-"0.14.0"}
 
 secure-version-python_gen_litellm_depends() {
 	local range="${1}" # 1.103; 1.103-r, 1.103-, <empty string>
