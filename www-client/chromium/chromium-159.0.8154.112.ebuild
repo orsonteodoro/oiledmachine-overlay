@@ -1559,7 +1559,8 @@ SLOT="0"
 # Most option defaults are based on build files.
 # Disabled by default official to avoid non-free components (e.g. proprietary codecs).
 # Disabled by default expensive optimizations (mksnapshot, lto, cfi) for faster build speed.
-# Disabled by default pgo because it assumes the official USE flag.
+# Disabled by default pgo because it assumes the official USE flag and the benefits of the gimmick are small.
+# The performance impact with USE=pgo is 10% benefit (80 - 230 ms (2.3 s) faster webpage load time).
 IUSE+="
 ${CPU_FLAGS_ARM[@]/#/cpu_flags_arm_}
 ${CPU_FLAGS_LOONG[@]/#/cpu_flags_loong_}
