@@ -8,13 +8,13 @@ CXX_STANDARD=11
 
 inherit libstdcxx-compat
 GCC_COMPAT=(
-	"${LIBSTDCXX_COMPAT_CUDA_12[@]}" # 14
+	"${LIBSTDCXX_COMPAT_CUDA[@]}" # 14
 	#"${LIBSTDCXX_COMPAT_STDCXX11[@]}" # 14, 15
 )
 
 inherit libcxx-compat
 LLVM_COMPAT=(
-	"${LIBCXX_COMPAT_CXX11_CUDA_12[@]/llvm_slot_}" # 19
+	"${LIBCXX_COMPAT_CXX11_CUDA[@]/llvm_slot_}" # 19
 	#"${LIBCXX_COMPAT_STDCXX11[@]/llvm_slot_}" # 19, 21, 22
 )
 
