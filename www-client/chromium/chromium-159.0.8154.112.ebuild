@@ -5887,7 +5887,7 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/polymer"
 		"third_party/private_membership"
 		"third_party/private-join-and-compute"
-		"third_party/protobuf"												# Vendored required to avoid building sources and has no replace_gn_files.py reference
+		"third_party/protobuf"												# Vendored required to avoid building sources, lacks replace_gn_files.py reference
 		"third_party/protobuf/third_party/utf8_range"									# Vendored required
 		"third_party/pthreadpool"
 		"third_party/puffin"
@@ -5927,7 +5927,7 @@ elog "Removing bundled binaries from source tree ..."
 		$(_keeplibs_usex system-snappy '' 'third_party/snappy')
 		$(_keeplibs_usex system-spirv-headers '' 'third_party/spirv-headers')
 		$(_keeplibs_usex system-spirv-tools '' 'third_party/spirv-tools')
-		'third_party/sqlite'												# Vendored required and has no replace_gn_files.py reference
+		'third_party/sqlite'												# Vendored required, lacks replace_gn_files.py reference
 		"third_party/swiftshader"
 		"third_party/swiftshader/third_party/astc-encoder"
 		"third_party/swiftshader/third_party/llvm-subzero"
