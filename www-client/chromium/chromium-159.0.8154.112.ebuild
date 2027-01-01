@@ -1241,7 +1241,6 @@ HAS_CXX=(
 	"-system-minigbm"			# S0/S1					security-critical, untrusted-data	# 25.6% C++, contains #include <array> but only for cros builds
 	"-system-openh264"			# S0					security-critical			# 60.4% C++, secure-cxx patterns above are not yet found in in lib portion
 																# TODO dedupe/simplify *DEPENDs
-	"-system-protobuf"			# S0/S1					security-critical, untrusted-data	# 37.1% C++, contains #include <vector>
 	"-system-re2"				# S1					untrusted-data				# 90.7% C++, contains #include <vector>
 	"-system-simdutf"			# S2					sensitive-data				# 70.3% C++, contains #include <vector>
 	"-system-snappy"			# S2					sensitive-data				# 88.4% C++, contains #include <vector>
@@ -1335,7 +1334,6 @@ SYSTEM_IUSE=(
 
 	# perfetto deps
 	"-system-sqlite"			# S0/S1					security-critical, untrusted-data
-	"-system-protobuf"			# S0/S1					security-critical, untrusted-data
 
 	# compilers
 	"-system-clang"				# S0/S1					security-critical
@@ -2094,7 +2092,6 @@ REQUIRED_USE+="
 		!system-jsoncpp
 		!system-icu
 		!system-libxml
-		!system-protobuf
 		!system-re2
 		!system-simdutf
 		!system-snappy
@@ -2348,9 +2345,6 @@ COMMON_SNAPSHOT_DEPEND="
 	)
 	system-libyuv? (
 		>=media-libs/libyuv-${LIBYUV_PV}:=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP}]
-	)
-	system-protobuf? (
-		dev-libs/protobuf:6/6.33[${MULTILIB_USEDEP}]
 	)
 	system-re2? (
 		>=dev-libs/re2-0.2026.10.02:${RE2_SLOT}=[${LIBCXX_USEDEP_LTS},${LIBSTDCXX_USEDEP_LTS},${MULTILIB_USEDEP}]
@@ -3368,7 +3362,6 @@ verify_compiler_flags_hardening() {
 		"system-libxslt:dev-libs/libxslt:untrusted-data"
 		"system-libyuv:media-libs/libyuv:untrusted-data"
 		"system-opus:media-libs/opus:untrusted-data"
-		"system-protobuf:dev-libs/protobuf:untrusted-data"
 		"system-re2:dev-libs/re2:sensitive-data,untrusted-data"
 		"system-simdutf:dev-cpp/simdutf:attack-surface-risk,untrusted-data"
 		"system-snappy:app-arch/snappy:sensitive-data,untrusted-data"					# PII
@@ -5894,8 +5887,8 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/polymer"
 		"third_party/private_membership"
 		"third_party/private-join-and-compute"
-		$(_keeplibs_usex system-protobuf '' 'third_party/protobuf')
-		$(_keeplibs_usex system-protobuf '' 'third_party/protobuf/third_party/utf8_range')
+		"third_party/protobuf"												# Vendored required
+		"third_party/protobuf/third_party/utf8_range"									# Vendored required
 		"third_party/pthreadpool"
 		"third_party/puffin"
 		"third_party/pyjson5"
@@ -5954,7 +5947,7 @@ elog "Removing bundled binaries from source tree ..."
 		"third_party/tflite/src/third_party/xla/xla/tsl/framework"
 		"third_party/tflite/src/third_party/xla/xla/tsl/lib/random"
 		"third_party/tflite/src/third_party/xla/xla/tsl/platform"
-		"third_party/tflite/src/third_party/xla/xla/tsl/protobuf"
+		"third_party/tflite/src/third_party/xla/xla/tsl/protobuf"							# Vendored required
 		"third_party/tflite/src/third_party/xla/xla/tsl/util"
 		"third_party/ukey2"
 		$(in_iuse "cromite" && _keeplibs_usex cromite 'third_party/ungoogled' '')
@@ -9074,7 +9067,7 @@ _configure_features() {
 	# TODO: freetype -- remove sources
 	# (https://bugs.chromium.org/p/pdfium/issues/detail?id=733).
 	# TODO: use_system_hunspell (upstream changes needed).  No such flag.
-	# TODO: use_system_protobuf (bug #525560).  No such flag.
+	# use_system_protobuf (bug #525560) skipped.  No such flag.  Vendored required for protobuf.
 	# TODO: use_system_sqlite (http://crbug.com/22208).  No such flag.
 
 	# libevent: https://bugs.gentoo.org/593458
@@ -9567,7 +9560,7 @@ ewarn "The system-re2 USE flag is experimental with multislot re2.  Consider dis
 	# Perfetto is used for tracing for both telemetry and debugging.
 		#"perfetto_use_system_expat=false"					# default false, flag exists in third_party/perfetto
 		#"perfetto_use_system_linenoise=false"					# default false, flag exists in third_party/perfetto
-		"perfetto_use_system_protobuf=$(usex system-protobuf true false)"	# default false, flag exists in third_party/perfetto but was commented out because maybe build issue
+		"perfetto_use_system_protobuf=false"					# default false, flag exists in third_party/perfetto, vendored required because it is not listed in unbundle/replace_gn_files.py.
 		"perfetto_use_system_re2=$(usex system-re2 true false)"			# default false, flag exists in third_party/perfetto
 		"perfetto_use_system_sqlite=$(usex system-sqlite true false)"		# default false, flag exists in third_party/perfetto
 		"perfetto_use_system_zlib=$(usex system-zlib true false)"		# default false, flag exists in third_party/perfetto
