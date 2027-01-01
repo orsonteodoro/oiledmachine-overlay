@@ -1786,6 +1786,19 @@ fi
 #
 # Chromium never generates VulkanMemoryAllocator.so when unbundled, so forced disabled.
 #
+# To use LTO/WPD with mold, it needs and delegates the LTO pass to the binutils
+# LTO plugin (LLVMgold.so) which degrades mold performance and benefits.  The
+# LTO time dominates the linker time which kills the mold benefit.
+#
+# WPD (-fwhole-program-vtables) security mitigation benefit impacts with ThinLTO:
+#
+# Vtable hijacking - high
+# JOP - moderate
+# UAF - low
+# TC - low
+# HO - low
+# SO - none
+#
 REQUIRED_USE+="
 	${PATENT_USE_FLAGS}
 	${PYTHON_REQUIRED_USE}
