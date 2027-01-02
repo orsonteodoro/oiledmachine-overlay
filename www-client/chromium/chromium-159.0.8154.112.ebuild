@@ -5545,11 +5545,29 @@ prepare_flatbuffers_headers() {
 	use system-flatbuffers || return
 einfo "Generating FlatBuffers headers ..."
 
+	local vendored_flatbuffers_pv_major=$(grep -E -e "FLATBUFFERS_VERSION_MAJOR == [0-9]+" \
+		"third_party/tflite/src/tensorflow/compiler/mlir/lite/schema/schema_generated.h" \
+		| cut -f 3 -d " ")
+
 	edo flatc \
 		--cpp \
 		--gen-object-api \
 		-o "third_party/tflite/src/tensorflow/compiler/mlir/lite/schema" \
 		"third_party/tflite/src/tensorflow/compiler/mlir/lite/schema/schema.fbs"
+
+	local dir
+	for dir in \
+		"third_party/tflite/src/tensorflow/lite/acceleration/configuration" \
+		"third_party/tflite/src/tensorflow/lite/experimental/acceleration/configuration" ; do
+		if [[ -f "${dir}/configuration.fbs" ]]; then
+			edo flatc \
+				--cpp \
+				--gen-object-api \
+				-I "third_party/tflite/src" \
+				-o "${dir}" \
+				"${dir}/configuration.fbs"
+		fi
+	done
 
 	find "third_party/tflite" -name '*.fbs' | while read -r fbs ; do
 		local dir=$(dirname "${fbs}")
@@ -5564,6 +5582,15 @@ einfo "Regenerating ${dir}/${base}_generated.h from ${fbs}"
 				"${fbs}"
 		fi
 	done
+
+	local actual_count=$(grep -rn "FLATBUFFERS_VERSION_MAJOR == ${vendored_flatbuffers_pv_major}" "third_party/tflite" | wc -l)
+	local expected_count=0
+	if [[ "${actual_count}" != "${expected_count}" ]] ; then
+eerror "QA:  Detected ungenerated header.  Fix FlatBuffers header generation."
+eerror "Actual count:  ${actual_count}"
+eerror "Expected count:  ${expected_count}"
+		die
+	fi
 }
 
 src_prepare() {
