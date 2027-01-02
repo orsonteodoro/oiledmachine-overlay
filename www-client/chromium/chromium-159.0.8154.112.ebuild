@@ -9486,35 +9486,42 @@ ewarn "The system-re2 USE flag is experimental with multislot re2.  Consider dis
 #		"use_system_libwayland=false"
 #		"use_system_libsync=false"
 #		"use_system_xcode=false"
+	)
 
+	if  use official ; then
+	# Use defaults for perfetto_* and skia_* configure flags.
+		:
+	else
+	# These flags are allowed conditional if listed in unbundle/replace_gn_files.py for USE=-official.
+		myconf_gn+=(
 	# Perfetto is used for tracing for both telemetry and debugging.
-	# These flags are allowed conditional if listed in replace_gn_files.py.
-		#"perfetto_use_system_expat=false"						# Default false, flag exists in third_party/perfetto
-		#"perfetto_use_system_linenoise=false"						# Default false, flag exists in third_party/perfetto
-		#"perfetto_use_system_protobuf=false"						# Default false, flag exists in third_party/perfetto, vendored required because it is not listed in unbundle/replace_gn_files.py.
-		"perfetto_use_system_re2=$(usex system-re2 true false)"				# Default false, flag exists in third_party/perfetto
-		"perfetto_use_system_sqlite=$(usex system-sqlite true false)"			# Default false, flag exists in third_party/perfetto
-		"perfetto_use_system_zlib=$(usex system-zlib true false)"			# Default false, flag exists in third_party/perfetto
-		"perfetto_use_system_zstd=$(usex system-zstd true false)"			# Default false, flag exists in third_party/perfetto
+			#"perfetto_use_system_expat=false"						# Default false, flag exists in third_party/perfetto
+			#"perfetto_use_system_linenoise=false"						# Default false, flag exists in third_party/perfetto
+			#"perfetto_use_system_protobuf=false"						# Default false, flag exists in third_party/perfetto, vendored required because it is not listed in unbundle/replace_gn_files.py.
+			"perfetto_use_system_re2=$(usex system-re2 true false)"				# Default false, flag exists in third_party/perfetto
+			"perfetto_use_system_sqlite=$(usex system-sqlite true false)"			# Default false, flag exists in third_party/perfetto
+			"perfetto_use_system_zlib=$(usex system-zlib true false)"			# Default false, flag exists in third_party/perfetto
+			"perfetto_use_system_zstd=$(usex system-zstd true false)"			# Default false, flag exists in third_party/perfetto
 
 	# Workarounds
-#		"enable_perfetto_zlib=false"
+#			"enable_perfetto_zlib=false"
 
 	# These found in third_party/skia/third_party/<package-name>/BUILD.gn.
 	# For USE=-official, we will allow to try to dedupe if listed in unbundle/replace_gn_files.py.
-		"skia_use_system_harfbuzz=$(usex system-harfbuzz true false)"			# Default true for official build, default false otherwise
-		#"skia_use_system_expat=true"							# Default true for official build, default false otherwise
-		#"skia_use_system_lua=true"							# Default true for official build, default false otherwise
-		"skia_use_system_freetype2=$(usex system-freetype true false)"			# Default true for official build, default false otherwise
-		"skia_use_system_icu=$(usex system-icu true false)"				# Default true for official build, default false otherwise
-		"skia_use_system_libjpeg_turbo=$(usex system-libjpeg-turbo true false)"		# Default true for official build, default false otherwise
-		"skia_use_system_libpng=$(usex system-libpng true false)"			# Default true for official build, default false otherwise
-		"skia_use_system_libwebp=$(usex system-zlib true false)"			# Default true for official build, default false otherwise
-		"skia_use_system_zlib=$(usex system-zlib true false)"				# Default true for official build, default false otherwise
+			"skia_use_system_harfbuzz=$(usex system-harfbuzz true false)"			# Default true for official build, default false otherwise
+			#"skia_use_system_expat=true"							# Default true for official build, default false otherwise
+			#"skia_use_system_lua=true"							# Default true for official build, default false otherwise
+			"skia_use_system_freetype2=$(usex system-freetype true false)"			# Default true for official build, default false otherwise
+			"skia_use_system_icu=$(usex system-icu true false)"				# Default true for official build, default false otherwise
+			"skia_use_system_libjpeg_turbo=$(usex system-libjpeg-turbo true false)"		# Default true for official build, default false otherwise
+			"skia_use_system_libpng=$(usex system-libpng true false)"			# Default true for official build, default false otherwise
+			"skia_use_system_libwebp=$(usex system-zlib true false)"			# Default true for official build, default false otherwise
+			"skia_use_system_zlib=$(usex system-zlib true false)"				# Default true for official build, default false otherwise
 
 	# Referenced in third_party/skia/third_party/freetype2/BUILD.gn
-		"skia_use_freetype_zlib_bundled=$(usex !system-zlib true false)"		# Default false for official build, default true otherwise
-	)
+			"skia_use_freetype_zlib_bundled=$(usex !system-zlib true false)"		# Default false for official build, default true otherwise
+		)
+	fi
 
 	sed -i -e "s|//gn:system_zlib_config|:system_zlib_config|g" \
 		"third_party/perfetto/gn/BUILD.gn" \
