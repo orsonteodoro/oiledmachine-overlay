@@ -8393,6 +8393,7 @@ einfo "CFI:  Y"
 einfo "CFI:  N"
 	fi
 
+	# The ebuild defines an expensive optimization as increasing total build time by an hour or more.
 	if use mksnapshot || use lto || use cfi ; then
 einfo "Expensive optimizations:  Y"
 	else
