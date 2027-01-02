@@ -5092,7 +5092,6 @@ einfo "Removing SupportedLaneCount"
 		"${FILESDIR}/extra-patches/${PN}-159.0.8154.112-system-ffmpeg-compat.patch"
 		"${FILESDIR}/extra-patches/${PN}-159.0.8154.112-use-system-libcxx.patch"
 		"${FILESDIR}/extra-patches/${PN}-159.0.8154.112-icu-downgrade-check-to-warning.patch"
-		$(use system-flatbuffers && echo "${PN}-159.0.8154.112-remove-flatbuffers-assert-check.patch")
 	)
 }
 
@@ -5541,6 +5540,32 @@ einfo "Symlinking from system's Go for portability ..."
 	fi
 }
 
+# Based on AI generated fixes
+prepare_flatbuffers_headers() {
+	use system-flatbuffers || return
+einfo "Generating FlatBuffers headers ..."
+
+	edo flatc \
+		--cpp \
+		--gen-object-api \
+		-o "third_party/tflite/src/tensorflow/compiler/mlir/lite/schema" \
+		"third_party/tflite/src/tensorflow/compiler/mlir/lite/schema/schema.fbs"
+
+	find "third_party/tflite" -name '*.fbs' | while read -r fbs ; do
+		local dir=$(dirname "${fbs}")
+		local base=$(basename "${fbs}" .fbs)
+		if [[ -f "${dir}/${base}_generated.h" ]]; then
+einfo "Regenerating ${dir}/${base}_generated.h from ${fbs}"
+			edo flatc \
+				--cpp \
+				--gen-object-api \
+				-I "third_party/tflite/src" \
+				-o "${dir}" \
+				"${fbs}"
+		fi
+	done
+}
+
 src_prepare() {
 	# 974899: sometimes people try to build with a non-Unicode locale and python gets very upset
 	python_export_utf8_locale || die "Chromium builds require a UTF-8 locale."
@@ -5629,6 +5654,7 @@ ewarn "The use of patching can interfere with the pregenerated PGO profile."
 		fi
 	fi
 
+	prepare_flatbuffers_headers
 	prepare_symlinks_pre
 
 	local allow_prune=1
