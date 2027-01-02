@@ -5611,6 +5611,7 @@ src_prepare() {
 	# help state level threat actors for state interests or insider threat
 	# actors that are maybe trying to sabotage Linux distros.
 
+	prepare_flatbuffers_headers
 	apply_alpine_patchset
 	apply_cromite_patchset
 	apply_ungoogled_chromium_patchset
@@ -5654,7 +5655,6 @@ ewarn "The use of patching can interfere with the pregenerated PGO profile."
 		fi
 	fi
 
-	prepare_flatbuffers_headers
 	prepare_symlinks_pre
 
 	local allow_prune=1
