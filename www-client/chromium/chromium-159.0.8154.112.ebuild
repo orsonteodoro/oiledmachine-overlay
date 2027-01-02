@@ -5555,20 +5555,6 @@ einfo "Generating FlatBuffers headers ..."
 		-o "third_party/tflite/src/tensorflow/compiler/mlir/lite/schema" \
 		"third_party/tflite/src/tensorflow/compiler/mlir/lite/schema/schema.fbs"
 
-	local dir
-	for dir in \
-		"third_party/tflite/src/tensorflow/lite/acceleration/configuration" \
-		"third_party/tflite/src/tensorflow/lite/experimental/acceleration/configuration" ; do
-		if [[ -f "${dir}/configuration.fbs" ]]; then
-			edo flatc \
-				--cpp \
-				--gen-object-api \
-				-I "third_party/tflite/src" \
-				-o "${dir}" \
-				"${dir}/configuration.fbs"
-		fi
-	done
-
 	find "third_party/tflite" -name '*.fbs' | while read -r fbs ; do
 		local dir=$(dirname "${fbs}")
 		local base=$(basename "${fbs}" .fbs)
@@ -5581,6 +5567,14 @@ einfo "Regenerating ${dir}/${base}_generated.h from ${fbs}"
 				-o "${dir}" \
 				"${fbs}"
 		fi
+	done
+
+	local dir
+	for dir in \
+		"third_party/tflite/src/tensorflow/lite/acceleration/configuration" \
+		"third_party/tflite/src/tensorflow/lite/experimental/acceleration/configuration" ; do
+		edo flatc --proto -o "${T}" "${dir}/configuration.proto"
+		edo flatc --cpp --gen-object-api -o "${dir}" "${T}/configuration.fbs"
 	done
 
 	local actual_count=$(grep -rn "FLATBUFFERS_VERSION_MAJOR == ${vendored_flatbuffers_pv_major}" "third_party/tflite" | wc -l)
