@@ -5092,6 +5092,7 @@ einfo "Removing SupportedLaneCount"
 		"${FILESDIR}/extra-patches/${PN}-159.0.8154.112-system-ffmpeg-compat.patch"
 		"${FILESDIR}/extra-patches/${PN}-159.0.8154.112-use-system-libcxx.patch"
 		"${FILESDIR}/extra-patches/${PN}-159.0.8154.112-icu-downgrade-check-to-warning.patch"
+		$(use system-flatbuffers && echo "${PN}-159.0.8154.112-remove-flatbuffers-assert-check.patch")
 	)
 }
 
